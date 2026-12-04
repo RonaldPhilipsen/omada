@@ -3539,7 +3539,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -3848,45 +3848,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -4996,7 +4957,7 @@ type SsidDetailOpenApiVO struct {
 	// DeviceType SSID device type, identify which devices this SSID will take effect. The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled.
 	DeviceType *int32 `json:"deviceType,omitempty"`
 
-	// DhcpOption82 SSID DhcpOption config.
+	// DhcpOption82 SSID DHCP Option 82 config.
 	DhcpOption82 *SsidDhcpOptionOpenApiVO `json:"dhcpOption82,omitempty"`
 
 	// Enable11r SSID 802.11r config status. True: enable, false: disable.
@@ -5020,13 +4981,13 @@ type SsidDetailOpenApiVO struct {
 	// Id SSID ID
 	Id *string `json:"id,omitempty"`
 
-	// MacFilter SSID Mac Filter config.
+	// MacFilter SSID MAC Filter config.
 	MacFilter *SsidMacFilterOpenApiVO `json:"macFilter,omitempty"`
 
 	// MloEnable SSID MLO config status. True: enable, false: disable.
 	MloEnable *bool `json:"mloEnable,omitempty"`
 
-	// MultiCast SSID Multicast config.
+	// MultiCast SSID Multicast/Broadcast Management config.
 	MultiCast *SsidMultiCastOpenApiVO `json:"multiCast,omitempty"`
 
 	// Name SSID name. It should contain 1 to 32 UTF-8 characters.
@@ -5047,7 +5008,7 @@ type SsidDetailOpenApiVO struct {
 	// PskSetting WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PskSetting *SsidPskSettingOpenApiVO `json:"pskSetting,omitempty"`
 
-	// RateControl SSID Rate Control config.
+	// RateControl SSID 802.11 Rate Control config.
 	RateControl *SsidRateControlOpenApiVO `json:"rateControl,omitempty"`
 
 	// Security SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS.
@@ -5072,7 +5033,7 @@ type SsidDetailOpenApiVO struct {
 	// VlanId SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094.
 	VlanId *int32 `json:"vlanId,omitempty"`
 
-	// VlanSetting This field is required when Parameter [vlanEnable] is true. Field to set the SSID VLAN configuration.
+	// VlanSetting This field is required when Parameter [vlanEnable] is true. A newly added field is added to set the SSID VLAN configuration. If the field vlanId is entered, this field must be null.
 	VlanSetting *SsidVlanSettingOpenApiVO `json:"vlanSetting,omitempty"`
 
 	// WifiCallingEnable SSID Wifi Calling config status. True: enable, false: disable.
@@ -5081,11 +5042,11 @@ type SsidDetailOpenApiVO struct {
 	// WifiCallingId The ID of the Wi-Fi calling profile bound to the SSID. When parameter [wifiCallingEnable] is true, it should not be null.
 	WifiCallingId *string `json:"wifiCallingId,omitempty"`
 
-	// WlanSchedule SSID WLAN Schedule config.
+	// WlanSchedule SSID WLAN schedule config.
 	WlanSchedule *SsidWlanScheduleOpenApiVO `json:"wlanSchedule,omitempty"`
 }
 
-// SsidDhcpOptionOpenApiVO SSID DhcpOption config.
+// SsidDhcpOptionOpenApiVO SSID DHCP Option 82 config.
 type SsidDhcpOptionOpenApiVO struct {
 	// CircuitId SSID DHCP Option 82 Circuit-ID config. Circuit-ID is an array formed in the selected order, with each array element corresponding to the following enumeration values: 1: VLAN-ID; 2: AP Radio Mac-Address; 3: SSID-Type; 4: SSID-Name; 5: AP Ethernet MAC address; 6: Site-Name. As in the example [3,1,2,4], the following enumeration values are selected sequentially on the page: SSID-Type, VLAN-ID, AP Radio Mac-Address and SSID-Name.
 	CircuitId *[]int32 `json:"circuitId,omitempty"`
@@ -5130,7 +5091,7 @@ type SsidEnterpriseSettingOpenApiVO struct {
 	VersionEnt int32 `json:"versionEnt"`
 }
 
-// SsidMacFilterOpenApiVO SSID Mac Filter config.
+// SsidMacFilterOpenApiVO SSID MAC Filter config.
 type SsidMacFilterOpenApiVO struct {
 	// MacFilterEnable SSID MAC Filter global config status. True: enable, false: disable.
 	MacFilterEnable *bool `json:"macFilterEnable,omitempty"`
@@ -5145,7 +5106,7 @@ type SsidMacFilterOpenApiVO struct {
 	Policy *int32 `json:"policy,omitempty"`
 }
 
-// SsidMultiCastOpenApiVO SSID Multicast config.
+// SsidMultiCastOpenApiVO SSID Multicast/Broadcast Management config.
 type SsidMultiCastOpenApiVO struct {
 	// ArpCastEnable Whether to enable ARP cast to unicast, which is enabled by default. True: enable, false: disable.
 	ArpCastEnable *bool `json:"arpCastEnable,omitempty"`
@@ -5220,7 +5181,7 @@ type SsidPskSettingOpenApiVO struct {
 	VersionPsk int32 `json:"versionPsk"`
 }
 
-// SsidRateControlOpenApiVO SSID Rate Control config.
+// SsidRateControlOpenApiVO SSID 802.11 Rate Control config.
 type SsidRateControlOpenApiVO struct {
 	// CckRatesDisable Whether to disable 2G CCK Rates. If this field is true, Parameter [lowerDensity2g] can not enter the following values: [1, 2, 5.5, 11].
 	CckRatesDisable *bool `json:"cckRatesDisable,omitempty"`
@@ -5231,11 +5192,17 @@ type SsidRateControlOpenApiVO struct {
 	// ClientRatesRequire5g Whether to require clients to use rates at or above the specified value of 5GHz Data Rate Control.
 	ClientRatesRequire5g *bool `json:"clientRatesRequire5g,omitempty"`
 
+	// ClientRatesRequire6g Whether to require clients to use rates at or above the specified value of 6GHz Data Rate Control.
+	ClientRatesRequire6g *bool `json:"clientRatesRequire6g,omitempty"`
+
 	// HigherDensity2g 2.4GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54].
 	HigherDensity2g *int32 `json:"higherDensity2g,omitempty"`
 
 	// HigherDensity5g 5GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54].
 	HigherDensity5g *int32 `json:"higherDensity5g,omitempty"`
+
+	// HigherDensity6g 6GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54].
+	HigherDensity6g *int32 `json:"higherDensity6g,omitempty"`
 
 	// LowerDensity2g 2.4GHz Data Rate Control lower density value(Unit: Mbps); It should be a value as follows: [1, 2, 5.5, 6, 9, 11, 12, 18, 24, 36, 48, 54].
 	LowerDensity2g *float32 `json:"lowerDensity2g,omitempty"`
@@ -5243,29 +5210,38 @@ type SsidRateControlOpenApiVO struct {
 	// LowerDensity5g 5GHz Data Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54].
 	LowerDensity5g *int32 `json:"lowerDensity5g,omitempty"`
 
-	// ManageRateControl2g 2.4GHz Manage Rate Control value(Unit: Mbps); It should be a value as follows: [1, 2, 5.5, 6, 9, 11, 12, 18, 24, 36, 48, 54].
+	// LowerDensity6g 6GHz Data Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54].
+	LowerDensity6g *int32 `json:"lowerDensity6g,omitempty"`
+
+	// ManageRateControl2g 2.4GHz Manage Rate Control lower density value(Unit: Mbps); It should be a value as follows: [1, 2, 5.5, 6, 9, 11, 12, 18, 24, 36, 48, 54]. The higher density value is fixed at 54.
 	ManageRateControl2g *float32 `json:"manageRateControl2g,omitempty"`
 
-	// ManageRateControl2gEnable Whether to enable 2GHz Manage Rate Control.
+	// ManageRateControl2gEnable Whether to enable 2.4GHz Manage Rate Control.
 	ManageRateControl2gEnable *bool `json:"manageRateControl2gEnable,omitempty"`
 
-	// ManageRateControl5g 5GHz Manage Rate Control value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54].
+	// ManageRateControl5g 5GHz Manage Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54]. The higher density value is fixed at 54.
 	ManageRateControl5g *int32 `json:"manageRateControl5g,omitempty"`
 
 	// ManageRateControl5gEnable Whether to enable 5GHz Manage Rate Control.
 	ManageRateControl5gEnable *bool `json:"manageRateControl5gEnable,omitempty"`
 
 	// Rate2gCtrlEnable Whether to enable 2.4GHz Data Rate Control
-	Rate2gCtrlEnable bool `json:"rate2gCtrlEnable"`
+	Rate2gCtrlEnable *bool `json:"rate2gCtrlEnable,omitempty"`
 
 	// Rate5gCtrlEnable Whether to enable 5GHz Data Rate Control.
-	Rate5gCtrlEnable bool `json:"rate5gCtrlEnable"`
+	Rate5gCtrlEnable *bool `json:"rate5gCtrlEnable,omitempty"`
+
+	// Rate6gCtrlEnable Whether to enable 6GHz Data Rate Control.
+	Rate6gCtrlEnable *bool `json:"rate6gCtrlEnable,omitempty"`
 
 	// SendBeacons2g Whether to enable send beacons at 1Mbps of 2.4GHz Data Rate Control.
 	SendBeacons2g *bool `json:"sendBeacons2g,omitempty"`
 
 	// SendBeacons5g Whether to enable send beacons at 6Mbps of 5GHz Data Rate Control.
 	SendBeacons5g *bool `json:"sendBeacons5g,omitempty"`
+
+	// SendBeacons6g Whether to enable send beacons at 6Mbps of 6GHz Data Rate Control.
+	SendBeacons6g *bool `json:"sendBeacons6g,omitempty"`
 }
 
 // SsidVlanCustomSettingOpenApiVO If mode=1, this field must be entered.
@@ -5289,7 +5265,7 @@ type SsidVlanCustomSettingOpenApiVO struct {
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
 }
 
-// SsidVlanSettingOpenApiVO This field is required when Parameter [vlanEnable] is true. Field to set the SSID VLAN configuration.
+// SsidVlanSettingOpenApiVO This field is required when Parameter [vlanEnable] is true. A newly added field is added to set the SSID VLAN configuration. If the field vlanId is entered, this field must be null.
 type SsidVlanSettingOpenApiVO struct {
 	// CustomConfig If mode=1, this field must be entered.
 	CustomConfig *SsidVlanCustomSettingOpenApiVO `json:"customConfig,omitempty"`
@@ -5298,7 +5274,7 @@ type SsidVlanSettingOpenApiVO struct {
 	Mode int32 `json:"mode"`
 }
 
-// SsidWlanScheduleOpenApiVO SSID WLAN Schedule config.
+// SsidWlanScheduleOpenApiVO SSID WLAN schedule config.
 type SsidWlanScheduleOpenApiVO struct {
 	// Action 0 means radio off, indicating the Wi-Fi function is off during the selected period; 1 means radio on, indicating the Wi-Fi function is on during the selected period.
 	Action *int32 `json:"action,omitempty"`
@@ -5308,69 +5284,6 @@ type SsidWlanScheduleOpenApiVO struct {
 
 	// WlanScheduleEnable SSID WLAN schedule global config status. True: enable, false: disable.
 	WlanScheduleEnable *bool `json:"wlanScheduleEnable,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TagOutConfigOpenApiVO defines model for TagOutConfigOpenApiVO.
@@ -6827,12 +6740,16 @@ type ClientInterface interface {
 
 	// MspMoveToCustomer2WithBody Move site to target customer
 	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/gateways/move (the `MspMoveToCustomer2` operationId).
 	MspMoveToCustomer2WithBody(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MspMoveToCustomer2 Move site to target customer
+	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6841,12 +6758,16 @@ type ClientInterface interface {
 
 	// ModifyOsgConfigForMspWithBody Modify gateway config for msp
 	//
+	// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac} (the `ModifyOsgConfigForMsp` operationId).
 	ModifyOsgConfigForMspWithBody(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOsgConfigForMsp Modify gateway config for msp
+	//
+	// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6855,7 +6776,7 @@ type ClientInterface interface {
 
 	// ChangeOduModeForMspWithBody Change mode for 5G-Outdoor for msp
 	//
-	// Change mode for 5G-Outdoor for msp.
+	// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6864,7 +6785,7 @@ type ClientInterface interface {
 
 	// ChangeOduModeForMsp Change mode for 5G-Outdoor for msp
 	//
-	// Change mode for 5G-Outdoor for msp.
+	// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6873,12 +6794,16 @@ type ClientInterface interface {
 
 	// ModifyOsgConfigGeneralForMspWithBody Modify general gateway config for msp
 	//
+	// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyOsgConfigGeneralForMsp` operationId).
 	ModifyOsgConfigGeneralForMspWithBody(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOsgConfigGeneralForMsp Modify general gateway config for msp
+	//
+	// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6887,12 +6812,16 @@ type ClientInterface interface {
 
 	// UploadIspFileWithBody Upload isp upgrade file
 	//
+	// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade (the `UploadIspFile` operationId).
 	UploadIspFileWithBody(ctx context.Context, omadacId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadIspFile Upload isp upgrade file
+	//
+	// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6901,12 +6830,14 @@ type ClientInterface interface {
 
 	// DeleteIspFile Delete isp file
 	//
+	// Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade/{fileId} (the `DeleteIspFile` operationId).
 	DeleteIspFile(ctx context.Context, omadacId string, siteId string, gatewayMac string, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadCaCertFile1WithBody Upload CA profile file
 	//
-	// Upload CA profile file of the omadac with the given omadacId.
+	// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6915,7 +6846,7 @@ type ClientInterface interface {
 
 	// UploadCaCertFile1 Upload CA profile file
 	//
-	// Upload CA profile file of the omadac with the given omadacId.
+	// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6924,7 +6855,7 @@ type ClientInterface interface {
 
 	// UploadClientCertFile1WithBody Upload client certificate profile file
 	//
-	// Upload client certificate  profile file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6933,7 +6864,7 @@ type ClientInterface interface {
 
 	// UploadClientCertFile1 Upload client certificate profile file
 	//
-	// Upload client certificate  profile file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6942,7 +6873,7 @@ type ClientInterface interface {
 
 	// UploadClientPrivateKeyFile1WithBody Upload client private key file
 	//
-	// Upload client private key file of the omadac with the given omadacId.
+	// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6951,7 +6882,7 @@ type ClientInterface interface {
 
 	// UploadClientPrivateKeyFile1 Upload client private key file
 	//
-	// Upload client private key file of the omadac with the given omadacId.
+	// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6960,7 +6891,7 @@ type ClientInterface interface {
 
 	// UploadCaCertFileWithBody Upload CA profile Template file
 	//
-	// Upload CA profile Template file of the omadac with the given omadacId.
+	// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6969,7 +6900,7 @@ type ClientInterface interface {
 
 	// UploadCaCertFile Upload CA profile Template file
 	//
-	// Upload CA profile Template file of the omadac with the given omadacId.
+	// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6978,7 +6909,7 @@ type ClientInterface interface {
 
 	// UploadClientCertFileWithBody Upload client certificate profile Template file
 	//
-	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6987,7 +6918,7 @@ type ClientInterface interface {
 
 	// UploadClientCertFile Upload client certificate profile Template file
 	//
-	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6996,7 +6927,7 @@ type ClientInterface interface {
 
 	// UploadClientPrivateKeyFileWithBody Upload client private key Template file
 	//
-	// Upload client private key Template file of the omadac with the given omadacId.
+	// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7005,7 +6936,7 @@ type ClientInterface interface {
 
 	// UploadClientPrivateKeyFile Upload client private key Template file
 	//
-	// Upload client private key Template file of the omadac with the given omadacId.
+	// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7014,12 +6945,14 @@ type ClientInterface interface {
 
 	// GetSpecifiedGatewayInfos Get global gateways wan status
 	//
+	// Get global gateways wan status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/global/gateways/wan-status (the `GetSpecifiedGatewayInfos` operationId).
 	GetSpecifiedGatewayInfos(ctx context.Context, omadacId string, params *GetSpecifiedGatewayInfosParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSdWanGroup Get SD-WAN Group Grid.
 	//
-	// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief
+	// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group (the `GetGridSdWanGroup` operationId).
 	//
@@ -7028,12 +6961,16 @@ type ClientInterface interface {
 
 	// CreateSdWanGroupWithBody Create SD-WAN Group.
 	//
+	// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group (the `CreateSdWanGroup` operationId).
 	CreateSdWanGroupWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSdWanGroup Create SD-WAN Group.
+	//
+	// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7042,17 +6979,21 @@ type ClientInterface interface {
 
 	// AutoCreateSdWanGroupName Auto create group name.
 	//
+	// Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/auto/groupName (the `AutoCreateSdWanGroupName` operationId).
 	AutoCreateSdWanGroupName(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSdWanGroupBrief Get SD-WAN Group Grid brief info.
 	//
-	// Get all SD-WAN Group brief info.
+	// Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/brief (the `GetGridSdWanGroupBrief` operationId).
 	GetGridSdWanGroupBrief(ctx context.Context, omadacId string, params *GetGridSdWanGroupBriefParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSdWanGroupDevicesWithBody Get SD-WAN candidate devices.
+	//
+	// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7061,6 +7002,8 @@ type ClientInterface interface {
 
 	// GetGridSdWanGroupDevices Get SD-WAN candidate devices.
 	//
+	// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/candidate/devices (the `GetGridSdWanGroupDevices` operationId).
@@ -7068,7 +7011,7 @@ type ClientInterface interface {
 
 	// CheckSdWanGroupIpPoolWithBody Check SD-WAN IP pool conflict.
 	//
-	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7079,7 +7022,7 @@ type ClientInterface interface {
 
 	// CheckSdWanGroupIpPool Check SD-WAN IP pool conflict.
 	//
-	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7090,12 +7033,16 @@ type ClientInterface interface {
 
 	// ModifyLanIpRangeWithBody Modify selected LanNetwork IP.
 	//
+	// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/lan/modify (the `ModifyLanIpRange` operationId).
 	ModifyLanIpRangeWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLanIpRange Modify selected LanNetwork IP.
+	//
+	// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7104,12 +7051,16 @@ type ClientInterface interface {
 
 	// CheckModifiedMappedNetworkWithBody Check modified mapped network.
 	//
+	// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/check (the `CheckModifiedMappedNetwork` operationId).
 	CheckModifiedMappedNetworkWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CheckModifiedMappedNetwork Check modified mapped network.
+	//
+	// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7118,12 +7069,16 @@ type ClientInterface interface {
 
 	// AutoCreateMappingNetworkWithBody Auto create mapped network.
 	//
+	// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/network (the `AutoCreateMappingNetwork` operationId).
 	AutoCreateMappingNetworkWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AutoCreateMappingNetwork Auto create mapped network.
+	//
+	// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7132,12 +7087,16 @@ type ClientInterface interface {
 
 	// ModifySdWanGroupNetWorkMapWithBody Modify SD-WAN Group NAT info.
 	//
+	// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/map/{groupId} (the `ModifySdWanGroupNetWorkMap` operationId).
 	ModifySdWanGroupNetWorkMapWithBody(ctx context.Context, omadacId string, groupId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySdWanGroupNetWorkMap Modify SD-WAN Group NAT info.
+	//
+	// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7146,7 +7105,7 @@ type ClientInterface interface {
 
 	// AutoSelectWanPortRecommendResultWithBody Auto recommend WAN port.
 	//
-	// Get the result of recommended WAN port with Auto Select.
+	// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7155,7 +7114,7 @@ type ClientInterface interface {
 
 	// AutoSelectWanPortRecommendResult Auto recommend WAN port.
 	//
-	// Get the result of recommended WAN port with Auto Select.
+	// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7164,22 +7123,28 @@ type ClientInterface interface {
 
 	// GetSdWanGroupDevices Get current SD-WAN devices.
 	//
-	// Get current SD-WAN devices that participate in the networking.
+	// Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/saved/devices/{groupId} (the `GetSdWanGroupDevices` operationId).
 	GetSdWanGroupDevices(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSdWanGroup Delete SD-WAN Group.
 	//
+	// Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `DeleteSdWanGroup` operationId).
 	DeleteSdWanGroup(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCurrentSdWanGroup Get SD-WAN Group.
 	//
+	// Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `GetCurrentSdWanGroup` operationId).
 	GetCurrentSdWanGroup(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySdWanGroupWithBody Modify SD-WAN Group.
+	//
+	// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7188,6 +7153,8 @@ type ClientInterface interface {
 
 	// ModifySdWanGroup Modify SD-WAN Group.
 	//
+	// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `ModifySdWanGroup` operationId).
@@ -7195,12 +7162,14 @@ type ClientInterface interface {
 
 	// FirstCheckConnection First check SD-WAN group connection.
 	//
-	// First check the connection between devices in the SD-WAN group.
+	// First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId}/firstCheck (the `FirstCheckConnection` operationId).
 	FirstCheckConnection(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MoveToSite1WithBody Move devices to another site
+	//
+	// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7209,12 +7178,16 @@ type ClientInterface interface {
 
 	// MoveToSite1 Move devices to another site
 	//
+	// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/move (the `MoveToSite1` operationId).
 	MoveToSite1(ctx context.Context, omadacId string, siteId string, body MoveToSite1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ChangeIpv6StateWithBody Modify IPv6 state
+	//
+	// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7223,12 +7196,16 @@ type ClientInterface interface {
 
 	// ChangeIpv6State Modify IPv6 state
 	//
+	// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/ipv6State (the `ChangeIpv6State` operationId).
 	ChangeIpv6State(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ChangeIpv6StateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// IspUpgradeWithBody Upgrade isp
+	//
+	// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7237,6 +7214,8 @@ type ClientInterface interface {
 
 	// IspUpgrade Upgrade isp
 	//
+	// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/isp-upgrade (the `IspUpgrade` operationId).
@@ -7244,7 +7223,7 @@ type ClientInterface interface {
 
 	// GetClientDhcpLeaseTimesWithBody Get gateway dhcp client lease time
 	//
-	// Get gateway dhcp client lease time.
+	// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7253,7 +7232,7 @@ type ClientInterface interface {
 
 	// GetClientDhcpLeaseTimes Get gateway dhcp client lease time
 	//
-	// Get gateway dhcp client lease time.
+	// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7262,10 +7241,14 @@ type ClientInterface interface {
 
 	// GetGatewayInfo1 Get gateway info
 	//
+	// Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac} (the `GetGatewayInfo1` operationId).
 	GetGatewayInfo1(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ChangeOduModeWithBody Change mode for 5G-Outdoor
+	//
+	// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7274,12 +7257,16 @@ type ClientInterface interface {
 
 	// ChangeOduMode Change mode for 5G-Outdoor
 	//
+	// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/change-mode (the `ChangeOduMode` operationId).
 	ChangeOduMode(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ChangeOduModeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigAdvancedWithBody Modify gateway advanced config
+	//
+	// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7288,12 +7275,16 @@ type ClientInterface interface {
 
 	// ModifyConfigAdvanced Modify gateway advanced config
 	//
+	// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced (the `ModifyConfigAdvanced` operationId).
 	ModifyConfigAdvanced(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigAdvancedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigCommonAdvancedWithBody Modify gateway advanced common config
+	//
+	// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7302,12 +7293,16 @@ type ClientInterface interface {
 
 	// ModifyConfigCommonAdvanced Modify gateway advanced common config
 	//
+	// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/common (the `ModifyConfigCommonAdvanced` operationId).
 	ModifyConfigCommonAdvanced(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigCommonAdvancedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigWirelessAdvancedWithBody Modify gateway advanced wireless config
+	//
+	// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7316,12 +7311,16 @@ type ClientInterface interface {
 
 	// ModifyConfigWirelessAdvanced Modify gateway advanced wireless config
 	//
+	// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/wireless (the `ModifyConfigWirelessAdvanced` operationId).
 	ModifyConfigWirelessAdvanced(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigWirelessAdvancedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigGeneralWithBody Modify gateway general config v2
+	//
+	// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7330,12 +7329,16 @@ type ClientInterface interface {
 
 	// ModifyConfigGeneral Modify gateway general config v2
 	//
+	// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyConfigGeneral` operationId).
 	ModifyConfigGeneral(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigGeneralJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigRadiosWithBody Modify gateway radios config
+	//
+	// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7344,12 +7347,16 @@ type ClientInterface interface {
 
 	// ModifyConfigRadios Modify gateway radios config
 	//
+	// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/radios (the `ModifyConfigRadios` operationId).
 	ModifyConfigRadios(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigRadiosJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigServicesWithBody Modify gateway config service
+	//
+	// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7358,12 +7365,16 @@ type ClientInterface interface {
 
 	// ModifyConfigServices Modify gateway config service
 	//
+	// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services (the `ModifyConfigServices` operationId).
 	ModifyConfigServices(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigServicesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySshSettingByMacWithBody Modify SSH setting by mac
+	//
+	// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7372,12 +7383,16 @@ type ClientInterface interface {
 
 	// ModifySshSettingByMac Modify SSH setting by mac
 	//
+	// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services/ssh (the `ModifySshSettingByMac` operationId).
 	ModifySshSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifySshSettingByMacJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigWlansWithBody Modify gateway wlans config
+	//
+	// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7386,6 +7401,8 @@ type ClientInterface interface {
 
 	// ModifyConfigWlans Modify gateway wlans config
 	//
+	// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans (the `ModifyConfigWlans` operationId).
@@ -7393,10 +7410,14 @@ type ClientInterface interface {
 
 	// GetSsidDetail1 Get SSID detail info
 	//
+	// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid (the `GetSsidDetail1` operationId).
 	GetSsidDetail1(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySsidBasicConfigWithBody modify SSID basic config
+	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7405,6 +7426,8 @@ type ClientInterface interface {
 
 	// ModifySsidBasicConfig modify SSID basic config
 	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfig` operationId).
@@ -7412,7 +7435,7 @@ type ClientInterface interface {
 
 	// ModifySsidMacFilterConfigWithBody Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7421,7 +7444,7 @@ type ClientInterface interface {
 
 	// ModifySsidMacFilterConfig Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7430,19 +7453,21 @@ type ClientInterface interface {
 
 	// GetGridDhcpUserList1 Get gateway dhcp user list
 	//
-	// Get gateway dhcp user list.
+	// Get gateway dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/dhcp/user-list (the `GetGridDhcpUserList1` operationId).
 	GetGridDhcpUserList1(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetGridDhcpUserList1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGeneralConfig1 Get gateway general config
 	//
+	// Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/general-config (the `GetGeneralConfig1` operationId).
 	GetGeneralConfig1(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyGeneralConfig1WithBody Modify gateway general config
 	//
-	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7453,7 +7478,7 @@ type ClientInterface interface {
 
 	// ModifyGeneralConfig1 Modify gateway general config
 	//
-	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7464,7 +7489,7 @@ type ClientInterface interface {
 
 	// ChangeInternetStateWithBody Change Internet State
 	//
-	// change internet state.
+	// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7473,7 +7498,7 @@ type ClientInterface interface {
 
 	// ChangeInternetState Change Internet State
 	//
-	// change internet state.
+	// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7482,10 +7507,14 @@ type ClientInterface interface {
 
 	// GetLanStatus Get gateway lan status
 	//
+	// Get gateway lan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/lan-status (the `GetLanStatus` operationId).
 	GetLanStatus(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyPortConfigWithBody Batch modify gateway port config
+	//
+	// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7494,6 +7523,8 @@ type ClientInterface interface {
 
 	// BatchModifyPortConfig Batch modify gateway port config
 	//
+	// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/multi-ports/config (the `BatchModifyPortConfig` operationId).
@@ -7501,10 +7532,14 @@ type ClientInterface interface {
 
 	// GetIpptLanIpv6 Get lan ipv6 config for ippt
 	//
+	// Get lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 (the `GetIpptLanIpv6` operationId).
 	GetIpptLanIpv6(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpptLanIpv6WithBody Modify lan ipv6 config for ippt
+	//
+	// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7513,6 +7548,8 @@ type ClientInterface interface {
 
 	// ModifyIpptLanIpv6 Modify lan ipv6 config for ippt
 	//
+	// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 (the `ModifyIpptLanIpv6` operationId).
@@ -7520,14 +7557,14 @@ type ClientInterface interface {
 
 	// GetPinSetting Get PIN setting
 	//
-	// Get PIN setting.
+	// Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/pin (the `GetPinSetting` operationId).
 	GetPinSetting(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ChangePinSettingWithBody Modify PIN management information of an LTE model
 	//
-	// Modify PIN management information of an LTE model.
+	// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7536,7 +7573,7 @@ type ClientInterface interface {
 
 	// ChangePinSetting Modify PIN management information of an LTE model
 	//
-	// Modify PIN management information of an LTE model.
+	// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7545,10 +7582,14 @@ type ClientInterface interface {
 
 	// GetPorts Get gateway ports
 	//
+	// Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports (the `GetPorts` operationId).
 	GetPorts(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPortConfig1WithBody Modify gateway port config
+	//
+	// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7557,6 +7598,8 @@ type ClientInterface interface {
 
 	// ModifyPortConfig1 Modify gateway port config
 	//
+	// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/config (the `ModifyPortConfig1` operationId).
@@ -7564,41 +7607,49 @@ type ClientInterface interface {
 
 	// RecoveryPoePort Recovery gateway poe port
 	//
+	// Recovery gateway poe port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/restart (the `RecoveryPoePort` operationId).
 	RecoveryPoePort(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSimCardUsed Get SIM card used
+	//
+	// Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/simCardUsed (the `GetSimCardUsed` operationId).
 	GetSimCardUsed(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWanStatus Get gateway wan status
 	//
+	// Get gateway wan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/wan-status (the `GetWanStatus` operationId).
 	GetWanStatus(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetEnableWanDetail Get enable wan port detail
+	//
+	// Get enable wan port detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/gateways/{gatewayMac}/wans/details (the `GetEnableWanDetail` operationId).
 	GetEnableWanDetail(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOspfDevice Get Ospf Device list
 	//
-	// Get Ospf Device list.
+	// Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ospf/device (the `GetOspfDevice` operationId).
 	GetOspfDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridOspfInterface Get Ospf Interface list
 	//
-	// Get Ospf Interface list.
+	// Get Ospf Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface (the `GetGridOspfInterface` operationId).
 	GetGridOspfInterface(ctx context.Context, omadacId string, siteId string, params *GetGridOspfInterfaceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOspfInterfaceWithBody Create Ospf Interface
 	//
-	// Create Ospf Interface.
+	// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7607,7 +7658,7 @@ type ClientInterface interface {
 
 	// CreateOspfInterface Create Ospf Interface
 	//
-	// Create Ospf Interface.
+	// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7616,7 +7667,7 @@ type ClientInterface interface {
 
 	// BatchDeleteOspfInterfaceWithBody Batch Delete Ospf Interface
 	//
-	// Batch Delete Ospf Interface.
+	// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7625,7 +7676,7 @@ type ClientInterface interface {
 
 	// BatchDeleteOspfInterface Batch Delete Ospf Interface
 	//
-	// Batch Delete Ospf Interface.
+	// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7634,7 +7685,7 @@ type ClientInterface interface {
 
 	// ModifyOspfInterfaceWithBody Modify Ospf Interface
 	//
-	// Modify Ospf Interface.
+	// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7643,7 +7694,7 @@ type ClientInterface interface {
 
 	// ModifyOspfInterface Modify Ospf Interface
 	//
-	// Modify Ospf Interface.
+	// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7652,14 +7703,14 @@ type ClientInterface interface {
 
 	// GetGridOspfProcess Get Ospf Process list
 	//
-	// Get Ospf Process list.
+	// Get Ospf Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ospf/process (the `GetGridOspfProcess` operationId).
 	GetGridOspfProcess(ctx context.Context, omadacId string, siteId string, params *GetGridOspfProcessParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOspfProcessWithBody Create Ospf Process
 	//
-	// Create Ospf Process.
+	// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7668,7 +7719,7 @@ type ClientInterface interface {
 
 	// CreateOspfProcess Create Ospf Process
 	//
-	// Create Ospf Process.
+	// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7677,7 +7728,7 @@ type ClientInterface interface {
 
 	// BatchDeleteOspfProcessWithBody Batch Delete Ospf Process
 	//
-	// Batch Delete Ospf Process.
+	// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7686,7 +7737,7 @@ type ClientInterface interface {
 
 	// BatchDeleteOspfProcess Batch Delete Ospf Process
 	//
-	// Batch Delete Ospf Process.
+	// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7695,7 +7746,7 @@ type ClientInterface interface {
 
 	// ModifyOspfProcessWithBody Modify Ospf Process
 	//
-	// Modify Ospf Process.
+	// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7704,7 +7755,7 @@ type ClientInterface interface {
 
 	// ModifyOspfProcess Modify Ospf Process
 	//
-	// Modify Ospf Process.
+	// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7713,14 +7764,14 @@ type ClientInterface interface {
 
 	// GetGridOswVrrp Get Switch Vrrp list
 	//
-	// Get Switch Vrrp list.
+	// Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp (the `GetGridOswVrrp` operationId).
 	GetGridOswVrrp(ctx context.Context, omadacId string, siteId string, params *GetGridOswVrrpParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOswVrrpWithBody Create Switch Vrrp
 	//
-	// Create Switch Vrrp.
+	// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7729,7 +7780,7 @@ type ClientInterface interface {
 
 	// CreateOswVrrp Create Switch Vrrp
 	//
-	// Create Switch Vrrp.
+	// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7738,14 +7789,14 @@ type ClientInterface interface {
 
 	// DeleteOswVrrp Delete Switch Vrrp
 	//
-	// Delete Switch Vrrp.
+	// Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp/{oswVrrpId} (the `DeleteOswVrrp` operationId).
 	DeleteOswVrrp(ctx context.Context, omadacId string, siteId string, oswVrrpId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOswVrrpWithBody Modify Switch Vrrp
 	//
-	// Modify Switch Vrrp.
+	// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7754,7 +7805,7 @@ type ClientInterface interface {
 
 	// ModifyOswVrrp Modify Switch Vrrp
 	//
-	// Modify Switch Vrrp.
+	// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7763,14 +7814,14 @@ type ClientInterface interface {
 
 	// GetBandwidthCtrlGrid Get bandwidth control rule list
 	//
-	// Get bandwidth control rule list.
+	// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs (the `GetBandwidthCtrlGrid` operationId).
 	GetBandwidthCtrlGrid(ctx context.Context, omadacId string, siteId string, params *GetBandwidthCtrlGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateBwCtrlWithBody Create new bandwidth control rule
 	//
-	// Create new bandwidth control rule.
+	// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7779,7 +7830,7 @@ type ClientInterface interface {
 
 	// CreateBwCtrl Create new bandwidth control rule
 	//
-	// Create new bandwidth control rule.
+	// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7788,14 +7839,14 @@ type ClientInterface interface {
 
 	// DeleteBwCtrl Delete an existing bandwidth control rule
 	//
-	// Delete an existing bandwidth control rule.
+	// Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs/{id} (the `DeleteBwCtrl` operationId).
 	DeleteBwCtrl(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBwCtrlWithBody Modify an existing bandwidth control rule
 	//
-	// Modify an existing bandwidth control rule.
+	// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7804,7 +7855,7 @@ type ClientInterface interface {
 
 	// ModifyBwCtrl Modify an existing bandwidth control rule
 	//
-	// Modify an existing bandwidth control rule.
+	// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7813,14 +7864,14 @@ type ClientInterface interface {
 
 	// GetClassRuleGrid Get class rule list
 	//
-	// Get class rule list.
+	// Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules (the `GetClassRuleGrid` operationId).
 	GetClassRuleGrid(ctx context.Context, omadacId string, siteId string, params *GetClassRuleGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateClassRuleWithBody Create new class rule
 	//
-	// Create new class rule.
+	// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7829,7 +7880,7 @@ type ClientInterface interface {
 
 	// CreateClassRule Create new class rule
 	//
-	// Create new class rule.
+	// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7838,14 +7889,14 @@ type ClientInterface interface {
 
 	// DeleteClassRule Delete an existing class rule
 	//
-	// Delete an existing class rule.
+	// Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules/{id} (the `DeleteClassRule` operationId).
 	DeleteClassRule(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyClassRuleWithBody Modify an existing class rule
 	//
-	// Modify an existing class rule.
+	// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7854,7 +7905,7 @@ type ClientInterface interface {
 
 	// ModifyClassRule Modify an existing class rule
 	//
-	// Modify an existing class rule.
+	// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7863,14 +7914,14 @@ type ClientInterface interface {
 
 	// GetTagOut Get Tag Outbound Traffic info
 	//
-	// Get Tag Outbound Traffic info.
+	// Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/tag-outbound-traffic (the `GetTagOut` operationId).
 	GetTagOut(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTagOutWithBody Modify Tag Outbound Traffic info
 	//
-	// Modify Tag Outbound Traffic info.
+	// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7879,7 +7930,7 @@ type ClientInterface interface {
 
 	// ModifyTagOut Modify Tag Outbound Traffic info
 	//
-	// Modify Tag Outbound Traffic info.
+	// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7888,14 +7939,14 @@ type ClientInterface interface {
 
 	// GetVoip Get VoIP Prioritization info
 	//
-	// Get VoIP Prioritization info.
+	// Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/voip-prioritization (the `GetVoip` operationId).
 	GetVoip(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipWithBody Modify VoIP Prioritization info
 	//
-	// Modify VoIP Prioritization info.
+	// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7904,7 +7955,7 @@ type ClientInterface interface {
 
 	// ModifyVoip Modify VoIP Prioritization info
 	//
-	// Modify VoIP Prioritization info.
+	// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7913,28 +7964,28 @@ type ClientInterface interface {
 
 	// GetQosWans Get WAN ports info for Gateway QoS
 	//
-	// Get WAN ports info for Gateway QoS.
+	// Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/wans (the `GetQosWans` operationId).
 	GetQosWans(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllCertProfile Get certificate profile list
 	//
-	// Get certificate profile list.(Pagination).
+	// Get certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/all-cert-profiles (the `GetAllCertProfile` operationId).
 	GetAllCertProfile(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridCertProfile1 Get grid certificate profile list
 	//
-	// Get grid certificate profile list.(Pagination).
+	// Get grid certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles (the `GetGridCertProfile1` operationId).
 	GetGridCertProfile1(ctx context.Context, omadacId string, siteId string, params *GetGridCertProfile1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCertProfile1WithBody Create a new certificate profile
 	//
-	// Create a new certificate profile with the given params.
+	// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7943,7 +7994,7 @@ type ClientInterface interface {
 
 	// CreateCertProfile1 Create a new certificate profile
 	//
-	// Create a new certificate profile with the given params.
+	// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7952,7 +8003,7 @@ type ClientInterface interface {
 
 	// DeleteCertProfileFile1WithBody Delete an exist certificate profile file
 	//
-	// Delete an exist certificate profile file with the given params.
+	// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7961,7 +8012,7 @@ type ClientInterface interface {
 
 	// DeleteCertProfileFile1 Delete an exist certificate profile file
 	//
-	// Delete an exist certificate profile file with the given params.
+	// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7970,7 +8021,7 @@ type ClientInterface interface {
 
 	// DeleteCertProfileFile2 Delete an exist certificate profile file by id in url
 	//
-	// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)
+	// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles/delete-file/{fileId} (the `DeleteCertProfileFile2` operationId).
 	//
@@ -7979,21 +8030,21 @@ type ClientInterface interface {
 
 	// DeleteCertProfile1 Delete an exist certificate profile
 	//
-	// Delete an exist certificate profile with the given params.
+	// Delete an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles/{certId} (the `DeleteCertProfile1` operationId).
 	DeleteCertProfile1(ctx context.Context, omadacId string, siteId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCertProfileDetail1 Get a certificate profile detail
 	//
-	// Get a certificate profile detail with the given params.
+	// Get a certificate profile detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles/{certId} (the `GetCertProfileDetail1` operationId).
 	GetCertProfileDetail1(ctx context.Context, omadacId string, siteId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCertProfile1WithBody Modify an exist certificate profile
 	//
-	// Modify an exist certificate profile with the given params.
+	// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8002,7 +8053,7 @@ type ClientInterface interface {
 
 	// ModifyCertProfile1 Modify an exist certificate profile
 	//
-	// Modify an exist certificate profile with the given params.
+	// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8011,14 +8062,14 @@ type ClientInterface interface {
 
 	// GetIgmp Get the IGMP settings
 	//
-	// Get the IGMP settings of the site with the given Omada ID and Site ID.
+	// Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/igmp (the `GetIgmp` operationId).
 	GetIgmp(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIgmpWithBody Modify the IGMP settings
 	//
-	// Modify the IGMP settings of the site with the given parameters.
+	// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8027,7 +8078,7 @@ type ClientInterface interface {
 
 	// ModifyIgmp Modify the IGMP settings
 	//
-	// Modify the IGMP settings of the site with the given parameters.
+	// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8036,14 +8087,14 @@ type ClientInterface interface {
 
 	// GetIptv Get IPTV setting
 	//
-	// Get IPTV setting of the site with the given omadacId and siteId.
+	// Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/iptv (the `GetIptv` operationId).
 	GetIptv(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIptvWithBody Modify IPTV setting
 	//
-	// Modify IPTV setting info of the site with the given params.
+	// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8052,7 +8103,7 @@ type ClientInterface interface {
 
 	// ModifyIptv Modify IPTV setting
 	//
-	// Modify IPTV setting info of the site with the given params.
+	// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8061,14 +8112,14 @@ type ClientInterface interface {
 
 	// GetMld Get the MLD settings
 	//
-	// Get the MLD settings of the site with the given Omada ID and Site ID.
+	// Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/mld (the `GetMld` operationId).
 	GetMld(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMldWithBody Modify the MLD settings
 	//
-	// Modify the MLD settings of the site with the given parameters.
+	// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8077,7 +8128,7 @@ type ClientInterface interface {
 
 	// ModifyMld Modify the MLD settings
 	//
-	// Modify the MLD settings of the site with the given parameters.
+	// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8086,14 +8137,14 @@ type ClientInterface interface {
 
 	// GetSnmpSetting Get SNMP setting
 	//
-	// Get SNMP setting info of the site with the given omadacId and siteId.
+	// Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/snmp (the `GetSnmpSetting` operationId).
 	GetSnmpSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySnmpSettingWithBody Modify SNMP setting
 	//
-	// Modify SNMP setting info of the site with the given params.
+	// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8102,7 +8153,7 @@ type ClientInterface interface {
 
 	// ModifySnmpSetting Modify SNMP setting
 	//
-	// Modify SNMP setting info of the site with the given params.
+	// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8111,45 +8162,49 @@ type ClientInterface interface {
 
 	// GetSnmpIncompatibleDevices Get the list of site devices that do not support SNMP v3 enhanced configuration
 	//
-	// Get the list of site devices that do not support SNMP v3 enhanced configuration.
+	// Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/snmp/incompatible-devices (the `GetSnmpIncompatibleDevices` operationId).
 	GetSnmpIncompatibleDevices(ctx context.Context, omadacId string, siteId string, params *GetSnmpIncompatibleDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOspfInterface Delete Ospf Interface
 	//
-	// Delete Ospf Interface.
+	// Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interface/{ospfInterfaceId} (the `DeleteOspfInterface` operationId).
 	DeleteOspfInterface(ctx context.Context, omadacId string, siteId string, switchMac string, ospfInterfaceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOspfProcess Delete Ospf Process
 	//
-	// Delete Ospf Process.
+	// Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/process/{ospfProcessId} (the `DeleteOspfProcess` operationId).
 	DeleteOspfProcess(ctx context.Context, omadacId string, siteId string, switchMac string, ospfProcessId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackVlanIf Get Stack Vlan Interface list for OSPF
 	//
-	// Get Stack Vlan Interface list for OSPF.
+	// Get Stack Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/stack/{stackId} (the `GetStackVlanIf` operationId).
 	GetStackVlanIf(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswVlanIf Get Switch Vlan Interface list for OSPF
 	//
-	// Get Switch Vlan Interface list for OSPF.
+	// Get Switch Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/switches/{switchMac} (the `GetOswVlanIf` operationId).
 	GetOswVlanIf(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGreTunnelConfig Get EoGRE tunnel config
 	//
+	// Get EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `GetGreTunnelConfig` operationId).
 	GetGreTunnelConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyGreTunnelConfigWithBody Modify EoGRE tunnel config
+	//
+	// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8158,6 +8213,8 @@ type ClientInterface interface {
 
 	// ModifyGreTunnelConfig Modify EoGRE tunnel config
 	//
+	// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `ModifyGreTunnelConfig` operationId).
@@ -8165,10 +8222,14 @@ type ClientInterface interface {
 
 	// GetGatewayInfo Get gateway template info
 	//
+	// Get gateway template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId} (the `GetGatewayInfo` operationId).
 	GetGatewayInfo(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigAdvancedTemplateWithBody Modify gateway template advanced config
+	//
+	// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8177,12 +8238,16 @@ type ClientInterface interface {
 
 	// ModifyConfigAdvancedTemplate Modify gateway template advanced config
 	//
+	// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced (the `ModifyConfigAdvancedTemplate` operationId).
 	ModifyConfigAdvancedTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, body ModifyConfigAdvancedTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigCommonAdvancedTemplateWithBody Modify gateway template common advanced config
+	//
+	// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8191,12 +8256,16 @@ type ClientInterface interface {
 
 	// ModifyConfigCommonAdvancedTemplate Modify gateway template common advanced config
 	//
+	// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/common (the `ModifyConfigCommonAdvancedTemplate` operationId).
 	ModifyConfigCommonAdvancedTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, body ModifyConfigCommonAdvancedTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigWirelessAdvancedTemplateWithBody Modify gateway template wireless advanced config
+	//
+	// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8205,12 +8274,16 @@ type ClientInterface interface {
 
 	// ModifyConfigWirelessAdvancedTemplate Modify gateway template wireless advanced config
 	//
+	// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/wireless (the `ModifyConfigWirelessAdvancedTemplate` operationId).
 	ModifyConfigWirelessAdvancedTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, body ModifyConfigWirelessAdvancedTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigGeneralTemplateWithBody Modify gateway template general config
+	//
+	// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8219,12 +8292,16 @@ type ClientInterface interface {
 
 	// ModifyConfigGeneralTemplate Modify gateway template general config
 	//
+	// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/general (the `ModifyConfigGeneralTemplate` operationId).
 	ModifyConfigGeneralTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, body ModifyConfigGeneralTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigRadiosTemplateWithBody Modify gateway template radios config
+	//
+	// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8233,12 +8310,16 @@ type ClientInterface interface {
 
 	// ModifyConfigRadiosTemplate Modify gateway template radios config
 	//
+	// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/radios (the `ModifyConfigRadiosTemplate` operationId).
 	ModifyConfigRadiosTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, body ModifyConfigRadiosTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigServicesTemplateWithBody Modify gateway template services config
+	//
+	// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8247,12 +8328,16 @@ type ClientInterface interface {
 
 	// ModifyConfigServicesTemplate Modify gateway template services config
 	//
+	// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/services (the `ModifyConfigServicesTemplate` operationId).
 	ModifyConfigServicesTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, body ModifyConfigServicesTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyConfigWlansTemplateWithBody Modify gateway template wlans config
+	//
+	// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8261,6 +8346,8 @@ type ClientInterface interface {
 
 	// ModifyConfigWlansTemplate Modify gateway template wlans config
 	//
+	// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans (the `ModifyConfigWlansTemplate` operationId).
@@ -8268,10 +8355,14 @@ type ClientInterface interface {
 
 	// GetSsidDetailTemplate1 Get SSID detail info
 	//
+	// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid (the `GetSsidDetailTemplate1` operationId).
 	GetSsidDetailTemplate1(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySsidBasicConfigTemplateWithBody modify SSID basic config
+	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8280,6 +8371,8 @@ type ClientInterface interface {
 
 	// ModifySsidBasicConfigTemplate modify SSID basic config
 	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfigTemplate` operationId).
@@ -8287,7 +8380,7 @@ type ClientInterface interface {
 
 	// ModifySsidMacFilterConfigTemplateWithBody Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8296,7 +8389,7 @@ type ClientInterface interface {
 
 	// ModifySsidMacFilterConfigTemplate Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8305,10 +8398,14 @@ type ClientInterface interface {
 
 	// GetPortsTemplate Get gateway template port info
 	//
+	// Get gateway template port info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/config (the `GetPortsTemplate` operationId).
 	GetPortsTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPortConfigWithBody Modify gateway template port config
+	//
+	// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8317,6 +8414,8 @@ type ClientInterface interface {
 
 	// ModifyPortConfig Modify gateway template port config
 	//
+	// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/{port}/config (the `ModifyPortConfig` operationId).
@@ -8324,14 +8423,14 @@ type ClientInterface interface {
 
 	// GetTemplateBandwidthCtrlGrid Get siteTemplate's bandwidth control rule list
 	//
-	// Get siteTemplate's bandwidth control rule list.
+	// Get siteTemplate's bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/bwcs (the `GetTemplateBandwidthCtrlGrid` operationId).
 	GetTemplateBandwidthCtrlGrid(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateBandwidthCtrlGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateTemplateBwCtrlWithBody Create siteTemplate's new bandwidth control rule
 	//
-	// Create siteTemplate's new bandwidth control rule.
+	// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8340,7 +8439,7 @@ type ClientInterface interface {
 
 	// CreateTemplateBwCtrl Create siteTemplate's new bandwidth control rule
 	//
-	// Create siteTemplate's new bandwidth control rule.
+	// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8349,14 +8448,14 @@ type ClientInterface interface {
 
 	// DeleteTemplateBwCtrl Delete an existing bandwidth control rule in siteTemplate
 	//
-	// Delete an existing bandwidth control rule in siteTemplate.
+	// Delete an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/bwcs/{id} (the `DeleteTemplateBwCtrl` operationId).
 	DeleteTemplateBwCtrl(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateBwCtrlWithBody Modify an existing bandwidth control rule in siteTemplate
 	//
-	// Modify an existing bandwidth control rule in siteTemplate.
+	// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8365,7 +8464,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateBwCtrl Modify an existing bandwidth control rule in siteTemplate
 	//
-	// Modify an existing bandwidth control rule in siteTemplate.
+	// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8374,14 +8473,14 @@ type ClientInterface interface {
 
 	// GetTemplateClassRuleGrid Get siteTemplate's class rule list
 	//
-	// Get siteTemplate's class rule list.
+	// Get siteTemplate's class rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/class-rules (the `GetTemplateClassRuleGrid` operationId).
 	GetTemplateClassRuleGrid(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateClassRuleGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateTemplateClassRuleWithBody Create siteTemplate's new class rule
 	//
-	// Create siteTemplate's new class rule.
+	// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8390,7 +8489,7 @@ type ClientInterface interface {
 
 	// CreateTemplateClassRule Create siteTemplate's new class rule
 	//
-	// Create siteTemplate's new class rule.
+	// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8399,14 +8498,14 @@ type ClientInterface interface {
 
 	// DeleteTemplateClassRule Delete an existing class rule in siteTemplate
 	//
-	// Delete an existing class rule in siteTemplate.
+	// Delete an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/class-rules/{id} (the `DeleteTemplateClassRule` operationId).
 	DeleteTemplateClassRule(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateClassRuleWithBody Modify an existing class rule in siteTemplate
 	//
-	// Modify an existing class rule in siteTemplate.
+	// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8415,7 +8514,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateClassRule Modify an existing class rule in siteTemplate
 	//
-	// Modify an existing class rule in siteTemplate.
+	// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8424,14 +8523,14 @@ type ClientInterface interface {
 
 	// GetTemplateTagOut Get siteTemplate's Tag Outbound Traffic info
 	//
-	// Get siteTemplate's Tag Outbound Traffic info.
+	// Get siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/tag-outbound-traffic (the `GetTemplateTagOut` operationId).
 	GetTemplateTagOut(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateTagOutWithBody Modify siteTemplate's Tag Outbound Traffic info
 	//
-	// Modify siteTemplate's Tag Outbound Traffic info.
+	// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8440,7 +8539,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateTagOut Modify siteTemplate's Tag Outbound Traffic info
 	//
-	// Modify siteTemplate's Tag Outbound Traffic info.
+	// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8449,14 +8548,14 @@ type ClientInterface interface {
 
 	// GetTemplateVoip Get siteTemplate's VoIP Prioritization info
 	//
-	// Get siteTemplate's VoIP Prioritization info.
+	// Get siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/voip-prioritization (the `GetTemplateVoip` operationId).
 	GetTemplateVoip(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateVoipWithBody Modify siteTemplate's VoIP Prioritization info
 	//
-	// Modify siteTemplate's VoIP Prioritization info.
+	// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8465,7 +8564,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateVoip Modify siteTemplate's VoIP Prioritization info
 	//
-	// Modify siteTemplate's VoIP Prioritization info.
+	// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8474,21 +8573,21 @@ type ClientInterface interface {
 
 	// GetTemplateQosWans Get siteTemplate's WAN ports info for Gateway QoS
 	//
-	// Get siteTemplate's WAN ports info for Gateway QoS.
+	// Get siteTemplate's WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/wans (the `GetTemplateQosWans` operationId).
 	GetTemplateQosWans(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridCertProfile Get certificate profile Template list
 	//
-	// Get certificate profile Template list.(Pagination).
+	// Get certificate profile Template list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles (the `GetGridCertProfile` operationId).
 	GetGridCertProfile(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridCertProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCertProfileWithBody Create a new certificate profile Template
 	//
-	// Create a new certificate profile Template with the given params.
+	// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8497,7 +8596,7 @@ type ClientInterface interface {
 
 	// CreateCertProfile Create a new certificate profile Template
 	//
-	// Create a new certificate profile Template with the given params.
+	// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8506,28 +8605,28 @@ type ClientInterface interface {
 
 	// DeleteCertProfileFile Delete an exist certificate profile Template file
 	//
-	// Delete an exist certificate profile Template file with the given params.
+	// Delete an exist certificate profile Template file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles/delete-file/{fileId} (the `DeleteCertProfileFile` operationId).
 	DeleteCertProfileFile(ctx context.Context, omadacId string, siteTemplateId string, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCertProfile Delete an exist certificate profile Template
 	//
-	// Delete an exist certificate profile Template with the given params.
+	// Delete an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles/{certId} (the `DeleteCertProfile` operationId).
 	DeleteCertProfile(ctx context.Context, omadacId string, siteTemplateId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCertProfileDetail Get a certificate profile Template detail
 	//
-	// Get a certificate profile Template detail with the given params.
+	// Get a certificate profile Template detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles/{certId} (the `GetCertProfileDetail` operationId).
 	GetCertProfileDetail(ctx context.Context, omadacId string, siteTemplateId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCertProfileWithBody Modify an exist certificate profile Template
 	//
-	// Modify an exist certificate profile Template with the given params.
+	// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8536,7 +8635,7 @@ type ClientInterface interface {
 
 	// ModifyCertProfile Modify an exist certificate profile Template
 	//
-	// Modify an exist certificate profile Template with the given params.
+	// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8545,14 +8644,14 @@ type ClientInterface interface {
 
 	// GetIptvTemplateServerSetting Get IPTV setting template
 	//
-	// Get IPTV setting template of the site with the given omadacId and siteTemplateId.
+	// Get IPTV setting template of the site with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/iptv (the `GetIptvTemplateServerSetting` operationId).
 	GetIptvTemplateServerSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIptvTemplateServerSettingWithBody Modify IPTV setting template
 	//
-	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8561,7 +8660,7 @@ type ClientInterface interface {
 
 	// ModifyIptvTemplateServerSetting Modify IPTV setting template
 	//
-	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8570,14 +8669,14 @@ type ClientInterface interface {
 
 	// GetIptvTemplate Get IPTV template setting
 	//
-	// Get IPTV template setting of the site with the given omadacId and siteId.
+	// Get IPTV template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/iptv/iptv (the `GetIptvTemplate` operationId).
 	GetIptvTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIptvTemplateWithBody Modify IPTV template setting
 	//
-	// Modify IPTV template setting info of the site with the given params.
+	// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8586,7 +8685,7 @@ type ClientInterface interface {
 
 	// ModifyIptvTemplate Modify IPTV template setting
 	//
-	// Modify IPTV template setting info of the site with the given params.
+	// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8595,14 +8694,14 @@ type ClientInterface interface {
 
 	// GetSnmpSettingTemplate Get SNMP template setting
 	//
-	// Get SNMP template setting info of the site with the given omadacId and siteId.
+	// Get SNMP template setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/snmp (the `GetSnmpSettingTemplate` operationId).
 	GetSnmpSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySnmpSettingTemplateWithBody Modify SNMP template setting
 	//
-	// Modify SNMP template setting info of the site with the given params.
+	// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8611,7 +8710,7 @@ type ClientInterface interface {
 
 	// ModifySnmpSettingTemplate Modify SNMP template setting
 	//
-	// Modify SNMP template setting info of the site with the given params.
+	// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8620,6 +8719,8 @@ type ClientInterface interface {
 }
 
 // MspMoveToCustomer2WithBody Move site to target customer
+//
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8638,6 +8739,8 @@ func (c *Client) MspMoveToCustomer2WithBody(ctx context.Context, mspId string, c
 
 // MspMoveToCustomer2 Move site to target customer
 //
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/gateways/move (the `MspMoveToCustomer2` operationId).
@@ -8654,6 +8757,8 @@ func (c *Client) MspMoveToCustomer2(ctx context.Context, mspId string, customerI
 }
 
 // ModifyOsgConfigForMspWithBody Modify gateway config for msp
+//
+// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8672,6 +8777,8 @@ func (c *Client) ModifyOsgConfigForMspWithBody(ctx context.Context, mspId string
 
 // ModifyOsgConfigForMsp Modify gateway config for msp
 //
+// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac} (the `ModifyOsgConfigForMsp` operationId).
@@ -8689,7 +8796,7 @@ func (c *Client) ModifyOsgConfigForMsp(ctx context.Context, mspId string, custom
 
 // ChangeOduModeForMspWithBody Change mode for 5G-Outdoor for msp
 //
-// Change mode for 5G-Outdoor for msp.
+// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8708,7 +8815,7 @@ func (c *Client) ChangeOduModeForMspWithBody(ctx context.Context, mspId string, 
 
 // ChangeOduModeForMsp Change mode for 5G-Outdoor for msp
 //
-// Change mode for 5G-Outdoor for msp.
+// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8727,6 +8834,8 @@ func (c *Client) ChangeOduModeForMsp(ctx context.Context, mspId string, customer
 
 // ModifyOsgConfigGeneralForMspWithBody Modify general gateway config for msp
 //
+// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyOsgConfigGeneralForMsp` operationId).
@@ -8743,6 +8852,8 @@ func (c *Client) ModifyOsgConfigGeneralForMspWithBody(ctx context.Context, mspId
 }
 
 // ModifyOsgConfigGeneralForMsp Modify general gateway config for msp
+//
+// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8761,6 +8872,8 @@ func (c *Client) ModifyOsgConfigGeneralForMsp(ctx context.Context, mspId string,
 
 // UploadIspFileWithBody Upload isp upgrade file
 //
+// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade (the `UploadIspFile` operationId).
@@ -8777,6 +8890,8 @@ func (c *Client) UploadIspFileWithBody(ctx context.Context, omadacId string, sit
 }
 
 // UploadIspFile Upload isp upgrade file
+//
+// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8795,6 +8910,8 @@ func (c *Client) UploadIspFile(ctx context.Context, omadacId string, siteId stri
 
 // DeleteIspFile Delete isp file
 //
+// Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade/{fileId} (the `DeleteIspFile` operationId).
 func (c *Client) DeleteIspFile(ctx context.Context, omadacId string, siteId string, gatewayMac string, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteIspFileRequest(c.Server, omadacId, siteId, gatewayMac, fileId)
@@ -8810,7 +8927,7 @@ func (c *Client) DeleteIspFile(ctx context.Context, omadacId string, siteId stri
 
 // UploadCaCertFile1WithBody Upload CA profile file
 //
-// Upload CA profile file of the omadac with the given omadacId.
+// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -8829,7 +8946,7 @@ func (c *Client) UploadCaCertFile1WithBody(ctx context.Context, omadacId string,
 
 // UploadCaCertFile1 Upload CA profile file
 //
-// Upload CA profile file of the omadac with the given omadacId.
+// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8848,7 +8965,7 @@ func (c *Client) UploadCaCertFile1(ctx context.Context, omadacId string, siteId 
 
 // UploadClientCertFile1WithBody Upload client certificate profile file
 //
-// Upload client certificate  profile file of the site with the given omadacId and siteId.
+// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -8867,7 +8984,7 @@ func (c *Client) UploadClientCertFile1WithBody(ctx context.Context, omadacId str
 
 // UploadClientCertFile1 Upload client certificate profile file
 //
-// Upload client certificate  profile file of the site with the given omadacId and siteId.
+// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8886,7 +9003,7 @@ func (c *Client) UploadClientCertFile1(ctx context.Context, omadacId string, sit
 
 // UploadClientPrivateKeyFile1WithBody Upload client private key file
 //
-// Upload client private key file of the omadac with the given omadacId.
+// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -8905,7 +9022,7 @@ func (c *Client) UploadClientPrivateKeyFile1WithBody(ctx context.Context, omadac
 
 // UploadClientPrivateKeyFile1 Upload client private key file
 //
-// Upload client private key file of the omadac with the given omadacId.
+// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8924,7 +9041,7 @@ func (c *Client) UploadClientPrivateKeyFile1(ctx context.Context, omadacId strin
 
 // UploadCaCertFileWithBody Upload CA profile Template file
 //
-// Upload CA profile Template file of the omadac with the given omadacId.
+// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -8943,7 +9060,7 @@ func (c *Client) UploadCaCertFileWithBody(ctx context.Context, omadacId string, 
 
 // UploadCaCertFile Upload CA profile Template file
 //
-// Upload CA profile Template file of the omadac with the given omadacId.
+// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8962,7 +9079,7 @@ func (c *Client) UploadCaCertFile(ctx context.Context, omadacId string, siteTemp
 
 // UploadClientCertFileWithBody Upload client certificate profile Template file
 //
-// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -8981,7 +9098,7 @@ func (c *Client) UploadClientCertFileWithBody(ctx context.Context, omadacId stri
 
 // UploadClientCertFile Upload client certificate profile Template file
 //
-// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9000,7 +9117,7 @@ func (c *Client) UploadClientCertFile(ctx context.Context, omadacId string, site
 
 // UploadClientPrivateKeyFileWithBody Upload client private key Template file
 //
-// Upload client private key Template file of the omadac with the given omadacId.
+// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -9019,7 +9136,7 @@ func (c *Client) UploadClientPrivateKeyFileWithBody(ctx context.Context, omadacI
 
 // UploadClientPrivateKeyFile Upload client private key Template file
 //
-// Upload client private key Template file of the omadac with the given omadacId.
+// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9038,6 +9155,8 @@ func (c *Client) UploadClientPrivateKeyFile(ctx context.Context, omadacId string
 
 // GetSpecifiedGatewayInfos Get global gateways wan status
 //
+// Get global gateways wan status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/global/gateways/wan-status (the `GetSpecifiedGatewayInfos` operationId).
 func (c *Client) GetSpecifiedGatewayInfos(ctx context.Context, omadacId string, params *GetSpecifiedGatewayInfosParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSpecifiedGatewayInfosRequest(c.Server, omadacId, params)
@@ -9053,7 +9172,7 @@ func (c *Client) GetSpecifiedGatewayInfos(ctx context.Context, omadacId string, 
 
 // GetGridSdWanGroup Get SD-WAN Group Grid.
 //
-// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief
+// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group (the `GetGridSdWanGroup` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9070,6 +9189,8 @@ func (c *Client) GetGridSdWanGroup(ctx context.Context, omadacId string, params 
 }
 
 // CreateSdWanGroupWithBody Create SD-WAN Group.
+//
+// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9088,6 +9209,8 @@ func (c *Client) CreateSdWanGroupWithBody(ctx context.Context, omadacId string, 
 
 // CreateSdWanGroup Create SD-WAN Group.
 //
+// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group (the `CreateSdWanGroup` operationId).
@@ -9105,6 +9228,8 @@ func (c *Client) CreateSdWanGroup(ctx context.Context, omadacId string, body Cre
 
 // AutoCreateSdWanGroupName Auto create group name.
 //
+// Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/auto/groupName (the `AutoCreateSdWanGroupName` operationId).
 func (c *Client) AutoCreateSdWanGroupName(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAutoCreateSdWanGroupNameRequest(c.Server, omadacId)
@@ -9120,7 +9245,7 @@ func (c *Client) AutoCreateSdWanGroupName(ctx context.Context, omadacId string, 
 
 // GetGridSdWanGroupBrief Get SD-WAN Group Grid brief info.
 //
-// Get all SD-WAN Group brief info.
+// Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/brief (the `GetGridSdWanGroupBrief` operationId).
 func (c *Client) GetGridSdWanGroupBrief(ctx context.Context, omadacId string, params *GetGridSdWanGroupBriefParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9136,6 +9261,8 @@ func (c *Client) GetGridSdWanGroupBrief(ctx context.Context, omadacId string, pa
 }
 
 // GetGridSdWanGroupDevicesWithBody Get SD-WAN candidate devices.
+//
+// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9154,6 +9281,8 @@ func (c *Client) GetGridSdWanGroupDevicesWithBody(ctx context.Context, omadacId 
 
 // GetGridSdWanGroupDevices Get SD-WAN candidate devices.
 //
+// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/candidate/devices (the `GetGridSdWanGroupDevices` operationId).
@@ -9171,7 +9300,7 @@ func (c *Client) GetGridSdWanGroupDevices(ctx context.Context, omadacId string, 
 
 // CheckSdWanGroupIpPoolWithBody Check SD-WAN IP pool conflict.
 //
-// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9191,7 +9320,7 @@ func (c *Client) CheckSdWanGroupIpPoolWithBody(ctx context.Context, omadacId str
 
 // CheckSdWanGroupIpPool Check SD-WAN IP pool conflict.
 //
-// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9211,6 +9340,8 @@ func (c *Client) CheckSdWanGroupIpPool(ctx context.Context, omadacId string, bod
 
 // ModifyLanIpRangeWithBody Modify selected LanNetwork IP.
 //
+// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/lan/modify (the `ModifyLanIpRange` operationId).
@@ -9227,6 +9358,8 @@ func (c *Client) ModifyLanIpRangeWithBody(ctx context.Context, omadacId string, 
 }
 
 // ModifyLanIpRange Modify selected LanNetwork IP.
+//
+// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9245,6 +9378,8 @@ func (c *Client) ModifyLanIpRange(ctx context.Context, omadacId string, body Mod
 
 // CheckModifiedMappedNetworkWithBody Check modified mapped network.
 //
+// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/check (the `CheckModifiedMappedNetwork` operationId).
@@ -9261,6 +9396,8 @@ func (c *Client) CheckModifiedMappedNetworkWithBody(ctx context.Context, omadacI
 }
 
 // CheckModifiedMappedNetwork Check modified mapped network.
+//
+// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9279,6 +9416,8 @@ func (c *Client) CheckModifiedMappedNetwork(ctx context.Context, omadacId string
 
 // AutoCreateMappingNetworkWithBody Auto create mapped network.
 //
+// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/network (the `AutoCreateMappingNetwork` operationId).
@@ -9295,6 +9434,8 @@ func (c *Client) AutoCreateMappingNetworkWithBody(ctx context.Context, omadacId 
 }
 
 // AutoCreateMappingNetwork Auto create mapped network.
+//
+// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9313,6 +9454,8 @@ func (c *Client) AutoCreateMappingNetwork(ctx context.Context, omadacId string, 
 
 // ModifySdWanGroupNetWorkMapWithBody Modify SD-WAN Group NAT info.
 //
+// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/map/{groupId} (the `ModifySdWanGroupNetWorkMap` operationId).
@@ -9329,6 +9472,8 @@ func (c *Client) ModifySdWanGroupNetWorkMapWithBody(ctx context.Context, omadacI
 }
 
 // ModifySdWanGroupNetWorkMap Modify SD-WAN Group NAT info.
+//
+// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9347,7 +9492,7 @@ func (c *Client) ModifySdWanGroupNetWorkMap(ctx context.Context, omadacId string
 
 // AutoSelectWanPortRecommendResultWithBody Auto recommend WAN port.
 //
-// Get the result of recommended WAN port with Auto Select.
+// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9366,7 +9511,7 @@ func (c *Client) AutoSelectWanPortRecommendResultWithBody(ctx context.Context, o
 
 // AutoSelectWanPortRecommendResult Auto recommend WAN port.
 //
-// Get the result of recommended WAN port with Auto Select.
+// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9385,7 +9530,7 @@ func (c *Client) AutoSelectWanPortRecommendResult(ctx context.Context, omadacId 
 
 // GetSdWanGroupDevices Get current SD-WAN devices.
 //
-// Get current SD-WAN devices that participate in the networking.
+// Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/saved/devices/{groupId} (the `GetSdWanGroupDevices` operationId).
 func (c *Client) GetSdWanGroupDevices(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9402,6 +9547,8 @@ func (c *Client) GetSdWanGroupDevices(ctx context.Context, omadacId string, grou
 
 // DeleteSdWanGroup Delete SD-WAN Group.
 //
+// Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `DeleteSdWanGroup` operationId).
 func (c *Client) DeleteSdWanGroup(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteSdWanGroupRequest(c.Server, omadacId, groupId)
@@ -9417,6 +9564,8 @@ func (c *Client) DeleteSdWanGroup(ctx context.Context, omadacId string, groupId 
 
 // GetCurrentSdWanGroup Get SD-WAN Group.
 //
+// Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `GetCurrentSdWanGroup` operationId).
 func (c *Client) GetCurrentSdWanGroup(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCurrentSdWanGroupRequest(c.Server, omadacId, groupId)
@@ -9431,6 +9580,8 @@ func (c *Client) GetCurrentSdWanGroup(ctx context.Context, omadacId string, grou
 }
 
 // ModifySdWanGroupWithBody Modify SD-WAN Group.
+//
+// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9449,6 +9600,8 @@ func (c *Client) ModifySdWanGroupWithBody(ctx context.Context, omadacId string, 
 
 // ModifySdWanGroup Modify SD-WAN Group.
 //
+// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `ModifySdWanGroup` operationId).
@@ -9466,7 +9619,7 @@ func (c *Client) ModifySdWanGroup(ctx context.Context, omadacId string, groupId 
 
 // FirstCheckConnection First check SD-WAN group connection.
 //
-// First check the connection between devices in the SD-WAN group.
+// First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId}/firstCheck (the `FirstCheckConnection` operationId).
 func (c *Client) FirstCheckConnection(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9482,6 +9635,8 @@ func (c *Client) FirstCheckConnection(ctx context.Context, omadacId string, grou
 }
 
 // MoveToSite1WithBody Move devices to another site
+//
+// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9500,6 +9655,8 @@ func (c *Client) MoveToSite1WithBody(ctx context.Context, omadacId string, siteI
 
 // MoveToSite1 Move devices to another site
 //
+// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/move (the `MoveToSite1` operationId).
@@ -9516,6 +9673,8 @@ func (c *Client) MoveToSite1(ctx context.Context, omadacId string, siteId string
 }
 
 // ChangeIpv6StateWithBody Modify IPv6 state
+//
+// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9534,6 +9693,8 @@ func (c *Client) ChangeIpv6StateWithBody(ctx context.Context, omadacId string, s
 
 // ChangeIpv6State Modify IPv6 state
 //
+// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/ipv6State (the `ChangeIpv6State` operationId).
@@ -9550,6 +9711,8 @@ func (c *Client) ChangeIpv6State(ctx context.Context, omadacId string, siteId st
 }
 
 // IspUpgradeWithBody Upgrade isp
+//
+// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9568,6 +9731,8 @@ func (c *Client) IspUpgradeWithBody(ctx context.Context, omadacId string, siteId
 
 // IspUpgrade Upgrade isp
 //
+// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/isp-upgrade (the `IspUpgrade` operationId).
@@ -9585,7 +9750,7 @@ func (c *Client) IspUpgrade(ctx context.Context, omadacId string, siteId string,
 
 // GetClientDhcpLeaseTimesWithBody Get gateway dhcp client lease time
 //
-// Get gateway dhcp client lease time.
+// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9604,7 +9769,7 @@ func (c *Client) GetClientDhcpLeaseTimesWithBody(ctx context.Context, omadacId s
 
 // GetClientDhcpLeaseTimes Get gateway dhcp client lease time
 //
-// Get gateway dhcp client lease time.
+// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9623,6 +9788,8 @@ func (c *Client) GetClientDhcpLeaseTimes(ctx context.Context, omadacId string, s
 
 // GetGatewayInfo1 Get gateway info
 //
+// Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac} (the `GetGatewayInfo1` operationId).
 func (c *Client) GetGatewayInfo1(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGatewayInfo1Request(c.Server, omadacId, siteId, gatewayMac)
@@ -9637,6 +9804,8 @@ func (c *Client) GetGatewayInfo1(ctx context.Context, omadacId string, siteId st
 }
 
 // ChangeOduModeWithBody Change mode for 5G-Outdoor
+//
+// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9655,6 +9824,8 @@ func (c *Client) ChangeOduModeWithBody(ctx context.Context, omadacId string, sit
 
 // ChangeOduMode Change mode for 5G-Outdoor
 //
+// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/change-mode (the `ChangeOduMode` operationId).
@@ -9671,6 +9842,8 @@ func (c *Client) ChangeOduMode(ctx context.Context, omadacId string, siteId stri
 }
 
 // ModifyConfigAdvancedWithBody Modify gateway advanced config
+//
+// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9689,6 +9862,8 @@ func (c *Client) ModifyConfigAdvancedWithBody(ctx context.Context, omadacId stri
 
 // ModifyConfigAdvanced Modify gateway advanced config
 //
+// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced (the `ModifyConfigAdvanced` operationId).
@@ -9705,6 +9880,8 @@ func (c *Client) ModifyConfigAdvanced(ctx context.Context, omadacId string, site
 }
 
 // ModifyConfigCommonAdvancedWithBody Modify gateway advanced common config
+//
+// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9723,6 +9900,8 @@ func (c *Client) ModifyConfigCommonAdvancedWithBody(ctx context.Context, omadacI
 
 // ModifyConfigCommonAdvanced Modify gateway advanced common config
 //
+// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/common (the `ModifyConfigCommonAdvanced` operationId).
@@ -9739,6 +9918,8 @@ func (c *Client) ModifyConfigCommonAdvanced(ctx context.Context, omadacId string
 }
 
 // ModifyConfigWirelessAdvancedWithBody Modify gateway advanced wireless config
+//
+// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9757,6 +9938,8 @@ func (c *Client) ModifyConfigWirelessAdvancedWithBody(ctx context.Context, omada
 
 // ModifyConfigWirelessAdvanced Modify gateway advanced wireless config
 //
+// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/wireless (the `ModifyConfigWirelessAdvanced` operationId).
@@ -9773,6 +9956,8 @@ func (c *Client) ModifyConfigWirelessAdvanced(ctx context.Context, omadacId stri
 }
 
 // ModifyConfigGeneralWithBody Modify gateway general config v2
+//
+// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9791,6 +9976,8 @@ func (c *Client) ModifyConfigGeneralWithBody(ctx context.Context, omadacId strin
 
 // ModifyConfigGeneral Modify gateway general config v2
 //
+// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyConfigGeneral` operationId).
@@ -9807,6 +9994,8 @@ func (c *Client) ModifyConfigGeneral(ctx context.Context, omadacId string, siteI
 }
 
 // ModifyConfigRadiosWithBody Modify gateway radios config
+//
+// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9825,6 +10014,8 @@ func (c *Client) ModifyConfigRadiosWithBody(ctx context.Context, omadacId string
 
 // ModifyConfigRadios Modify gateway radios config
 //
+// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/radios (the `ModifyConfigRadios` operationId).
@@ -9841,6 +10032,8 @@ func (c *Client) ModifyConfigRadios(ctx context.Context, omadacId string, siteId
 }
 
 // ModifyConfigServicesWithBody Modify gateway config service
+//
+// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9859,6 +10052,8 @@ func (c *Client) ModifyConfigServicesWithBody(ctx context.Context, omadacId stri
 
 // ModifyConfigServices Modify gateway config service
 //
+// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services (the `ModifyConfigServices` operationId).
@@ -9875,6 +10070,8 @@ func (c *Client) ModifyConfigServices(ctx context.Context, omadacId string, site
 }
 
 // ModifySshSettingByMacWithBody Modify SSH setting by mac
+//
+// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9893,6 +10090,8 @@ func (c *Client) ModifySshSettingByMacWithBody(ctx context.Context, omadacId str
 
 // ModifySshSettingByMac Modify SSH setting by mac
 //
+// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services/ssh (the `ModifySshSettingByMac` operationId).
@@ -9909,6 +10108,8 @@ func (c *Client) ModifySshSettingByMac(ctx context.Context, omadacId string, sit
 }
 
 // ModifyConfigWlansWithBody Modify gateway wlans config
+//
+// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9927,6 +10128,8 @@ func (c *Client) ModifyConfigWlansWithBody(ctx context.Context, omadacId string,
 
 // ModifyConfigWlans Modify gateway wlans config
 //
+// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans (the `ModifyConfigWlans` operationId).
@@ -9944,6 +10147,8 @@ func (c *Client) ModifyConfigWlans(ctx context.Context, omadacId string, siteId 
 
 // GetSsidDetail1 Get SSID detail info
 //
+// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid (the `GetSsidDetail1` operationId).
 func (c *Client) GetSsidDetail1(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSsidDetail1Request(c.Server, omadacId, siteId, gatewayMac)
@@ -9958,6 +10163,8 @@ func (c *Client) GetSsidDetail1(ctx context.Context, omadacId string, siteId str
 }
 
 // ModifySsidBasicConfigWithBody modify SSID basic config
+//
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9976,6 +10183,8 @@ func (c *Client) ModifySsidBasicConfigWithBody(ctx context.Context, omadacId str
 
 // ModifySsidBasicConfig modify SSID basic config
 //
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfig` operationId).
@@ -9993,7 +10202,7 @@ func (c *Client) ModifySsidBasicConfig(ctx context.Context, omadacId string, sit
 
 // ModifySsidMacFilterConfigWithBody Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10012,7 +10221,7 @@ func (c *Client) ModifySsidMacFilterConfigWithBody(ctx context.Context, omadacId
 
 // ModifySsidMacFilterConfig Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10031,7 +10240,7 @@ func (c *Client) ModifySsidMacFilterConfig(ctx context.Context, omadacId string,
 
 // GetGridDhcpUserList1 Get gateway dhcp user list
 //
-// Get gateway dhcp user list.
+// Get gateway dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/dhcp/user-list (the `GetGridDhcpUserList1` operationId).
 func (c *Client) GetGridDhcpUserList1(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetGridDhcpUserList1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10048,6 +10257,8 @@ func (c *Client) GetGridDhcpUserList1(ctx context.Context, omadacId string, site
 
 // GetGeneralConfig1 Get gateway general config
 //
+// Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/general-config (the `GetGeneralConfig1` operationId).
 func (c *Client) GetGeneralConfig1(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGeneralConfig1Request(c.Server, omadacId, siteId, gatewayMac)
@@ -10063,7 +10274,7 @@ func (c *Client) GetGeneralConfig1(ctx context.Context, omadacId string, siteId 
 
 // ModifyGeneralConfig1WithBody Modify gateway general config
 //
-// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10083,7 +10294,7 @@ func (c *Client) ModifyGeneralConfig1WithBody(ctx context.Context, omadacId stri
 
 // ModifyGeneralConfig1 Modify gateway general config
 //
-// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10103,7 +10314,7 @@ func (c *Client) ModifyGeneralConfig1(ctx context.Context, omadacId string, site
 
 // ChangeInternetStateWithBody Change Internet State
 //
-// change internet state.
+// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10122,7 +10333,7 @@ func (c *Client) ChangeInternetStateWithBody(ctx context.Context, omadacId strin
 
 // ChangeInternetState Change Internet State
 //
-// change internet state.
+// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10141,6 +10352,8 @@ func (c *Client) ChangeInternetState(ctx context.Context, omadacId string, siteI
 
 // GetLanStatus Get gateway lan status
 //
+// Get gateway lan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/lan-status (the `GetLanStatus` operationId).
 func (c *Client) GetLanStatus(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLanStatusRequest(c.Server, omadacId, siteId, gatewayMac)
@@ -10155,6 +10368,8 @@ func (c *Client) GetLanStatus(ctx context.Context, omadacId string, siteId strin
 }
 
 // BatchModifyPortConfigWithBody Batch modify gateway port config
+//
+// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10173,6 +10388,8 @@ func (c *Client) BatchModifyPortConfigWithBody(ctx context.Context, omadacId str
 
 // BatchModifyPortConfig Batch modify gateway port config
 //
+// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/multi-ports/config (the `BatchModifyPortConfig` operationId).
@@ -10190,6 +10407,8 @@ func (c *Client) BatchModifyPortConfig(ctx context.Context, omadacId string, sit
 
 // GetIpptLanIpv6 Get lan ipv6 config for ippt
 //
+// Get lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 (the `GetIpptLanIpv6` operationId).
 func (c *Client) GetIpptLanIpv6(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIpptLanIpv6Request(c.Server, omadacId, siteId, gatewayMac)
@@ -10204,6 +10423,8 @@ func (c *Client) GetIpptLanIpv6(ctx context.Context, omadacId string, siteId str
 }
 
 // ModifyIpptLanIpv6WithBody Modify lan ipv6 config for ippt
+//
+// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10222,6 +10443,8 @@ func (c *Client) ModifyIpptLanIpv6WithBody(ctx context.Context, omadacId string,
 
 // ModifyIpptLanIpv6 Modify lan ipv6 config for ippt
 //
+// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 (the `ModifyIpptLanIpv6` operationId).
@@ -10239,7 +10462,7 @@ func (c *Client) ModifyIpptLanIpv6(ctx context.Context, omadacId string, siteId 
 
 // GetPinSetting Get PIN setting
 //
-// Get PIN setting.
+// Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/pin (the `GetPinSetting` operationId).
 func (c *Client) GetPinSetting(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10256,7 +10479,7 @@ func (c *Client) GetPinSetting(ctx context.Context, omadacId string, siteId stri
 
 // ChangePinSettingWithBody Modify PIN management information of an LTE model
 //
-// Modify PIN management information of an LTE model.
+// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 //
 // Takes any type of body and a specified content type.
 //
@@ -10275,7 +10498,7 @@ func (c *Client) ChangePinSettingWithBody(ctx context.Context, omadacId string, 
 
 // ChangePinSetting Modify PIN management information of an LTE model
 //
-// Modify PIN management information of an LTE model.
+// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10294,6 +10517,8 @@ func (c *Client) ChangePinSetting(ctx context.Context, omadacId string, siteId s
 
 // GetPorts Get gateway ports
 //
+// Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports (the `GetPorts` operationId).
 func (c *Client) GetPorts(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortsRequest(c.Server, omadacId, siteId, gatewayMac)
@@ -10308,6 +10533,8 @@ func (c *Client) GetPorts(ctx context.Context, omadacId string, siteId string, g
 }
 
 // ModifyPortConfig1WithBody Modify gateway port config
+//
+// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10326,6 +10553,8 @@ func (c *Client) ModifyPortConfig1WithBody(ctx context.Context, omadacId string,
 
 // ModifyPortConfig1 Modify gateway port config
 //
+// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/config (the `ModifyPortConfig1` operationId).
@@ -10343,6 +10572,8 @@ func (c *Client) ModifyPortConfig1(ctx context.Context, omadacId string, siteId 
 
 // RecoveryPoePort Recovery gateway poe port
 //
+// Recovery gateway poe port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/restart (the `RecoveryPoePort` operationId).
 func (c *Client) RecoveryPoePort(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRecoveryPoePortRequest(c.Server, omadacId, siteId, gatewayMac, port)
@@ -10357,6 +10588,8 @@ func (c *Client) RecoveryPoePort(ctx context.Context, omadacId string, siteId st
 }
 
 // GetSimCardUsed Get SIM card used
+//
+// Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/simCardUsed (the `GetSimCardUsed` operationId).
 func (c *Client) GetSimCardUsed(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10373,6 +10606,8 @@ func (c *Client) GetSimCardUsed(ctx context.Context, omadacId string, siteId str
 
 // GetWanStatus Get gateway wan status
 //
+// Get gateway wan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/wan-status (the `GetWanStatus` operationId).
 func (c *Client) GetWanStatus(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWanStatusRequest(c.Server, omadacId, siteId, gatewayMac)
@@ -10387,6 +10622,8 @@ func (c *Client) GetWanStatus(ctx context.Context, omadacId string, siteId strin
 }
 
 // GetEnableWanDetail Get enable wan port detail
+//
+// Get enable wan port detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/gateways/{gatewayMac}/wans/details (the `GetEnableWanDetail` operationId).
 func (c *Client) GetEnableWanDetail(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10403,7 +10640,7 @@ func (c *Client) GetEnableWanDetail(ctx context.Context, omadacId string, siteId
 
 // GetOspfDevice Get Ospf Device list
 //
-// Get Ospf Device list.
+// Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ospf/device (the `GetOspfDevice` operationId).
 func (c *Client) GetOspfDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10420,7 +10657,7 @@ func (c *Client) GetOspfDevice(ctx context.Context, omadacId string, siteId stri
 
 // GetGridOspfInterface Get Ospf Interface list
 //
-// Get Ospf Interface list.
+// Get Ospf Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface (the `GetGridOspfInterface` operationId).
 func (c *Client) GetGridOspfInterface(ctx context.Context, omadacId string, siteId string, params *GetGridOspfInterfaceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10437,7 +10674,7 @@ func (c *Client) GetGridOspfInterface(ctx context.Context, omadacId string, site
 
 // CreateOspfInterfaceWithBody Create Ospf Interface
 //
-// Create Ospf Interface.
+// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10456,7 +10693,7 @@ func (c *Client) CreateOspfInterfaceWithBody(ctx context.Context, omadacId strin
 
 // CreateOspfInterface Create Ospf Interface
 //
-// Create Ospf Interface.
+// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10475,7 +10712,7 @@ func (c *Client) CreateOspfInterface(ctx context.Context, omadacId string, siteI
 
 // BatchDeleteOspfInterfaceWithBody Batch Delete Ospf Interface
 //
-// Batch Delete Ospf Interface.
+// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10494,7 +10731,7 @@ func (c *Client) BatchDeleteOspfInterfaceWithBody(ctx context.Context, omadacId 
 
 // BatchDeleteOspfInterface Batch Delete Ospf Interface
 //
-// Batch Delete Ospf Interface.
+// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10513,7 +10750,7 @@ func (c *Client) BatchDeleteOspfInterface(ctx context.Context, omadacId string, 
 
 // ModifyOspfInterfaceWithBody Modify Ospf Interface
 //
-// Modify Ospf Interface.
+// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10532,7 +10769,7 @@ func (c *Client) ModifyOspfInterfaceWithBody(ctx context.Context, omadacId strin
 
 // ModifyOspfInterface Modify Ospf Interface
 //
-// Modify Ospf Interface.
+// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10551,7 +10788,7 @@ func (c *Client) ModifyOspfInterface(ctx context.Context, omadacId string, siteI
 
 // GetGridOspfProcess Get Ospf Process list
 //
-// Get Ospf Process list.
+// Get Ospf Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ospf/process (the `GetGridOspfProcess` operationId).
 func (c *Client) GetGridOspfProcess(ctx context.Context, omadacId string, siteId string, params *GetGridOspfProcessParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10568,7 +10805,7 @@ func (c *Client) GetGridOspfProcess(ctx context.Context, omadacId string, siteId
 
 // CreateOspfProcessWithBody Create Ospf Process
 //
-// Create Ospf Process.
+// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10587,7 +10824,7 @@ func (c *Client) CreateOspfProcessWithBody(ctx context.Context, omadacId string,
 
 // CreateOspfProcess Create Ospf Process
 //
-// Create Ospf Process.
+// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10606,7 +10843,7 @@ func (c *Client) CreateOspfProcess(ctx context.Context, omadacId string, siteId 
 
 // BatchDeleteOspfProcessWithBody Batch Delete Ospf Process
 //
-// Batch Delete Ospf Process.
+// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10625,7 +10862,7 @@ func (c *Client) BatchDeleteOspfProcessWithBody(ctx context.Context, omadacId st
 
 // BatchDeleteOspfProcess Batch Delete Ospf Process
 //
-// Batch Delete Ospf Process.
+// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10644,7 +10881,7 @@ func (c *Client) BatchDeleteOspfProcess(ctx context.Context, omadacId string, si
 
 // ModifyOspfProcessWithBody Modify Ospf Process
 //
-// Modify Ospf Process.
+// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10663,7 +10900,7 @@ func (c *Client) ModifyOspfProcessWithBody(ctx context.Context, omadacId string,
 
 // ModifyOspfProcess Modify Ospf Process
 //
-// Modify Ospf Process.
+// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10682,7 +10919,7 @@ func (c *Client) ModifyOspfProcess(ctx context.Context, omadacId string, siteId 
 
 // GetGridOswVrrp Get Switch Vrrp list
 //
-// Get Switch Vrrp list.
+// Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp (the `GetGridOswVrrp` operationId).
 func (c *Client) GetGridOswVrrp(ctx context.Context, omadacId string, siteId string, params *GetGridOswVrrpParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10699,7 +10936,7 @@ func (c *Client) GetGridOswVrrp(ctx context.Context, omadacId string, siteId str
 
 // CreateOswVrrpWithBody Create Switch Vrrp
 //
-// Create Switch Vrrp.
+// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10718,7 +10955,7 @@ func (c *Client) CreateOswVrrpWithBody(ctx context.Context, omadacId string, sit
 
 // CreateOswVrrp Create Switch Vrrp
 //
-// Create Switch Vrrp.
+// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10737,7 +10974,7 @@ func (c *Client) CreateOswVrrp(ctx context.Context, omadacId string, siteId stri
 
 // DeleteOswVrrp Delete Switch Vrrp
 //
-// Delete Switch Vrrp.
+// Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp/{oswVrrpId} (the `DeleteOswVrrp` operationId).
 func (c *Client) DeleteOswVrrp(ctx context.Context, omadacId string, siteId string, oswVrrpId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10754,7 +10991,7 @@ func (c *Client) DeleteOswVrrp(ctx context.Context, omadacId string, siteId stri
 
 // ModifyOswVrrpWithBody Modify Switch Vrrp
 //
-// Modify Switch Vrrp.
+// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10773,7 +11010,7 @@ func (c *Client) ModifyOswVrrpWithBody(ctx context.Context, omadacId string, sit
 
 // ModifyOswVrrp Modify Switch Vrrp
 //
-// Modify Switch Vrrp.
+// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10792,7 +11029,7 @@ func (c *Client) ModifyOswVrrp(ctx context.Context, omadacId string, siteId stri
 
 // GetBandwidthCtrlGrid Get bandwidth control rule list
 //
-// Get bandwidth control rule list.
+// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs (the `GetBandwidthCtrlGrid` operationId).
 func (c *Client) GetBandwidthCtrlGrid(ctx context.Context, omadacId string, siteId string, params *GetBandwidthCtrlGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10809,7 +11046,7 @@ func (c *Client) GetBandwidthCtrlGrid(ctx context.Context, omadacId string, site
 
 // CreateBwCtrlWithBody Create new bandwidth control rule
 //
-// Create new bandwidth control rule.
+// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10828,7 +11065,7 @@ func (c *Client) CreateBwCtrlWithBody(ctx context.Context, omadacId string, site
 
 // CreateBwCtrl Create new bandwidth control rule
 //
-// Create new bandwidth control rule.
+// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10847,7 +11084,7 @@ func (c *Client) CreateBwCtrl(ctx context.Context, omadacId string, siteId strin
 
 // DeleteBwCtrl Delete an existing bandwidth control rule
 //
-// Delete an existing bandwidth control rule.
+// Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs/{id} (the `DeleteBwCtrl` operationId).
 func (c *Client) DeleteBwCtrl(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10864,7 +11101,7 @@ func (c *Client) DeleteBwCtrl(ctx context.Context, omadacId string, siteId strin
 
 // ModifyBwCtrlWithBody Modify an existing bandwidth control rule
 //
-// Modify an existing bandwidth control rule.
+// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10883,7 +11120,7 @@ func (c *Client) ModifyBwCtrlWithBody(ctx context.Context, omadacId string, site
 
 // ModifyBwCtrl Modify an existing bandwidth control rule
 //
-// Modify an existing bandwidth control rule.
+// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10902,7 +11139,7 @@ func (c *Client) ModifyBwCtrl(ctx context.Context, omadacId string, siteId strin
 
 // GetClassRuleGrid Get class rule list
 //
-// Get class rule list.
+// Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules (the `GetClassRuleGrid` operationId).
 func (c *Client) GetClassRuleGrid(ctx context.Context, omadacId string, siteId string, params *GetClassRuleGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10919,7 +11156,7 @@ func (c *Client) GetClassRuleGrid(ctx context.Context, omadacId string, siteId s
 
 // CreateClassRuleWithBody Create new class rule
 //
-// Create new class rule.
+// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10938,7 +11175,7 @@ func (c *Client) CreateClassRuleWithBody(ctx context.Context, omadacId string, s
 
 // CreateClassRule Create new class rule
 //
-// Create new class rule.
+// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10957,7 +11194,7 @@ func (c *Client) CreateClassRule(ctx context.Context, omadacId string, siteId st
 
 // DeleteClassRule Delete an existing class rule
 //
-// Delete an existing class rule.
+// Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules/{id} (the `DeleteClassRule` operationId).
 func (c *Client) DeleteClassRule(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10974,7 +11211,7 @@ func (c *Client) DeleteClassRule(ctx context.Context, omadacId string, siteId st
 
 // ModifyClassRuleWithBody Modify an existing class rule
 //
-// Modify an existing class rule.
+// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10993,7 +11230,7 @@ func (c *Client) ModifyClassRuleWithBody(ctx context.Context, omadacId string, s
 
 // ModifyClassRule Modify an existing class rule
 //
-// Modify an existing class rule.
+// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11012,7 +11249,7 @@ func (c *Client) ModifyClassRule(ctx context.Context, omadacId string, siteId st
 
 // GetTagOut Get Tag Outbound Traffic info
 //
-// Get Tag Outbound Traffic info.
+// Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/tag-outbound-traffic (the `GetTagOut` operationId).
 func (c *Client) GetTagOut(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11029,7 +11266,7 @@ func (c *Client) GetTagOut(ctx context.Context, omadacId string, siteId string, 
 
 // ModifyTagOutWithBody Modify Tag Outbound Traffic info
 //
-// Modify Tag Outbound Traffic info.
+// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11048,7 +11285,7 @@ func (c *Client) ModifyTagOutWithBody(ctx context.Context, omadacId string, site
 
 // ModifyTagOut Modify Tag Outbound Traffic info
 //
-// Modify Tag Outbound Traffic info.
+// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11067,7 +11304,7 @@ func (c *Client) ModifyTagOut(ctx context.Context, omadacId string, siteId strin
 
 // GetVoip Get VoIP Prioritization info
 //
-// Get VoIP Prioritization info.
+// Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/voip-prioritization (the `GetVoip` operationId).
 func (c *Client) GetVoip(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11084,7 +11321,7 @@ func (c *Client) GetVoip(ctx context.Context, omadacId string, siteId string, re
 
 // ModifyVoipWithBody Modify VoIP Prioritization info
 //
-// Modify VoIP Prioritization info.
+// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11103,7 +11340,7 @@ func (c *Client) ModifyVoipWithBody(ctx context.Context, omadacId string, siteId
 
 // ModifyVoip Modify VoIP Prioritization info
 //
-// Modify VoIP Prioritization info.
+// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11122,7 +11359,7 @@ func (c *Client) ModifyVoip(ctx context.Context, omadacId string, siteId string,
 
 // GetQosWans Get WAN ports info for Gateway QoS
 //
-// Get WAN ports info for Gateway QoS.
+// Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/wans (the `GetQosWans` operationId).
 func (c *Client) GetQosWans(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11139,7 +11376,7 @@ func (c *Client) GetQosWans(ctx context.Context, omadacId string, siteId string,
 
 // GetAllCertProfile Get certificate profile list
 //
-// Get certificate profile list.(Pagination).
+// Get certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/all-cert-profiles (the `GetAllCertProfile` operationId).
 func (c *Client) GetAllCertProfile(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11156,7 +11393,7 @@ func (c *Client) GetAllCertProfile(ctx context.Context, omadacId string, siteId 
 
 // GetGridCertProfile1 Get grid certificate profile list
 //
-// Get grid certificate profile list.(Pagination).
+// Get grid certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles (the `GetGridCertProfile1` operationId).
 func (c *Client) GetGridCertProfile1(ctx context.Context, omadacId string, siteId string, params *GetGridCertProfile1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11173,7 +11410,7 @@ func (c *Client) GetGridCertProfile1(ctx context.Context, omadacId string, siteI
 
 // CreateCertProfile1WithBody Create a new certificate profile
 //
-// Create a new certificate profile with the given params.
+// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -11192,7 +11429,7 @@ func (c *Client) CreateCertProfile1WithBody(ctx context.Context, omadacId string
 
 // CreateCertProfile1 Create a new certificate profile
 //
-// Create a new certificate profile with the given params.
+// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11211,7 +11448,7 @@ func (c *Client) CreateCertProfile1(ctx context.Context, omadacId string, siteId
 
 // DeleteCertProfileFile1WithBody Delete an exist certificate profile file
 //
-// Delete an exist certificate profile file with the given params.
+// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11230,7 +11467,7 @@ func (c *Client) DeleteCertProfileFile1WithBody(ctx context.Context, omadacId st
 
 // DeleteCertProfileFile1 Delete an exist certificate profile file
 //
-// Delete an exist certificate profile file with the given params.
+// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11249,7 +11486,7 @@ func (c *Client) DeleteCertProfileFile1(ctx context.Context, omadacId string, si
 
 // DeleteCertProfileFile2 Delete an exist certificate profile file by id in url
 //
-// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)
+// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles/delete-file/{fileId} (the `DeleteCertProfileFile2` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -11267,7 +11504,7 @@ func (c *Client) DeleteCertProfileFile2(ctx context.Context, omadacId string, si
 
 // DeleteCertProfile1 Delete an exist certificate profile
 //
-// Delete an exist certificate profile with the given params.
+// Delete an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles/{certId} (the `DeleteCertProfile1` operationId).
 func (c *Client) DeleteCertProfile1(ctx context.Context, omadacId string, siteId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11284,7 +11521,7 @@ func (c *Client) DeleteCertProfile1(ctx context.Context, omadacId string, siteId
 
 // GetCertProfileDetail1 Get a certificate profile detail
 //
-// Get a certificate profile detail with the given params.
+// Get a certificate profile detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/profiles/cert-profiles/{certId} (the `GetCertProfileDetail1` operationId).
 func (c *Client) GetCertProfileDetail1(ctx context.Context, omadacId string, siteId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11301,7 +11538,7 @@ func (c *Client) GetCertProfileDetail1(ctx context.Context, omadacId string, sit
 
 // ModifyCertProfile1WithBody Modify an exist certificate profile
 //
-// Modify an exist certificate profile with the given params.
+// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -11320,7 +11557,7 @@ func (c *Client) ModifyCertProfile1WithBody(ctx context.Context, omadacId string
 
 // ModifyCertProfile1 Modify an exist certificate profile
 //
-// Modify an exist certificate profile with the given params.
+// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11339,7 +11576,7 @@ func (c *Client) ModifyCertProfile1(ctx context.Context, omadacId string, siteId
 
 // GetIgmp Get the IGMP settings
 //
-// Get the IGMP settings of the site with the given Omada ID and Site ID.
+// Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/igmp (the `GetIgmp` operationId).
 func (c *Client) GetIgmp(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11356,7 +11593,7 @@ func (c *Client) GetIgmp(ctx context.Context, omadacId string, siteId string, re
 
 // ModifyIgmpWithBody Modify the IGMP settings
 //
-// Modify the IGMP settings of the site with the given parameters.
+// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11375,7 +11612,7 @@ func (c *Client) ModifyIgmpWithBody(ctx context.Context, omadacId string, siteId
 
 // ModifyIgmp Modify the IGMP settings
 //
-// Modify the IGMP settings of the site with the given parameters.
+// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11394,7 +11631,7 @@ func (c *Client) ModifyIgmp(ctx context.Context, omadacId string, siteId string,
 
 // GetIptv Get IPTV setting
 //
-// Get IPTV setting of the site with the given omadacId and siteId.
+// Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/iptv (the `GetIptv` operationId).
 func (c *Client) GetIptv(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11411,7 +11648,7 @@ func (c *Client) GetIptv(ctx context.Context, omadacId string, siteId string, re
 
 // ModifyIptvWithBody Modify IPTV setting
 //
-// Modify IPTV setting info of the site with the given params.
+// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11430,7 +11667,7 @@ func (c *Client) ModifyIptvWithBody(ctx context.Context, omadacId string, siteId
 
 // ModifyIptv Modify IPTV setting
 //
-// Modify IPTV setting info of the site with the given params.
+// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11449,7 +11686,7 @@ func (c *Client) ModifyIptv(ctx context.Context, omadacId string, siteId string,
 
 // GetMld Get the MLD settings
 //
-// Get the MLD settings of the site with the given Omada ID and Site ID.
+// Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/mld (the `GetMld` operationId).
 func (c *Client) GetMld(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11466,7 +11703,7 @@ func (c *Client) GetMld(ctx context.Context, omadacId string, siteId string, req
 
 // ModifyMldWithBody Modify the MLD settings
 //
-// Modify the MLD settings of the site with the given parameters.
+// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11485,7 +11722,7 @@ func (c *Client) ModifyMldWithBody(ctx context.Context, omadacId string, siteId 
 
 // ModifyMld Modify the MLD settings
 //
-// Modify the MLD settings of the site with the given parameters.
+// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11504,7 +11741,7 @@ func (c *Client) ModifyMld(ctx context.Context, omadacId string, siteId string, 
 
 // GetSnmpSetting Get SNMP setting
 //
-// Get SNMP setting info of the site with the given omadacId and siteId.
+// Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/snmp (the `GetSnmpSetting` operationId).
 func (c *Client) GetSnmpSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11521,7 +11758,7 @@ func (c *Client) GetSnmpSetting(ctx context.Context, omadacId string, siteId str
 
 // ModifySnmpSettingWithBody Modify SNMP setting
 //
-// Modify SNMP setting info of the site with the given params.
+// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11540,7 +11777,7 @@ func (c *Client) ModifySnmpSettingWithBody(ctx context.Context, omadacId string,
 
 // ModifySnmpSetting Modify SNMP setting
 //
-// Modify SNMP setting info of the site with the given params.
+// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11559,7 +11796,7 @@ func (c *Client) ModifySnmpSetting(ctx context.Context, omadacId string, siteId 
 
 // GetSnmpIncompatibleDevices Get the list of site devices that do not support SNMP v3 enhanced configuration
 //
-// Get the list of site devices that do not support SNMP v3 enhanced configuration.
+// Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/service/snmp/incompatible-devices (the `GetSnmpIncompatibleDevices` operationId).
 func (c *Client) GetSnmpIncompatibleDevices(ctx context.Context, omadacId string, siteId string, params *GetSnmpIncompatibleDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11576,7 +11813,7 @@ func (c *Client) GetSnmpIncompatibleDevices(ctx context.Context, omadacId string
 
 // DeleteOspfInterface Delete Ospf Interface
 //
-// Delete Ospf Interface.
+// Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interface/{ospfInterfaceId} (the `DeleteOspfInterface` operationId).
 func (c *Client) DeleteOspfInterface(ctx context.Context, omadacId string, siteId string, switchMac string, ospfInterfaceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11593,7 +11830,7 @@ func (c *Client) DeleteOspfInterface(ctx context.Context, omadacId string, siteI
 
 // DeleteOspfProcess Delete Ospf Process
 //
-// Delete Ospf Process.
+// Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/process/{ospfProcessId} (the `DeleteOspfProcess` operationId).
 func (c *Client) DeleteOspfProcess(ctx context.Context, omadacId string, siteId string, switchMac string, ospfProcessId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11610,7 +11847,7 @@ func (c *Client) DeleteOspfProcess(ctx context.Context, omadacId string, siteId 
 
 // GetStackVlanIf Get Stack Vlan Interface list for OSPF
 //
-// Get Stack Vlan Interface list for OSPF.
+// Get Stack Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/stack/{stackId} (the `GetStackVlanIf` operationId).
 func (c *Client) GetStackVlanIf(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11627,7 +11864,7 @@ func (c *Client) GetStackVlanIf(ctx context.Context, omadacId string, siteId str
 
 // GetOswVlanIf Get Switch Vlan Interface list for OSPF
 //
-// Get Switch Vlan Interface list for OSPF.
+// Get Switch Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/switches/{switchMac} (the `GetOswVlanIf` operationId).
 func (c *Client) GetOswVlanIf(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11644,6 +11881,8 @@ func (c *Client) GetOswVlanIf(ctx context.Context, omadacId string, siteId strin
 
 // GetGreTunnelConfig Get EoGRE tunnel config
 //
+// Get EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `GetGreTunnelConfig` operationId).
 func (c *Client) GetGreTunnelConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGreTunnelConfigRequest(c.Server, omadacId, siteId)
@@ -11658,6 +11897,8 @@ func (c *Client) GetGreTunnelConfig(ctx context.Context, omadacId string, siteId
 }
 
 // ModifyGreTunnelConfigWithBody Modify EoGRE tunnel config
+//
+// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11676,6 +11917,8 @@ func (c *Client) ModifyGreTunnelConfigWithBody(ctx context.Context, omadacId str
 
 // ModifyGreTunnelConfig Modify EoGRE tunnel config
 //
+// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `ModifyGreTunnelConfig` operationId).
@@ -11693,6 +11936,8 @@ func (c *Client) ModifyGreTunnelConfig(ctx context.Context, omadacId string, sit
 
 // GetGatewayInfo Get gateway template info
 //
+// Get gateway template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId} (the `GetGatewayInfo` operationId).
 func (c *Client) GetGatewayInfo(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGatewayInfoRequest(c.Server, omadacId, siteTemplateId, deviceTemplateId)
@@ -11707,6 +11952,8 @@ func (c *Client) GetGatewayInfo(ctx context.Context, omadacId string, siteTempla
 }
 
 // ModifyConfigAdvancedTemplateWithBody Modify gateway template advanced config
+//
+// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11725,6 +11972,8 @@ func (c *Client) ModifyConfigAdvancedTemplateWithBody(ctx context.Context, omada
 
 // ModifyConfigAdvancedTemplate Modify gateway template advanced config
 //
+// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced (the `ModifyConfigAdvancedTemplate` operationId).
@@ -11741,6 +11990,8 @@ func (c *Client) ModifyConfigAdvancedTemplate(ctx context.Context, omadacId stri
 }
 
 // ModifyConfigCommonAdvancedTemplateWithBody Modify gateway template common advanced config
+//
+// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11759,6 +12010,8 @@ func (c *Client) ModifyConfigCommonAdvancedTemplateWithBody(ctx context.Context,
 
 // ModifyConfigCommonAdvancedTemplate Modify gateway template common advanced config
 //
+// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/common (the `ModifyConfigCommonAdvancedTemplate` operationId).
@@ -11775,6 +12028,8 @@ func (c *Client) ModifyConfigCommonAdvancedTemplate(ctx context.Context, omadacI
 }
 
 // ModifyConfigWirelessAdvancedTemplateWithBody Modify gateway template wireless advanced config
+//
+// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11793,6 +12048,8 @@ func (c *Client) ModifyConfigWirelessAdvancedTemplateWithBody(ctx context.Contex
 
 // ModifyConfigWirelessAdvancedTemplate Modify gateway template wireless advanced config
 //
+// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/wireless (the `ModifyConfigWirelessAdvancedTemplate` operationId).
@@ -11809,6 +12066,8 @@ func (c *Client) ModifyConfigWirelessAdvancedTemplate(ctx context.Context, omada
 }
 
 // ModifyConfigGeneralTemplateWithBody Modify gateway template general config
+//
+// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11827,6 +12086,8 @@ func (c *Client) ModifyConfigGeneralTemplateWithBody(ctx context.Context, omadac
 
 // ModifyConfigGeneralTemplate Modify gateway template general config
 //
+// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/general (the `ModifyConfigGeneralTemplate` operationId).
@@ -11843,6 +12104,8 @@ func (c *Client) ModifyConfigGeneralTemplate(ctx context.Context, omadacId strin
 }
 
 // ModifyConfigRadiosTemplateWithBody Modify gateway template radios config
+//
+// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11861,6 +12124,8 @@ func (c *Client) ModifyConfigRadiosTemplateWithBody(ctx context.Context, omadacI
 
 // ModifyConfigRadiosTemplate Modify gateway template radios config
 //
+// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/radios (the `ModifyConfigRadiosTemplate` operationId).
@@ -11877,6 +12142,8 @@ func (c *Client) ModifyConfigRadiosTemplate(ctx context.Context, omadacId string
 }
 
 // ModifyConfigServicesTemplateWithBody Modify gateway template services config
+//
+// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11895,6 +12162,8 @@ func (c *Client) ModifyConfigServicesTemplateWithBody(ctx context.Context, omada
 
 // ModifyConfigServicesTemplate Modify gateway template services config
 //
+// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/services (the `ModifyConfigServicesTemplate` operationId).
@@ -11911,6 +12180,8 @@ func (c *Client) ModifyConfigServicesTemplate(ctx context.Context, omadacId stri
 }
 
 // ModifyConfigWlansTemplateWithBody Modify gateway template wlans config
+//
+// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11929,6 +12200,8 @@ func (c *Client) ModifyConfigWlansTemplateWithBody(ctx context.Context, omadacId
 
 // ModifyConfigWlansTemplate Modify gateway template wlans config
 //
+// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans (the `ModifyConfigWlansTemplate` operationId).
@@ -11946,6 +12219,8 @@ func (c *Client) ModifyConfigWlansTemplate(ctx context.Context, omadacId string,
 
 // GetSsidDetailTemplate1 Get SSID detail info
 //
+// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid (the `GetSsidDetailTemplate1` operationId).
 func (c *Client) GetSsidDetailTemplate1(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSsidDetailTemplate1Request(c.Server, omadacId, siteTemplateId, deviceTemplateId)
@@ -11960,6 +12235,8 @@ func (c *Client) GetSsidDetailTemplate1(ctx context.Context, omadacId string, si
 }
 
 // ModifySsidBasicConfigTemplateWithBody modify SSID basic config
+//
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11978,6 +12255,8 @@ func (c *Client) ModifySsidBasicConfigTemplateWithBody(ctx context.Context, omad
 
 // ModifySsidBasicConfigTemplate modify SSID basic config
 //
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfigTemplate` operationId).
@@ -11995,7 +12274,7 @@ func (c *Client) ModifySsidBasicConfigTemplate(ctx context.Context, omadacId str
 
 // ModifySsidMacFilterConfigTemplateWithBody Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12014,7 +12293,7 @@ func (c *Client) ModifySsidMacFilterConfigTemplateWithBody(ctx context.Context, 
 
 // ModifySsidMacFilterConfigTemplate Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12033,6 +12312,8 @@ func (c *Client) ModifySsidMacFilterConfigTemplate(ctx context.Context, omadacId
 
 // GetPortsTemplate Get gateway template port info
 //
+// Get gateway template port info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/config (the `GetPortsTemplate` operationId).
 func (c *Client) GetPortsTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortsTemplateRequest(c.Server, omadacId, siteTemplateId, deviceTemplateId)
@@ -12047,6 +12328,8 @@ func (c *Client) GetPortsTemplate(ctx context.Context, omadacId string, siteTemp
 }
 
 // ModifyPortConfigWithBody Modify gateway template port config
+//
+// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12065,6 +12348,8 @@ func (c *Client) ModifyPortConfigWithBody(ctx context.Context, omadacId string, 
 
 // ModifyPortConfig Modify gateway template port config
 //
+// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/{port}/config (the `ModifyPortConfig` operationId).
@@ -12082,7 +12367,7 @@ func (c *Client) ModifyPortConfig(ctx context.Context, omadacId string, siteTemp
 
 // GetTemplateBandwidthCtrlGrid Get siteTemplate's bandwidth control rule list
 //
-// Get siteTemplate's bandwidth control rule list.
+// Get siteTemplate's bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/bwcs (the `GetTemplateBandwidthCtrlGrid` operationId).
 func (c *Client) GetTemplateBandwidthCtrlGrid(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateBandwidthCtrlGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12099,7 +12384,7 @@ func (c *Client) GetTemplateBandwidthCtrlGrid(ctx context.Context, omadacId stri
 
 // CreateTemplateBwCtrlWithBody Create siteTemplate's new bandwidth control rule
 //
-// Create siteTemplate's new bandwidth control rule.
+// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12118,7 +12403,7 @@ func (c *Client) CreateTemplateBwCtrlWithBody(ctx context.Context, omadacId stri
 
 // CreateTemplateBwCtrl Create siteTemplate's new bandwidth control rule
 //
-// Create siteTemplate's new bandwidth control rule.
+// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12137,7 +12422,7 @@ func (c *Client) CreateTemplateBwCtrl(ctx context.Context, omadacId string, site
 
 // DeleteTemplateBwCtrl Delete an existing bandwidth control rule in siteTemplate
 //
-// Delete an existing bandwidth control rule in siteTemplate.
+// Delete an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/bwcs/{id} (the `DeleteTemplateBwCtrl` operationId).
 func (c *Client) DeleteTemplateBwCtrl(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12154,7 +12439,7 @@ func (c *Client) DeleteTemplateBwCtrl(ctx context.Context, omadacId string, site
 
 // ModifyTemplateBwCtrlWithBody Modify an existing bandwidth control rule in siteTemplate
 //
-// Modify an existing bandwidth control rule in siteTemplate.
+// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12173,7 +12458,7 @@ func (c *Client) ModifyTemplateBwCtrlWithBody(ctx context.Context, omadacId stri
 
 // ModifyTemplateBwCtrl Modify an existing bandwidth control rule in siteTemplate
 //
-// Modify an existing bandwidth control rule in siteTemplate.
+// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12192,7 +12477,7 @@ func (c *Client) ModifyTemplateBwCtrl(ctx context.Context, omadacId string, site
 
 // GetTemplateClassRuleGrid Get siteTemplate's class rule list
 //
-// Get siteTemplate's class rule list.
+// Get siteTemplate's class rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/class-rules (the `GetTemplateClassRuleGrid` operationId).
 func (c *Client) GetTemplateClassRuleGrid(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateClassRuleGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12209,7 +12494,7 @@ func (c *Client) GetTemplateClassRuleGrid(ctx context.Context, omadacId string, 
 
 // CreateTemplateClassRuleWithBody Create siteTemplate's new class rule
 //
-// Create siteTemplate's new class rule.
+// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12228,7 +12513,7 @@ func (c *Client) CreateTemplateClassRuleWithBody(ctx context.Context, omadacId s
 
 // CreateTemplateClassRule Create siteTemplate's new class rule
 //
-// Create siteTemplate's new class rule.
+// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12247,7 +12532,7 @@ func (c *Client) CreateTemplateClassRule(ctx context.Context, omadacId string, s
 
 // DeleteTemplateClassRule Delete an existing class rule in siteTemplate
 //
-// Delete an existing class rule in siteTemplate.
+// Delete an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/class-rules/{id} (the `DeleteTemplateClassRule` operationId).
 func (c *Client) DeleteTemplateClassRule(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12264,7 +12549,7 @@ func (c *Client) DeleteTemplateClassRule(ctx context.Context, omadacId string, s
 
 // ModifyTemplateClassRuleWithBody Modify an existing class rule in siteTemplate
 //
-// Modify an existing class rule in siteTemplate.
+// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12283,7 +12568,7 @@ func (c *Client) ModifyTemplateClassRuleWithBody(ctx context.Context, omadacId s
 
 // ModifyTemplateClassRule Modify an existing class rule in siteTemplate
 //
-// Modify an existing class rule in siteTemplate.
+// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12302,7 +12587,7 @@ func (c *Client) ModifyTemplateClassRule(ctx context.Context, omadacId string, s
 
 // GetTemplateTagOut Get siteTemplate's Tag Outbound Traffic info
 //
-// Get siteTemplate's Tag Outbound Traffic info.
+// Get siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/tag-outbound-traffic (the `GetTemplateTagOut` operationId).
 func (c *Client) GetTemplateTagOut(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12319,7 +12604,7 @@ func (c *Client) GetTemplateTagOut(ctx context.Context, omadacId string, siteTem
 
 // ModifyTemplateTagOutWithBody Modify siteTemplate's Tag Outbound Traffic info
 //
-// Modify siteTemplate's Tag Outbound Traffic info.
+// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12338,7 +12623,7 @@ func (c *Client) ModifyTemplateTagOutWithBody(ctx context.Context, omadacId stri
 
 // ModifyTemplateTagOut Modify siteTemplate's Tag Outbound Traffic info
 //
-// Modify siteTemplate's Tag Outbound Traffic info.
+// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12357,7 +12642,7 @@ func (c *Client) ModifyTemplateTagOut(ctx context.Context, omadacId string, site
 
 // GetTemplateVoip Get siteTemplate's VoIP Prioritization info
 //
-// Get siteTemplate's VoIP Prioritization info.
+// Get siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/voip-prioritization (the `GetTemplateVoip` operationId).
 func (c *Client) GetTemplateVoip(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12374,7 +12659,7 @@ func (c *Client) GetTemplateVoip(ctx context.Context, omadacId string, siteTempl
 
 // ModifyTemplateVoipWithBody Modify siteTemplate's VoIP Prioritization info
 //
-// Modify siteTemplate's VoIP Prioritization info.
+// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12393,7 +12678,7 @@ func (c *Client) ModifyTemplateVoipWithBody(ctx context.Context, omadacId string
 
 // ModifyTemplateVoip Modify siteTemplate's VoIP Prioritization info
 //
-// Modify siteTemplate's VoIP Prioritization info.
+// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12412,7 +12697,7 @@ func (c *Client) ModifyTemplateVoip(ctx context.Context, omadacId string, siteTe
 
 // GetTemplateQosWans Get siteTemplate's WAN ports info for Gateway QoS
 //
-// Get siteTemplate's WAN ports info for Gateway QoS.
+// Get siteTemplate's WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/qos/gateway/wans (the `GetTemplateQosWans` operationId).
 func (c *Client) GetTemplateQosWans(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12429,7 +12714,7 @@ func (c *Client) GetTemplateQosWans(ctx context.Context, omadacId string, siteTe
 
 // GetGridCertProfile Get certificate profile Template list
 //
-// Get certificate profile Template list.(Pagination).
+// Get certificate profile Template list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles (the `GetGridCertProfile` operationId).
 func (c *Client) GetGridCertProfile(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridCertProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12446,7 +12731,7 @@ func (c *Client) GetGridCertProfile(ctx context.Context, omadacId string, siteTe
 
 // CreateCertProfileWithBody Create a new certificate profile Template
 //
-// Create a new certificate profile Template with the given params.
+// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -12465,7 +12750,7 @@ func (c *Client) CreateCertProfileWithBody(ctx context.Context, omadacId string,
 
 // CreateCertProfile Create a new certificate profile Template
 //
-// Create a new certificate profile Template with the given params.
+// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12484,7 +12769,7 @@ func (c *Client) CreateCertProfile(ctx context.Context, omadacId string, siteTem
 
 // DeleteCertProfileFile Delete an exist certificate profile Template file
 //
-// Delete an exist certificate profile Template file with the given params.
+// Delete an exist certificate profile Template file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles/delete-file/{fileId} (the `DeleteCertProfileFile` operationId).
 func (c *Client) DeleteCertProfileFile(ctx context.Context, omadacId string, siteTemplateId string, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12501,7 +12786,7 @@ func (c *Client) DeleteCertProfileFile(ctx context.Context, omadacId string, sit
 
 // DeleteCertProfile Delete an exist certificate profile Template
 //
-// Delete an exist certificate profile Template with the given params.
+// Delete an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles/{certId} (the `DeleteCertProfile` operationId).
 func (c *Client) DeleteCertProfile(ctx context.Context, omadacId string, siteTemplateId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12518,7 +12803,7 @@ func (c *Client) DeleteCertProfile(ctx context.Context, omadacId string, siteTem
 
 // GetCertProfileDetail Get a certificate profile Template detail
 //
-// Get a certificate profile Template detail with the given params.
+// Get a certificate profile Template detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/profiles/cert-profiles/{certId} (the `GetCertProfileDetail` operationId).
 func (c *Client) GetCertProfileDetail(ctx context.Context, omadacId string, siteTemplateId string, certId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12535,7 +12820,7 @@ func (c *Client) GetCertProfileDetail(ctx context.Context, omadacId string, site
 
 // ModifyCertProfileWithBody Modify an exist certificate profile Template
 //
-// Modify an exist certificate profile Template with the given params.
+// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type.
 //
@@ -12554,7 +12839,7 @@ func (c *Client) ModifyCertProfileWithBody(ctx context.Context, omadacId string,
 
 // ModifyCertProfile Modify an exist certificate profile Template
 //
-// Modify an exist certificate profile Template with the given params.
+// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12573,7 +12858,7 @@ func (c *Client) ModifyCertProfile(ctx context.Context, omadacId string, siteTem
 
 // GetIptvTemplateServerSetting Get IPTV setting template
 //
-// Get IPTV setting template of the site with the given omadacId and siteTemplateId.
+// Get IPTV setting template of the site with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/iptv (the `GetIptvTemplateServerSetting` operationId).
 func (c *Client) GetIptvTemplateServerSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12590,7 +12875,7 @@ func (c *Client) GetIptvTemplateServerSetting(ctx context.Context, omadacId stri
 
 // ModifyIptvTemplateServerSettingWithBody Modify IPTV setting template
 //
-// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12609,7 +12894,7 @@ func (c *Client) ModifyIptvTemplateServerSettingWithBody(ctx context.Context, om
 
 // ModifyIptvTemplateServerSetting Modify IPTV setting template
 //
-// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12628,7 +12913,7 @@ func (c *Client) ModifyIptvTemplateServerSetting(ctx context.Context, omadacId s
 
 // GetIptvTemplate Get IPTV template setting
 //
-// Get IPTV template setting of the site with the given omadacId and siteId.
+// Get IPTV template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/iptv/iptv (the `GetIptvTemplate` operationId).
 func (c *Client) GetIptvTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12645,7 +12930,7 @@ func (c *Client) GetIptvTemplate(ctx context.Context, omadacId string, siteTempl
 
 // ModifyIptvTemplateWithBody Modify IPTV template setting
 //
-// Modify IPTV template setting info of the site with the given params.
+// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12664,7 +12949,7 @@ func (c *Client) ModifyIptvTemplateWithBody(ctx context.Context, omadacId string
 
 // ModifyIptvTemplate Modify IPTV template setting
 //
-// Modify IPTV template setting info of the site with the given params.
+// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12683,7 +12968,7 @@ func (c *Client) ModifyIptvTemplate(ctx context.Context, omadacId string, siteTe
 
 // GetSnmpSettingTemplate Get SNMP template setting
 //
-// Get SNMP template setting info of the site with the given omadacId and siteId.
+// Get SNMP template setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/snmp (the `GetSnmpSettingTemplate` operationId).
 func (c *Client) GetSnmpSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12700,7 +12985,7 @@ func (c *Client) GetSnmpSettingTemplate(ctx context.Context, omadacId string, si
 
 // ModifySnmpSettingTemplateWithBody Modify SNMP template setting
 //
-// Modify SNMP template setting info of the site with the given params.
+// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12719,7 +13004,7 @@ func (c *Client) ModifySnmpSettingTemplateWithBody(ctx context.Context, omadacId
 
 // ModifySnmpSettingTemplate Modify SNMP template setting
 //
-// Modify SNMP template setting info of the site with the given params.
+// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21159,12 +21444,16 @@ type ClientWithResponsesInterface interface {
 
 	// MspMoveToCustomer2WithBodyWithResponse Move site to target customer
 	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/gateways/move (the `MspMoveToCustomer2` operationId).
 	MspMoveToCustomer2WithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MspMoveToCustomer2Response, error)
 
 	// MspMoveToCustomer2WithResponse Move site to target customer
+	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21173,12 +21462,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgConfigForMspWithBodyWithResponse Modify gateway config for msp
 	//
+	// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac} (the `ModifyOsgConfigForMsp` operationId).
 	ModifyOsgConfigForMspWithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyOsgConfigForMspResponse, error)
 
 	// ModifyOsgConfigForMspWithResponse Modify gateway config for msp
+	//
+	// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21187,7 +21480,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeOduModeForMspWithBodyWithResponse Change mode for 5G-Outdoor for msp
 	//
-	// Change mode for 5G-Outdoor for msp.
+	// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21196,7 +21489,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeOduModeForMspWithResponse Change mode for 5G-Outdoor for msp
 	//
-	// Change mode for 5G-Outdoor for msp.
+	// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21205,12 +21498,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgConfigGeneralForMspWithBodyWithResponse Modify general gateway config for msp
 	//
+	// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyOsgConfigGeneralForMsp` operationId).
 	ModifyOsgConfigGeneralForMspWithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyOsgConfigGeneralForMspResponse, error)
 
 	// ModifyOsgConfigGeneralForMspWithResponse Modify general gateway config for msp
+	//
+	// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21219,12 +21516,16 @@ type ClientWithResponsesInterface interface {
 
 	// UploadIspFileWithBodyWithResponse Upload isp upgrade file
 	//
+	// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade (the `UploadIspFile` operationId).
 	UploadIspFileWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadIspFileResponse, error)
 
 	// UploadIspFileWithResponse Upload isp upgrade file
+	//
+	// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21233,6 +21534,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIspFileWithResponse Delete isp file
 	//
+	// Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade/{fileId} (the `DeleteIspFile` operationId).
@@ -21240,7 +21543,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadCaCertFile1WithBodyWithResponse Upload CA profile file
 	//
-	// Upload CA profile file of the omadac with the given omadacId.
+	// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21249,7 +21552,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadCaCertFile1WithResponse Upload CA profile file
 	//
-	// Upload CA profile file of the omadac with the given omadacId.
+	// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21258,7 +21561,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientCertFile1WithBodyWithResponse Upload client certificate profile file
 	//
-	// Upload client certificate  profile file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21267,7 +21570,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientCertFile1WithResponse Upload client certificate profile file
 	//
-	// Upload client certificate  profile file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21276,7 +21579,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientPrivateKeyFile1WithBodyWithResponse Upload client private key file
 	//
-	// Upload client private key file of the omadac with the given omadacId.
+	// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21285,7 +21588,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientPrivateKeyFile1WithResponse Upload client private key file
 	//
-	// Upload client private key file of the omadac with the given omadacId.
+	// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21294,7 +21597,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadCaCertFileWithBodyWithResponse Upload CA profile Template file
 	//
-	// Upload CA profile Template file of the omadac with the given omadacId.
+	// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21303,7 +21606,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadCaCertFileWithResponse Upload CA profile Template file
 	//
-	// Upload CA profile Template file of the omadac with the given omadacId.
+	// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21312,7 +21615,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientCertFileWithBodyWithResponse Upload client certificate profile Template file
 	//
-	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21321,7 +21624,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientCertFileWithResponse Upload client certificate profile Template file
 	//
-	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+	// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21330,7 +21633,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientPrivateKeyFileWithBodyWithResponse Upload client private key Template file
 	//
-	// Upload client private key Template file of the omadac with the given omadacId.
+	// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21339,7 +21642,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadClientPrivateKeyFileWithResponse Upload client private key Template file
 	//
-	// Upload client private key Template file of the omadac with the given omadacId.
+	// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21348,6 +21651,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpecifiedGatewayInfosWithResponse Get global gateways wan status
 	//
+	// Get global gateways wan status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/global/gateways/wan-status (the `GetSpecifiedGatewayInfos` operationId).
@@ -21355,7 +21660,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSdWanGroupWithResponse Get SD-WAN Group Grid.
 	//
-	// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief
+	// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21366,12 +21671,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSdWanGroupWithBodyWithResponse Create SD-WAN Group.
 	//
+	// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group (the `CreateSdWanGroup` operationId).
 	CreateSdWanGroupWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSdWanGroupResponse, error)
 
 	// CreateSdWanGroupWithResponse Create SD-WAN Group.
+	//
+	// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21380,6 +21689,8 @@ type ClientWithResponsesInterface interface {
 
 	// AutoCreateSdWanGroupNameWithResponse Auto create group name.
 	//
+	// Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/auto/groupName (the `AutoCreateSdWanGroupName` operationId).
@@ -21387,7 +21698,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSdWanGroupBriefWithResponse Get SD-WAN Group Grid brief info.
 	//
-	// Get all SD-WAN Group brief info.
+	// Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21396,12 +21707,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSdWanGroupDevicesWithBodyWithResponse Get SD-WAN candidate devices.
 	//
+	// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/candidate/devices (the `GetGridSdWanGroupDevices` operationId).
 	GetGridSdWanGroupDevicesWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetGridSdWanGroupDevicesResponse, error)
 
 	// GetGridSdWanGroupDevicesWithResponse Get SD-WAN candidate devices.
+	//
+	// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21410,7 +21725,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckSdWanGroupIpPoolWithBodyWithResponse Check SD-WAN IP pool conflict.
 	//
-	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21421,7 +21736,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckSdWanGroupIpPoolWithResponse Check SD-WAN IP pool conflict.
 	//
-	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+	// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21432,12 +21747,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLanIpRangeWithBodyWithResponse Modify selected LanNetwork IP.
 	//
+	// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/lan/modify (the `ModifyLanIpRange` operationId).
 	ModifyLanIpRangeWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyLanIpRangeResponse, error)
 
 	// ModifyLanIpRangeWithResponse Modify selected LanNetwork IP.
+	//
+	// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21446,12 +21765,16 @@ type ClientWithResponsesInterface interface {
 
 	// CheckModifiedMappedNetworkWithBodyWithResponse Check modified mapped network.
 	//
+	// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/check (the `CheckModifiedMappedNetwork` operationId).
 	CheckModifiedMappedNetworkWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CheckModifiedMappedNetworkResponse, error)
 
 	// CheckModifiedMappedNetworkWithResponse Check modified mapped network.
+	//
+	// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21460,12 +21783,16 @@ type ClientWithResponsesInterface interface {
 
 	// AutoCreateMappingNetworkWithBodyWithResponse Auto create mapped network.
 	//
+	// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/network (the `AutoCreateMappingNetwork` operationId).
 	AutoCreateMappingNetworkWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AutoCreateMappingNetworkResponse, error)
 
 	// AutoCreateMappingNetworkWithResponse Auto create mapped network.
+	//
+	// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21474,12 +21801,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySdWanGroupNetWorkMapWithBodyWithResponse Modify SD-WAN Group NAT info.
 	//
+	// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/map/{groupId} (the `ModifySdWanGroupNetWorkMap` operationId).
 	ModifySdWanGroupNetWorkMapWithBodyWithResponse(ctx context.Context, omadacId string, groupId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySdWanGroupNetWorkMapResponse, error)
 
 	// ModifySdWanGroupNetWorkMapWithResponse Modify SD-WAN Group NAT info.
+	//
+	// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21488,7 +21819,7 @@ type ClientWithResponsesInterface interface {
 
 	// AutoSelectWanPortRecommendResultWithBodyWithResponse Auto recommend WAN port.
 	//
-	// Get the result of recommended WAN port with Auto Select.
+	// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21497,7 +21828,7 @@ type ClientWithResponsesInterface interface {
 
 	// AutoSelectWanPortRecommendResultWithResponse Auto recommend WAN port.
 	//
-	// Get the result of recommended WAN port with Auto Select.
+	// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21506,7 +21837,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSdWanGroupDevicesWithResponse Get current SD-WAN devices.
 	//
-	// Get current SD-WAN devices that participate in the networking.
+	// Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21515,12 +21846,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSdWanGroupWithResponse Delete SD-WAN Group.
 	//
+	// Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `DeleteSdWanGroup` operationId).
 	DeleteSdWanGroupWithResponse(ctx context.Context, omadacId string, groupId string, reqEditors ...RequestEditorFn) (*DeleteSdWanGroupResponse, error)
 
 	// GetCurrentSdWanGroupWithResponse Get SD-WAN Group.
+	//
+	// Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21529,12 +21864,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySdWanGroupWithBodyWithResponse Modify SD-WAN Group.
 	//
+	// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `ModifySdWanGroup` operationId).
 	ModifySdWanGroupWithBodyWithResponse(ctx context.Context, omadacId string, groupId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySdWanGroupResponse, error)
 
 	// ModifySdWanGroupWithResponse Modify SD-WAN Group.
+	//
+	// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21543,7 +21882,7 @@ type ClientWithResponsesInterface interface {
 
 	// FirstCheckConnectionWithResponse First check SD-WAN group connection.
 	//
-	// First check the connection between devices in the SD-WAN group.
+	// First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21552,12 +21891,16 @@ type ClientWithResponsesInterface interface {
 
 	// MoveToSite1WithBodyWithResponse Move devices to another site
 	//
+	// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/move (the `MoveToSite1` operationId).
 	MoveToSite1WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MoveToSite1Response, error)
 
 	// MoveToSite1WithResponse Move devices to another site
+	//
+	// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21566,12 +21909,16 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeIpv6StateWithBodyWithResponse Modify IPv6 state
 	//
+	// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/ipv6State (the `ChangeIpv6State` operationId).
 	ChangeIpv6StateWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChangeIpv6StateResponse, error)
 
 	// ChangeIpv6StateWithResponse Modify IPv6 state
+	//
+	// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21580,12 +21927,16 @@ type ClientWithResponsesInterface interface {
 
 	// IspUpgradeWithBodyWithResponse Upgrade isp
 	//
+	// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/isp-upgrade (the `IspUpgrade` operationId).
 	IspUpgradeWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IspUpgradeResponse, error)
 
 	// IspUpgradeWithResponse Upgrade isp
+	//
+	// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21594,7 +21945,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientDhcpLeaseTimesWithBodyWithResponse Get gateway dhcp client lease time
 	//
-	// Get gateway dhcp client lease time.
+	// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21603,7 +21954,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientDhcpLeaseTimesWithResponse Get gateway dhcp client lease time
 	//
-	// Get gateway dhcp client lease time.
+	// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21612,12 +21963,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGatewayInfo1WithResponse Get gateway info
 	//
+	// Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac} (the `GetGatewayInfo1` operationId).
 	GetGatewayInfo1WithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*GetGatewayInfo1Response, error)
 
 	// ChangeOduModeWithBodyWithResponse Change mode for 5G-Outdoor
+	//
+	// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21626,12 +21981,16 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeOduModeWithResponse Change mode for 5G-Outdoor
 	//
+	// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/change-mode (the `ChangeOduMode` operationId).
 	ChangeOduModeWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ChangeOduModeJSONRequestBody, reqEditors ...RequestEditorFn) (*ChangeOduModeResponse, error)
 
 	// ModifyConfigAdvancedWithBodyWithResponse Modify gateway advanced config
+	//
+	// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21640,12 +21999,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigAdvancedWithResponse Modify gateway advanced config
 	//
+	// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced (the `ModifyConfigAdvanced` operationId).
 	ModifyConfigAdvancedWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigAdvancedJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigAdvancedResponse, error)
 
 	// ModifyConfigCommonAdvancedWithBodyWithResponse Modify gateway advanced common config
+	//
+	// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21654,12 +22017,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigCommonAdvancedWithResponse Modify gateway advanced common config
 	//
+	// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/common (the `ModifyConfigCommonAdvanced` operationId).
 	ModifyConfigCommonAdvancedWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigCommonAdvancedJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigCommonAdvancedResponse, error)
 
 	// ModifyConfigWirelessAdvancedWithBodyWithResponse Modify gateway advanced wireless config
+	//
+	// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21668,12 +22035,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigWirelessAdvancedWithResponse Modify gateway advanced wireless config
 	//
+	// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/wireless (the `ModifyConfigWirelessAdvanced` operationId).
 	ModifyConfigWirelessAdvancedWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigWirelessAdvancedJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigWirelessAdvancedResponse, error)
 
 	// ModifyConfigGeneralWithBodyWithResponse Modify gateway general config v2
+	//
+	// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21682,12 +22053,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigGeneralWithResponse Modify gateway general config v2
 	//
+	// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyConfigGeneral` operationId).
 	ModifyConfigGeneralWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigGeneralJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigGeneralResponse, error)
 
 	// ModifyConfigRadiosWithBodyWithResponse Modify gateway radios config
+	//
+	// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21696,12 +22071,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigRadiosWithResponse Modify gateway radios config
 	//
+	// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/radios (the `ModifyConfigRadios` operationId).
 	ModifyConfigRadiosWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigRadiosJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigRadiosResponse, error)
 
 	// ModifyConfigServicesWithBodyWithResponse Modify gateway config service
+	//
+	// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21710,12 +22089,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigServicesWithResponse Modify gateway config service
 	//
+	// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services (the `ModifyConfigServices` operationId).
 	ModifyConfigServicesWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigServicesJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigServicesResponse, error)
 
 	// ModifySshSettingByMacWithBodyWithResponse Modify SSH setting by mac
+	//
+	// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21724,12 +22107,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySshSettingByMacWithResponse Modify SSH setting by mac
 	//
+	// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services/ssh (the `ModifySshSettingByMac` operationId).
 	ModifySshSettingByMacWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifySshSettingByMacJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifySshSettingByMacResponse, error)
 
 	// ModifyConfigWlansWithBodyWithResponse Modify gateway wlans config
+	//
+	// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21738,12 +22125,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigWlansWithResponse Modify gateway wlans config
 	//
+	// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans (the `ModifyConfigWlans` operationId).
 	ModifyConfigWlansWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body ModifyConfigWlansJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyConfigWlansResponse, error)
 
 	// GetSsidDetail1WithResponse Get SSID detail info
+	//
+	// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21752,12 +22143,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySsidBasicConfigWithBodyWithResponse modify SSID basic config
 	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfig` operationId).
 	ModifySsidBasicConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, ssidId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySsidBasicConfigResponse, error)
 
 	// ModifySsidBasicConfigWithResponse modify SSID basic config
+	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21766,7 +22161,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySsidMacFilterConfigWithBodyWithResponse Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21775,7 +22170,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySsidMacFilterConfigWithResponse Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21784,7 +22179,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDhcpUserList1WithResponse Get gateway dhcp user list
 	//
-	// Get gateway dhcp user list.
+	// Get gateway dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21793,6 +22188,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetGeneralConfig1WithResponse Get gateway general config
 	//
+	// Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/general-config (the `GetGeneralConfig1` operationId).
@@ -21800,7 +22197,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGeneralConfig1WithBodyWithResponse Modify gateway general config
 	//
-	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21811,7 +22208,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGeneralConfig1WithResponse Modify gateway general config
 	//
-	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+	// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21822,7 +22219,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeInternetStateWithBodyWithResponse Change Internet State
 	//
-	// change internet state.
+	// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21831,7 +22228,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeInternetStateWithResponse Change Internet State
 	//
-	// change internet state.
+	// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21840,12 +22237,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetLanStatusWithResponse Get gateway lan status
 	//
+	// Get gateway lan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/lan-status (the `GetLanStatus` operationId).
 	GetLanStatusWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*GetLanStatusResponse, error)
 
 	// BatchModifyPortConfigWithBodyWithResponse Batch modify gateway port config
+	//
+	// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21854,12 +22255,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyPortConfigWithResponse Batch modify gateway port config
 	//
+	// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/multi-ports/config (the `BatchModifyPortConfig` operationId).
 	BatchModifyPortConfigWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, body BatchModifyPortConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*BatchModifyPortConfigResponse, error)
 
 	// GetIpptLanIpv6WithResponse Get lan ipv6 config for ippt
+	//
+	// Get lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21868,12 +22273,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpptLanIpv6WithBodyWithResponse Modify lan ipv6 config for ippt
 	//
+	// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 (the `ModifyIpptLanIpv6` operationId).
 	ModifyIpptLanIpv6WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyIpptLanIpv6Response, error)
 
 	// ModifyIpptLanIpv6WithResponse Modify lan ipv6 config for ippt
+	//
+	// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21882,7 +22291,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPinSettingWithResponse Get PIN setting
 	//
-	// Get PIN setting.
+	// Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21891,7 +22300,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangePinSettingWithBodyWithResponse Modify PIN management information of an LTE model
 	//
-	// Modify PIN management information of an LTE model.
+	// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21900,7 +22309,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangePinSettingWithResponse Modify PIN management information of an LTE model
 	//
-	// Modify PIN management information of an LTE model.
+	// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21909,12 +22318,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortsWithResponse Get gateway ports
 	//
+	// Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports (the `GetPorts` operationId).
 	GetPortsWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*GetPortsResponse, error)
 
 	// ModifyPortConfig1WithBodyWithResponse Modify gateway port config
+	//
+	// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21923,12 +22336,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortConfig1WithResponse Modify gateway port config
 	//
+	// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/config (the `ModifyPortConfig1` operationId).
 	ModifyPortConfig1WithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string, body ModifyPortConfig1JSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyPortConfig1Response, error)
 
 	// RecoveryPoePortWithResponse Recovery gateway poe port
+	//
+	// Recovery gateway poe port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21937,12 +22354,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSimCardUsedWithResponse Get SIM card used
 	//
+	// Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/simCardUsed (the `GetSimCardUsed` operationId).
 	GetSimCardUsedWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*GetSimCardUsedResponse, error)
 
 	// GetWanStatusWithResponse Get gateway wan status
+	//
+	// Get gateway wan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21951,6 +22372,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetEnableWanDetailWithResponse Get enable wan port detail
 	//
+	// Get enable wan port detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/gateways/{gatewayMac}/wans/details (the `GetEnableWanDetail` operationId).
@@ -21958,7 +22381,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOspfDeviceWithResponse Get Ospf Device list
 	//
-	// Get Ospf Device list.
+	// Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21967,7 +22390,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridOspfInterfaceWithResponse Get Ospf Interface list
 	//
-	// Get Ospf Interface list.
+	// Get Ospf Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21976,7 +22399,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOspfInterfaceWithBodyWithResponse Create Ospf Interface
 	//
-	// Create Ospf Interface.
+	// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21985,7 +22408,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOspfInterfaceWithResponse Create Ospf Interface
 	//
-	// Create Ospf Interface.
+	// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21994,7 +22417,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteOspfInterfaceWithBodyWithResponse Batch Delete Ospf Interface
 	//
-	// Batch Delete Ospf Interface.
+	// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22003,7 +22426,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteOspfInterfaceWithResponse Batch Delete Ospf Interface
 	//
-	// Batch Delete Ospf Interface.
+	// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22012,7 +22435,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOspfInterfaceWithBodyWithResponse Modify Ospf Interface
 	//
-	// Modify Ospf Interface.
+	// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22021,7 +22444,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOspfInterfaceWithResponse Modify Ospf Interface
 	//
-	// Modify Ospf Interface.
+	// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22030,7 +22453,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridOspfProcessWithResponse Get Ospf Process list
 	//
-	// Get Ospf Process list.
+	// Get Ospf Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22039,7 +22462,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOspfProcessWithBodyWithResponse Create Ospf Process
 	//
-	// Create Ospf Process.
+	// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22048,7 +22471,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOspfProcessWithResponse Create Ospf Process
 	//
-	// Create Ospf Process.
+	// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22057,7 +22480,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteOspfProcessWithBodyWithResponse Batch Delete Ospf Process
 	//
-	// Batch Delete Ospf Process.
+	// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22066,7 +22489,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteOspfProcessWithResponse Batch Delete Ospf Process
 	//
-	// Batch Delete Ospf Process.
+	// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22075,7 +22498,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOspfProcessWithBodyWithResponse Modify Ospf Process
 	//
-	// Modify Ospf Process.
+	// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22084,7 +22507,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOspfProcessWithResponse Modify Ospf Process
 	//
-	// Modify Ospf Process.
+	// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22093,7 +22516,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridOswVrrpWithResponse Get Switch Vrrp list
 	//
-	// Get Switch Vrrp list.
+	// Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22102,7 +22525,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswVrrpWithBodyWithResponse Create Switch Vrrp
 	//
-	// Create Switch Vrrp.
+	// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22111,7 +22534,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswVrrpWithResponse Create Switch Vrrp
 	//
-	// Create Switch Vrrp.
+	// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22120,7 +22543,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOswVrrpWithResponse Delete Switch Vrrp
 	//
-	// Delete Switch Vrrp.
+	// Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22129,7 +22552,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswVrrpWithBodyWithResponse Modify Switch Vrrp
 	//
-	// Modify Switch Vrrp.
+	// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22138,7 +22561,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswVrrpWithResponse Modify Switch Vrrp
 	//
-	// Modify Switch Vrrp.
+	// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22147,7 +22570,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBandwidthCtrlGridWithResponse Get bandwidth control rule list
 	//
-	// Get bandwidth control rule list.
+	// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22156,7 +22579,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBwCtrlWithBodyWithResponse Create new bandwidth control rule
 	//
-	// Create new bandwidth control rule.
+	// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22165,7 +22588,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBwCtrlWithResponse Create new bandwidth control rule
 	//
-	// Create new bandwidth control rule.
+	// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22174,7 +22597,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteBwCtrlWithResponse Delete an existing bandwidth control rule
 	//
-	// Delete an existing bandwidth control rule.
+	// Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22183,7 +22606,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBwCtrlWithBodyWithResponse Modify an existing bandwidth control rule
 	//
-	// Modify an existing bandwidth control rule.
+	// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22192,7 +22615,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBwCtrlWithResponse Modify an existing bandwidth control rule
 	//
-	// Modify an existing bandwidth control rule.
+	// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22201,7 +22624,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClassRuleGridWithResponse Get class rule list
 	//
-	// Get class rule list.
+	// Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22210,7 +22633,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClassRuleWithBodyWithResponse Create new class rule
 	//
-	// Create new class rule.
+	// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22219,7 +22642,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClassRuleWithResponse Create new class rule
 	//
-	// Create new class rule.
+	// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22228,7 +22651,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteClassRuleWithResponse Delete an existing class rule
 	//
-	// Delete an existing class rule.
+	// Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22237,7 +22660,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClassRuleWithBodyWithResponse Modify an existing class rule
 	//
-	// Modify an existing class rule.
+	// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22246,7 +22669,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClassRuleWithResponse Modify an existing class rule
 	//
-	// Modify an existing class rule.
+	// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22255,7 +22678,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTagOutWithResponse Get Tag Outbound Traffic info
 	//
-	// Get Tag Outbound Traffic info.
+	// Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22264,7 +22687,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTagOutWithBodyWithResponse Modify Tag Outbound Traffic info
 	//
-	// Modify Tag Outbound Traffic info.
+	// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22273,7 +22696,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTagOutWithResponse Modify Tag Outbound Traffic info
 	//
-	// Modify Tag Outbound Traffic info.
+	// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22282,7 +22705,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipWithResponse Get VoIP Prioritization info
 	//
-	// Get VoIP Prioritization info.
+	// Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22291,7 +22714,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipWithBodyWithResponse Modify VoIP Prioritization info
 	//
-	// Modify VoIP Prioritization info.
+	// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22300,7 +22723,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipWithResponse Modify VoIP Prioritization info
 	//
-	// Modify VoIP Prioritization info.
+	// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22309,7 +22732,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetQosWansWithResponse Get WAN ports info for Gateway QoS
 	//
-	// Get WAN ports info for Gateway QoS.
+	// Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22318,7 +22741,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllCertProfileWithResponse Get certificate profile list
 	//
-	// Get certificate profile list.(Pagination).
+	// Get certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22327,7 +22750,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridCertProfile1WithResponse Get grid certificate profile list
 	//
-	// Get grid certificate profile list.(Pagination).
+	// Get grid certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22336,7 +22759,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCertProfile1WithBodyWithResponse Create a new certificate profile
 	//
-	// Create a new certificate profile with the given params.
+	// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22345,7 +22768,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCertProfile1WithResponse Create a new certificate profile
 	//
-	// Create a new certificate profile with the given params.
+	// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22354,7 +22777,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCertProfileFile1WithBodyWithResponse Delete an exist certificate profile file
 	//
-	// Delete an exist certificate profile file with the given params.
+	// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22363,7 +22786,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCertProfileFile1WithResponse Delete an exist certificate profile file
 	//
-	// Delete an exist certificate profile file with the given params.
+	// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22372,7 +22795,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCertProfileFile2WithResponse Delete an exist certificate profile file by id in url
 	//
-	// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)
+	// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22383,7 +22806,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCertProfile1WithResponse Delete an exist certificate profile
 	//
-	// Delete an exist certificate profile with the given params.
+	// Delete an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22392,7 +22815,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCertProfileDetail1WithResponse Get a certificate profile detail
 	//
-	// Get a certificate profile detail with the given params.
+	// Get a certificate profile detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22401,7 +22824,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCertProfile1WithBodyWithResponse Modify an exist certificate profile
 	//
-	// Modify an exist certificate profile with the given params.
+	// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22410,7 +22833,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCertProfile1WithResponse Modify an exist certificate profile
 	//
-	// Modify an exist certificate profile with the given params.
+	// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22419,7 +22842,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIgmpWithResponse Get the IGMP settings
 	//
-	// Get the IGMP settings of the site with the given Omada ID and Site ID.
+	// Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22428,7 +22851,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIgmpWithBodyWithResponse Modify the IGMP settings
 	//
-	// Modify the IGMP settings of the site with the given parameters.
+	// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22437,7 +22860,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIgmpWithResponse Modify the IGMP settings
 	//
-	// Modify the IGMP settings of the site with the given parameters.
+	// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22446,7 +22869,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIptvWithResponse Get IPTV setting
 	//
-	// Get IPTV setting of the site with the given omadacId and siteId.
+	// Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22455,7 +22878,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIptvWithBodyWithResponse Modify IPTV setting
 	//
-	// Modify IPTV setting info of the site with the given params.
+	// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22464,7 +22887,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIptvWithResponse Modify IPTV setting
 	//
-	// Modify IPTV setting info of the site with the given params.
+	// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22473,7 +22896,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMldWithResponse Get the MLD settings
 	//
-	// Get the MLD settings of the site with the given Omada ID and Site ID.
+	// Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22482,7 +22905,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMldWithBodyWithResponse Modify the MLD settings
 	//
-	// Modify the MLD settings of the site with the given parameters.
+	// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22491,7 +22914,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMldWithResponse Modify the MLD settings
 	//
-	// Modify the MLD settings of the site with the given parameters.
+	// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22500,7 +22923,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSnmpSettingWithResponse Get SNMP setting
 	//
-	// Get SNMP setting info of the site with the given omadacId and siteId.
+	// Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22509,7 +22932,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySnmpSettingWithBodyWithResponse Modify SNMP setting
 	//
-	// Modify SNMP setting info of the site with the given params.
+	// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22518,7 +22941,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySnmpSettingWithResponse Modify SNMP setting
 	//
-	// Modify SNMP setting info of the site with the given params.
+	// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22527,7 +22950,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSnmpIncompatibleDevicesWithResponse Get the list of site devices that do not support SNMP v3 enhanced configuration
 	//
-	// Get the list of site devices that do not support SNMP v3 enhanced configuration.
+	// Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22536,7 +22959,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOspfInterfaceWithResponse Delete Ospf Interface
 	//
-	// Delete Ospf Interface.
+	// Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22545,7 +22968,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOspfProcessWithResponse Delete Ospf Process
 	//
-	// Delete Ospf Process.
+	// Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22554,7 +22977,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackVlanIfWithResponse Get Stack Vlan Interface list for OSPF
 	//
-	// Get Stack Vlan Interface list for OSPF.
+	// Get Stack Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22563,7 +22986,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswVlanIfWithResponse Get Switch Vlan Interface list for OSPF
 	//
-	// Get Switch Vlan Interface list for OSPF.
+	// Get Switch Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22572,12 +22995,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGreTunnelConfigWithResponse Get EoGRE tunnel config
 	//
+	// Get EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `GetGreTunnelConfig` operationId).
 	GetGreTunnelConfigWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetGreTunnelConfigResponse, error)
 
 	// ModifyGreTunnelConfigWithBodyWithResponse Modify EoGRE tunnel config
+	//
+	// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22586,12 +23013,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGreTunnelConfigWithResponse Modify EoGRE tunnel config
 	//
+	// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `ModifyGreTunnelConfig` operationId).
 	ModifyGreTunnelConfigWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyGreTunnelConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyGreTunnelConfigResponse, error)
 
 	// GetGatewayInfoWithResponse Get gateway template info
+	//
+	// Get gateway template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22600,12 +23031,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigAdvancedTemplateWithBodyWithResponse Modify gateway template advanced config
 	//
+	// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced (the `ModifyConfigAdvancedTemplate` operationId).
 	ModifyConfigAdvancedTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigAdvancedTemplateResponse, error)
 
 	// ModifyConfigAdvancedTemplateWithResponse Modify gateway template advanced config
+	//
+	// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22614,12 +23049,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigCommonAdvancedTemplateWithBodyWithResponse Modify gateway template common advanced config
 	//
+	// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/common (the `ModifyConfigCommonAdvancedTemplate` operationId).
 	ModifyConfigCommonAdvancedTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigCommonAdvancedTemplateResponse, error)
 
 	// ModifyConfigCommonAdvancedTemplateWithResponse Modify gateway template common advanced config
+	//
+	// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22628,12 +23067,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigWirelessAdvancedTemplateWithBodyWithResponse Modify gateway template wireless advanced config
 	//
+	// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/wireless (the `ModifyConfigWirelessAdvancedTemplate` operationId).
 	ModifyConfigWirelessAdvancedTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigWirelessAdvancedTemplateResponse, error)
 
 	// ModifyConfigWirelessAdvancedTemplateWithResponse Modify gateway template wireless advanced config
+	//
+	// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22642,12 +23085,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigGeneralTemplateWithBodyWithResponse Modify gateway template general config
 	//
+	// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/general (the `ModifyConfigGeneralTemplate` operationId).
 	ModifyConfigGeneralTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigGeneralTemplateResponse, error)
 
 	// ModifyConfigGeneralTemplateWithResponse Modify gateway template general config
+	//
+	// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22656,12 +23103,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigRadiosTemplateWithBodyWithResponse Modify gateway template radios config
 	//
+	// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/radios (the `ModifyConfigRadiosTemplate` operationId).
 	ModifyConfigRadiosTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigRadiosTemplateResponse, error)
 
 	// ModifyConfigRadiosTemplateWithResponse Modify gateway template radios config
+	//
+	// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22670,12 +23121,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigServicesTemplateWithBodyWithResponse Modify gateway template services config
 	//
+	// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/services (the `ModifyConfigServicesTemplate` operationId).
 	ModifyConfigServicesTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigServicesTemplateResponse, error)
 
 	// ModifyConfigServicesTemplateWithResponse Modify gateway template services config
+	//
+	// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22684,12 +23139,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyConfigWlansTemplateWithBodyWithResponse Modify gateway template wlans config
 	//
+	// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans (the `ModifyConfigWlansTemplate` operationId).
 	ModifyConfigWlansTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyConfigWlansTemplateResponse, error)
 
 	// ModifyConfigWlansTemplateWithResponse Modify gateway template wlans config
+	//
+	// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22698,12 +23157,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSsidDetailTemplate1WithResponse Get SSID detail info
 	//
+	// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid (the `GetSsidDetailTemplate1` operationId).
 	GetSsidDetailTemplate1WithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*GetSsidDetailTemplate1Response, error)
 
 	// ModifySsidBasicConfigTemplateWithBodyWithResponse modify SSID basic config
+	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22712,6 +23175,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySsidBasicConfigTemplateWithResponse modify SSID basic config
 	//
+	// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfigTemplate` operationId).
@@ -22719,7 +23184,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySsidMacFilterConfigTemplateWithBodyWithResponse Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22728,7 +23193,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySsidMacFilterConfigTemplateWithResponse Update SSID mac filter config
 	//
-	// Update SSID MAC filter config.
+	// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22737,12 +23202,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortsTemplateWithResponse Get gateway template port info
 	//
+	// Get gateway template port info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/config (the `GetPortsTemplate` operationId).
 	GetPortsTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*GetPortsTemplateResponse, error)
 
 	// ModifyPortConfigWithBodyWithResponse Modify gateway template port config
+	//
+	// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22751,6 +23220,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortConfigWithResponse Modify gateway template port config
 	//
+	// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/{port}/config (the `ModifyPortConfig` operationId).
@@ -22758,7 +23229,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateBandwidthCtrlGridWithResponse Get siteTemplate's bandwidth control rule list
 	//
-	// Get siteTemplate's bandwidth control rule list.
+	// Get siteTemplate's bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22767,7 +23238,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateBwCtrlWithBodyWithResponse Create siteTemplate's new bandwidth control rule
 	//
-	// Create siteTemplate's new bandwidth control rule.
+	// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22776,7 +23247,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateBwCtrlWithResponse Create siteTemplate's new bandwidth control rule
 	//
-	// Create siteTemplate's new bandwidth control rule.
+	// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22785,7 +23256,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTemplateBwCtrlWithResponse Delete an existing bandwidth control rule in siteTemplate
 	//
-	// Delete an existing bandwidth control rule in siteTemplate.
+	// Delete an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22794,7 +23265,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateBwCtrlWithBodyWithResponse Modify an existing bandwidth control rule in siteTemplate
 	//
-	// Modify an existing bandwidth control rule in siteTemplate.
+	// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22803,7 +23274,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateBwCtrlWithResponse Modify an existing bandwidth control rule in siteTemplate
 	//
-	// Modify an existing bandwidth control rule in siteTemplate.
+	// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22812,7 +23283,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateClassRuleGridWithResponse Get siteTemplate's class rule list
 	//
-	// Get siteTemplate's class rule list.
+	// Get siteTemplate's class rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22821,7 +23292,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateClassRuleWithBodyWithResponse Create siteTemplate's new class rule
 	//
-	// Create siteTemplate's new class rule.
+	// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22830,7 +23301,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateClassRuleWithResponse Create siteTemplate's new class rule
 	//
-	// Create siteTemplate's new class rule.
+	// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22839,7 +23310,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTemplateClassRuleWithResponse Delete an existing class rule in siteTemplate
 	//
-	// Delete an existing class rule in siteTemplate.
+	// Delete an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22848,7 +23319,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateClassRuleWithBodyWithResponse Modify an existing class rule in siteTemplate
 	//
-	// Modify an existing class rule in siteTemplate.
+	// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22857,7 +23328,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateClassRuleWithResponse Modify an existing class rule in siteTemplate
 	//
-	// Modify an existing class rule in siteTemplate.
+	// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22866,7 +23337,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateTagOutWithResponse Get siteTemplate's Tag Outbound Traffic info
 	//
-	// Get siteTemplate's Tag Outbound Traffic info.
+	// Get siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22875,7 +23346,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateTagOutWithBodyWithResponse Modify siteTemplate's Tag Outbound Traffic info
 	//
-	// Modify siteTemplate's Tag Outbound Traffic info.
+	// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22884,7 +23355,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateTagOutWithResponse Modify siteTemplate's Tag Outbound Traffic info
 	//
-	// Modify siteTemplate's Tag Outbound Traffic info.
+	// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22893,7 +23364,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateVoipWithResponse Get siteTemplate's VoIP Prioritization info
 	//
-	// Get siteTemplate's VoIP Prioritization info.
+	// Get siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22902,7 +23373,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateVoipWithBodyWithResponse Modify siteTemplate's VoIP Prioritization info
 	//
-	// Modify siteTemplate's VoIP Prioritization info.
+	// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22911,7 +23382,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateVoipWithResponse Modify siteTemplate's VoIP Prioritization info
 	//
-	// Modify siteTemplate's VoIP Prioritization info.
+	// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22920,7 +23391,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateQosWansWithResponse Get siteTemplate's WAN ports info for Gateway QoS
 	//
-	// Get siteTemplate's WAN ports info for Gateway QoS.
+	// Get siteTemplate's WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22929,7 +23400,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridCertProfileWithResponse Get certificate profile Template list
 	//
-	// Get certificate profile Template list.(Pagination).
+	// Get certificate profile Template list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22938,7 +23409,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCertProfileWithBodyWithResponse Create a new certificate profile Template
 	//
-	// Create a new certificate profile Template with the given params.
+	// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22947,7 +23418,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCertProfileWithResponse Create a new certificate profile Template
 	//
-	// Create a new certificate profile Template with the given params.
+	// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22956,7 +23427,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCertProfileFileWithResponse Delete an exist certificate profile Template file
 	//
-	// Delete an exist certificate profile Template file with the given params.
+	// Delete an exist certificate profile Template file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22965,7 +23436,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCertProfileWithResponse Delete an exist certificate profile Template
 	//
-	// Delete an exist certificate profile Template with the given params.
+	// Delete an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22974,7 +23445,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCertProfileDetailWithResponse Get a certificate profile Template detail
 	//
-	// Get a certificate profile Template detail with the given params.
+	// Get a certificate profile Template detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22983,7 +23454,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCertProfileWithBodyWithResponse Modify an exist certificate profile Template
 	//
-	// Modify an exist certificate profile Template with the given params.
+	// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22992,7 +23463,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCertProfileWithResponse Modify an exist certificate profile Template
 	//
-	// Modify an exist certificate profile Template with the given params.
+	// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23001,7 +23472,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIptvTemplateServerSettingWithResponse Get IPTV setting template
 	//
-	// Get IPTV setting template of the site with the given omadacId and siteTemplateId.
+	// Get IPTV setting template of the site with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23010,7 +23481,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIptvTemplateServerSettingWithBodyWithResponse Modify IPTV setting template
 	//
-	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23019,7 +23490,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIptvTemplateServerSettingWithResponse Modify IPTV setting template
 	//
-	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+	// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23028,7 +23499,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIptvTemplateWithResponse Get IPTV template setting
 	//
-	// Get IPTV template setting of the site with the given omadacId and siteId.
+	// Get IPTV template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23037,7 +23508,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIptvTemplateWithBodyWithResponse Modify IPTV template setting
 	//
-	// Modify IPTV template setting info of the site with the given params.
+	// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23046,7 +23517,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIptvTemplateWithResponse Modify IPTV template setting
 	//
-	// Modify IPTV template setting info of the site with the given params.
+	// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23055,7 +23526,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSnmpSettingTemplateWithResponse Get SNMP template setting
 	//
-	// Get SNMP template setting info of the site with the given omadacId and siteId.
+	// Get SNMP template setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23064,7 +23535,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySnmpSettingTemplateWithBodyWithResponse Modify SNMP template setting
 	//
-	// Modify SNMP template setting info of the site with the given params.
+	// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23073,7 +23544,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySnmpSettingTemplateWithResponse Modify SNMP template setting
 	//
-	// Modify SNMP template setting info of the site with the given params.
+	// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -28149,6 +28620,8 @@ func (r ModifySnmpSettingTemplateResponse) ContentType() string {
 
 // MspMoveToCustomer2WithBodyWithResponse Move site to target customer
 //
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/gateways/move (the `MspMoveToCustomer2` operationId).
@@ -28161,6 +28634,8 @@ func (c *ClientWithResponses) MspMoveToCustomer2WithBodyWithResponse(ctx context
 }
 
 // MspMoveToCustomer2WithResponse Move site to target customer
+//
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28175,6 +28650,8 @@ func (c *ClientWithResponses) MspMoveToCustomer2WithResponse(ctx context.Context
 
 // ModifyOsgConfigForMspWithBodyWithResponse Modify gateway config for msp
 //
+// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac} (the `ModifyOsgConfigForMsp` operationId).
@@ -28187,6 +28664,8 @@ func (c *ClientWithResponses) ModifyOsgConfigForMspWithBodyWithResponse(ctx cont
 }
 
 // ModifyOsgConfigForMspWithResponse Modify gateway config for msp
+//
+// Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28201,7 +28680,7 @@ func (c *ClientWithResponses) ModifyOsgConfigForMspWithResponse(ctx context.Cont
 
 // ChangeOduModeForMspWithBodyWithResponse Change mode for 5G-Outdoor for msp
 //
-// Change mode for 5G-Outdoor for msp.
+// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28216,7 +28695,7 @@ func (c *ClientWithResponses) ChangeOduModeForMspWithBodyWithResponse(ctx contex
 
 // ChangeOduModeForMspWithResponse Change mode for 5G-Outdoor for msp
 //
-// Change mode for 5G-Outdoor for msp.
+// Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28231,6 +28710,8 @@ func (c *ClientWithResponses) ChangeOduModeForMspWithResponse(ctx context.Contex
 
 // ModifyOsgConfigGeneralForMspWithBodyWithResponse Modify general gateway config for msp
 //
+// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyOsgConfigGeneralForMsp` operationId).
@@ -28243,6 +28724,8 @@ func (c *ClientWithResponses) ModifyOsgConfigGeneralForMspWithBodyWithResponse(c
 }
 
 // ModifyOsgConfigGeneralForMspWithResponse Modify general gateway config for msp
+//
+// Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28257,6 +28740,8 @@ func (c *ClientWithResponses) ModifyOsgConfigGeneralForMspWithResponse(ctx conte
 
 // UploadIspFileWithBodyWithResponse Upload isp upgrade file
 //
+// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade (the `UploadIspFile` operationId).
@@ -28269,6 +28754,8 @@ func (c *ClientWithResponses) UploadIspFileWithBodyWithResponse(ctx context.Cont
 }
 
 // UploadIspFileWithResponse Upload isp upgrade file
+//
+// Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28283,6 +28770,8 @@ func (c *ClientWithResponses) UploadIspFileWithResponse(ctx context.Context, oma
 
 // DeleteIspFileWithResponse Delete isp file
 //
+// Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade/{fileId} (the `DeleteIspFile` operationId).
@@ -28296,7 +28785,7 @@ func (c *ClientWithResponses) DeleteIspFileWithResponse(ctx context.Context, oma
 
 // UploadCaCertFile1WithBodyWithResponse Upload CA profile file
 //
-// Upload CA profile file of the omadac with the given omadacId.
+// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28311,7 +28800,7 @@ func (c *ClientWithResponses) UploadCaCertFile1WithBodyWithResponse(ctx context.
 
 // UploadCaCertFile1WithResponse Upload CA profile file
 //
-// Upload CA profile file of the omadac with the given omadacId.
+// Upload CA profile file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28326,7 +28815,7 @@ func (c *ClientWithResponses) UploadCaCertFile1WithResponse(ctx context.Context,
 
 // UploadClientCertFile1WithBodyWithResponse Upload client certificate profile file
 //
-// Upload client certificate  profile file of the site with the given omadacId and siteId.
+// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28341,7 +28830,7 @@ func (c *ClientWithResponses) UploadClientCertFile1WithBodyWithResponse(ctx cont
 
 // UploadClientCertFile1WithResponse Upload client certificate profile file
 //
-// Upload client certificate  profile file of the site with the given omadacId and siteId.
+// Upload client certificate  profile file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28356,7 +28845,7 @@ func (c *ClientWithResponses) UploadClientCertFile1WithResponse(ctx context.Cont
 
 // UploadClientPrivateKeyFile1WithBodyWithResponse Upload client private key file
 //
-// Upload client private key file of the omadac with the given omadacId.
+// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28371,7 +28860,7 @@ func (c *ClientWithResponses) UploadClientPrivateKeyFile1WithBodyWithResponse(ct
 
 // UploadClientPrivateKeyFile1WithResponse Upload client private key file
 //
-// Upload client private key file of the omadac with the given omadacId.
+// Upload client private key file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28386,7 +28875,7 @@ func (c *ClientWithResponses) UploadClientPrivateKeyFile1WithResponse(ctx contex
 
 // UploadCaCertFileWithBodyWithResponse Upload CA profile Template file
 //
-// Upload CA profile Template file of the omadac with the given omadacId.
+// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28401,7 +28890,7 @@ func (c *ClientWithResponses) UploadCaCertFileWithBodyWithResponse(ctx context.C
 
 // UploadCaCertFileWithResponse Upload CA profile Template file
 //
-// Upload CA profile Template file of the omadac with the given omadacId.
+// Upload CA profile Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28416,7 +28905,7 @@ func (c *ClientWithResponses) UploadCaCertFileWithResponse(ctx context.Context, 
 
 // UploadClientCertFileWithBodyWithResponse Upload client certificate profile Template file
 //
-// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28431,7 +28920,7 @@ func (c *ClientWithResponses) UploadClientCertFileWithBodyWithResponse(ctx conte
 
 // UploadClientCertFileWithResponse Upload client certificate profile Template file
 //
-// Upload client certificate  profile Template file of the site with the given omadacId and siteId.
+// Upload client certificate  profile Template file of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28446,7 +28935,7 @@ func (c *ClientWithResponses) UploadClientCertFileWithResponse(ctx context.Conte
 
 // UploadClientPrivateKeyFileWithBodyWithResponse Upload client private key Template file
 //
-// Upload client private key Template file of the omadac with the given omadacId.
+// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28461,7 +28950,7 @@ func (c *ClientWithResponses) UploadClientPrivateKeyFileWithBodyWithResponse(ctx
 
 // UploadClientPrivateKeyFileWithResponse Upload client private key Template file
 //
-// Upload client private key Template file of the omadac with the given omadacId.
+// Upload client private key Template file of the omadac with the given omadacId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30025  -  Failed to import the certificate.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33796  -  The size of the certificate file has exceeded the limit. It should be less than 10KB.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28476,6 +28965,8 @@ func (c *ClientWithResponses) UploadClientPrivateKeyFileWithResponse(ctx context
 
 // GetSpecifiedGatewayInfosWithResponse Get global gateways wan status
 //
+// Get global gateways wan status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/global/gateways/wan-status (the `GetSpecifiedGatewayInfos` operationId).
@@ -28489,7 +28980,7 @@ func (c *ClientWithResponses) GetSpecifiedGatewayInfosWithResponse(ctx context.C
 
 // GetGridSdWanGroupWithResponse Get SD-WAN Group Grid.
 //
-// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief
+// Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28506,6 +28997,8 @@ func (c *ClientWithResponses) GetGridSdWanGroupWithResponse(ctx context.Context,
 
 // CreateSdWanGroupWithBodyWithResponse Create SD-WAN Group.
 //
+// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group (the `CreateSdWanGroup` operationId).
@@ -28518,6 +29011,8 @@ func (c *ClientWithResponses) CreateSdWanGroupWithBodyWithResponse(ctx context.C
 }
 
 // CreateSdWanGroupWithResponse Create SD-WAN Group.
+//
+// Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28532,6 +29027,8 @@ func (c *ClientWithResponses) CreateSdWanGroupWithResponse(ctx context.Context, 
 
 // AutoCreateSdWanGroupNameWithResponse Auto create group name.
 //
+// Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sdwan/sdwan-group/auto/groupName (the `AutoCreateSdWanGroupName` operationId).
@@ -28545,7 +29042,7 @@ func (c *ClientWithResponses) AutoCreateSdWanGroupNameWithResponse(ctx context.C
 
 // GetGridSdWanGroupBriefWithResponse Get SD-WAN Group Grid brief info.
 //
-// Get all SD-WAN Group brief info.
+// Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28560,6 +29057,8 @@ func (c *ClientWithResponses) GetGridSdWanGroupBriefWithResponse(ctx context.Con
 
 // GetGridSdWanGroupDevicesWithBodyWithResponse Get SD-WAN candidate devices.
 //
+// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/candidate/devices (the `GetGridSdWanGroupDevices` operationId).
@@ -28572,6 +29071,8 @@ func (c *ClientWithResponses) GetGridSdWanGroupDevicesWithBodyWithResponse(ctx c
 }
 
 // GetGridSdWanGroupDevicesWithResponse Get SD-WAN candidate devices.
+//
+// Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28586,7 +29087,7 @@ func (c *ClientWithResponses) GetGridSdWanGroupDevicesWithResponse(ctx context.C
 
 // CheckSdWanGroupIpPoolWithBodyWithResponse Check SD-WAN IP pool conflict.
 //
-// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28603,7 +29104,7 @@ func (c *ClientWithResponses) CheckSdWanGroupIpPoolWithBodyWithResponse(ctx cont
 
 // CheckSdWanGroupIpPoolWithResponse Check SD-WAN IP pool conflict.
 //
-// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.
+// Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28619,6 +29120,8 @@ func (c *ClientWithResponses) CheckSdWanGroupIpPoolWithResponse(ctx context.Cont
 
 // ModifyLanIpRangeWithBodyWithResponse Modify selected LanNetwork IP.
 //
+// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/lan/modify (the `ModifyLanIpRange` operationId).
@@ -28631,6 +29134,8 @@ func (c *ClientWithResponses) ModifyLanIpRangeWithBodyWithResponse(ctx context.C
 }
 
 // ModifyLanIpRangeWithResponse Modify selected LanNetwork IP.
+//
+// Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28645,6 +29150,8 @@ func (c *ClientWithResponses) ModifyLanIpRangeWithResponse(ctx context.Context, 
 
 // CheckModifiedMappedNetworkWithBodyWithResponse Check modified mapped network.
 //
+// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/check (the `CheckModifiedMappedNetwork` operationId).
@@ -28657,6 +29164,8 @@ func (c *ClientWithResponses) CheckModifiedMappedNetworkWithBodyWithResponse(ctx
 }
 
 // CheckModifiedMappedNetworkWithResponse Check modified mapped network.
+//
+// Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28671,6 +29180,8 @@ func (c *ClientWithResponses) CheckModifiedMappedNetworkWithResponse(ctx context
 
 // AutoCreateMappingNetworkWithBodyWithResponse Auto create mapped network.
 //
+// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sdwan/sdwan-group/map/network (the `AutoCreateMappingNetwork` operationId).
@@ -28683,6 +29194,8 @@ func (c *ClientWithResponses) AutoCreateMappingNetworkWithBodyWithResponse(ctx c
 }
 
 // AutoCreateMappingNetworkWithResponse Auto create mapped network.
+//
+// Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28697,6 +29210,8 @@ func (c *ClientWithResponses) AutoCreateMappingNetworkWithResponse(ctx context.C
 
 // ModifySdWanGroupNetWorkMapWithBodyWithResponse Modify SD-WAN Group NAT info.
 //
+// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/map/{groupId} (the `ModifySdWanGroupNetWorkMap` operationId).
@@ -28709,6 +29224,8 @@ func (c *ClientWithResponses) ModifySdWanGroupNetWorkMapWithBodyWithResponse(ctx
 }
 
 // ModifySdWanGroupNetWorkMapWithResponse Modify SD-WAN Group NAT info.
+//
+// Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28723,7 +29240,7 @@ func (c *ClientWithResponses) ModifySdWanGroupNetWorkMapWithResponse(ctx context
 
 // AutoSelectWanPortRecommendResultWithBodyWithResponse Auto recommend WAN port.
 //
-// Get the result of recommended WAN port with Auto Select.
+// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28738,7 +29255,7 @@ func (c *ClientWithResponses) AutoSelectWanPortRecommendResultWithBodyWithRespon
 
 // AutoSelectWanPortRecommendResultWithResponse Auto recommend WAN port.
 //
-// Get the result of recommended WAN port with Auto Select.
+// Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28753,7 +29270,7 @@ func (c *ClientWithResponses) AutoSelectWanPortRecommendResultWithResponse(ctx c
 
 // GetSdWanGroupDevicesWithResponse Get current SD-WAN devices.
 //
-// Get current SD-WAN devices that participate in the networking.
+// Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28768,6 +29285,8 @@ func (c *ClientWithResponses) GetSdWanGroupDevicesWithResponse(ctx context.Conte
 
 // DeleteSdWanGroupWithResponse Delete SD-WAN Group.
 //
+// Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `DeleteSdWanGroup` operationId).
@@ -28780,6 +29299,8 @@ func (c *ClientWithResponses) DeleteSdWanGroupWithResponse(ctx context.Context, 
 }
 
 // GetCurrentSdWanGroupWithResponse Get SD-WAN Group.
+//
+// Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28794,6 +29315,8 @@ func (c *ClientWithResponses) GetCurrentSdWanGroupWithResponse(ctx context.Conte
 
 // ModifySdWanGroupWithBodyWithResponse Modify SD-WAN Group.
 //
+// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} (the `ModifySdWanGroup` operationId).
@@ -28806,6 +29329,8 @@ func (c *ClientWithResponses) ModifySdWanGroupWithBodyWithResponse(ctx context.C
 }
 
 // ModifySdWanGroupWithResponse Modify SD-WAN Group.
+//
+// Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28820,7 +29345,7 @@ func (c *ClientWithResponses) ModifySdWanGroupWithResponse(ctx context.Context, 
 
 // FirstCheckConnectionWithResponse First check SD-WAN group connection.
 //
-// First check the connection between devices in the SD-WAN group.
+// First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28835,6 +29360,8 @@ func (c *ClientWithResponses) FirstCheckConnectionWithResponse(ctx context.Conte
 
 // MoveToSite1WithBodyWithResponse Move devices to another site
 //
+// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/move (the `MoveToSite1` operationId).
@@ -28847,6 +29374,8 @@ func (c *ClientWithResponses) MoveToSite1WithBodyWithResponse(ctx context.Contex
 }
 
 // MoveToSite1WithResponse Move devices to another site
+//
+// Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28861,6 +29390,8 @@ func (c *ClientWithResponses) MoveToSite1WithResponse(ctx context.Context, omada
 
 // ChangeIpv6StateWithBodyWithResponse Modify IPv6 state
 //
+// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/ipv6State (the `ChangeIpv6State` operationId).
@@ -28873,6 +29404,8 @@ func (c *ClientWithResponses) ChangeIpv6StateWithBodyWithResponse(ctx context.Co
 }
 
 // ChangeIpv6StateWithResponse Modify IPv6 state
+//
+// Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28887,6 +29420,8 @@ func (c *ClientWithResponses) ChangeIpv6StateWithResponse(ctx context.Context, o
 
 // IspUpgradeWithBodyWithResponse Upgrade isp
 //
+// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/isp-upgrade (the `IspUpgrade` operationId).
@@ -28899,6 +29434,8 @@ func (c *ClientWithResponses) IspUpgradeWithBodyWithResponse(ctx context.Context
 }
 
 // IspUpgradeWithResponse Upgrade isp
+//
+// Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28913,7 +29450,7 @@ func (c *ClientWithResponses) IspUpgradeWithResponse(ctx context.Context, omadac
 
 // GetClientDhcpLeaseTimesWithBodyWithResponse Get gateway dhcp client lease time
 //
-// Get gateway dhcp client lease time.
+// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28928,7 +29465,7 @@ func (c *ClientWithResponses) GetClientDhcpLeaseTimesWithBodyWithResponse(ctx co
 
 // GetClientDhcpLeaseTimesWithResponse Get gateway dhcp client lease time
 //
-// Get gateway dhcp client lease time.
+// Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28943,6 +29480,8 @@ func (c *ClientWithResponses) GetClientDhcpLeaseTimesWithResponse(ctx context.Co
 
 // GetGatewayInfo1WithResponse Get gateway info
 //
+// Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac} (the `GetGatewayInfo1` operationId).
@@ -28955,6 +29494,8 @@ func (c *ClientWithResponses) GetGatewayInfo1WithResponse(ctx context.Context, o
 }
 
 // ChangeOduModeWithBodyWithResponse Change mode for 5G-Outdoor
+//
+// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28969,6 +29510,8 @@ func (c *ClientWithResponses) ChangeOduModeWithBodyWithResponse(ctx context.Cont
 
 // ChangeOduModeWithResponse Change mode for 5G-Outdoor
 //
+// Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/change-mode (the `ChangeOduMode` operationId).
@@ -28981,6 +29524,8 @@ func (c *ClientWithResponses) ChangeOduModeWithResponse(ctx context.Context, oma
 }
 
 // ModifyConfigAdvancedWithBodyWithResponse Modify gateway advanced config
+//
+// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28995,6 +29540,8 @@ func (c *ClientWithResponses) ModifyConfigAdvancedWithBodyWithResponse(ctx conte
 
 // ModifyConfigAdvancedWithResponse Modify gateway advanced config
 //
+// Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced (the `ModifyConfigAdvanced` operationId).
@@ -29007,6 +29554,8 @@ func (c *ClientWithResponses) ModifyConfigAdvancedWithResponse(ctx context.Conte
 }
 
 // ModifyConfigCommonAdvancedWithBodyWithResponse Modify gateway advanced common config
+//
+// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29021,6 +29570,8 @@ func (c *ClientWithResponses) ModifyConfigCommonAdvancedWithBodyWithResponse(ctx
 
 // ModifyConfigCommonAdvancedWithResponse Modify gateway advanced common config
 //
+// Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/common (the `ModifyConfigCommonAdvanced` operationId).
@@ -29033,6 +29584,8 @@ func (c *ClientWithResponses) ModifyConfigCommonAdvancedWithResponse(ctx context
 }
 
 // ModifyConfigWirelessAdvancedWithBodyWithResponse Modify gateway advanced wireless config
+//
+// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29047,6 +29600,8 @@ func (c *ClientWithResponses) ModifyConfigWirelessAdvancedWithBodyWithResponse(c
 
 // ModifyConfigWirelessAdvancedWithResponse Modify gateway advanced wireless config
 //
+// Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/wireless (the `ModifyConfigWirelessAdvanced` operationId).
@@ -29059,6 +29614,8 @@ func (c *ClientWithResponses) ModifyConfigWirelessAdvancedWithResponse(ctx conte
 }
 
 // ModifyConfigGeneralWithBodyWithResponse Modify gateway general config v2
+//
+// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29073,6 +29630,8 @@ func (c *ClientWithResponses) ModifyConfigGeneralWithBodyWithResponse(ctx contex
 
 // ModifyConfigGeneralWithResponse Modify gateway general config v2
 //
+// Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/general (the `ModifyConfigGeneral` operationId).
@@ -29085,6 +29644,8 @@ func (c *ClientWithResponses) ModifyConfigGeneralWithResponse(ctx context.Contex
 }
 
 // ModifyConfigRadiosWithBodyWithResponse Modify gateway radios config
+//
+// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29099,6 +29660,8 @@ func (c *ClientWithResponses) ModifyConfigRadiosWithBodyWithResponse(ctx context
 
 // ModifyConfigRadiosWithResponse Modify gateway radios config
 //
+// Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/radios (the `ModifyConfigRadios` operationId).
@@ -29111,6 +29674,8 @@ func (c *ClientWithResponses) ModifyConfigRadiosWithResponse(ctx context.Context
 }
 
 // ModifyConfigServicesWithBodyWithResponse Modify gateway config service
+//
+// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29125,6 +29690,8 @@ func (c *ClientWithResponses) ModifyConfigServicesWithBodyWithResponse(ctx conte
 
 // ModifyConfigServicesWithResponse Modify gateway config service
 //
+// Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services (the `ModifyConfigServices` operationId).
@@ -29137,6 +29704,8 @@ func (c *ClientWithResponses) ModifyConfigServicesWithResponse(ctx context.Conte
 }
 
 // ModifySshSettingByMacWithBodyWithResponse Modify SSH setting by mac
+//
+// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29151,6 +29720,8 @@ func (c *ClientWithResponses) ModifySshSettingByMacWithBodyWithResponse(ctx cont
 
 // ModifySshSettingByMacWithResponse Modify SSH setting by mac
 //
+// Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services/ssh (the `ModifySshSettingByMac` operationId).
@@ -29163,6 +29734,8 @@ func (c *ClientWithResponses) ModifySshSettingByMacWithResponse(ctx context.Cont
 }
 
 // ModifyConfigWlansWithBodyWithResponse Modify gateway wlans config
+//
+// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29177,6 +29750,8 @@ func (c *ClientWithResponses) ModifyConfigWlansWithBodyWithResponse(ctx context.
 
 // ModifyConfigWlansWithResponse Modify gateway wlans config
 //
+// Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans (the `ModifyConfigWlans` operationId).
@@ -29189,6 +29764,8 @@ func (c *ClientWithResponses) ModifyConfigWlansWithResponse(ctx context.Context,
 }
 
 // GetSsidDetail1WithResponse Get SSID detail info
+//
+// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29203,6 +29780,8 @@ func (c *ClientWithResponses) GetSsidDetail1WithResponse(ctx context.Context, om
 
 // ModifySsidBasicConfigWithBodyWithResponse modify SSID basic config
 //
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfig` operationId).
@@ -29215,6 +29794,8 @@ func (c *ClientWithResponses) ModifySsidBasicConfigWithBodyWithResponse(ctx cont
 }
 
 // ModifySsidBasicConfigWithResponse modify SSID basic config
+//
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29229,7 +29810,7 @@ func (c *ClientWithResponses) ModifySsidBasicConfigWithResponse(ctx context.Cont
 
 // ModifySsidMacFilterConfigWithBodyWithResponse Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29244,7 +29825,7 @@ func (c *ClientWithResponses) ModifySsidMacFilterConfigWithBodyWithResponse(ctx 
 
 // ModifySsidMacFilterConfigWithResponse Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29259,7 +29840,7 @@ func (c *ClientWithResponses) ModifySsidMacFilterConfigWithResponse(ctx context.
 
 // GetGridDhcpUserList1WithResponse Get gateway dhcp user list
 //
-// Get gateway dhcp user list.
+// Get gateway dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29274,6 +29855,8 @@ func (c *ClientWithResponses) GetGridDhcpUserList1WithResponse(ctx context.Conte
 
 // GetGeneralConfig1WithResponse Get gateway general config
 //
+// Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/general-config (the `GetGeneralConfig1` operationId).
@@ -29287,7 +29870,7 @@ func (c *ClientWithResponses) GetGeneralConfig1WithResponse(ctx context.Context,
 
 // ModifyGeneralConfig1WithBodyWithResponse Modify gateway general config
 //
-// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29304,7 +29887,7 @@ func (c *ClientWithResponses) ModifyGeneralConfig1WithBodyWithResponse(ctx conte
 
 // ModifyGeneralConfig1WithResponse Modify gateway general config
 //
-// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.
+// Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29320,7 +29903,7 @@ func (c *ClientWithResponses) ModifyGeneralConfig1WithResponse(ctx context.Conte
 
 // ChangeInternetStateWithBodyWithResponse Change Internet State
 //
-// change internet state.
+// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29335,7 +29918,7 @@ func (c *ClientWithResponses) ChangeInternetStateWithBodyWithResponse(ctx contex
 
 // ChangeInternetStateWithResponse Change Internet State
 //
-// change internet state.
+// change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29350,6 +29933,8 @@ func (c *ClientWithResponses) ChangeInternetStateWithResponse(ctx context.Contex
 
 // GetLanStatusWithResponse Get gateway lan status
 //
+// Get gateway lan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/lan-status (the `GetLanStatus` operationId).
@@ -29362,6 +29947,8 @@ func (c *ClientWithResponses) GetLanStatusWithResponse(ctx context.Context, omad
 }
 
 // BatchModifyPortConfigWithBodyWithResponse Batch modify gateway port config
+//
+// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29376,6 +29963,8 @@ func (c *ClientWithResponses) BatchModifyPortConfigWithBodyWithResponse(ctx cont
 
 // BatchModifyPortConfigWithResponse Batch modify gateway port config
 //
+// Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/multi-ports/config (the `BatchModifyPortConfig` operationId).
@@ -29388,6 +29977,8 @@ func (c *ClientWithResponses) BatchModifyPortConfigWithResponse(ctx context.Cont
 }
 
 // GetIpptLanIpv6WithResponse Get lan ipv6 config for ippt
+//
+// Get lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29402,6 +29993,8 @@ func (c *ClientWithResponses) GetIpptLanIpv6WithResponse(ctx context.Context, om
 
 // ModifyIpptLanIpv6WithBodyWithResponse Modify lan ipv6 config for ippt
 //
+// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 (the `ModifyIpptLanIpv6` operationId).
@@ -29414,6 +30007,8 @@ func (c *ClientWithResponses) ModifyIpptLanIpv6WithBodyWithResponse(ctx context.
 }
 
 // ModifyIpptLanIpv6WithResponse Modify lan ipv6 config for ippt
+//
+// Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29428,7 +30023,7 @@ func (c *ClientWithResponses) ModifyIpptLanIpv6WithResponse(ctx context.Context,
 
 // GetPinSettingWithResponse Get PIN setting
 //
-// Get PIN setting.
+// Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29443,7 +30038,7 @@ func (c *ClientWithResponses) GetPinSettingWithResponse(ctx context.Context, oma
 
 // ChangePinSettingWithBodyWithResponse Modify PIN management information of an LTE model
 //
-// Modify PIN management information of an LTE model.
+// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29458,7 +30053,7 @@ func (c *ClientWithResponses) ChangePinSettingWithBodyWithResponse(ctx context.C
 
 // ChangePinSettingWithResponse Modify PIN management information of an LTE model
 //
-// Modify PIN management information of an LTE model.
+// Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29473,6 +30068,8 @@ func (c *ClientWithResponses) ChangePinSettingWithResponse(ctx context.Context, 
 
 // GetPortsWithResponse Get gateway ports
 //
+// Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports (the `GetPorts` operationId).
@@ -29485,6 +30082,8 @@ func (c *ClientWithResponses) GetPortsWithResponse(ctx context.Context, omadacId
 }
 
 // ModifyPortConfig1WithBodyWithResponse Modify gateway port config
+//
+// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29499,6 +30098,8 @@ func (c *ClientWithResponses) ModifyPortConfig1WithBodyWithResponse(ctx context.
 
 // ModifyPortConfig1WithResponse Modify gateway port config
 //
+// Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/config (the `ModifyPortConfig1` operationId).
@@ -29511,6 +30112,8 @@ func (c *ClientWithResponses) ModifyPortConfig1WithResponse(ctx context.Context,
 }
 
 // RecoveryPoePortWithResponse Recovery gateway poe port
+//
+// Recovery gateway poe port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29525,6 +30128,8 @@ func (c *ClientWithResponses) RecoveryPoePortWithResponse(ctx context.Context, o
 
 // GetSimCardUsedWithResponse Get SIM card used
 //
+// Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/simCardUsed (the `GetSimCardUsed` operationId).
@@ -29537,6 +30142,8 @@ func (c *ClientWithResponses) GetSimCardUsedWithResponse(ctx context.Context, om
 }
 
 // GetWanStatusWithResponse Get gateway wan status
+//
+// Get gateway wan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29551,6 +30158,8 @@ func (c *ClientWithResponses) GetWanStatusWithResponse(ctx context.Context, omad
 
 // GetEnableWanDetailWithResponse Get enable wan port detail
 //
+// Get enable wan port detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/gateways/{gatewayMac}/wans/details (the `GetEnableWanDetail` operationId).
@@ -29564,7 +30173,7 @@ func (c *ClientWithResponses) GetEnableWanDetailWithResponse(ctx context.Context
 
 // GetOspfDeviceWithResponse Get Ospf Device list
 //
-// Get Ospf Device list.
+// Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29579,7 +30188,7 @@ func (c *ClientWithResponses) GetOspfDeviceWithResponse(ctx context.Context, oma
 
 // GetGridOspfInterfaceWithResponse Get Ospf Interface list
 //
-// Get Ospf Interface list.
+// Get Ospf Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29594,7 +30203,7 @@ func (c *ClientWithResponses) GetGridOspfInterfaceWithResponse(ctx context.Conte
 
 // CreateOspfInterfaceWithBodyWithResponse Create Ospf Interface
 //
-// Create Ospf Interface.
+// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29609,7 +30218,7 @@ func (c *ClientWithResponses) CreateOspfInterfaceWithBodyWithResponse(ctx contex
 
 // CreateOspfInterfaceWithResponse Create Ospf Interface
 //
-// Create Ospf Interface.
+// Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29624,7 +30233,7 @@ func (c *ClientWithResponses) CreateOspfInterfaceWithResponse(ctx context.Contex
 
 // BatchDeleteOspfInterfaceWithBodyWithResponse Batch Delete Ospf Interface
 //
-// Batch Delete Ospf Interface.
+// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29639,7 +30248,7 @@ func (c *ClientWithResponses) BatchDeleteOspfInterfaceWithBodyWithResponse(ctx c
 
 // BatchDeleteOspfInterfaceWithResponse Batch Delete Ospf Interface
 //
-// Batch Delete Ospf Interface.
+// Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29654,7 +30263,7 @@ func (c *ClientWithResponses) BatchDeleteOspfInterfaceWithResponse(ctx context.C
 
 // ModifyOspfInterfaceWithBodyWithResponse Modify Ospf Interface
 //
-// Modify Ospf Interface.
+// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29669,7 +30278,7 @@ func (c *ClientWithResponses) ModifyOspfInterfaceWithBodyWithResponse(ctx contex
 
 // ModifyOspfInterfaceWithResponse Modify Ospf Interface
 //
-// Modify Ospf Interface.
+// Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29684,7 +30293,7 @@ func (c *ClientWithResponses) ModifyOspfInterfaceWithResponse(ctx context.Contex
 
 // GetGridOspfProcessWithResponse Get Ospf Process list
 //
-// Get Ospf Process list.
+// Get Ospf Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29699,7 +30308,7 @@ func (c *ClientWithResponses) GetGridOspfProcessWithResponse(ctx context.Context
 
 // CreateOspfProcessWithBodyWithResponse Create Ospf Process
 //
-// Create Ospf Process.
+// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29714,7 +30323,7 @@ func (c *ClientWithResponses) CreateOspfProcessWithBodyWithResponse(ctx context.
 
 // CreateOspfProcessWithResponse Create Ospf Process
 //
-// Create Ospf Process.
+// Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29729,7 +30338,7 @@ func (c *ClientWithResponses) CreateOspfProcessWithResponse(ctx context.Context,
 
 // BatchDeleteOspfProcessWithBodyWithResponse Batch Delete Ospf Process
 //
-// Batch Delete Ospf Process.
+// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29744,7 +30353,7 @@ func (c *ClientWithResponses) BatchDeleteOspfProcessWithBodyWithResponse(ctx con
 
 // BatchDeleteOspfProcessWithResponse Batch Delete Ospf Process
 //
-// Batch Delete Ospf Process.
+// Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29759,7 +30368,7 @@ func (c *ClientWithResponses) BatchDeleteOspfProcessWithResponse(ctx context.Con
 
 // ModifyOspfProcessWithBodyWithResponse Modify Ospf Process
 //
-// Modify Ospf Process.
+// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29774,7 +30383,7 @@ func (c *ClientWithResponses) ModifyOspfProcessWithBodyWithResponse(ctx context.
 
 // ModifyOspfProcessWithResponse Modify Ospf Process
 //
-// Modify Ospf Process.
+// Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29789,7 +30398,7 @@ func (c *ClientWithResponses) ModifyOspfProcessWithResponse(ctx context.Context,
 
 // GetGridOswVrrpWithResponse Get Switch Vrrp list
 //
-// Get Switch Vrrp list.
+// Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29804,7 +30413,7 @@ func (c *ClientWithResponses) GetGridOswVrrpWithResponse(ctx context.Context, om
 
 // CreateOswVrrpWithBodyWithResponse Create Switch Vrrp
 //
-// Create Switch Vrrp.
+// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29819,7 +30428,7 @@ func (c *ClientWithResponses) CreateOswVrrpWithBodyWithResponse(ctx context.Cont
 
 // CreateOswVrrpWithResponse Create Switch Vrrp
 //
-// Create Switch Vrrp.
+// Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29834,7 +30443,7 @@ func (c *ClientWithResponses) CreateOswVrrpWithResponse(ctx context.Context, oma
 
 // DeleteOswVrrpWithResponse Delete Switch Vrrp
 //
-// Delete Switch Vrrp.
+// Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29849,7 +30458,7 @@ func (c *ClientWithResponses) DeleteOswVrrpWithResponse(ctx context.Context, oma
 
 // ModifyOswVrrpWithBodyWithResponse Modify Switch Vrrp
 //
-// Modify Switch Vrrp.
+// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29864,7 +30473,7 @@ func (c *ClientWithResponses) ModifyOswVrrpWithBodyWithResponse(ctx context.Cont
 
 // ModifyOswVrrpWithResponse Modify Switch Vrrp
 //
-// Modify Switch Vrrp.
+// Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29879,7 +30488,7 @@ func (c *ClientWithResponses) ModifyOswVrrpWithResponse(ctx context.Context, oma
 
 // GetBandwidthCtrlGridWithResponse Get bandwidth control rule list
 //
-// Get bandwidth control rule list.
+// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29894,7 +30503,7 @@ func (c *ClientWithResponses) GetBandwidthCtrlGridWithResponse(ctx context.Conte
 
 // CreateBwCtrlWithBodyWithResponse Create new bandwidth control rule
 //
-// Create new bandwidth control rule.
+// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29909,7 +30518,7 @@ func (c *ClientWithResponses) CreateBwCtrlWithBodyWithResponse(ctx context.Conte
 
 // CreateBwCtrlWithResponse Create new bandwidth control rule
 //
-// Create new bandwidth control rule.
+// Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29924,7 +30533,7 @@ func (c *ClientWithResponses) CreateBwCtrlWithResponse(ctx context.Context, omad
 
 // DeleteBwCtrlWithResponse Delete an existing bandwidth control rule
 //
-// Delete an existing bandwidth control rule.
+// Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29939,7 +30548,7 @@ func (c *ClientWithResponses) DeleteBwCtrlWithResponse(ctx context.Context, omad
 
 // ModifyBwCtrlWithBodyWithResponse Modify an existing bandwidth control rule
 //
-// Modify an existing bandwidth control rule.
+// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29954,7 +30563,7 @@ func (c *ClientWithResponses) ModifyBwCtrlWithBodyWithResponse(ctx context.Conte
 
 // ModifyBwCtrlWithResponse Modify an existing bandwidth control rule
 //
-// Modify an existing bandwidth control rule.
+// Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29969,7 +30578,7 @@ func (c *ClientWithResponses) ModifyBwCtrlWithResponse(ctx context.Context, omad
 
 // GetClassRuleGridWithResponse Get class rule list
 //
-// Get class rule list.
+// Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29984,7 +30593,7 @@ func (c *ClientWithResponses) GetClassRuleGridWithResponse(ctx context.Context, 
 
 // CreateClassRuleWithBodyWithResponse Create new class rule
 //
-// Create new class rule.
+// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29999,7 +30608,7 @@ func (c *ClientWithResponses) CreateClassRuleWithBodyWithResponse(ctx context.Co
 
 // CreateClassRuleWithResponse Create new class rule
 //
-// Create new class rule.
+// Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30014,7 +30623,7 @@ func (c *ClientWithResponses) CreateClassRuleWithResponse(ctx context.Context, o
 
 // DeleteClassRuleWithResponse Delete an existing class rule
 //
-// Delete an existing class rule.
+// Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30029,7 +30638,7 @@ func (c *ClientWithResponses) DeleteClassRuleWithResponse(ctx context.Context, o
 
 // ModifyClassRuleWithBodyWithResponse Modify an existing class rule
 //
-// Modify an existing class rule.
+// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30044,7 +30653,7 @@ func (c *ClientWithResponses) ModifyClassRuleWithBodyWithResponse(ctx context.Co
 
 // ModifyClassRuleWithResponse Modify an existing class rule
 //
-// Modify an existing class rule.
+// Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30059,7 +30668,7 @@ func (c *ClientWithResponses) ModifyClassRuleWithResponse(ctx context.Context, o
 
 // GetTagOutWithResponse Get Tag Outbound Traffic info
 //
-// Get Tag Outbound Traffic info.
+// Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30074,7 +30683,7 @@ func (c *ClientWithResponses) GetTagOutWithResponse(ctx context.Context, omadacI
 
 // ModifyTagOutWithBodyWithResponse Modify Tag Outbound Traffic info
 //
-// Modify Tag Outbound Traffic info.
+// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30089,7 +30698,7 @@ func (c *ClientWithResponses) ModifyTagOutWithBodyWithResponse(ctx context.Conte
 
 // ModifyTagOutWithResponse Modify Tag Outbound Traffic info
 //
-// Modify Tag Outbound Traffic info.
+// Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30104,7 +30713,7 @@ func (c *ClientWithResponses) ModifyTagOutWithResponse(ctx context.Context, omad
 
 // GetVoipWithResponse Get VoIP Prioritization info
 //
-// Get VoIP Prioritization info.
+// Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30119,7 +30728,7 @@ func (c *ClientWithResponses) GetVoipWithResponse(ctx context.Context, omadacId 
 
 // ModifyVoipWithBodyWithResponse Modify VoIP Prioritization info
 //
-// Modify VoIP Prioritization info.
+// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30134,7 +30743,7 @@ func (c *ClientWithResponses) ModifyVoipWithBodyWithResponse(ctx context.Context
 
 // ModifyVoipWithResponse Modify VoIP Prioritization info
 //
-// Modify VoIP Prioritization info.
+// Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30149,7 +30758,7 @@ func (c *ClientWithResponses) ModifyVoipWithResponse(ctx context.Context, omadac
 
 // GetQosWansWithResponse Get WAN ports info for Gateway QoS
 //
-// Get WAN ports info for Gateway QoS.
+// Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30164,7 +30773,7 @@ func (c *ClientWithResponses) GetQosWansWithResponse(ctx context.Context, omadac
 
 // GetAllCertProfileWithResponse Get certificate profile list
 //
-// Get certificate profile list.(Pagination).
+// Get certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30179,7 +30788,7 @@ func (c *ClientWithResponses) GetAllCertProfileWithResponse(ctx context.Context,
 
 // GetGridCertProfile1WithResponse Get grid certificate profile list
 //
-// Get grid certificate profile list.(Pagination).
+// Get grid certificate profile list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30194,7 +30803,7 @@ func (c *ClientWithResponses) GetGridCertProfile1WithResponse(ctx context.Contex
 
 // CreateCertProfile1WithBodyWithResponse Create a new certificate profile
 //
-// Create a new certificate profile with the given params.
+// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30209,7 +30818,7 @@ func (c *ClientWithResponses) CreateCertProfile1WithBodyWithResponse(ctx context
 
 // CreateCertProfile1WithResponse Create a new certificate profile
 //
-// Create a new certificate profile with the given params.
+// Create a new certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30224,7 +30833,7 @@ func (c *ClientWithResponses) CreateCertProfile1WithResponse(ctx context.Context
 
 // DeleteCertProfileFile1WithBodyWithResponse Delete an exist certificate profile file
 //
-// Delete an exist certificate profile file with the given params.
+// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30239,7 +30848,7 @@ func (c *ClientWithResponses) DeleteCertProfileFile1WithBodyWithResponse(ctx con
 
 // DeleteCertProfileFile1WithResponse Delete an exist certificate profile file
 //
-// Delete an exist certificate profile file with the given params.
+// Delete an exist certificate profile file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30254,7 +30863,7 @@ func (c *ClientWithResponses) DeleteCertProfileFile1WithResponse(ctx context.Con
 
 // DeleteCertProfileFile2WithResponse Delete an exist certificate profile file by id in url
 //
-// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)
+// Delete an exist certificate profile file with the given params.This interface has been deprecated. Please use the following interface instead: Delete an exist certificate profile file)<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30271,7 +30880,7 @@ func (c *ClientWithResponses) DeleteCertProfileFile2WithResponse(ctx context.Con
 
 // DeleteCertProfile1WithResponse Delete an exist certificate profile
 //
-// Delete an exist certificate profile with the given params.
+// Delete an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30286,7 +30895,7 @@ func (c *ClientWithResponses) DeleteCertProfile1WithResponse(ctx context.Context
 
 // GetCertProfileDetail1WithResponse Get a certificate profile detail
 //
-// Get a certificate profile detail with the given params.
+// Get a certificate profile detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Site Settings Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30301,7 +30910,7 @@ func (c *ClientWithResponses) GetCertProfileDetail1WithResponse(ctx context.Cont
 
 // ModifyCertProfile1WithBodyWithResponse Modify an exist certificate profile
 //
-// Modify an exist certificate profile with the given params.
+// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30316,7 +30925,7 @@ func (c *ClientWithResponses) ModifyCertProfile1WithBodyWithResponse(ctx context
 
 // ModifyCertProfile1WithResponse Modify an exist certificate profile
 //
-// Modify an exist certificate profile with the given params.
+// Modify an exist certificate profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30331,7 +30940,7 @@ func (c *ClientWithResponses) ModifyCertProfile1WithResponse(ctx context.Context
 
 // GetIgmpWithResponse Get the IGMP settings
 //
-// Get the IGMP settings of the site with the given Omada ID and Site ID.
+// Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30346,7 +30955,7 @@ func (c *ClientWithResponses) GetIgmpWithResponse(ctx context.Context, omadacId 
 
 // ModifyIgmpWithBodyWithResponse Modify the IGMP settings
 //
-// Modify the IGMP settings of the site with the given parameters.
+// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30361,7 +30970,7 @@ func (c *ClientWithResponses) ModifyIgmpWithBodyWithResponse(ctx context.Context
 
 // ModifyIgmpWithResponse Modify the IGMP settings
 //
-// Modify the IGMP settings of the site with the given parameters.
+// Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30376,7 +30985,7 @@ func (c *ClientWithResponses) ModifyIgmpWithResponse(ctx context.Context, omadac
 
 // GetIptvWithResponse Get IPTV setting
 //
-// Get IPTV setting of the site with the given omadacId and siteId.
+// Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30391,7 +31000,7 @@ func (c *ClientWithResponses) GetIptvWithResponse(ctx context.Context, omadacId 
 
 // ModifyIptvWithBodyWithResponse Modify IPTV setting
 //
-// Modify IPTV setting info of the site with the given params.
+// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30406,7 +31015,7 @@ func (c *ClientWithResponses) ModifyIptvWithBodyWithResponse(ctx context.Context
 
 // ModifyIptvWithResponse Modify IPTV setting
 //
-// Modify IPTV setting info of the site with the given params.
+// Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30421,7 +31030,7 @@ func (c *ClientWithResponses) ModifyIptvWithResponse(ctx context.Context, omadac
 
 // GetMldWithResponse Get the MLD settings
 //
-// Get the MLD settings of the site with the given Omada ID and Site ID.
+// Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30436,7 +31045,7 @@ func (c *ClientWithResponses) GetMldWithResponse(ctx context.Context, omadacId s
 
 // ModifyMldWithBodyWithResponse Modify the MLD settings
 //
-// Modify the MLD settings of the site with the given parameters.
+// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30451,7 +31060,7 @@ func (c *ClientWithResponses) ModifyMldWithBodyWithResponse(ctx context.Context,
 
 // ModifyMldWithResponse Modify the MLD settings
 //
-// Modify the MLD settings of the site with the given parameters.
+// Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30466,7 +31075,7 @@ func (c *ClientWithResponses) ModifyMldWithResponse(ctx context.Context, omadacI
 
 // GetSnmpSettingWithResponse Get SNMP setting
 //
-// Get SNMP setting info of the site with the given omadacId and siteId.
+// Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30481,7 +31090,7 @@ func (c *ClientWithResponses) GetSnmpSettingWithResponse(ctx context.Context, om
 
 // ModifySnmpSettingWithBodyWithResponse Modify SNMP setting
 //
-// Modify SNMP setting info of the site with the given params.
+// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30496,7 +31105,7 @@ func (c *ClientWithResponses) ModifySnmpSettingWithBodyWithResponse(ctx context.
 
 // ModifySnmpSettingWithResponse Modify SNMP setting
 //
-// Modify SNMP setting info of the site with the given params.
+// Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30511,7 +31120,7 @@ func (c *ClientWithResponses) ModifySnmpSettingWithResponse(ctx context.Context,
 
 // GetSnmpIncompatibleDevicesWithResponse Get the list of site devices that do not support SNMP v3 enhanced configuration
 //
-// Get the list of site devices that do not support SNMP v3 enhanced configuration.
+// Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30526,7 +31135,7 @@ func (c *ClientWithResponses) GetSnmpIncompatibleDevicesWithResponse(ctx context
 
 // DeleteOspfInterfaceWithResponse Delete Ospf Interface
 //
-// Delete Ospf Interface.
+// Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30541,7 +31150,7 @@ func (c *ClientWithResponses) DeleteOspfInterfaceWithResponse(ctx context.Contex
 
 // DeleteOspfProcessWithResponse Delete Ospf Process
 //
-// Delete Ospf Process.
+// Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30556,7 +31165,7 @@ func (c *ClientWithResponses) DeleteOspfProcessWithResponse(ctx context.Context,
 
 // GetStackVlanIfWithResponse Get Stack Vlan Interface list for OSPF
 //
-// Get Stack Vlan Interface list for OSPF.
+// Get Stack Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30571,7 +31180,7 @@ func (c *ClientWithResponses) GetStackVlanIfWithResponse(ctx context.Context, om
 
 // GetOswVlanIfWithResponse Get Switch Vlan Interface list for OSPF
 //
-// Get Switch Vlan Interface list for OSPF.
+// Get Switch Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30586,6 +31195,8 @@ func (c *ClientWithResponses) GetOswVlanIfWithResponse(ctx context.Context, omad
 
 // GetGreTunnelConfigWithResponse Get EoGRE tunnel config
 //
+// Get EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `GetGreTunnelConfig` operationId).
@@ -30598,6 +31209,8 @@ func (c *ClientWithResponses) GetGreTunnelConfigWithResponse(ctx context.Context
 }
 
 // ModifyGreTunnelConfigWithBodyWithResponse Modify EoGRE tunnel config
+//
+// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30612,6 +31225,8 @@ func (c *ClientWithResponses) ModifyGreTunnelConfigWithBodyWithResponse(ctx cont
 
 // ModifyGreTunnelConfigWithResponse Modify EoGRE tunnel config
 //
+// Modify EoGRE tunnel config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/vpn/gre-tunnel (the `ModifyGreTunnelConfig` operationId).
@@ -30624,6 +31239,8 @@ func (c *ClientWithResponses) ModifyGreTunnelConfigWithResponse(ctx context.Cont
 }
 
 // GetGatewayInfoWithResponse Get gateway template info
+//
+// Get gateway template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30638,6 +31255,8 @@ func (c *ClientWithResponses) GetGatewayInfoWithResponse(ctx context.Context, om
 
 // ModifyConfigAdvancedTemplateWithBodyWithResponse Modify gateway template advanced config
 //
+// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced (the `ModifyConfigAdvancedTemplate` operationId).
@@ -30650,6 +31269,8 @@ func (c *ClientWithResponses) ModifyConfigAdvancedTemplateWithBodyWithResponse(c
 }
 
 // ModifyConfigAdvancedTemplateWithResponse Modify gateway template advanced config
+//
+// Modify gateway template advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30664,6 +31285,8 @@ func (c *ClientWithResponses) ModifyConfigAdvancedTemplateWithResponse(ctx conte
 
 // ModifyConfigCommonAdvancedTemplateWithBodyWithResponse Modify gateway template common advanced config
 //
+// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/common (the `ModifyConfigCommonAdvancedTemplate` operationId).
@@ -30676,6 +31299,8 @@ func (c *ClientWithResponses) ModifyConfigCommonAdvancedTemplateWithBodyWithResp
 }
 
 // ModifyConfigCommonAdvancedTemplateWithResponse Modify gateway template common advanced config
+//
+// Modify gateway template common advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30690,6 +31315,8 @@ func (c *ClientWithResponses) ModifyConfigCommonAdvancedTemplateWithResponse(ctx
 
 // ModifyConfigWirelessAdvancedTemplateWithBodyWithResponse Modify gateway template wireless advanced config
 //
+// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/advanced/wireless (the `ModifyConfigWirelessAdvancedTemplate` operationId).
@@ -30702,6 +31329,8 @@ func (c *ClientWithResponses) ModifyConfigWirelessAdvancedTemplateWithBodyWithRe
 }
 
 // ModifyConfigWirelessAdvancedTemplateWithResponse Modify gateway template wireless advanced config
+//
+// Modify gateway template wireless advanced config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30716,6 +31345,8 @@ func (c *ClientWithResponses) ModifyConfigWirelessAdvancedTemplateWithResponse(c
 
 // ModifyConfigGeneralTemplateWithBodyWithResponse Modify gateway template general config
 //
+// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/general (the `ModifyConfigGeneralTemplate` operationId).
@@ -30728,6 +31359,8 @@ func (c *ClientWithResponses) ModifyConfigGeneralTemplateWithBodyWithResponse(ct
 }
 
 // ModifyConfigGeneralTemplateWithResponse Modify gateway template general config
+//
+// Modify gateway template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30742,6 +31375,8 @@ func (c *ClientWithResponses) ModifyConfigGeneralTemplateWithResponse(ctx contex
 
 // ModifyConfigRadiosTemplateWithBodyWithResponse Modify gateway template radios config
 //
+// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/radios (the `ModifyConfigRadiosTemplate` operationId).
@@ -30754,6 +31389,8 @@ func (c *ClientWithResponses) ModifyConfigRadiosTemplateWithBodyWithResponse(ctx
 }
 
 // ModifyConfigRadiosTemplateWithResponse Modify gateway template radios config
+//
+// Modify gateway template radios config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30768,6 +31405,8 @@ func (c *ClientWithResponses) ModifyConfigRadiosTemplateWithResponse(ctx context
 
 // ModifyConfigServicesTemplateWithBodyWithResponse Modify gateway template services config
 //
+// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/services (the `ModifyConfigServicesTemplate` operationId).
@@ -30780,6 +31419,8 @@ func (c *ClientWithResponses) ModifyConfigServicesTemplateWithBodyWithResponse(c
 }
 
 // ModifyConfigServicesTemplateWithResponse Modify gateway template services config
+//
+// Modify gateway template services config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30794,6 +31435,8 @@ func (c *ClientWithResponses) ModifyConfigServicesTemplateWithResponse(ctx conte
 
 // ModifyConfigWlansTemplateWithBodyWithResponse Modify gateway template wlans config
 //
+// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans (the `ModifyConfigWlansTemplate` operationId).
@@ -30806,6 +31449,8 @@ func (c *ClientWithResponses) ModifyConfigWlansTemplateWithBodyWithResponse(ctx 
 }
 
 // ModifyConfigWlansTemplateWithResponse Modify gateway template wlans config
+//
+// Modify gateway template wlans config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39501  -  This gateway does not exist.<br/>-44434  -  The device template does not contain this configuration option and can not be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30820,6 +31465,8 @@ func (c *ClientWithResponses) ModifyConfigWlansTemplateWithResponse(ctx context.
 
 // GetSsidDetailTemplate1WithResponse Get SSID detail info
 //
+// Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid (the `GetSsidDetailTemplate1` operationId).
@@ -30832,6 +31479,8 @@ func (c *ClientWithResponses) GetSsidDetailTemplate1WithResponse(ctx context.Con
 }
 
 // ModifySsidBasicConfigTemplateWithBodyWithResponse modify SSID basic config
+//
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30846,6 +31495,8 @@ func (c *ClientWithResponses) ModifySsidBasicConfigTemplateWithBodyWithResponse(
 
 // ModifySsidBasicConfigTemplateWithResponse modify SSID basic config
 //
+// modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/config/wlans/ssid/{ssidId}/basic-config (the `ModifySsidBasicConfigTemplate` operationId).
@@ -30859,7 +31510,7 @@ func (c *ClientWithResponses) ModifySsidBasicConfigTemplateWithResponse(ctx cont
 
 // ModifySsidMacFilterConfigTemplateWithBodyWithResponse Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30874,7 +31525,7 @@ func (c *ClientWithResponses) ModifySsidMacFilterConfigTemplateWithBodyWithRespo
 
 // ModifySsidMacFilterConfigTemplateWithResponse Update SSID mac filter config
 //
-// Update SSID MAC filter config.
+// Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30889,6 +31540,8 @@ func (c *ClientWithResponses) ModifySsidMacFilterConfigTemplateWithResponse(ctx 
 
 // GetPortsTemplateWithResponse Get gateway template port info
 //
+// Get gateway template port info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/config (the `GetPortsTemplate` operationId).
@@ -30901,6 +31554,8 @@ func (c *ClientWithResponses) GetPortsTemplateWithResponse(ctx context.Context, 
 }
 
 // ModifyPortConfigWithBodyWithResponse Modify gateway template port config
+//
+// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30915,6 +31570,8 @@ func (c *ClientWithResponses) ModifyPortConfigWithBodyWithResponse(ctx context.C
 
 // ModifyPortConfigWithResponse Modify gateway template port config
 //
+// Modify gateway template port config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/gatewaytemplates/{deviceTemplateId}/ports/{port}/config (the `ModifyPortConfig` operationId).
@@ -30928,7 +31585,7 @@ func (c *ClientWithResponses) ModifyPortConfigWithResponse(ctx context.Context, 
 
 // GetTemplateBandwidthCtrlGridWithResponse Get siteTemplate's bandwidth control rule list
 //
-// Get siteTemplate's bandwidth control rule list.
+// Get siteTemplate's bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30943,7 +31600,7 @@ func (c *ClientWithResponses) GetTemplateBandwidthCtrlGridWithResponse(ctx conte
 
 // CreateTemplateBwCtrlWithBodyWithResponse Create siteTemplate's new bandwidth control rule
 //
-// Create siteTemplate's new bandwidth control rule.
+// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30958,7 +31615,7 @@ func (c *ClientWithResponses) CreateTemplateBwCtrlWithBodyWithResponse(ctx conte
 
 // CreateTemplateBwCtrlWithResponse Create siteTemplate's new bandwidth control rule
 //
-// Create siteTemplate's new bandwidth control rule.
+// Create siteTemplate's new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30973,7 +31630,7 @@ func (c *ClientWithResponses) CreateTemplateBwCtrlWithResponse(ctx context.Conte
 
 // DeleteTemplateBwCtrlWithResponse Delete an existing bandwidth control rule in siteTemplate
 //
-// Delete an existing bandwidth control rule in siteTemplate.
+// Delete an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30988,7 +31645,7 @@ func (c *ClientWithResponses) DeleteTemplateBwCtrlWithResponse(ctx context.Conte
 
 // ModifyTemplateBwCtrlWithBodyWithResponse Modify an existing bandwidth control rule in siteTemplate
 //
-// Modify an existing bandwidth control rule in siteTemplate.
+// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31003,7 +31660,7 @@ func (c *ClientWithResponses) ModifyTemplateBwCtrlWithBodyWithResponse(ctx conte
 
 // ModifyTemplateBwCtrlWithResponse Modify an existing bandwidth control rule in siteTemplate
 //
-// Modify an existing bandwidth control rule in siteTemplate.
+// Modify an existing bandwidth control rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31018,7 +31675,7 @@ func (c *ClientWithResponses) ModifyTemplateBwCtrlWithResponse(ctx context.Conte
 
 // GetTemplateClassRuleGridWithResponse Get siteTemplate's class rule list
 //
-// Get siteTemplate's class rule list.
+// Get siteTemplate's class rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31033,7 +31690,7 @@ func (c *ClientWithResponses) GetTemplateClassRuleGridWithResponse(ctx context.C
 
 // CreateTemplateClassRuleWithBodyWithResponse Create siteTemplate's new class rule
 //
-// Create siteTemplate's new class rule.
+// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31048,7 +31705,7 @@ func (c *ClientWithResponses) CreateTemplateClassRuleWithBodyWithResponse(ctx co
 
 // CreateTemplateClassRuleWithResponse Create siteTemplate's new class rule
 //
-// Create siteTemplate's new class rule.
+// Create siteTemplate's new class rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31063,7 +31720,7 @@ func (c *ClientWithResponses) CreateTemplateClassRuleWithResponse(ctx context.Co
 
 // DeleteTemplateClassRuleWithResponse Delete an existing class rule in siteTemplate
 //
-// Delete an existing class rule in siteTemplate.
+// Delete an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31078,7 +31735,7 @@ func (c *ClientWithResponses) DeleteTemplateClassRuleWithResponse(ctx context.Co
 
 // ModifyTemplateClassRuleWithBodyWithResponse Modify an existing class rule in siteTemplate
 //
-// Modify an existing class rule in siteTemplate.
+// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31093,7 +31750,7 @@ func (c *ClientWithResponses) ModifyTemplateClassRuleWithBodyWithResponse(ctx co
 
 // ModifyTemplateClassRuleWithResponse Modify an existing class rule in siteTemplate
 //
-// Modify an existing class rule in siteTemplate.
+// Modify an existing class rule in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31108,7 +31765,7 @@ func (c *ClientWithResponses) ModifyTemplateClassRuleWithResponse(ctx context.Co
 
 // GetTemplateTagOutWithResponse Get siteTemplate's Tag Outbound Traffic info
 //
-// Get siteTemplate's Tag Outbound Traffic info.
+// Get siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31123,7 +31780,7 @@ func (c *ClientWithResponses) GetTemplateTagOutWithResponse(ctx context.Context,
 
 // ModifyTemplateTagOutWithBodyWithResponse Modify siteTemplate's Tag Outbound Traffic info
 //
-// Modify siteTemplate's Tag Outbound Traffic info.
+// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31138,7 +31795,7 @@ func (c *ClientWithResponses) ModifyTemplateTagOutWithBodyWithResponse(ctx conte
 
 // ModifyTemplateTagOutWithResponse Modify siteTemplate's Tag Outbound Traffic info
 //
-// Modify siteTemplate's Tag Outbound Traffic info.
+// Modify siteTemplate's Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31153,7 +31810,7 @@ func (c *ClientWithResponses) ModifyTemplateTagOutWithResponse(ctx context.Conte
 
 // GetTemplateVoipWithResponse Get siteTemplate's VoIP Prioritization info
 //
-// Get siteTemplate's VoIP Prioritization info.
+// Get siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31168,7 +31825,7 @@ func (c *ClientWithResponses) GetTemplateVoipWithResponse(ctx context.Context, o
 
 // ModifyTemplateVoipWithBodyWithResponse Modify siteTemplate's VoIP Prioritization info
 //
-// Modify siteTemplate's VoIP Prioritization info.
+// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31183,7 +31840,7 @@ func (c *ClientWithResponses) ModifyTemplateVoipWithBodyWithResponse(ctx context
 
 // ModifyTemplateVoipWithResponse Modify siteTemplate's VoIP Prioritization info
 //
-// Modify siteTemplate's VoIP Prioritization info.
+// Modify siteTemplate's VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31198,7 +31855,7 @@ func (c *ClientWithResponses) ModifyTemplateVoipWithResponse(ctx context.Context
 
 // GetTemplateQosWansWithResponse Get siteTemplate's WAN ports info for Gateway QoS
 //
-// Get siteTemplate's WAN ports info for Gateway QoS.
+// Get siteTemplate's WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31213,7 +31870,7 @@ func (c *ClientWithResponses) GetTemplateQosWansWithResponse(ctx context.Context
 
 // GetGridCertProfileWithResponse Get certificate profile Template list
 //
-// Get certificate profile Template list.(Pagination).
+// Get certificate profile Template list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31228,7 +31885,7 @@ func (c *ClientWithResponses) GetGridCertProfileWithResponse(ctx context.Context
 
 // CreateCertProfileWithBodyWithResponse Create a new certificate profile Template
 //
-// Create a new certificate profile Template with the given params.
+// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31243,7 +31900,7 @@ func (c *ClientWithResponses) CreateCertProfileWithBodyWithResponse(ctx context.
 
 // CreateCertProfileWithResponse Create a new certificate profile Template
 //
-// Create a new certificate profile Template with the given params.
+// Create a new certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33794  -  This Certification profile name already exists.<br/>-33795  -  The number of Certification profiles has reached the limit.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31258,7 +31915,7 @@ func (c *ClientWithResponses) CreateCertProfileWithResponse(ctx context.Context,
 
 // DeleteCertProfileFileWithResponse Delete an exist certificate profile Template file
 //
-// Delete an exist certificate profile Template file with the given params.
+// Delete an exist certificate profile Template file with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31273,7 +31930,7 @@ func (c *ClientWithResponses) DeleteCertProfileFileWithResponse(ctx context.Cont
 
 // DeleteCertProfileWithResponse Delete an exist certificate profile Template
 //
-// Delete an exist certificate profile Template with the given params.
+// Delete an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31288,7 +31945,7 @@ func (c *ClientWithResponses) DeleteCertProfileWithResponse(ctx context.Context,
 
 // GetCertProfileDetailWithResponse Get a certificate profile Template detail
 //
-// Get a certificate profile Template detail with the given params.
+// Get a certificate profile Template detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31303,7 +31960,7 @@ func (c *ClientWithResponses) GetCertProfileDetailWithResponse(ctx context.Conte
 
 // ModifyCertProfileWithBodyWithResponse Modify an exist certificate profile Template
 //
-// Modify an exist certificate profile Template with the given params.
+// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31318,7 +31975,7 @@ func (c *ClientWithResponses) ModifyCertProfileWithBodyWithResponse(ctx context.
 
 // ModifyCertProfileWithResponse Modify an exist certificate profile Template
 //
-// Modify an exist certificate profile Template with the given params.
+// Modify an exist certificate profile Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33793  -  This Certification Authority does not exist.<br/>-33797  -  The certificate file cannot be parsed, please check the file or try uploading another file
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31333,7 +31990,7 @@ func (c *ClientWithResponses) ModifyCertProfileWithResponse(ctx context.Context,
 
 // GetIptvTemplateServerSettingWithResponse Get IPTV setting template
 //
-// Get IPTV setting template of the site with the given omadacId and siteTemplateId.
+// Get IPTV setting template of the site with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31348,7 +32005,7 @@ func (c *ClientWithResponses) GetIptvTemplateServerSettingWithResponse(ctx conte
 
 // ModifyIptvTemplateServerSettingWithBodyWithResponse Modify IPTV setting template
 //
-// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31363,7 +32020,7 @@ func (c *ClientWithResponses) ModifyIptvTemplateServerSettingWithBodyWithRespons
 
 // ModifyIptvTemplateServerSettingWithResponse Modify IPTV setting template
 //
-// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.
+// Modify IPTV setting template with the given omadacId and siteTemplateId. There should be a gateway template model preconfigured, or else you cannot modify IPTV template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33010  -  This site template does not support current function.<br/>-33013  -  This name already exists in this site template.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31378,7 +32035,7 @@ func (c *ClientWithResponses) ModifyIptvTemplateServerSettingWithResponse(ctx co
 
 // GetIptvTemplateWithResponse Get IPTV template setting
 //
-// Get IPTV template setting of the site with the given omadacId and siteId.
+// Get IPTV template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31393,7 +32050,7 @@ func (c *ClientWithResponses) GetIptvTemplateWithResponse(ctx context.Context, o
 
 // ModifyIptvTemplateWithBodyWithResponse Modify IPTV template setting
 //
-// Modify IPTV template setting info of the site with the given params.
+// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31408,7 +32065,7 @@ func (c *ClientWithResponses) ModifyIptvTemplateWithBodyWithResponse(ctx context
 
 // ModifyIptvTemplateWithResponse Modify IPTV template setting
 //
-// Modify IPTV template setting info of the site with the given params.
+// Modify IPTV template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31423,7 +32080,7 @@ func (c *ClientWithResponses) ModifyIptvTemplateWithResponse(ctx context.Context
 
 // GetSnmpSettingTemplateWithResponse Get SNMP template setting
 //
-// Get SNMP template setting info of the site with the given omadacId and siteId.
+// Get SNMP template setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31438,7 +32095,7 @@ func (c *ClientWithResponses) GetSnmpSettingTemplateWithResponse(ctx context.Con
 
 // ModifySnmpSettingTemplateWithBodyWithResponse Modify SNMP template setting
 //
-// Modify SNMP template setting info of the site with the given params.
+// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31453,7 +32110,7 @@ func (c *ClientWithResponses) ModifySnmpSettingTemplateWithBodyWithResponse(ctx 
 
 // ModifySnmpSettingTemplateWithResponse Modify SNMP template setting
 //
-// Modify SNMP template setting info of the site with the given params.
+// Modify SNMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

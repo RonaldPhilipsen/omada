@@ -68,17 +68,20 @@ func checkInt32(t *testing.T, name string, got *int32, want int32) {
 	}
 }
 
-// TestGetUpgradeableGridDevicesOnMspGET covers GetUpgradeableGridDevicesOnMsp: a GET with path and query parameters.
-func TestGetUpgradeableGridDevicesOnMspGET(t *testing.T) {
+// TestGetGlobalThreatListGET covers GetGlobalThreatList: a GET with path and query parameters.
+func TestGetGlobalThreatListGET(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			t.Errorf("method = %q, want %q", r.Method, http.MethodGet)
 		}
-		if r.URL.Path != "/openapi/v1/msp/msp-1/grid/devices/upgradeable" {
-			t.Errorf("path = %q, want %q", r.URL.Path, "/openapi/v1/msp/msp-1/grid/devices/upgradeable")
+		if r.URL.Path != "/openapi/v1/omadac-1/security/threat-management" {
+			t.Errorf("path = %q, want %q", r.URL.Path, "/openapi/v1/omadac-1/security/threat-management")
 		}
 		if got := r.URL.Query().Get("page"); got != "1" {
 			t.Errorf("page = %q, want %q", got, "1")
+		}
+		if got := r.URL.Query().Get("filters.startTime"); got != "1682000000" {
+			t.Errorf("filters.startTime = %q, want %q", got, "1682000000")
 		}
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = io.WriteString(w, `{"errorCode":0,"msg":"OK","result":{"totalRows":7}}`)
@@ -89,11 +92,13 @@ func TestGetUpgradeableGridDevicesOnMspGET(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}
-	resp, err := c.GetUpgradeableGridDevicesOnMsp(context.Background(), "msp-1", &GetUpgradeableGridDevicesOnMspParams{Page: 1, PageSize: 20})
+	resp, err := c.GetGlobalThreatList(context.Background(), "omadac-1", &GetGlobalThreatListParams{
+		Page: 1, PageSize: 20, FiltersStartTime: 1682000000, FiltersEndTime: 1682086400,
+	})
 	if err != nil {
-		t.Fatalf("GetUpgradeableGridDevicesOnMsp: %v", err)
+		t.Fatalf("GetGlobalThreatList: %v", err)
 	}
-	var env OperationResponseGridVOUpgradeableDevices
+	var env OperationResponseGridVOIpsThreatOpenApiVO
 	decodeBody(t, resp, &env)
 	checkEnvelope(t, env.ErrorCode, env.Msg)
 	if env.Result == nil {

@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
-"""Fetch the Omada northbound OpenAPI spec and write the raw JSON bytes."""
+"""Fetch the Omada northbound OpenAPI spec and write it as JSON.
+
+TP-Link publishes the spec on its docs site, one bundle per controller type
+and version. The bundle wraps the OpenAPI document in an envelope:
+{"code": "OK", "data": {...}}. This script writes only the document.
+"""
+import json
 import sys
 import urllib.request
 
-DEFAULT_URL = "https://use1-omada-northbound.tplinkcloud.com/v3/api-docs"
+# Omada Cloud-Based Controller (Standard), latest stable version. The index of
+# all bundles is https://omada-northbound-docs.tplinkcloud.com/llms.txt
+DEFAULT_URL = (
+    "https://omada-northbound-docs.tplinkcloud.com"
+    "/api/documents/by-doc/doc_cbc_network_6.3.0/openapi-bundle.json"
+)
 
 
 def main():
@@ -14,10 +25,18 @@ def main():
         if resp.status != 200:
             print(f"error: expected HTTP 200, got {resp.status}", file=sys.stderr)
             return 1
-        data = resp.read()
+        body = json.load(resp)
+    if body.get("code") != "OK" or not isinstance(body.get("data"), dict):
+        print(f"error: unexpected bundle envelope, code={body.get('code')!r}", file=sys.stderr)
+        return 1
+    spec = body["data"]
+    if "openapi" not in spec or "paths" not in spec:
+        print("error: bundle data is not an OpenAPI document", file=sys.stderr)
+        return 1
+    data = json.dumps(spec, ensure_ascii=False, sort_keys=True, indent=1).encode("utf-8")
     with open(out, "wb") as f:
         f.write(data)
-    print(f"wrote {len(data)} bytes to {out}")
+    print(f"wrote {len(data)} bytes ({len(spec['paths'])} paths) to {out}")
     return 0
 
 

@@ -2515,7 +2515,7 @@ type ExcludeApDeleteOpenApiVO struct {
 	SelectType *string `json:"selectType,omitempty"`
 }
 
-// ExcludeApVO Info of Excluded APs.
+// ExcludeApVO defines model for ExcludeApVO.
 type ExcludeApVO struct {
 	// AddedInAdvanced Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
@@ -2773,7 +2773,7 @@ type LastScanResultVO struct {
 	// Length Parameter [length] means the duration of the WLAN Optimization in seconds.
 	Length *int32 `json:"length,omitempty"`
 
-	// Mode 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization. 2: by RRM schedule(Deprecated). 3: by RRM adaptive.
+	// Mode 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization.
 	Mode *int32 `json:"mode,omitempty"`
 
 	// Time Timestamp corresponding to the start of optimization.
@@ -3327,13 +3327,6 @@ type OperationResponsePlanningHistoryListVO struct {
 	ErrorCode *int32                 `json:"errorCode,omitempty"`
 	Msg       *string                `json:"msg,omitempty"`
 	Result    *PlanningHistoryListVO `json:"result,omitempty"`
-}
-
-// OperationResponseRFPlanningConfig defines model for OperationResponseRF Planning Config.
-type OperationResponseRFPlanningConfig struct {
-	ErrorCode *int32            `json:"errorCode,omitempty"`
-	Msg       *string           `json:"msg,omitempty"`
-	Result    *RFPlanningConfig `json:"result,omitempty"`
 }
 
 // OperationResponseRFPlanningResult defines model for OperationResponseRF Planning Result.
@@ -4237,7 +4230,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -4546,45 +4539,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -4955,32 +4909,6 @@ type PowerThresholdVO struct {
 	Threshold6g *int32 `json:"threshold6g,omitempty"`
 }
 
-// RFPlanningConfig defines model for RF Planning Config.
-type RFPlanningConfig struct {
-	AdvancedSetting *PlanningAdvancedSettingVO `json:"advancedSetting,omitempty"`
-
-	// BandDeployEnable Whether to enable band deployment.
-	BandDeployEnable *bool `json:"bandDeployEnable,omitempty"`
-
-	// ChannelDeployEnable Whether to enable channel deployment.
-	ChannelDeployEnable *bool `json:"channelDeployEnable,omitempty"`
-
-	// ChannelWidthDeployEnable Whether to enable channel width deployment.
-	ChannelWidthDeployEnable *bool `json:"channelWidthDeployEnable,omitempty"`
-
-	// ExcludeAps Info of Excluded APs.
-	ExcludeAps *[]ExcludeApVO `json:"excludeAps,omitempty"`
-
-	// Mode 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization.
-	Mode *int32 `json:"mode,omitempty"`
-
-	// PowerAdjustEnable Whether to enable power adjustment.
-	PowerAdjustEnable *bool `json:"powerAdjustEnable,omitempty"`
-
-	// Resource Site setting resource. 0: New created. 1: From template. 2: Override.
-	Resource *int32 `json:"resource,omitempty"`
-}
-
 // RFPlanningDeployConfig defines model for RF Planning Deploy Config.
 type RFPlanningDeployConfig struct {
 	// CustomSetting Custom setting. Cannot be null when parameter [mode] is 1.
@@ -5031,7 +4959,7 @@ type RFPlanningHistory struct {
 	// Length Parameter [length] means the duration of the WLAN Optimization in seconds.
 	Length *int32 `json:"length,omitempty"`
 
-	// Mode 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization. 2: by RRM schedule(Deprecated). 3: by RRM adaptive.
+	// Mode 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization.
 	Mode    *int32  `json:"mode,omitempty"`
 	Msg     *string `json:"msg,omitempty"`
 	MsgType *int32  `json:"msgType,omitempty"`
@@ -5320,69 +5248,6 @@ type SsidOverrideOpenApiV2VO struct {
 
 	// VlanPoolIds VLAN POOL IDS
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyFilterClientCountDTO Each Connection Type Client Count
@@ -6465,8 +6330,6 @@ type GetApListChannelInfoJSONRequestBody = APMACList
 type BatchModifyApLagConfigJSONRequestBody = BatchUpdateApLagOpenApiVO
 
 // GetMultiApPortListJSONRequestBody defines body for GetMultiApPortList for application/json ContentType.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type GetMultiApPortListJSONRequestBody = MultiApPortCapOpenApiVO
 
 // BatchModifyMultiApPortsJSONRequestBody defines body for BatchModifyMultiApPorts for application/json ContentType.
@@ -6665,10 +6528,14 @@ type ClientInterface interface {
 
 	// GetMeshStatisticsForMsp Get AP mesh statistics for MSP view
 	//
+	// Get AP mesh statistics for MSP view<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/aps/{apMac}/mesh/statistics (the `GetMeshStatisticsForMsp` operationId).
 	GetMeshStatisticsForMsp(ctx context.Context, mspId string, customerId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MspMoveToCustomer3WithBody Move site to target customer
+	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6677,12 +6544,16 @@ type ClientInterface interface {
 
 	// MspMoveToCustomer3 Move site to target customer
 	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/aps/move (the `MspMoveToCustomer3` operationId).
 	MspMoveToCustomer3(ctx context.Context, mspId string, customerId string, siteId string, body MspMoveToCustomer3JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportRfPlanningHistoryWithBody Export PlanningHistory
+	//
+	// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6691,6 +6562,8 @@ type ClientInterface interface {
 
 	// ExportRfPlanningHistory Export PlanningHistory
 	//
+	// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/rfPlanning/history/export (the `ExportRfPlanningHistory` operationId).
@@ -6698,14 +6571,14 @@ type ClientInterface interface {
 
 	// ExportBatchFullChannelDetectResultData Export wi-fi calling traffic summary
 	//
-	// Export wi-fi calling traffic summary.
+	// Export wi-fi calling traffic summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/wifi-calling/summary/{format} (the `ExportBatchFullChannelDetectResultData` operationId).
 	ExportBatchFullChannelDetectResultData(ctx context.Context, omadacId string, siteId string, format string, params *ExportBatchFullChannelDetectResultDataParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ChangeP2pRoleWithBody Change p2p AP role
 	//
-	// Switch p2p AP role from main to client or client to main.
+	// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6714,7 +6587,7 @@ type ClientInterface interface {
 
 	// ChangeP2pRole Change p2p AP role
 	//
-	// Switch p2p AP role from main to client or client to main.
+	// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6723,12 +6596,16 @@ type ClientInterface interface {
 
 	// GetApListChannelInfoWithBody Get ap list channel info.
 	//
+	// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/channel-info (the `GetApListChannelInfo` operationId).
 	GetApListChannelInfoWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApListChannelInfo Get ap list channel info.
+	//
+	// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6737,6 +6614,8 @@ type ClientInterface interface {
 
 	// BatchModifyApLagConfigWithBody Batch modify AP lag config
 	//
+	// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
@@ -6744,36 +6623,34 @@ type ClientInterface interface {
 
 	// BatchModifyApLagConfig Batch modify AP lag config
 	//
+	// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
 	BatchModifyApLagConfig(ctx context.Context, omadacId string, siteId string, body BatchModifyApLagConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMultiApPortListWithBody Get multiple APs port capability
+	// GetMultiApPortListWithBody Get multiple APs port list
 	//
-	// Get port capability information for multiple APs. This interface has been deprecated.
+	// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetMultiApPortListWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMultiApPortList Get multiple APs port capability
+	// GetMultiApPortList Get multiple APs port list
 	//
-	// Get port capability information for multiple APs. This interface has been deprecated.
+	// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetMultiApPortList(ctx context.Context, omadacId string, siteId string, body GetMultiApPortListJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyMultiApPortsWithBody Batch modify multiple APs port config
 	//
-	// Batch modify multiple APs port config.
+	// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6782,7 +6659,7 @@ type ClientInterface interface {
 
 	// BatchModifyMultiApPorts Batch modify multiple APs port config
 	//
-	// Batch modify multiple APs port config.
+	// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6791,26 +6668,28 @@ type ClientInterface interface {
 
 	// GetOverviewDetail Get AP info
 	//
+	// Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac} (the `GetOverviewDetail` operationId).
 	GetOverviewDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAfcInfo Get AP AFC Status Info
 	//
-	// Get AP AFC Status Info.
+	// Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/afc (the `GetAfcInfo` operationId).
 	GetAfcInfo(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAfcConfig Get AP AFC config
 	//
-	// Get AP AFC config.
+	// Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/afc-config (the `GetAfcConfig` operationId).
 	GetAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAfcConfigWithBody Modify AP AFC config
 	//
-	// Modify AP AFC config.
+	// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6819,7 +6698,7 @@ type ClientInterface interface {
 
 	// ModifyAfcConfig Modify AP AFC config
 	//
-	// Modify AP AFC config.
+	// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6828,10 +6707,14 @@ type ClientInterface interface {
 
 	// GetAntSwitchConfig Get AP antSwitch setting
 	//
+	// Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `GetAntSwitchConfig` operationId).
 	GetAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAntSwitchConfigWithBody Modify AP antSwitch setting
+	//
+	// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6840,6 +6723,8 @@ type ClientInterface interface {
 
 	// ModifyAntSwitchConfig Modify AP antSwitch setting
 	//
+	// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `ModifyAntSwitchConfig` operationId).
@@ -6847,14 +6732,14 @@ type ClientInterface interface {
 
 	// GetAntennaGainConfig Get AP antenna gain config
 	//
-	// Get AP antenna gain config.
+	// Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/antenna-gain (the `GetAntennaGainConfig` operationId).
 	GetAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAntennaGainConfigWithBody Modify AP antenna gain config
 	//
-	// Modify AP antenna gain config.
+	// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6863,7 +6748,7 @@ type ClientInterface interface {
 
 	// ModifyAntennaGainConfig Modify AP antenna gain config
 	//
-	// Modify AP antenna gain config.
+	// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6872,15 +6757,21 @@ type ClientInterface interface {
 
 	// GetAvailableChannelOfAp Get available channel list of AP
 	//
+	// Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/available-channel (the `GetAvailableChannelOfAp` operationId).
 	GetAvailableChannelOfAp(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApBridgeInfo Get P2P bridge config
 	//
+	// Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/bridge (the `GetApBridgeInfo` operationId).
 	GetApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApBridgeInfoWithBody Modify P2P bridge config
+	//
+	// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6889,12 +6780,16 @@ type ClientInterface interface {
 
 	// ModifyApBridgeInfo Modify P2P bridge config
 	//
+	// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/bridge (the `ModifyApBridgeInfo` operationId).
 	ModifyApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string, body ModifyApBridgeInfoJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApChannelConfigWithBody Modify AP channel config
+	//
+	// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6903,6 +6798,8 @@ type ClientInterface interface {
 
 	// ModifyApChannelConfig Modify AP channel config
 	//
+	// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/channel-config (the `ModifyApChannelConfig` operationId).
@@ -6910,14 +6807,14 @@ type ClientInterface interface {
 
 	// GetChannelLimitConfig Get AP channel limit config
 	//
-	// Get AP channel limit config.
+	// Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/channel-limit (the `GetChannelLimitConfig` operationId).
 	GetChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyChannelLimitConfigWithBody Modify AP channel limit config
 	//
-	// Modify AP channel limit config.
+	// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6926,7 +6823,7 @@ type ClientInterface interface {
 
 	// ModifyChannelLimitConfig Modify AP channel limit config
 	//
-	// Modify AP channel limit config.
+	// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6935,10 +6832,14 @@ type ClientInterface interface {
 
 	// GetGeneralConfig2 Get AP general config
 	//
+	// Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `GetGeneralConfig2` operationId).
 	GetGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyGeneralConfig2WithBody Modify AP general config
+	//
+	// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6947,6 +6848,8 @@ type ClientInterface interface {
 
 	// ModifyGeneralConfig2 Modify AP general config
 	//
+	// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `ModifyGeneralConfig2` operationId).
@@ -6954,21 +6857,21 @@ type ClientInterface interface {
 
 	// GetGridMeshCandiParentsForAdopt Get the candidate parent AP of the mesh AP
 	//
-	// Get the candidate parent AP of the mesh AP, call before adoption.
+	// Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/grid/mesh/candiParents (the `GetGridMeshCandiParentsForAdopt` operationId).
 	GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId string, siteId string, apMac string, params *GetGridMeshCandiParentsForAdoptParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIpSettingConfig Get AP ip setting
 	//
-	// Get AP IP setting.
+	// Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ip-setting (the `GetIpSettingConfig` operationId).
 	GetIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpSettingConfigWithBody Modify AP ip setting
 	//
-	// Modify AP IP setting.
+	// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6977,7 +6880,7 @@ type ClientInterface interface {
 
 	// ModifyIpSettingConfig Modify AP ip setting
 	//
-	// Modify AP IP setting.
+	// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6986,14 +6889,14 @@ type ClientInterface interface {
 
 	// GetIpv6SettingConfig Get AP ipv6 setting
 	//
-	// Get AP ipv6 setting, the AP should support ipv6
+	// Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ipv6-setting (the `GetIpv6SettingConfig` operationId).
 	GetIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpv6SettingConfigWithBody Modify AP ipv6 setting
 	//
-	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7002,7 +6905,7 @@ type ClientInterface interface {
 
 	// ModifyIpv6SettingConfig Modify AP ipv6 setting
 	//
-	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7011,15 +6914,21 @@ type ClientInterface interface {
 
 	// GetApL3AccessConfig Get AP l3Access config
 	//
+	// Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/l3access (the `GetApL3AccessConfig` operationId).
 	GetApL3AccessConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApLagConfig Get AP lag config
 	//
+	// Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lag (the `GetApLagConfig` operationId).
 	GetApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApLagConfigWithBody Modify AP lag config
+	//
+	// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7028,6 +6937,8 @@ type ClientInterface interface {
 
 	// ModifyApLagConfig Modify AP lag config
 	//
+	// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lag (the `ModifyApLagConfig` operationId).
@@ -7035,20 +6946,28 @@ type ClientInterface interface {
 
 	// GetLanDetail Get AP lan traffic info
 	//
+	// Get AP lan traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lan-traffic-info (the `GetLanDetail` operationId).
 	GetLanDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApLldpConfig Get AP lldp config
+	//
+	// Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lldp (the `GetApLldpConfig` operationId).
 	GetApLldpConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApLoadBalanceConfig Get AP load balance config
 	//
+	// Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `GetApLoadBalanceConfig` operationId).
 	GetApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApLoadBalanceConfigWithBody Modify AP load balance config
+	//
+	// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7057,6 +6976,8 @@ type ClientInterface interface {
 
 	// ModifyApLoadBalanceConfig Modify AP load balance config
 	//
+	// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `ModifyApLoadBalanceConfig` operationId).
@@ -7064,17 +6985,21 @@ type ClientInterface interface {
 
 	// UpdateApLocationUseGps Update AP location info use GPS
 	//
-	// Update AP location info use GPS, only support gps function aps can get valid data.
+	// Update AP location info use GPS, only support gps function aps can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/location-gps (the `UpdateApLocationUseGps` operationId).
 	UpdateApLocationUseGps(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApManagementSsidConfig Get AP management ssid config
 	//
+	// Get AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `GetApManagementSsidConfig` operationId).
 	GetApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApManagementSsidConfigWithBody Modify AP management ssid config
+	//
+	// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7083,6 +7008,8 @@ type ClientInterface interface {
 
 	// ModifyApManagementSsidConfig Modify AP management ssid config
 	//
+	// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `ModifyApManagementSsidConfig` operationId).
@@ -7090,17 +7017,21 @@ type ClientInterface interface {
 
 	// GetMeshStatistics Get AP mesh statistics
 	//
+	// Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/mesh/statistics (the `GetMeshStatistics` operationId).
 	GetMeshStatistics(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApOfdmaConfig Get AP OFDMA config
+	//
+	// Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ofdma (the `GetApOfdmaConfig` operationId).
 	GetApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApOfdmaConfigWithBody Modify AP OFDMA config
 	//
-	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7109,7 +7040,7 @@ type ClientInterface interface {
 
 	// ModifyApOfdmaConfig Modify AP OFDMA config
 	//
-	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7118,27 +7049,35 @@ type ClientInterface interface {
 
 	// GetApP2pInfo Get P2P bridge group info
 	//
+	// Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/p2pInfo (the `GetApP2pInfo` operationId).
 	GetApP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetParingWindowResult Get Paring Window Result
+	//
+	// Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/paring-window-result (the `GetParingWindowResult` operationId).
 	GetParingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApPortVlans Get AP current vlans config
 	//
-	// get AP current vlans config.
+	// get AP current vlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/port-vlans (the `GetApPortVlans` operationId).
 	GetApPortVlans(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApPortVlansParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApPortList Get AP port list
 	//
+	// Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports (the `GetApPortList` operationId).
 	GetApPortList(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApPortWithBody Modify AP port config
+	//
+	// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7147,6 +7086,8 @@ type ClientInterface interface {
 
 	// ModifyApPort Modify AP port config
 	//
+	// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports/{port} (the `ModifyApPort` operationId).
@@ -7154,12 +7095,14 @@ type ClientInterface interface {
 
 	// GetPowerSavingConfig Get AP power saving config
 	//
+	// Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/power-saving (the `GetPowerSavingConfig` operationId).
 	GetPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPowerSavingConfigWithBody Modify AP power saving config
 	//
-	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7168,7 +7111,7 @@ type ClientInterface interface {
 
 	// ModifyPowerSavingConfig Modify AP power saving config
 	//
-	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7177,10 +7120,14 @@ type ClientInterface interface {
 
 	// GetApQoSConfig Get AP qos config
 	//
+	// Get AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `GetApQoSConfig` operationId).
 	GetApQoSConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApQosConfigWithBody Modify AP qos config
+	//
+	// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7189,6 +7136,8 @@ type ClientInterface interface {
 
 	// ModifyApQosConfig Modify AP qos config
 	//
+	// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `ModifyApQosConfig` operationId).
@@ -7196,10 +7145,14 @@ type ClientInterface interface {
 
 	// GetRadiosConfig Get AP radio config
 	//
+	// Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radio-config (the `GetRadiosConfig` operationId).
 	GetRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRadiosConfigWithBody Modify AP radio config
+	//
+	// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7208,6 +7161,8 @@ type ClientInterface interface {
 
 	// ModifyRadiosConfig Modify AP radio config
 	//
+	// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radio-config (the `ModifyRadiosConfig` operationId).
@@ -7215,12 +7170,14 @@ type ClientInterface interface {
 
 	// GetRadiosDetail Get AP radio detail
 	//
+	// Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radios (the `GetRadiosDetail` operationId).
 	GetRadiosDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRFScanResult Get rf scan result
 	//
-	// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.
+	// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result (the `GetRFScanResult` operationId).
 	//
@@ -7229,12 +7186,16 @@ type ClientInterface interface {
 
 	// ModifyApServicesConfigWithBody Modify AP service config
 	//
+	// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/service-config (the `ModifyApServicesConfig` operationId).
 	ModifyApServicesConfigWithBody(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApServicesConfig Modify AP service config
+	//
+	// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7243,24 +7204,28 @@ type ClientInterface interface {
 
 	// GetApSnmpConfig Get AP snmp config
 	//
+	// Get AP snmp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/snmp (the `GetApSnmpConfig` operationId).
 	GetApSnmpConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpeedTestResults Get speed test result
 	//
-	// Get the test results of the speed from device [apMac].(Only for P2P device)
+	// Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/speed-test-result (the `GetSpeedTestResults` operationId).
 	GetSpeedTestResults(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartParingWindow Bridge AP Start Paring Window
 	//
+	// Bridge AP Start Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-paring-window (the `StartParingWindow` operationId).
 	StartParingWindow(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TriggerRadioFrequencyScan Start rf scan
 	//
-	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.
+	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-rf-scan (the `TriggerRadioFrequencyScan` operationId).
 	//
@@ -7269,7 +7234,7 @@ type ClientInterface interface {
 
 	// TriggerSpeedTestWithBody Start speed test
 	//
-	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7278,7 +7243,7 @@ type ClientInterface interface {
 
 	// TriggerSpeedTest Start speed test
 	//
-	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7287,19 +7252,21 @@ type ClientInterface interface {
 
 	// StopParingWindow Bridge AP Stop Paring Window
 	//
+	// Bridge AP Stop Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/stop-paring-window (the `StopParingWindow` operationId).
 	StopParingWindow(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApTrunkSettingConfig Get AP trunk setting config
 	//
-	// Get AP trunk setting (LAG) config.
+	// Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/trunk-setting (the `GetApTrunkSettingConfig` operationId).
 	GetApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApTrunkSettingConfigWithBody Modify AP trunk setting config
 	//
-	// Modify AP trunk setting (LAG) config.
+	// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7308,7 +7275,7 @@ type ClientInterface interface {
 
 	// ModifyApTrunkSettingConfig Modify AP trunk setting config
 	//
-	// Modify AP trunk setting (LAG) config.
+	// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7317,10 +7284,14 @@ type ClientInterface interface {
 
 	// GetApUplinkConfig Get AP uplink config
 	//
+	// Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `GetApUplinkConfig` operationId).
 	GetApUplinkConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApUpLinkConfigWithBody Modify AP uplink config
+	//
+	// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7329,6 +7300,8 @@ type ClientInterface interface {
 
 	// ModifyApUpLinkConfig Modify AP uplink config
 	//
+	// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `ModifyApUpLinkConfig` operationId).
@@ -7336,7 +7309,7 @@ type ClientInterface interface {
 
 	// GetApVlanConfig Get AP vlan config
 	//
-	// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.
+	// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `GetApVlanConfig` operationId).
 	//
@@ -7345,15 +7318,21 @@ type ClientInterface interface {
 
 	// GetDownlinkWiredDevices Get AP downlink(wired) device list
 	//
+	// Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wired-downlink (the `GetDownlinkWiredDevices` operationId).
 	GetDownlinkWiredDevices(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUplinkWiredDetail Get AP uplink(wired) detail
 	//
+	// Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wired-uplink (the `GetUplinkWiredDetail` operationId).
 	GetUplinkWiredDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApWlanGroupWithBody Switch AP's wlan group
+	//
+	// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7362,12 +7341,16 @@ type ClientInterface interface {
 
 	// ModifyApWlanGroup Switch AP's wlan group
 	//
+	// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wlan-group (the `ModifyApWlanGroup` operationId).
 	ModifyApWlanGroup(ctx context.Context, omadacId string, siteId string, apMac string, body ModifyApWlanGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyAntSwitchConfigWithBody Batch modify AP antSwitch setting
+	//
+	// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7376,12 +7359,16 @@ type ClientInterface interface {
 
 	// BatchModifyAntSwitchConfig Batch modify AP antSwitch setting
 	//
+	// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/ant-switch (the `BatchModifyAntSwitchConfig` operationId).
 	BatchModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string, body BatchModifyAntSwitchConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyPowerSavingConfigWithBody Batch Modify ap power saving config
+	//
+	// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7390,6 +7377,8 @@ type ClientInterface interface {
 
 	// BatchModifyPowerSavingConfig Batch Modify ap power saving config
 	//
+	// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/power-saving (the `BatchModifyPowerSavingConfig` operationId).
@@ -7397,10 +7386,14 @@ type ClientInterface interface {
 
 	// CancelRadioFrequencyPlanning cancel Radio Frequency Planning
 	//
+	// cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/cancel (the `CancelRadioFrequencyPlanning` operationId).
 	CancelRadioFrequencyPlanning(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartOptimizationWithBody start Optimization
+	//
+	// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7409,12 +7402,16 @@ type ClientInterface interface {
 
 	// StartOptimization start Optimization
 	//
+	// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/optimization (the `StartOptimization` operationId).
 	StartOptimization(ctx context.Context, omadacId string, siteId string, body StartOptimizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartRrmOptimizationWithBody start Rrm Optimization
+	//
+	// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7423,6 +7420,8 @@ type ClientInterface interface {
 
 	// StartRrmOptimization start Rrm Optimization
 	//
+	// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/rrmOptimization (the `StartRrmOptimization` operationId).
@@ -7430,15 +7429,21 @@ type ClientInterface interface {
 
 	// GetExperienceIndex get Experience Index
 	//
+	// get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/experienceIndex (the `GetExperienceIndex` operationId).
 	GetExperienceIndex(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGirdPlanningHistorys get Gird Planning Historys
 	//
+	// get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory (the `GetGirdPlanningHistorys` operationId).
 	GetGirdPlanningHistorys(ctx context.Context, omadacId string, siteId string, params *GetGirdPlanningHistorysParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchDeletePlanningHistoryWithBody Batch Delete PlanningHistory
+	//
+	// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7447,6 +7452,8 @@ type ClientInterface interface {
 
 	// BatchDeletePlanningHistory Batch Delete PlanningHistory
 	//
+	// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/batch/delete (the `BatchDeletePlanningHistory` operationId).
@@ -7454,15 +7461,21 @@ type ClientInterface interface {
 
 	// DeletePlanningHistory delete Planning History
 	//
+	// delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `DeletePlanningHistory` operationId).
 	DeletePlanningHistory(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPlanningHistory Get Planning History
 	//
+	// Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `GetPlanningHistory` operationId).
 	GetPlanningHistory(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyPlanningHistoryWithBody apply Planning History
+	//
+	// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7471,6 +7484,8 @@ type ClientInterface interface {
 
 	// ApplyPlanningHistory apply Planning History
 	//
+	// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `ApplyPlanningHistory` operationId).
@@ -7478,24 +7493,28 @@ type ClientInterface interface {
 
 	// GetPlanningHistorysByTime Get the planningHistory
 	//
-	// Get the planningHistory by time.
+	// Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistoryByTime (the `GetPlanningHistorysByTime` operationId).
 	GetPlanningHistorysByTime(ctx context.Context, omadacId string, siteId string, params *GetPlanningHistorysByTimeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridWifiCallingTrafficResult Get Wi-Fi Calling Summary
 	//
-	// Get Wi-Fi Calling Summary.
+	// Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/grid/summary (the `GetGridWifiCallingTrafficResult` operationId).
 	GetGridWifiCallingTrafficResult(ctx context.Context, omadacId string, siteId string, params *GetGridWifiCallingTrafficResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRadioFrequencyPlanningConfig get Radio Frequency Planning Config
 	//
+	// get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning (the `GetRadioFrequencyPlanningConfig` operationId).
 	GetRadioFrequencyPlanningConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRFPlanningDeployConfigWithBody modify RF Planning Deploy Config
+	//
+	// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7504,6 +7523,8 @@ type ClientInterface interface {
 
 	// ModifyRFPlanningDeployConfig modify RF Planning Deploy Config
 	//
+	// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/config (the `ModifyRFPlanningDeployConfig` operationId).
@@ -7511,25 +7532,35 @@ type ClientInterface interface {
 
 	// QueryRFPlanningBoard Get RRM AI time line
 	//
+	// Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard (the `QueryRFPlanningBoard` operationId).
 	QueryRFPlanningBoard(ctx context.Context, omadacId string, siteId string, params *QueryRFPlanningBoardParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QueryRFPlanningDashboardHistory Get RRM AI dashboard history time line
+	//
+	// Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard/history (the `QueryRFPlanningDashboardHistory` operationId).
 	QueryRFPlanningDashboardHistory(ctx context.Context, omadacId string, siteId string, params *QueryRFPlanningDashboardHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QueryRFPlanningBoardStatus Get RRM AI dashboard status
 	//
+	// Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard/status (the `QueryRFPlanningBoardStatus` operationId).
 	QueryRFPlanningBoardStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetExcludeAps get ExcludeAps
 	//
+	// get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `GetExcludeAps` operationId).
 	GetExcludeAps(ctx context.Context, omadacId string, siteId string, params *GetExcludeApsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyExcludeApsWithBody modify Exclude Aps
+	//
+	// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7538,12 +7569,16 @@ type ClientInterface interface {
 
 	// ModifyExcludeAps modify Exclude Aps
 	//
+	// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `ModifyExcludeAps` operationId).
 	ModifyExcludeAps(ctx context.Context, omadacId string, siteId string, body ModifyExcludeApsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteExcludeApsWithBody Delete ExcludeAps
+	//
+	// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7552,6 +7587,8 @@ type ClientInterface interface {
 
 	// DeleteExcludeAps Delete ExcludeAps
 	//
+	// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps/delete (the `DeleteExcludeAps` operationId).
@@ -7559,22 +7596,28 @@ type ClientInterface interface {
 
 	// GetLast20PlanningHistorys get Last 20 PlanningHistorys
 	//
+	// get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/history/last20times (the `GetLast20PlanningHistorys` operationId).
 	GetLast20PlanningHistorys(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTimeLinePlanningHistorys Get the planningHistory Time Line
 	//
-	// Get the planningHistory drawing of the past period of time.
+	// Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/history/timeline (the `GetTimeLinePlanningHistorys` operationId).
 	GetTimeLinePlanningHistorys(ctx context.Context, omadacId string, siteId string, params *GetTimeLinePlanningHistorysParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRadioFrequencyPlanningResult get Radio Frequency Planning Result
 	//
+	// get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/result (the `GetRadioFrequencyPlanningResult` operationId).
 	GetRadioFrequencyPlanningResult(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRFPlanningScheduleConfigWithBody modify RF Planning Schedule Config
+	//
+	// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7583,6 +7626,8 @@ type ClientInterface interface {
 
 	// ModifyRFPlanningScheduleConfig modify RF Planning Schedule Config
 	//
+	// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/schedule/config (the `ModifyRFPlanningScheduleConfig` operationId).
@@ -7590,19 +7635,21 @@ type ClientInterface interface {
 
 	// GetRFPlanningDeployHistory get RF Planning Deploy History
 	//
-	// check whether RF Planning has been successfully executed before.
+	// check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfplanning/history (the `GetRFPlanningDeployHistory` operationId).
 	GetRFPlanningDeployHistory(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRrmSetting Get Rrm setting
 	//
-	// Get RRM setting.
+	// Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rrm/config (the `GetRrmSetting` operationId).
 	GetRrmSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRrmSettingWithBody Modify Rrm setting
+	//
+	// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7611,6 +7658,8 @@ type ClientInterface interface {
 
 	// ModifyRrmSetting Modify Rrm setting
 	//
+	// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rrm/config (the `ModifyRrmSetting` operationId).
@@ -7618,15 +7667,21 @@ type ClientInterface interface {
 
 	// GetRrmIncompatibleAps Get incompatible rrm ap list
 	//
+	// Get incompatible rrm ap list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rrm/incompatible (the `GetRrmIncompatibleAps` operationId).
 	GetRrmIncompatibleAps(ctx context.Context, omadacId string, siteId string, params *GetRrmIncompatibleApsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRadioFrequencyPlanningConfigTemplate get Radio Frequency Planning Config Template
 	//
+	// get Radio Frequency Planning Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config (the `GetRadioFrequencyPlanningConfigTemplate` operationId).
 	GetRadioFrequencyPlanningConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRFPlanningDeployConfigTemplateWithBody modify RF Planning Deploy Config Template
+	//
+	// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7635,6 +7690,8 @@ type ClientInterface interface {
 
 	// ModifyRFPlanningDeployConfigTemplate modify RF Planning Deploy Config Template
 	//
+	// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config (the `ModifyRFPlanningDeployConfigTemplate` operationId).
@@ -7642,12 +7699,14 @@ type ClientInterface interface {
 
 	// GetRrmSettingTemplate Get Rrm template setting
 	//
-	// Get RRM template setting.
+	// Get RRM template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config (the `GetRrmSettingTemplate` operationId).
 	GetRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRrmSettingTemplateWithBody Modify Rrm template setting
+	//
+	// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7656,12 +7715,16 @@ type ClientInterface interface {
 
 	// ModifyRrmSettingTemplate Modify Rrm template setting
 	//
+	// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config (the `ModifyRrmSettingTemplate` operationId).
 	ModifyRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, body ModifyRrmSettingTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyApVlanConfigWithBody Batch modify AP vlan config
+	//
+	// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7670,6 +7733,8 @@ type ClientInterface interface {
 
 	// BatchModifyApVlanConfig Batch modify AP vlan config
 	//
+	// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/vlan (the `BatchModifyApVlanConfig` operationId).
@@ -7677,14 +7742,14 @@ type ClientInterface interface {
 
 	// GetWlansConfigV2 Get AP WLANs override config V2
 	//
-	// Get AP WLANs override config.
+	// Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/override (the `GetWlansConfigV2` operationId).
 	GetWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWlansConfigV2WithBody Modify AP WLANs override config V2
 	//
-	// Modify AP WLANs override config.
+	// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7693,7 +7758,7 @@ type ClientInterface interface {
 
 	// ModifyWlansConfigV2 Modify AP WLANs override config V2
 	//
-	// Modify AP WLANs override config.
+	// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7702,12 +7767,14 @@ type ClientInterface interface {
 
 	// GetRFScanResultV2 Get rf scan result v2
 	//
+	// Get rf scan result v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result (the `GetRFScanResultV2` operationId).
 	GetRFScanResultV2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TriggerRadioFrequencyScanV2WithBody Start rf scan v2
 	//
-	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7716,7 +7783,7 @@ type ClientInterface interface {
 
 	// TriggerRadioFrequencyScanV2 Start rf scan v2
 	//
-	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7725,10 +7792,14 @@ type ClientInterface interface {
 
 	// GetApVlanConfigV2 Get AP vlan config v2
 	//
+	// Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `GetApVlanConfigV2` operationId).
 	GetApVlanConfigV2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApVlanConfigWithBody Modify AP vlan config
+	//
+	// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7737,6 +7808,8 @@ type ClientInterface interface {
 
 	// ModifyApVlanConfig Modify AP vlan config
 	//
+	// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `ModifyApVlanConfig` operationId).
@@ -7744,11 +7817,15 @@ type ClientInterface interface {
 
 	// GetAllApBriefInfosBySite Get lock to AP brief APs
 	//
+	// Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/lockToAp/aps (the `GetAllApBriefInfosBySite` operationId).
 	GetAllApBriefInfosBySite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetMeshStatisticsForMsp Get AP mesh statistics for MSP view
+//
+// Get AP mesh statistics for MSP view<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/aps/{apMac}/mesh/statistics (the `GetMeshStatisticsForMsp` operationId).
 func (c *Client) GetMeshStatisticsForMsp(ctx context.Context, mspId string, customerId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7764,6 +7841,8 @@ func (c *Client) GetMeshStatisticsForMsp(ctx context.Context, mspId string, cust
 }
 
 // MspMoveToCustomer3WithBody Move site to target customer
+//
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7782,6 +7861,8 @@ func (c *Client) MspMoveToCustomer3WithBody(ctx context.Context, mspId string, c
 
 // MspMoveToCustomer3 Move site to target customer
 //
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/aps/move (the `MspMoveToCustomer3` operationId).
@@ -7798,6 +7879,8 @@ func (c *Client) MspMoveToCustomer3(ctx context.Context, mspId string, customerI
 }
 
 // ExportRfPlanningHistoryWithBody Export PlanningHistory
+//
+// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7816,6 +7899,8 @@ func (c *Client) ExportRfPlanningHistoryWithBody(ctx context.Context, omadacId s
 
 // ExportRfPlanningHistory Export PlanningHistory
 //
+// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/rfPlanning/history/export (the `ExportRfPlanningHistory` operationId).
@@ -7833,7 +7918,7 @@ func (c *Client) ExportRfPlanningHistory(ctx context.Context, omadacId string, s
 
 // ExportBatchFullChannelDetectResultData Export wi-fi calling traffic summary
 //
-// Export wi-fi calling traffic summary.
+// Export wi-fi calling traffic summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/wifi-calling/summary/{format} (the `ExportBatchFullChannelDetectResultData` operationId).
 func (c *Client) ExportBatchFullChannelDetectResultData(ctx context.Context, omadacId string, siteId string, format string, params *ExportBatchFullChannelDetectResultDataParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7850,7 +7935,7 @@ func (c *Client) ExportBatchFullChannelDetectResultData(ctx context.Context, oma
 
 // ChangeP2pRoleWithBody Change p2p AP role
 //
-// Switch p2p AP role from main to client or client to main.
+// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7869,7 +7954,7 @@ func (c *Client) ChangeP2pRoleWithBody(ctx context.Context, omadacId string, sit
 
 // ChangeP2pRole Change p2p AP role
 //
-// Switch p2p AP role from main to client or client to main.
+// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7888,6 +7973,8 @@ func (c *Client) ChangeP2pRole(ctx context.Context, omadacId string, siteId stri
 
 // GetApListChannelInfoWithBody Get ap list channel info.
 //
+// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/channel-info (the `GetApListChannelInfo` operationId).
@@ -7904,6 +7991,8 @@ func (c *Client) GetApListChannelInfoWithBody(ctx context.Context, omadacId stri
 }
 
 // GetApListChannelInfo Get ap list channel info.
+//
+// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7922,6 +8011,8 @@ func (c *Client) GetApListChannelInfo(ctx context.Context, omadacId string, site
 
 // BatchModifyApLagConfigWithBody Batch modify AP lag config
 //
+// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
@@ -7939,6 +8030,8 @@ func (c *Client) BatchModifyApLagConfigWithBody(ctx context.Context, omadacId st
 
 // BatchModifyApLagConfig Batch modify AP lag config
 //
+// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
@@ -7954,14 +8047,13 @@ func (c *Client) BatchModifyApLagConfig(ctx context.Context, omadacId string, si
 	return c.Client.Do(req)
 }
 
-// GetMultiApPortListWithBody Get multiple APs port capability
+// GetMultiApPortListWithBody Get multiple APs port list
 //
-// Get port capability information for multiple APs. This interface has been deprecated.
+// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) GetMultiApPortListWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMultiApPortListRequestWithBody(c.Server, omadacId, siteId, contentType, body)
 	if err != nil {
@@ -7974,14 +8066,13 @@ func (c *Client) GetMultiApPortListWithBody(ctx context.Context, omadacId string
 	return c.Client.Do(req)
 }
 
-// GetMultiApPortList Get multiple APs port capability
+// GetMultiApPortList Get multiple APs port list
 //
-// Get port capability information for multiple APs. This interface has been deprecated.
+// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) GetMultiApPortList(ctx context.Context, omadacId string, siteId string, body GetMultiApPortListJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMultiApPortListRequest(c.Server, omadacId, siteId, body)
 	if err != nil {
@@ -7996,7 +8087,7 @@ func (c *Client) GetMultiApPortList(ctx context.Context, omadacId string, siteId
 
 // BatchModifyMultiApPortsWithBody Batch modify multiple APs port config
 //
-// Batch modify multiple APs port config.
+// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8015,7 +8106,7 @@ func (c *Client) BatchModifyMultiApPortsWithBody(ctx context.Context, omadacId s
 
 // BatchModifyMultiApPorts Batch modify multiple APs port config
 //
-// Batch modify multiple APs port config.
+// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8034,6 +8125,8 @@ func (c *Client) BatchModifyMultiApPorts(ctx context.Context, omadacId string, s
 
 // GetOverviewDetail Get AP info
 //
+// Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac} (the `GetOverviewDetail` operationId).
 func (c *Client) GetOverviewDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOverviewDetailRequest(c.Server, omadacId, siteId, apMac)
@@ -8049,7 +8142,7 @@ func (c *Client) GetOverviewDetail(ctx context.Context, omadacId string, siteId 
 
 // GetAfcInfo Get AP AFC Status Info
 //
-// Get AP AFC Status Info.
+// Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/afc (the `GetAfcInfo` operationId).
 func (c *Client) GetAfcInfo(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8066,7 +8159,7 @@ func (c *Client) GetAfcInfo(ctx context.Context, omadacId string, siteId string,
 
 // GetAfcConfig Get AP AFC config
 //
-// Get AP AFC config.
+// Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/afc-config (the `GetAfcConfig` operationId).
 func (c *Client) GetAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8083,7 +8176,7 @@ func (c *Client) GetAfcConfig(ctx context.Context, omadacId string, siteId strin
 
 // ModifyAfcConfigWithBody Modify AP AFC config
 //
-// Modify AP AFC config.
+// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8102,7 +8195,7 @@ func (c *Client) ModifyAfcConfigWithBody(ctx context.Context, omadacId string, s
 
 // ModifyAfcConfig Modify AP AFC config
 //
-// Modify AP AFC config.
+// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8121,6 +8214,8 @@ func (c *Client) ModifyAfcConfig(ctx context.Context, omadacId string, siteId st
 
 // GetAntSwitchConfig Get AP antSwitch setting
 //
+// Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `GetAntSwitchConfig` operationId).
 func (c *Client) GetAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAntSwitchConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8135,6 +8230,8 @@ func (c *Client) GetAntSwitchConfig(ctx context.Context, omadacId string, siteId
 }
 
 // ModifyAntSwitchConfigWithBody Modify AP antSwitch setting
+//
+// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8153,6 +8250,8 @@ func (c *Client) ModifyAntSwitchConfigWithBody(ctx context.Context, omadacId str
 
 // ModifyAntSwitchConfig Modify AP antSwitch setting
 //
+// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `ModifyAntSwitchConfig` operationId).
@@ -8170,7 +8269,7 @@ func (c *Client) ModifyAntSwitchConfig(ctx context.Context, omadacId string, sit
 
 // GetAntennaGainConfig Get AP antenna gain config
 //
-// Get AP antenna gain config.
+// Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/antenna-gain (the `GetAntennaGainConfig` operationId).
 func (c *Client) GetAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8187,7 +8286,7 @@ func (c *Client) GetAntennaGainConfig(ctx context.Context, omadacId string, site
 
 // ModifyAntennaGainConfigWithBody Modify AP antenna gain config
 //
-// Modify AP antenna gain config.
+// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8206,7 +8305,7 @@ func (c *Client) ModifyAntennaGainConfigWithBody(ctx context.Context, omadacId s
 
 // ModifyAntennaGainConfig Modify AP antenna gain config
 //
-// Modify AP antenna gain config.
+// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8225,6 +8324,8 @@ func (c *Client) ModifyAntennaGainConfig(ctx context.Context, omadacId string, s
 
 // GetAvailableChannelOfAp Get available channel list of AP
 //
+// Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/available-channel (the `GetAvailableChannelOfAp` operationId).
 func (c *Client) GetAvailableChannelOfAp(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAvailableChannelOfApRequest(c.Server, omadacId, siteId, apMac)
@@ -8240,6 +8341,8 @@ func (c *Client) GetAvailableChannelOfAp(ctx context.Context, omadacId string, s
 
 // GetApBridgeInfo Get P2P bridge config
 //
+// Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/bridge (the `GetApBridgeInfo` operationId).
 func (c *Client) GetApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApBridgeInfoRequest(c.Server, omadacId, siteId, apMac)
@@ -8254,6 +8357,8 @@ func (c *Client) GetApBridgeInfo(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyApBridgeInfoWithBody Modify P2P bridge config
+//
+// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8272,6 +8377,8 @@ func (c *Client) ModifyApBridgeInfoWithBody(ctx context.Context, omadacId string
 
 // ModifyApBridgeInfo Modify P2P bridge config
 //
+// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/bridge (the `ModifyApBridgeInfo` operationId).
@@ -8288,6 +8395,8 @@ func (c *Client) ModifyApBridgeInfo(ctx context.Context, omadacId string, siteId
 }
 
 // ModifyApChannelConfigWithBody Modify AP channel config
+//
+// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8306,6 +8415,8 @@ func (c *Client) ModifyApChannelConfigWithBody(ctx context.Context, omadacId str
 
 // ModifyApChannelConfig Modify AP channel config
 //
+// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/channel-config (the `ModifyApChannelConfig` operationId).
@@ -8323,7 +8434,7 @@ func (c *Client) ModifyApChannelConfig(ctx context.Context, omadacId string, sit
 
 // GetChannelLimitConfig Get AP channel limit config
 //
-// Get AP channel limit config.
+// Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/channel-limit (the `GetChannelLimitConfig` operationId).
 func (c *Client) GetChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8340,7 +8451,7 @@ func (c *Client) GetChannelLimitConfig(ctx context.Context, omadacId string, sit
 
 // ModifyChannelLimitConfigWithBody Modify AP channel limit config
 //
-// Modify AP channel limit config.
+// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8359,7 +8470,7 @@ func (c *Client) ModifyChannelLimitConfigWithBody(ctx context.Context, omadacId 
 
 // ModifyChannelLimitConfig Modify AP channel limit config
 //
-// Modify AP channel limit config.
+// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8378,6 +8489,8 @@ func (c *Client) ModifyChannelLimitConfig(ctx context.Context, omadacId string, 
 
 // GetGeneralConfig2 Get AP general config
 //
+// Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `GetGeneralConfig2` operationId).
 func (c *Client) GetGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGeneralConfig2Request(c.Server, omadacId, siteId, apMac)
@@ -8392,6 +8505,8 @@ func (c *Client) GetGeneralConfig2(ctx context.Context, omadacId string, siteId 
 }
 
 // ModifyGeneralConfig2WithBody Modify AP general config
+//
+// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8410,6 +8525,8 @@ func (c *Client) ModifyGeneralConfig2WithBody(ctx context.Context, omadacId stri
 
 // ModifyGeneralConfig2 Modify AP general config
 //
+// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `ModifyGeneralConfig2` operationId).
@@ -8427,7 +8544,7 @@ func (c *Client) ModifyGeneralConfig2(ctx context.Context, omadacId string, site
 
 // GetGridMeshCandiParentsForAdopt Get the candidate parent AP of the mesh AP
 //
-// Get the candidate parent AP of the mesh AP, call before adoption.
+// Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/grid/mesh/candiParents (the `GetGridMeshCandiParentsForAdopt` operationId).
 func (c *Client) GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId string, siteId string, apMac string, params *GetGridMeshCandiParentsForAdoptParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8444,7 +8561,7 @@ func (c *Client) GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId s
 
 // GetIpSettingConfig Get AP ip setting
 //
-// Get AP IP setting.
+// Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ip-setting (the `GetIpSettingConfig` operationId).
 func (c *Client) GetIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8461,7 +8578,7 @@ func (c *Client) GetIpSettingConfig(ctx context.Context, omadacId string, siteId
 
 // ModifyIpSettingConfigWithBody Modify AP ip setting
 //
-// Modify AP IP setting.
+// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8480,7 +8597,7 @@ func (c *Client) ModifyIpSettingConfigWithBody(ctx context.Context, omadacId str
 
 // ModifyIpSettingConfig Modify AP ip setting
 //
-// Modify AP IP setting.
+// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8499,7 +8616,7 @@ func (c *Client) ModifyIpSettingConfig(ctx context.Context, omadacId string, sit
 
 // GetIpv6SettingConfig Get AP ipv6 setting
 //
-// # Get AP ipv6 setting, the AP should support ipv6
+// Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ipv6-setting (the `GetIpv6SettingConfig` operationId).
 func (c *Client) GetIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8516,7 +8633,7 @@ func (c *Client) GetIpv6SettingConfig(ctx context.Context, omadacId string, site
 
 // ModifyIpv6SettingConfigWithBody Modify AP ipv6 setting
 //
-// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8535,7 +8652,7 @@ func (c *Client) ModifyIpv6SettingConfigWithBody(ctx context.Context, omadacId s
 
 // ModifyIpv6SettingConfig Modify AP ipv6 setting
 //
-// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8554,6 +8671,8 @@ func (c *Client) ModifyIpv6SettingConfig(ctx context.Context, omadacId string, s
 
 // GetApL3AccessConfig Get AP l3Access config
 //
+// Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/l3access (the `GetApL3AccessConfig` operationId).
 func (c *Client) GetApL3AccessConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApL3AccessConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8569,6 +8688,8 @@ func (c *Client) GetApL3AccessConfig(ctx context.Context, omadacId string, siteI
 
 // GetApLagConfig Get AP lag config
 //
+// Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lag (the `GetApLagConfig` operationId).
 func (c *Client) GetApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApLagConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8583,6 +8704,8 @@ func (c *Client) GetApLagConfig(ctx context.Context, omadacId string, siteId str
 }
 
 // ModifyApLagConfigWithBody Modify AP lag config
+//
+// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8601,6 +8724,8 @@ func (c *Client) ModifyApLagConfigWithBody(ctx context.Context, omadacId string,
 
 // ModifyApLagConfig Modify AP lag config
 //
+// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lag (the `ModifyApLagConfig` operationId).
@@ -8618,6 +8743,8 @@ func (c *Client) ModifyApLagConfig(ctx context.Context, omadacId string, siteId 
 
 // GetLanDetail Get AP lan traffic info
 //
+// Get AP lan traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lan-traffic-info (the `GetLanDetail` operationId).
 func (c *Client) GetLanDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLanDetailRequest(c.Server, omadacId, siteId, apMac)
@@ -8632,6 +8759,8 @@ func (c *Client) GetLanDetail(ctx context.Context, omadacId string, siteId strin
 }
 
 // GetApLldpConfig Get AP lldp config
+//
+// Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lldp (the `GetApLldpConfig` operationId).
 func (c *Client) GetApLldpConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8648,6 +8777,8 @@ func (c *Client) GetApLldpConfig(ctx context.Context, omadacId string, siteId st
 
 // GetApLoadBalanceConfig Get AP load balance config
 //
+// Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `GetApLoadBalanceConfig` operationId).
 func (c *Client) GetApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApLoadBalanceConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8662,6 +8793,8 @@ func (c *Client) GetApLoadBalanceConfig(ctx context.Context, omadacId string, si
 }
 
 // ModifyApLoadBalanceConfigWithBody Modify AP load balance config
+//
+// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8680,6 +8813,8 @@ func (c *Client) ModifyApLoadBalanceConfigWithBody(ctx context.Context, omadacId
 
 // ModifyApLoadBalanceConfig Modify AP load balance config
 //
+// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `ModifyApLoadBalanceConfig` operationId).
@@ -8697,7 +8832,7 @@ func (c *Client) ModifyApLoadBalanceConfig(ctx context.Context, omadacId string,
 
 // UpdateApLocationUseGps Update AP location info use GPS
 //
-// Update AP location info use GPS, only support gps function aps can get valid data.
+// Update AP location info use GPS, only support gps function aps can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/location-gps (the `UpdateApLocationUseGps` operationId).
 func (c *Client) UpdateApLocationUseGps(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8714,6 +8849,8 @@ func (c *Client) UpdateApLocationUseGps(ctx context.Context, omadacId string, si
 
 // GetApManagementSsidConfig Get AP management ssid config
 //
+// Get AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `GetApManagementSsidConfig` operationId).
 func (c *Client) GetApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApManagementSsidConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8728,6 +8865,8 @@ func (c *Client) GetApManagementSsidConfig(ctx context.Context, omadacId string,
 }
 
 // ModifyApManagementSsidConfigWithBody Modify AP management ssid config
+//
+// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8746,6 +8885,8 @@ func (c *Client) ModifyApManagementSsidConfigWithBody(ctx context.Context, omada
 
 // ModifyApManagementSsidConfig Modify AP management ssid config
 //
+// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `ModifyApManagementSsidConfig` operationId).
@@ -8763,6 +8904,8 @@ func (c *Client) ModifyApManagementSsidConfig(ctx context.Context, omadacId stri
 
 // GetMeshStatistics Get AP mesh statistics
 //
+// Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/mesh/statistics (the `GetMeshStatistics` operationId).
 func (c *Client) GetMeshStatistics(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMeshStatisticsRequest(c.Server, omadacId, siteId, apMac)
@@ -8777,6 +8920,8 @@ func (c *Client) GetMeshStatistics(ctx context.Context, omadacId string, siteId 
 }
 
 // GetApOfdmaConfig Get AP OFDMA config
+//
+// Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ofdma (the `GetApOfdmaConfig` operationId).
 func (c *Client) GetApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8793,7 +8938,7 @@ func (c *Client) GetApOfdmaConfig(ctx context.Context, omadacId string, siteId s
 
 // ModifyApOfdmaConfigWithBody Modify AP OFDMA config
 //
-// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8812,7 +8957,7 @@ func (c *Client) ModifyApOfdmaConfigWithBody(ctx context.Context, omadacId strin
 
 // ModifyApOfdmaConfig Modify AP OFDMA config
 //
-// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8831,6 +8976,8 @@ func (c *Client) ModifyApOfdmaConfig(ctx context.Context, omadacId string, siteI
 
 // GetApP2pInfo Get P2P bridge group info
 //
+// Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/p2pInfo (the `GetApP2pInfo` operationId).
 func (c *Client) GetApP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApP2pInfoRequest(c.Server, omadacId, siteId, apMac)
@@ -8845,6 +8992,8 @@ func (c *Client) GetApP2pInfo(ctx context.Context, omadacId string, siteId strin
 }
 
 // GetParingWindowResult Get Paring Window Result
+//
+// Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/paring-window-result (the `GetParingWindowResult` operationId).
 func (c *Client) GetParingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8861,7 +9010,7 @@ func (c *Client) GetParingWindowResult(ctx context.Context, omadacId string, sit
 
 // GetApPortVlans Get AP current vlans config
 //
-// get AP current vlans config.
+// get AP current vlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/port-vlans (the `GetApPortVlans` operationId).
 func (c *Client) GetApPortVlans(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApPortVlansParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8878,6 +9027,8 @@ func (c *Client) GetApPortVlans(ctx context.Context, omadacId string, siteId str
 
 // GetApPortList Get AP port list
 //
+// Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports (the `GetApPortList` operationId).
 func (c *Client) GetApPortList(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApPortListRequest(c.Server, omadacId, siteId, apMac)
@@ -8892,6 +9043,8 @@ func (c *Client) GetApPortList(ctx context.Context, omadacId string, siteId stri
 }
 
 // ModifyApPortWithBody Modify AP port config
+//
+// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8910,6 +9063,8 @@ func (c *Client) ModifyApPortWithBody(ctx context.Context, omadacId string, site
 
 // ModifyApPort Modify AP port config
 //
+// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports/{port} (the `ModifyApPort` operationId).
@@ -8927,6 +9082,8 @@ func (c *Client) ModifyApPort(ctx context.Context, omadacId string, siteId strin
 
 // GetPowerSavingConfig Get AP power saving config
 //
+// Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/power-saving (the `GetPowerSavingConfig` operationId).
 func (c *Client) GetPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPowerSavingConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8942,7 +9099,7 @@ func (c *Client) GetPowerSavingConfig(ctx context.Context, omadacId string, site
 
 // ModifyPowerSavingConfigWithBody Modify AP power saving config
 //
-// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8961,7 +9118,7 @@ func (c *Client) ModifyPowerSavingConfigWithBody(ctx context.Context, omadacId s
 
 // ModifyPowerSavingConfig Modify AP power saving config
 //
-// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8980,6 +9137,8 @@ func (c *Client) ModifyPowerSavingConfig(ctx context.Context, omadacId string, s
 
 // GetApQoSConfig Get AP qos config
 //
+// Get AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `GetApQoSConfig` operationId).
 func (c *Client) GetApQoSConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApQoSConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -8994,6 +9153,8 @@ func (c *Client) GetApQoSConfig(ctx context.Context, omadacId string, siteId str
 }
 
 // ModifyApQosConfigWithBody Modify AP qos config
+//
+// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9012,6 +9173,8 @@ func (c *Client) ModifyApQosConfigWithBody(ctx context.Context, omadacId string,
 
 // ModifyApQosConfig Modify AP qos config
 //
+// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `ModifyApQosConfig` operationId).
@@ -9029,6 +9192,8 @@ func (c *Client) ModifyApQosConfig(ctx context.Context, omadacId string, siteId 
 
 // GetRadiosConfig Get AP radio config
 //
+// Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radio-config (the `GetRadiosConfig` operationId).
 func (c *Client) GetRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRadiosConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -9043,6 +9208,8 @@ func (c *Client) GetRadiosConfig(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyRadiosConfigWithBody Modify AP radio config
+//
+// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9061,6 +9228,8 @@ func (c *Client) ModifyRadiosConfigWithBody(ctx context.Context, omadacId string
 
 // ModifyRadiosConfig Modify AP radio config
 //
+// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radio-config (the `ModifyRadiosConfig` operationId).
@@ -9078,6 +9247,8 @@ func (c *Client) ModifyRadiosConfig(ctx context.Context, omadacId string, siteId
 
 // GetRadiosDetail Get AP radio detail
 //
+// Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radios (the `GetRadiosDetail` operationId).
 func (c *Client) GetRadiosDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRadiosDetailRequest(c.Server, omadacId, siteId, apMac)
@@ -9093,7 +9264,7 @@ func (c *Client) GetRadiosDetail(ctx context.Context, omadacId string, siteId st
 
 // GetRFScanResult Get rf scan result
 //
-// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.
+// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result (the `GetRFScanResult` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9110,6 +9281,8 @@ func (c *Client) GetRFScanResult(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyApServicesConfigWithBody Modify AP service config
+//
+// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9128,6 +9301,8 @@ func (c *Client) ModifyApServicesConfigWithBody(ctx context.Context, omadacId st
 
 // ModifyApServicesConfig Modify AP service config
 //
+// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/service-config (the `ModifyApServicesConfig` operationId).
@@ -9145,6 +9320,8 @@ func (c *Client) ModifyApServicesConfig(ctx context.Context, omadacId string, si
 
 // GetApSnmpConfig Get AP snmp config
 //
+// Get AP snmp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/snmp (the `GetApSnmpConfig` operationId).
 func (c *Client) GetApSnmpConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApSnmpConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -9160,7 +9337,7 @@ func (c *Client) GetApSnmpConfig(ctx context.Context, omadacId string, siteId st
 
 // GetSpeedTestResults Get speed test result
 //
-// Get the test results of the speed from device [apMac].(Only for P2P device)
+// Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/speed-test-result (the `GetSpeedTestResults` operationId).
 func (c *Client) GetSpeedTestResults(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9177,6 +9354,8 @@ func (c *Client) GetSpeedTestResults(ctx context.Context, omadacId string, siteI
 
 // StartParingWindow Bridge AP Start Paring Window
 //
+// Bridge AP Start Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-paring-window (the `StartParingWindow` operationId).
 func (c *Client) StartParingWindow(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStartParingWindowRequest(c.Server, omadacId, siteId, apMac)
@@ -9192,7 +9371,7 @@ func (c *Client) StartParingWindow(ctx context.Context, omadacId string, siteId 
 
 // TriggerRadioFrequencyScan Start rf scan
 //
-// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.
+// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-rf-scan (the `TriggerRadioFrequencyScan` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9210,7 +9389,7 @@ func (c *Client) TriggerRadioFrequencyScan(ctx context.Context, omadacId string,
 
 // TriggerSpeedTestWithBody Start speed test
 //
-// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9229,7 +9408,7 @@ func (c *Client) TriggerSpeedTestWithBody(ctx context.Context, omadacId string, 
 
 // TriggerSpeedTest Start speed test
 //
-// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9248,6 +9427,8 @@ func (c *Client) TriggerSpeedTest(ctx context.Context, omadacId string, siteId s
 
 // StopParingWindow Bridge AP Stop Paring Window
 //
+// Bridge AP Stop Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/stop-paring-window (the `StopParingWindow` operationId).
 func (c *Client) StopParingWindow(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStopParingWindowRequest(c.Server, omadacId, siteId, apMac)
@@ -9263,7 +9444,7 @@ func (c *Client) StopParingWindow(ctx context.Context, omadacId string, siteId s
 
 // GetApTrunkSettingConfig Get AP trunk setting config
 //
-// Get AP trunk setting (LAG) config.
+// Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/trunk-setting (the `GetApTrunkSettingConfig` operationId).
 func (c *Client) GetApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9280,7 +9461,7 @@ func (c *Client) GetApTrunkSettingConfig(ctx context.Context, omadacId string, s
 
 // ModifyApTrunkSettingConfigWithBody Modify AP trunk setting config
 //
-// Modify AP trunk setting (LAG) config.
+// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9299,7 +9480,7 @@ func (c *Client) ModifyApTrunkSettingConfigWithBody(ctx context.Context, omadacI
 
 // ModifyApTrunkSettingConfig Modify AP trunk setting config
 //
-// Modify AP trunk setting (LAG) config.
+// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9318,6 +9499,8 @@ func (c *Client) ModifyApTrunkSettingConfig(ctx context.Context, omadacId string
 
 // GetApUplinkConfig Get AP uplink config
 //
+// Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `GetApUplinkConfig` operationId).
 func (c *Client) GetApUplinkConfig(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApUplinkConfigRequest(c.Server, omadacId, siteId, apMac)
@@ -9332,6 +9515,8 @@ func (c *Client) GetApUplinkConfig(ctx context.Context, omadacId string, siteId 
 }
 
 // ModifyApUpLinkConfigWithBody Modify AP uplink config
+//
+// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9350,6 +9535,8 @@ func (c *Client) ModifyApUpLinkConfigWithBody(ctx context.Context, omadacId stri
 
 // ModifyApUpLinkConfig Modify AP uplink config
 //
+// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `ModifyApUpLinkConfig` operationId).
@@ -9367,7 +9554,7 @@ func (c *Client) ModifyApUpLinkConfig(ctx context.Context, omadacId string, site
 
 // GetApVlanConfig Get AP vlan config
 //
-// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.
+// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `GetApVlanConfig` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9385,6 +9572,8 @@ func (c *Client) GetApVlanConfig(ctx context.Context, omadacId string, siteId st
 
 // GetDownlinkWiredDevices Get AP downlink(wired) device list
 //
+// Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wired-downlink (the `GetDownlinkWiredDevices` operationId).
 func (c *Client) GetDownlinkWiredDevices(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDownlinkWiredDevicesRequest(c.Server, omadacId, siteId, apMac)
@@ -9400,6 +9589,8 @@ func (c *Client) GetDownlinkWiredDevices(ctx context.Context, omadacId string, s
 
 // GetUplinkWiredDetail Get AP uplink(wired) detail
 //
+// Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wired-uplink (the `GetUplinkWiredDetail` operationId).
 func (c *Client) GetUplinkWiredDetail(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUplinkWiredDetailRequest(c.Server, omadacId, siteId, apMac)
@@ -9414,6 +9605,8 @@ func (c *Client) GetUplinkWiredDetail(ctx context.Context, omadacId string, site
 }
 
 // ModifyApWlanGroupWithBody Switch AP's wlan group
+//
+// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9432,6 +9625,8 @@ func (c *Client) ModifyApWlanGroupWithBody(ctx context.Context, omadacId string,
 
 // ModifyApWlanGroup Switch AP's wlan group
 //
+// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wlan-group (the `ModifyApWlanGroup` operationId).
@@ -9448,6 +9643,8 @@ func (c *Client) ModifyApWlanGroup(ctx context.Context, omadacId string, siteId 
 }
 
 // BatchModifyAntSwitchConfigWithBody Batch modify AP antSwitch setting
+//
+// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9466,6 +9663,8 @@ func (c *Client) BatchModifyAntSwitchConfigWithBody(ctx context.Context, omadacI
 
 // BatchModifyAntSwitchConfig Batch modify AP antSwitch setting
 //
+// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/ant-switch (the `BatchModifyAntSwitchConfig` operationId).
@@ -9482,6 +9681,8 @@ func (c *Client) BatchModifyAntSwitchConfig(ctx context.Context, omadacId string
 }
 
 // BatchModifyPowerSavingConfigWithBody Batch Modify ap power saving config
+//
+// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9500,6 +9701,8 @@ func (c *Client) BatchModifyPowerSavingConfigWithBody(ctx context.Context, omada
 
 // BatchModifyPowerSavingConfig Batch Modify ap power saving config
 //
+// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/power-saving (the `BatchModifyPowerSavingConfig` operationId).
@@ -9517,6 +9720,8 @@ func (c *Client) BatchModifyPowerSavingConfig(ctx context.Context, omadacId stri
 
 // CancelRadioFrequencyPlanning cancel Radio Frequency Planning
 //
+// cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/cancel (the `CancelRadioFrequencyPlanning` operationId).
 func (c *Client) CancelRadioFrequencyPlanning(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCancelRadioFrequencyPlanningRequest(c.Server, omadacId, siteId)
@@ -9531,6 +9736,8 @@ func (c *Client) CancelRadioFrequencyPlanning(ctx context.Context, omadacId stri
 }
 
 // StartOptimizationWithBody start Optimization
+//
+// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9549,6 +9756,8 @@ func (c *Client) StartOptimizationWithBody(ctx context.Context, omadacId string,
 
 // StartOptimization start Optimization
 //
+// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/optimization (the `StartOptimization` operationId).
@@ -9565,6 +9774,8 @@ func (c *Client) StartOptimization(ctx context.Context, omadacId string, siteId 
 }
 
 // StartRrmOptimizationWithBody start Rrm Optimization
+//
+// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9583,6 +9794,8 @@ func (c *Client) StartRrmOptimizationWithBody(ctx context.Context, omadacId stri
 
 // StartRrmOptimization start Rrm Optimization
 //
+// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/rrmOptimization (the `StartRrmOptimization` operationId).
@@ -9600,6 +9813,8 @@ func (c *Client) StartRrmOptimization(ctx context.Context, omadacId string, site
 
 // GetExperienceIndex get Experience Index
 //
+// get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/experienceIndex (the `GetExperienceIndex` operationId).
 func (c *Client) GetExperienceIndex(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetExperienceIndexRequest(c.Server, omadacId, siteId)
@@ -9615,6 +9830,8 @@ func (c *Client) GetExperienceIndex(ctx context.Context, omadacId string, siteId
 
 // GetGirdPlanningHistorys get Gird Planning Historys
 //
+// get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory (the `GetGirdPlanningHistorys` operationId).
 func (c *Client) GetGirdPlanningHistorys(ctx context.Context, omadacId string, siteId string, params *GetGirdPlanningHistorysParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGirdPlanningHistorysRequest(c.Server, omadacId, siteId, params)
@@ -9629,6 +9846,8 @@ func (c *Client) GetGirdPlanningHistorys(ctx context.Context, omadacId string, s
 }
 
 // BatchDeletePlanningHistoryWithBody Batch Delete PlanningHistory
+//
+// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9647,6 +9866,8 @@ func (c *Client) BatchDeletePlanningHistoryWithBody(ctx context.Context, omadacI
 
 // BatchDeletePlanningHistory Batch Delete PlanningHistory
 //
+// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/batch/delete (the `BatchDeletePlanningHistory` operationId).
@@ -9664,6 +9885,8 @@ func (c *Client) BatchDeletePlanningHistory(ctx context.Context, omadacId string
 
 // DeletePlanningHistory delete Planning History
 //
+// delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `DeletePlanningHistory` operationId).
 func (c *Client) DeletePlanningHistory(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeletePlanningHistoryRequest(c.Server, omadacId, siteId, id)
@@ -9679,6 +9902,8 @@ func (c *Client) DeletePlanningHistory(ctx context.Context, omadacId string, sit
 
 // GetPlanningHistory Get Planning History
 //
+// Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `GetPlanningHistory` operationId).
 func (c *Client) GetPlanningHistory(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPlanningHistoryRequest(c.Server, omadacId, siteId, id)
@@ -9693,6 +9918,8 @@ func (c *Client) GetPlanningHistory(ctx context.Context, omadacId string, siteId
 }
 
 // ApplyPlanningHistoryWithBody apply Planning History
+//
+// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9711,6 +9938,8 @@ func (c *Client) ApplyPlanningHistoryWithBody(ctx context.Context, omadacId stri
 
 // ApplyPlanningHistory apply Planning History
 //
+// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `ApplyPlanningHistory` operationId).
@@ -9728,7 +9957,7 @@ func (c *Client) ApplyPlanningHistory(ctx context.Context, omadacId string, site
 
 // GetPlanningHistorysByTime Get the planningHistory
 //
-// Get the planningHistory by time.
+// Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistoryByTime (the `GetPlanningHistorysByTime` operationId).
 func (c *Client) GetPlanningHistorysByTime(ctx context.Context, omadacId string, siteId string, params *GetPlanningHistorysByTimeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9745,7 +9974,7 @@ func (c *Client) GetPlanningHistorysByTime(ctx context.Context, omadacId string,
 
 // GetGridWifiCallingTrafficResult Get Wi-Fi Calling Summary
 //
-// Get Wi-Fi Calling Summary.
+// Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/grid/summary (the `GetGridWifiCallingTrafficResult` operationId).
 func (c *Client) GetGridWifiCallingTrafficResult(ctx context.Context, omadacId string, siteId string, params *GetGridWifiCallingTrafficResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9762,6 +9991,8 @@ func (c *Client) GetGridWifiCallingTrafficResult(ctx context.Context, omadacId s
 
 // GetRadioFrequencyPlanningConfig get Radio Frequency Planning Config
 //
+// get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning (the `GetRadioFrequencyPlanningConfig` operationId).
 func (c *Client) GetRadioFrequencyPlanningConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRadioFrequencyPlanningConfigRequest(c.Server, omadacId, siteId)
@@ -9776,6 +10007,8 @@ func (c *Client) GetRadioFrequencyPlanningConfig(ctx context.Context, omadacId s
 }
 
 // ModifyRFPlanningDeployConfigWithBody modify RF Planning Deploy Config
+//
+// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9794,6 +10027,8 @@ func (c *Client) ModifyRFPlanningDeployConfigWithBody(ctx context.Context, omada
 
 // ModifyRFPlanningDeployConfig modify RF Planning Deploy Config
 //
+// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/config (the `ModifyRFPlanningDeployConfig` operationId).
@@ -9811,6 +10046,8 @@ func (c *Client) ModifyRFPlanningDeployConfig(ctx context.Context, omadacId stri
 
 // QueryRFPlanningBoard Get RRM AI time line
 //
+// Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard (the `QueryRFPlanningBoard` operationId).
 func (c *Client) QueryRFPlanningBoard(ctx context.Context, omadacId string, siteId string, params *QueryRFPlanningBoardParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewQueryRFPlanningBoardRequest(c.Server, omadacId, siteId, params)
@@ -9825,6 +10062,8 @@ func (c *Client) QueryRFPlanningBoard(ctx context.Context, omadacId string, site
 }
 
 // QueryRFPlanningDashboardHistory Get RRM AI dashboard history time line
+//
+// Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard/history (the `QueryRFPlanningDashboardHistory` operationId).
 func (c *Client) QueryRFPlanningDashboardHistory(ctx context.Context, omadacId string, siteId string, params *QueryRFPlanningDashboardHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9841,6 +10080,8 @@ func (c *Client) QueryRFPlanningDashboardHistory(ctx context.Context, omadacId s
 
 // QueryRFPlanningBoardStatus Get RRM AI dashboard status
 //
+// Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard/status (the `QueryRFPlanningBoardStatus` operationId).
 func (c *Client) QueryRFPlanningBoardStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewQueryRFPlanningBoardStatusRequest(c.Server, omadacId, siteId)
@@ -9856,6 +10097,8 @@ func (c *Client) QueryRFPlanningBoardStatus(ctx context.Context, omadacId string
 
 // GetExcludeAps get ExcludeAps
 //
+// get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `GetExcludeAps` operationId).
 func (c *Client) GetExcludeAps(ctx context.Context, omadacId string, siteId string, params *GetExcludeApsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetExcludeApsRequest(c.Server, omadacId, siteId, params)
@@ -9870,6 +10113,8 @@ func (c *Client) GetExcludeAps(ctx context.Context, omadacId string, siteId stri
 }
 
 // ModifyExcludeApsWithBody modify Exclude Aps
+//
+// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9888,6 +10133,8 @@ func (c *Client) ModifyExcludeApsWithBody(ctx context.Context, omadacId string, 
 
 // ModifyExcludeAps modify Exclude Aps
 //
+// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `ModifyExcludeAps` operationId).
@@ -9904,6 +10151,8 @@ func (c *Client) ModifyExcludeAps(ctx context.Context, omadacId string, siteId s
 }
 
 // DeleteExcludeApsWithBody Delete ExcludeAps
+//
+// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9922,6 +10171,8 @@ func (c *Client) DeleteExcludeApsWithBody(ctx context.Context, omadacId string, 
 
 // DeleteExcludeAps Delete ExcludeAps
 //
+// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps/delete (the `DeleteExcludeAps` operationId).
@@ -9939,6 +10190,8 @@ func (c *Client) DeleteExcludeAps(ctx context.Context, omadacId string, siteId s
 
 // GetLast20PlanningHistorys get Last 20 PlanningHistorys
 //
+// get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/history/last20times (the `GetLast20PlanningHistorys` operationId).
 func (c *Client) GetLast20PlanningHistorys(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLast20PlanningHistorysRequest(c.Server, omadacId, siteId)
@@ -9954,7 +10207,7 @@ func (c *Client) GetLast20PlanningHistorys(ctx context.Context, omadacId string,
 
 // GetTimeLinePlanningHistorys Get the planningHistory Time Line
 //
-// Get the planningHistory drawing of the past period of time.
+// Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/history/timeline (the `GetTimeLinePlanningHistorys` operationId).
 func (c *Client) GetTimeLinePlanningHistorys(ctx context.Context, omadacId string, siteId string, params *GetTimeLinePlanningHistorysParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9971,6 +10224,8 @@ func (c *Client) GetTimeLinePlanningHistorys(ctx context.Context, omadacId strin
 
 // GetRadioFrequencyPlanningResult get Radio Frequency Planning Result
 //
+// get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/result (the `GetRadioFrequencyPlanningResult` operationId).
 func (c *Client) GetRadioFrequencyPlanningResult(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRadioFrequencyPlanningResultRequest(c.Server, omadacId, siteId)
@@ -9985,6 +10240,8 @@ func (c *Client) GetRadioFrequencyPlanningResult(ctx context.Context, omadacId s
 }
 
 // ModifyRFPlanningScheduleConfigWithBody modify RF Planning Schedule Config
+//
+// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10003,6 +10260,8 @@ func (c *Client) ModifyRFPlanningScheduleConfigWithBody(ctx context.Context, oma
 
 // ModifyRFPlanningScheduleConfig modify RF Planning Schedule Config
 //
+// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/schedule/config (the `ModifyRFPlanningScheduleConfig` operationId).
@@ -10020,7 +10279,7 @@ func (c *Client) ModifyRFPlanningScheduleConfig(ctx context.Context, omadacId st
 
 // GetRFPlanningDeployHistory get RF Planning Deploy History
 //
-// check whether RF Planning has been successfully executed before.
+// check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfplanning/history (the `GetRFPlanningDeployHistory` operationId).
 func (c *Client) GetRFPlanningDeployHistory(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10037,7 +10296,7 @@ func (c *Client) GetRFPlanningDeployHistory(ctx context.Context, omadacId string
 
 // GetRrmSetting Get Rrm setting
 //
-// Get RRM setting.
+// Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rrm/config (the `GetRrmSetting` operationId).
 func (c *Client) GetRrmSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10053,6 +10312,8 @@ func (c *Client) GetRrmSetting(ctx context.Context, omadacId string, siteId stri
 }
 
 // ModifyRrmSettingWithBody Modify Rrm setting
+//
+// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10071,6 +10332,8 @@ func (c *Client) ModifyRrmSettingWithBody(ctx context.Context, omadacId string, 
 
 // ModifyRrmSetting Modify Rrm setting
 //
+// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rrm/config (the `ModifyRrmSetting` operationId).
@@ -10088,6 +10351,8 @@ func (c *Client) ModifyRrmSetting(ctx context.Context, omadacId string, siteId s
 
 // GetRrmIncompatibleAps Get incompatible rrm ap list
 //
+// Get incompatible rrm ap list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rrm/incompatible (the `GetRrmIncompatibleAps` operationId).
 func (c *Client) GetRrmIncompatibleAps(ctx context.Context, omadacId string, siteId string, params *GetRrmIncompatibleApsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRrmIncompatibleApsRequest(c.Server, omadacId, siteId, params)
@@ -10103,6 +10368,8 @@ func (c *Client) GetRrmIncompatibleAps(ctx context.Context, omadacId string, sit
 
 // GetRadioFrequencyPlanningConfigTemplate get Radio Frequency Planning Config Template
 //
+// get Radio Frequency Planning Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config (the `GetRadioFrequencyPlanningConfigTemplate` operationId).
 func (c *Client) GetRadioFrequencyPlanningConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRadioFrequencyPlanningConfigTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -10117,6 +10384,8 @@ func (c *Client) GetRadioFrequencyPlanningConfigTemplate(ctx context.Context, om
 }
 
 // ModifyRFPlanningDeployConfigTemplateWithBody modify RF Planning Deploy Config Template
+//
+// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10135,6 +10404,8 @@ func (c *Client) ModifyRFPlanningDeployConfigTemplateWithBody(ctx context.Contex
 
 // ModifyRFPlanningDeployConfigTemplate modify RF Planning Deploy Config Template
 //
+// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config (the `ModifyRFPlanningDeployConfigTemplate` operationId).
@@ -10152,7 +10423,7 @@ func (c *Client) ModifyRFPlanningDeployConfigTemplate(ctx context.Context, omada
 
 // GetRrmSettingTemplate Get Rrm template setting
 //
-// Get RRM template setting.
+// Get RRM template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config (the `GetRrmSettingTemplate` operationId).
 func (c *Client) GetRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10168,6 +10439,8 @@ func (c *Client) GetRrmSettingTemplate(ctx context.Context, omadacId string, sit
 }
 
 // ModifyRrmSettingTemplateWithBody Modify Rrm template setting
+//
+// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10186,6 +10459,8 @@ func (c *Client) ModifyRrmSettingTemplateWithBody(ctx context.Context, omadacId 
 
 // ModifyRrmSettingTemplate Modify Rrm template setting
 //
+// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config (the `ModifyRrmSettingTemplate` operationId).
@@ -10202,6 +10477,8 @@ func (c *Client) ModifyRrmSettingTemplate(ctx context.Context, omadacId string, 
 }
 
 // BatchModifyApVlanConfigWithBody Batch modify AP vlan config
+//
+// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10220,6 +10497,8 @@ func (c *Client) BatchModifyApVlanConfigWithBody(ctx context.Context, omadacId s
 
 // BatchModifyApVlanConfig Batch modify AP vlan config
 //
+// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/vlan (the `BatchModifyApVlanConfig` operationId).
@@ -10237,7 +10516,7 @@ func (c *Client) BatchModifyApVlanConfig(ctx context.Context, omadacId string, s
 
 // GetWlansConfigV2 Get AP WLANs override config V2
 //
-// Get AP WLANs override config.
+// Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/override (the `GetWlansConfigV2` operationId).
 func (c *Client) GetWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10254,7 +10533,7 @@ func (c *Client) GetWlansConfigV2(ctx context.Context, omadacId string, siteId s
 
 // ModifyWlansConfigV2WithBody Modify AP WLANs override config V2
 //
-// Modify AP WLANs override config.
+// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10273,7 +10552,7 @@ func (c *Client) ModifyWlansConfigV2WithBody(ctx context.Context, omadacId strin
 
 // ModifyWlansConfigV2 Modify AP WLANs override config V2
 //
-// Modify AP WLANs override config.
+// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10292,6 +10571,8 @@ func (c *Client) ModifyWlansConfigV2(ctx context.Context, omadacId string, siteI
 
 // GetRFScanResultV2 Get rf scan result v2
 //
+// Get rf scan result v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+//
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result (the `GetRFScanResultV2` operationId).
 func (c *Client) GetRFScanResultV2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRFScanResultV2Request(c.Server, omadacId, siteId, apMac)
@@ -10307,7 +10588,7 @@ func (c *Client) GetRFScanResultV2(ctx context.Context, omadacId string, siteId 
 
 // TriggerRadioFrequencyScanV2WithBody Start rf scan v2
 //
-// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10326,7 +10607,7 @@ func (c *Client) TriggerRadioFrequencyScanV2WithBody(ctx context.Context, omadac
 
 // TriggerRadioFrequencyScanV2 Start rf scan v2
 //
-// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10345,6 +10626,8 @@ func (c *Client) TriggerRadioFrequencyScanV2(ctx context.Context, omadacId strin
 
 // GetApVlanConfigV2 Get AP vlan config v2
 //
+// Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `GetApVlanConfigV2` operationId).
 func (c *Client) GetApVlanConfigV2(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApVlanConfigV2Request(c.Server, omadacId, siteId, apMac)
@@ -10359,6 +10642,8 @@ func (c *Client) GetApVlanConfigV2(ctx context.Context, omadacId string, siteId 
 }
 
 // ModifyApVlanConfigWithBody Modify AP vlan config
+//
+// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10377,6 +10662,8 @@ func (c *Client) ModifyApVlanConfigWithBody(ctx context.Context, omadacId string
 
 // ModifyApVlanConfig Modify AP vlan config
 //
+// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `ModifyApVlanConfig` operationId).
@@ -10393,6 +10680,8 @@ func (c *Client) ModifyApVlanConfig(ctx context.Context, omadacId string, siteId
 }
 
 // GetAllApBriefInfosBySite Get lock to AP brief APs
+//
+// Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/lockToAp/aps (the `GetAllApBriefInfosBySite` operationId).
 func (c *Client) GetAllApBriefInfosBySite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16816,12 +17105,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMeshStatisticsForMspWithResponse Get AP mesh statistics for MSP view
 	//
+	// Get AP mesh statistics for MSP view<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/aps/{apMac}/mesh/statistics (the `GetMeshStatisticsForMsp` operationId).
 	GetMeshStatisticsForMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetMeshStatisticsForMspResponse, error)
 
 	// MspMoveToCustomer3WithBodyWithResponse Move site to target customer
+	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16830,12 +17123,16 @@ type ClientWithResponsesInterface interface {
 
 	// MspMoveToCustomer3WithResponse Move site to target customer
 	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/aps/move (the `MspMoveToCustomer3` operationId).
 	MspMoveToCustomer3WithResponse(ctx context.Context, mspId string, customerId string, siteId string, body MspMoveToCustomer3JSONRequestBody, reqEditors ...RequestEditorFn) (*MspMoveToCustomer3Response, error)
 
 	// ExportRfPlanningHistoryWithBodyWithResponse Export PlanningHistory
+	//
+	// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16844,6 +17141,8 @@ type ClientWithResponsesInterface interface {
 
 	// ExportRfPlanningHistoryWithResponse Export PlanningHistory
 	//
+	// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/rfPlanning/history/export (the `ExportRfPlanningHistory` operationId).
@@ -16851,7 +17150,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportBatchFullChannelDetectResultDataWithResponse Export wi-fi calling traffic summary
 	//
-	// Export wi-fi calling traffic summary.
+	// Export wi-fi calling traffic summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16860,7 +17159,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeP2pRoleWithBodyWithResponse Change p2p AP role
 	//
-	// Switch p2p AP role from main to client or client to main.
+	// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16869,7 +17168,7 @@ type ClientWithResponsesInterface interface {
 
 	// ChangeP2pRoleWithResponse Change p2p AP role
 	//
-	// Switch p2p AP role from main to client or client to main.
+	// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16878,12 +17177,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApListChannelInfoWithBodyWithResponse Get ap list channel info.
 	//
+	// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/channel-info (the `GetApListChannelInfo` operationId).
 	GetApListChannelInfoWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetApListChannelInfoResponse, error)
 
 	// GetApListChannelInfoWithResponse Get ap list channel info.
+	//
+	// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16892,6 +17195,8 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyApLagConfigWithBodyWithResponse Batch modify AP lag config
 	//
+	// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
@@ -16899,36 +17204,34 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyApLagConfigWithResponse Batch modify AP lag config
 	//
+	// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
 	BatchModifyApLagConfigWithResponse(ctx context.Context, omadacId string, siteId string, body BatchModifyApLagConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*BatchModifyApLagConfigResponse, error)
 
-	// GetMultiApPortListWithBodyWithResponse Get multiple APs port capability
+	// GetMultiApPortListWithBodyWithResponse Get multiple APs port list
 	//
-	// Get port capability information for multiple APs. This interface has been deprecated.
+	// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetMultiApPortListWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetMultiApPortListResponse, error)
 
-	// GetMultiApPortListWithResponse Get multiple APs port capability
+	// GetMultiApPortListWithResponse Get multiple APs port list
 	//
-	// Get port capability information for multiple APs. This interface has been deprecated.
+	// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetMultiApPortListWithResponse(ctx context.Context, omadacId string, siteId string, body GetMultiApPortListJSONRequestBody, reqEditors ...RequestEditorFn) (*GetMultiApPortListResponse, error)
 
 	// BatchModifyMultiApPortsWithBodyWithResponse Batch modify multiple APs port config
 	//
-	// Batch modify multiple APs port config.
+	// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16937,7 +17240,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyMultiApPortsWithResponse Batch modify multiple APs port config
 	//
-	// Batch modify multiple APs port config.
+	// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16946,6 +17249,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOverviewDetailWithResponse Get AP info
 	//
+	// Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac} (the `GetOverviewDetail` operationId).
@@ -16953,7 +17258,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAfcInfoWithResponse Get AP AFC Status Info
 	//
-	// Get AP AFC Status Info.
+	// Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16962,7 +17267,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAfcConfigWithResponse Get AP AFC config
 	//
-	// Get AP AFC config.
+	// Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16971,7 +17276,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAfcConfigWithBodyWithResponse Modify AP AFC config
 	//
-	// Modify AP AFC config.
+	// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16980,7 +17285,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAfcConfigWithResponse Modify AP AFC config
 	//
-	// Modify AP AFC config.
+	// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16989,12 +17294,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAntSwitchConfigWithResponse Get AP antSwitch setting
 	//
+	// Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `GetAntSwitchConfig` operationId).
 	GetAntSwitchConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetAntSwitchConfigResponse, error)
 
 	// ModifyAntSwitchConfigWithBodyWithResponse Modify AP antSwitch setting
+	//
+	// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17003,6 +17312,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAntSwitchConfigWithResponse Modify AP antSwitch setting
 	//
+	// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `ModifyAntSwitchConfig` operationId).
@@ -17010,7 +17321,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAntennaGainConfigWithResponse Get AP antenna gain config
 	//
-	// Get AP antenna gain config.
+	// Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17019,7 +17330,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAntennaGainConfigWithBodyWithResponse Modify AP antenna gain config
 	//
-	// Modify AP antenna gain config.
+	// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17028,7 +17339,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAntennaGainConfigWithResponse Modify AP antenna gain config
 	//
-	// Modify AP antenna gain config.
+	// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17037,12 +17348,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAvailableChannelOfApWithResponse Get available channel list of AP
 	//
+	// Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/available-channel (the `GetAvailableChannelOfAp` operationId).
 	GetAvailableChannelOfApWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetAvailableChannelOfApResponse, error)
 
 	// GetApBridgeInfoWithResponse Get P2P bridge config
+	//
+	// Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17051,12 +17366,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApBridgeInfoWithBodyWithResponse Modify P2P bridge config
 	//
+	// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/bridge (the `ModifyApBridgeInfo` operationId).
 	ModifyApBridgeInfoWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyApBridgeInfoResponse, error)
 
 	// ModifyApBridgeInfoWithResponse Modify P2P bridge config
+	//
+	// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17065,12 +17384,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApChannelConfigWithBodyWithResponse Modify AP channel config
 	//
+	// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/channel-config (the `ModifyApChannelConfig` operationId).
 	ModifyApChannelConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyApChannelConfigResponse, error)
 
 	// ModifyApChannelConfigWithResponse Modify AP channel config
+	//
+	// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17079,7 +17402,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetChannelLimitConfigWithResponse Get AP channel limit config
 	//
-	// Get AP channel limit config.
+	// Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17088,7 +17411,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyChannelLimitConfigWithBodyWithResponse Modify AP channel limit config
 	//
-	// Modify AP channel limit config.
+	// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17097,7 +17420,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyChannelLimitConfigWithResponse Modify AP channel limit config
 	//
-	// Modify AP channel limit config.
+	// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17106,12 +17429,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGeneralConfig2WithResponse Get AP general config
 	//
+	// Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `GetGeneralConfig2` operationId).
 	GetGeneralConfig2WithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetGeneralConfig2Response, error)
 
 	// ModifyGeneralConfig2WithBodyWithResponse Modify AP general config
+	//
+	// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17120,6 +17447,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGeneralConfig2WithResponse Modify AP general config
 	//
+	// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `ModifyGeneralConfig2` operationId).
@@ -17127,7 +17456,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridMeshCandiParentsForAdoptWithResponse Get the candidate parent AP of the mesh AP
 	//
-	// Get the candidate parent AP of the mesh AP, call before adoption.
+	// Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17136,7 +17465,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIpSettingConfigWithResponse Get AP ip setting
 	//
-	// Get AP IP setting.
+	// Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17145,7 +17474,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpSettingConfigWithBodyWithResponse Modify AP ip setting
 	//
-	// Modify AP IP setting.
+	// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17154,7 +17483,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpSettingConfigWithResponse Modify AP ip setting
 	//
-	// Modify AP IP setting.
+	// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17163,7 +17492,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIpv6SettingConfigWithResponse Get AP ipv6 setting
 	//
-	// Get AP ipv6 setting, the AP should support ipv6
+	// Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17172,7 +17501,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpv6SettingConfigWithBodyWithResponse Modify AP ipv6 setting
 	//
-	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17181,7 +17510,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpv6SettingConfigWithResponse Modify AP ipv6 setting
 	//
-	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+	// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17190,12 +17519,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApL3AccessConfigWithResponse Get AP l3Access config
 	//
+	// Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/l3access (the `GetApL3AccessConfig` operationId).
 	GetApL3AccessConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApL3AccessConfigResponse, error)
 
 	// GetApLagConfigWithResponse Get AP lag config
+	//
+	// Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17204,12 +17537,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApLagConfigWithBodyWithResponse Modify AP lag config
 	//
+	// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lag (the `ModifyApLagConfig` operationId).
 	ModifyApLagConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyApLagConfigResponse, error)
 
 	// ModifyApLagConfigWithResponse Modify AP lag config
+	//
+	// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17218,12 +17555,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetLanDetailWithResponse Get AP lan traffic info
 	//
+	// Get AP lan traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lan-traffic-info (the `GetLanDetail` operationId).
 	GetLanDetailWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetLanDetailResponse, error)
 
 	// GetApLldpConfigWithResponse Get AP lldp config
+	//
+	// Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17232,12 +17573,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApLoadBalanceConfigWithResponse Get AP load balance config
 	//
+	// Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `GetApLoadBalanceConfig` operationId).
 	GetApLoadBalanceConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApLoadBalanceConfigResponse, error)
 
 	// ModifyApLoadBalanceConfigWithBodyWithResponse Modify AP load balance config
+	//
+	// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17246,6 +17591,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApLoadBalanceConfigWithResponse Modify AP load balance config
 	//
+	// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `ModifyApLoadBalanceConfig` operationId).
@@ -17253,7 +17600,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateApLocationUseGpsWithResponse Update AP location info use GPS
 	//
-	// Update AP location info use GPS, only support gps function aps can get valid data.
+	// Update AP location info use GPS, only support gps function aps can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17262,12 +17609,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApManagementSsidConfigWithResponse Get AP management ssid config
 	//
+	// Get AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `GetApManagementSsidConfig` operationId).
 	GetApManagementSsidConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApManagementSsidConfigResponse, error)
 
 	// ModifyApManagementSsidConfigWithBodyWithResponse Modify AP management ssid config
+	//
+	// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17276,12 +17627,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApManagementSsidConfigWithResponse Modify AP management ssid config
 	//
+	// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `ModifyApManagementSsidConfig` operationId).
 	ModifyApManagementSsidConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, body ModifyApManagementSsidConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyApManagementSsidConfigResponse, error)
 
 	// GetMeshStatisticsWithResponse Get AP mesh statistics
+	//
+	// Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17290,6 +17645,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApOfdmaConfigWithResponse Get AP OFDMA config
 	//
+	// Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ofdma (the `GetApOfdmaConfig` operationId).
@@ -17297,7 +17654,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApOfdmaConfigWithBodyWithResponse Modify AP OFDMA config
 	//
-	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17306,7 +17663,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApOfdmaConfigWithResponse Modify AP OFDMA config
 	//
-	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17315,12 +17672,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApP2pInfoWithResponse Get P2P bridge group info
 	//
+	// Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/p2pInfo (the `GetApP2pInfo` operationId).
 	GetApP2pInfoWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApP2pInfoResponse, error)
 
 	// GetParingWindowResultWithResponse Get Paring Window Result
+	//
+	// Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17329,7 +17690,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApPortVlansWithResponse Get AP current vlans config
 	//
-	// get AP current vlans config.
+	// get AP current vlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17338,12 +17699,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApPortListWithResponse Get AP port list
 	//
+	// Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports (the `GetApPortList` operationId).
 	GetApPortListWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApPortListResponse, error)
 
 	// ModifyApPortWithBodyWithResponse Modify AP port config
+	//
+	// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17352,12 +17717,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApPortWithResponse Modify AP port config
 	//
+	// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports/{port} (the `ModifyApPort` operationId).
 	ModifyApPortWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, port string, body ModifyApPortJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyApPortResponse, error)
 
 	// GetPowerSavingConfigWithResponse Get AP power saving config
+	//
+	// Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17366,7 +17735,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPowerSavingConfigWithBodyWithResponse Modify AP power saving config
 	//
-	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17375,7 +17744,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPowerSavingConfigWithResponse Modify AP power saving config
 	//
-	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+	// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17384,12 +17753,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApQoSConfigWithResponse Get AP qos config
 	//
+	// Get AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `GetApQoSConfig` operationId).
 	GetApQoSConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApQoSConfigResponse, error)
 
 	// ModifyApQosConfigWithBodyWithResponse Modify AP qos config
+	//
+	// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17398,12 +17771,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApQosConfigWithResponse Modify AP qos config
 	//
+	// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `ModifyApQosConfig` operationId).
 	ModifyApQosConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, body ModifyApQosConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyApQosConfigResponse, error)
 
 	// GetRadiosConfigWithResponse Get AP radio config
+	//
+	// Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17412,12 +17789,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRadiosConfigWithBodyWithResponse Modify AP radio config
 	//
+	// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radio-config (the `ModifyRadiosConfig` operationId).
 	ModifyRadiosConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyRadiosConfigResponse, error)
 
 	// ModifyRadiosConfigWithResponse Modify AP radio config
+	//
+	// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17426,6 +17807,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetRadiosDetailWithResponse Get AP radio detail
 	//
+	// Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radios (the `GetRadiosDetail` operationId).
@@ -17433,7 +17816,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRFScanResultWithResponse Get rf scan result
 	//
-	// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.
+	// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17444,12 +17827,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApServicesConfigWithBodyWithResponse Modify AP service config
 	//
+	// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/service-config (the `ModifyApServicesConfig` operationId).
 	ModifyApServicesConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyApServicesConfigResponse, error)
 
 	// ModifyApServicesConfigWithResponse Modify AP service config
+	//
+	// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17458,6 +17845,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApSnmpConfigWithResponse Get AP snmp config
 	//
+	// Get AP snmp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/snmp (the `GetApSnmpConfig` operationId).
@@ -17465,7 +17854,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpeedTestResultsWithResponse Get speed test result
 	//
-	// Get the test results of the speed from device [apMac].(Only for P2P device)
+	// Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17474,6 +17863,8 @@ type ClientWithResponsesInterface interface {
 
 	// StartParingWindowWithResponse Bridge AP Start Paring Window
 	//
+	// Bridge AP Start Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-paring-window (the `StartParingWindow` operationId).
@@ -17481,7 +17872,7 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerRadioFrequencyScanWithResponse Start rf scan
 	//
-	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.
+	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17492,7 +17883,7 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerSpeedTestWithBodyWithResponse Start speed test
 	//
-	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17501,7 +17892,7 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerSpeedTestWithResponse Start speed test
 	//
-	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+	// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17510,6 +17901,8 @@ type ClientWithResponsesInterface interface {
 
 	// StopParingWindowWithResponse Bridge AP Stop Paring Window
 	//
+	// Bridge AP Stop Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/stop-paring-window (the `StopParingWindow` operationId).
@@ -17517,7 +17910,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApTrunkSettingConfigWithResponse Get AP trunk setting config
 	//
-	// Get AP trunk setting (LAG) config.
+	// Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17526,7 +17919,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApTrunkSettingConfigWithBodyWithResponse Modify AP trunk setting config
 	//
-	// Modify AP trunk setting (LAG) config.
+	// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17535,7 +17928,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApTrunkSettingConfigWithResponse Modify AP trunk setting config
 	//
-	// Modify AP trunk setting (LAG) config.
+	// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17544,12 +17937,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApUplinkConfigWithResponse Get AP uplink config
 	//
+	// Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `GetApUplinkConfig` operationId).
 	GetApUplinkConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApUplinkConfigResponse, error)
 
 	// ModifyApUpLinkConfigWithBodyWithResponse Modify AP uplink config
+	//
+	// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17558,6 +17955,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApUpLinkConfigWithResponse Modify AP uplink config
 	//
+	// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `ModifyApUpLinkConfig` operationId).
@@ -17565,7 +17964,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApVlanConfigWithResponse Get AP vlan config
 	//
-	// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.
+	// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17576,12 +17975,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDownlinkWiredDevicesWithResponse Get AP downlink(wired) device list
 	//
+	// Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wired-downlink (the `GetDownlinkWiredDevices` operationId).
 	GetDownlinkWiredDevicesWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetDownlinkWiredDevicesResponse, error)
 
 	// GetUplinkWiredDetailWithResponse Get AP uplink(wired) detail
+	//
+	// Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17590,12 +17993,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApWlanGroupWithBodyWithResponse Switch AP's wlan group
 	//
+	// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wlan-group (the `ModifyApWlanGroup` operationId).
 	ModifyApWlanGroupWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyApWlanGroupResponse, error)
 
 	// ModifyApWlanGroupWithResponse Switch AP's wlan group
+	//
+	// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17604,12 +18011,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyAntSwitchConfigWithBodyWithResponse Batch modify AP antSwitch setting
 	//
+	// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/ant-switch (the `BatchModifyAntSwitchConfig` operationId).
 	BatchModifyAntSwitchConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchModifyAntSwitchConfigResponse, error)
 
 	// BatchModifyAntSwitchConfigWithResponse Batch modify AP antSwitch setting
+	//
+	// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17618,12 +18029,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyPowerSavingConfigWithBodyWithResponse Batch Modify ap power saving config
 	//
+	// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/power-saving (the `BatchModifyPowerSavingConfig` operationId).
 	BatchModifyPowerSavingConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchModifyPowerSavingConfigResponse, error)
 
 	// BatchModifyPowerSavingConfigWithResponse Batch Modify ap power saving config
+	//
+	// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17632,12 +18047,16 @@ type ClientWithResponsesInterface interface {
 
 	// CancelRadioFrequencyPlanningWithResponse cancel Radio Frequency Planning
 	//
+	// cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/cancel (the `CancelRadioFrequencyPlanning` operationId).
 	CancelRadioFrequencyPlanningWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*CancelRadioFrequencyPlanningResponse, error)
 
 	// StartOptimizationWithBodyWithResponse start Optimization
+	//
+	// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17646,12 +18065,16 @@ type ClientWithResponsesInterface interface {
 
 	// StartOptimizationWithResponse start Optimization
 	//
+	// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/optimization (the `StartOptimization` operationId).
 	StartOptimizationWithResponse(ctx context.Context, omadacId string, siteId string, body StartOptimizationJSONRequestBody, reqEditors ...RequestEditorFn) (*StartOptimizationResponse, error)
 
 	// StartRrmOptimizationWithBodyWithResponse start Rrm Optimization
+	//
+	// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17660,12 +18083,16 @@ type ClientWithResponsesInterface interface {
 
 	// StartRrmOptimizationWithResponse start Rrm Optimization
 	//
+	// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/rrmOptimization (the `StartRrmOptimization` operationId).
 	StartRrmOptimizationWithResponse(ctx context.Context, omadacId string, siteId string, body StartRrmOptimizationJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRrmOptimizationResponse, error)
 
 	// GetExperienceIndexWithResponse get Experience Index
+	//
+	// get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17674,12 +18101,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGirdPlanningHistorysWithResponse get Gird Planning Historys
 	//
+	// get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory (the `GetGirdPlanningHistorys` operationId).
 	GetGirdPlanningHistorysWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGirdPlanningHistorysParams, reqEditors ...RequestEditorFn) (*GetGirdPlanningHistorysResponse, error)
 
 	// BatchDeletePlanningHistoryWithBodyWithResponse Batch Delete PlanningHistory
+	//
+	// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17688,12 +18119,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeletePlanningHistoryWithResponse Batch Delete PlanningHistory
 	//
+	// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/batch/delete (the `BatchDeletePlanningHistory` operationId).
 	BatchDeletePlanningHistoryWithResponse(ctx context.Context, omadacId string, siteId string, body BatchDeletePlanningHistoryJSONRequestBody, reqEditors ...RequestEditorFn) (*BatchDeletePlanningHistoryResponse, error)
 
 	// DeletePlanningHistoryWithResponse delete Planning History
+	//
+	// delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17702,12 +18137,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPlanningHistoryWithResponse Get Planning History
 	//
+	// Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `GetPlanningHistory` operationId).
 	GetPlanningHistoryWithResponse(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*GetPlanningHistoryResponse, error)
 
 	// ApplyPlanningHistoryWithBodyWithResponse apply Planning History
+	//
+	// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17716,6 +18155,8 @@ type ClientWithResponsesInterface interface {
 
 	// ApplyPlanningHistoryWithResponse apply Planning History
 	//
+	// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `ApplyPlanningHistory` operationId).
@@ -17723,7 +18164,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPlanningHistorysByTimeWithResponse Get the planningHistory
 	//
-	// Get the planningHistory by time.
+	// Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17732,7 +18173,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridWifiCallingTrafficResultWithResponse Get Wi-Fi Calling Summary
 	//
-	// Get Wi-Fi Calling Summary.
+	// Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17741,12 +18182,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRadioFrequencyPlanningConfigWithResponse get Radio Frequency Planning Config
 	//
+	// get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning (the `GetRadioFrequencyPlanningConfig` operationId).
 	GetRadioFrequencyPlanningConfigWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetRadioFrequencyPlanningConfigResponse, error)
 
 	// ModifyRFPlanningDeployConfigWithBodyWithResponse modify RF Planning Deploy Config
+	//
+	// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17755,12 +18200,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRFPlanningDeployConfigWithResponse modify RF Planning Deploy Config
 	//
+	// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/config (the `ModifyRFPlanningDeployConfig` operationId).
 	ModifyRFPlanningDeployConfigWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyRFPlanningDeployConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyRFPlanningDeployConfigResponse, error)
 
 	// QueryRFPlanningBoardWithResponse Get RRM AI time line
+	//
+	// Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17769,12 +18218,16 @@ type ClientWithResponsesInterface interface {
 
 	// QueryRFPlanningDashboardHistoryWithResponse Get RRM AI dashboard history time line
 	//
+	// Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard/history (the `QueryRFPlanningDashboardHistory` operationId).
 	QueryRFPlanningDashboardHistoryWithResponse(ctx context.Context, omadacId string, siteId string, params *QueryRFPlanningDashboardHistoryParams, reqEditors ...RequestEditorFn) (*QueryRFPlanningDashboardHistoryResponse, error)
 
 	// QueryRFPlanningBoardStatusWithResponse Get RRM AI dashboard status
+	//
+	// Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17783,12 +18236,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetExcludeApsWithResponse get ExcludeAps
 	//
+	// get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `GetExcludeAps` operationId).
 	GetExcludeApsWithResponse(ctx context.Context, omadacId string, siteId string, params *GetExcludeApsParams, reqEditors ...RequestEditorFn) (*GetExcludeApsResponse, error)
 
 	// ModifyExcludeApsWithBodyWithResponse modify Exclude Aps
+	//
+	// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17797,12 +18254,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyExcludeApsWithResponse modify Exclude Aps
 	//
+	// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `ModifyExcludeAps` operationId).
 	ModifyExcludeApsWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyExcludeApsJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyExcludeApsResponse, error)
 
 	// DeleteExcludeApsWithBodyWithResponse Delete ExcludeAps
+	//
+	// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17811,12 +18272,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteExcludeApsWithResponse Delete ExcludeAps
 	//
+	// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps/delete (the `DeleteExcludeAps` operationId).
 	DeleteExcludeApsWithResponse(ctx context.Context, omadacId string, siteId string, body DeleteExcludeApsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteExcludeApsResponse, error)
 
 	// GetLast20PlanningHistorysWithResponse get Last 20 PlanningHistorys
+	//
+	// get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17825,7 +18290,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTimeLinePlanningHistorysWithResponse Get the planningHistory Time Line
 	//
-	// Get the planningHistory drawing of the past period of time.
+	// Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17834,12 +18299,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRadioFrequencyPlanningResultWithResponse get Radio Frequency Planning Result
 	//
+	// get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/result (the `GetRadioFrequencyPlanningResult` operationId).
 	GetRadioFrequencyPlanningResultWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetRadioFrequencyPlanningResultResponse, error)
 
 	// ModifyRFPlanningScheduleConfigWithBodyWithResponse modify RF Planning Schedule Config
+	//
+	// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17848,6 +18317,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRFPlanningScheduleConfigWithResponse modify RF Planning Schedule Config
 	//
+	// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/schedule/config (the `ModifyRFPlanningScheduleConfig` operationId).
@@ -17855,7 +18326,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRFPlanningDeployHistoryWithResponse get RF Planning Deploy History
 	//
-	// check whether RF Planning has been successfully executed before.
+	// check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17864,7 +18335,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRrmSettingWithResponse Get Rrm setting
 	//
-	// Get RRM setting.
+	// Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17873,12 +18344,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRrmSettingWithBodyWithResponse Modify Rrm setting
 	//
+	// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rrm/config (the `ModifyRrmSetting` operationId).
 	ModifyRrmSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyRrmSettingResponse, error)
 
 	// ModifyRrmSettingWithResponse Modify Rrm setting
+	//
+	// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17887,12 +18362,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRrmIncompatibleApsWithResponse Get incompatible rrm ap list
 	//
+	// Get incompatible rrm ap list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rrm/incompatible (the `GetRrmIncompatibleAps` operationId).
 	GetRrmIncompatibleApsWithResponse(ctx context.Context, omadacId string, siteId string, params *GetRrmIncompatibleApsParams, reqEditors ...RequestEditorFn) (*GetRrmIncompatibleApsResponse, error)
 
 	// GetRadioFrequencyPlanningConfigTemplateWithResponse get Radio Frequency Planning Config Template
+	//
+	// get Radio Frequency Planning Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17901,12 +18380,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRFPlanningDeployConfigTemplateWithBodyWithResponse modify RF Planning Deploy Config Template
 	//
+	// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config (the `ModifyRFPlanningDeployConfigTemplate` operationId).
 	ModifyRFPlanningDeployConfigTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyRFPlanningDeployConfigTemplateResponse, error)
 
 	// ModifyRFPlanningDeployConfigTemplateWithResponse modify RF Planning Deploy Config Template
+	//
+	// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17915,7 +18398,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRrmSettingTemplateWithResponse Get Rrm template setting
 	//
-	// Get RRM template setting.
+	// Get RRM template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17924,12 +18407,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRrmSettingTemplateWithBodyWithResponse Modify Rrm template setting
 	//
+	// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config (the `ModifyRrmSettingTemplate` operationId).
 	ModifyRrmSettingTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyRrmSettingTemplateResponse, error)
 
 	// ModifyRrmSettingTemplateWithResponse Modify Rrm template setting
+	//
+	// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17938,12 +18425,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyApVlanConfigWithBodyWithResponse Batch modify AP vlan config
 	//
+	// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/vlan (the `BatchModifyApVlanConfig` operationId).
 	BatchModifyApVlanConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchModifyApVlanConfigResponse, error)
 
 	// BatchModifyApVlanConfigWithResponse Batch modify AP vlan config
+	//
+	// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17952,7 +18443,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWlansConfigV2WithResponse Get AP WLANs override config V2
 	//
-	// Get AP WLANs override config.
+	// Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17961,7 +18452,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWlansConfigV2WithBodyWithResponse Modify AP WLANs override config V2
 	//
-	// Modify AP WLANs override config.
+	// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17970,7 +18461,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWlansConfigV2WithResponse Modify AP WLANs override config V2
 	//
-	// Modify AP WLANs override config.
+	// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17979,6 +18470,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetRFScanResultV2WithResponse Get rf scan result v2
 	//
+	// Get rf scan result v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result (the `GetRFScanResultV2` operationId).
@@ -17986,7 +18479,7 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerRadioFrequencyScanV2WithBodyWithResponse Start rf scan v2
 	//
-	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17995,7 +18488,7 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerRadioFrequencyScanV2WithResponse Start rf scan v2
 	//
-	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+	// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18004,12 +18497,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApVlanConfigV2WithResponse Get AP vlan config v2
 	//
+	// Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `GetApVlanConfigV2` operationId).
 	GetApVlanConfigV2WithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetApVlanConfigV2Response, error)
 
 	// ModifyApVlanConfigWithBodyWithResponse Modify AP vlan config
+	//
+	// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18018,12 +18515,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApVlanConfigWithResponse Modify AP vlan config
 	//
+	// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `ModifyApVlanConfig` operationId).
 	ModifyApVlanConfigWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, body ModifyApVlanConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyApVlanConfigResponse, error)
 
 	// GetAllApBriefInfosBySiteWithResponse Get lock to AP brief APs
+	//
+	// Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21841,6 +22342,8 @@ func (r GetAllApBriefInfosBySiteResponse) ContentType() string {
 
 // GetMeshStatisticsForMspWithResponse Get AP mesh statistics for MSP view
 //
+// Get AP mesh statistics for MSP view<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/aps/{apMac}/mesh/statistics (the `GetMeshStatisticsForMsp` operationId).
@@ -21853,6 +22356,8 @@ func (c *ClientWithResponses) GetMeshStatisticsForMspWithResponse(ctx context.Co
 }
 
 // MspMoveToCustomer3WithBodyWithResponse Move site to target customer
+//
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21867,6 +22372,8 @@ func (c *ClientWithResponses) MspMoveToCustomer3WithBodyWithResponse(ctx context
 
 // MspMoveToCustomer3WithResponse Move site to target customer
 //
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/aps/move (the `MspMoveToCustomer3` operationId).
@@ -21879,6 +22386,8 @@ func (c *ClientWithResponses) MspMoveToCustomer3WithResponse(ctx context.Context
 }
 
 // ExportRfPlanningHistoryWithBodyWithResponse Export PlanningHistory
+//
+// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21893,6 +22402,8 @@ func (c *ClientWithResponses) ExportRfPlanningHistoryWithBodyWithResponse(ctx co
 
 // ExportRfPlanningHistoryWithResponse Export PlanningHistory
 //
+// Export PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/sites/{siteId}/rfPlanning/history/export (the `ExportRfPlanningHistory` operationId).
@@ -21906,7 +22417,7 @@ func (c *ClientWithResponses) ExportRfPlanningHistoryWithResponse(ctx context.Co
 
 // ExportBatchFullChannelDetectResultDataWithResponse Export wi-fi calling traffic summary
 //
-// Export wi-fi calling traffic summary.
+// Export wi-fi calling traffic summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21921,7 +22432,7 @@ func (c *ClientWithResponses) ExportBatchFullChannelDetectResultDataWithResponse
 
 // ChangeP2pRoleWithBodyWithResponse Change p2p AP role
 //
-// Switch p2p AP role from main to client or client to main.
+// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21936,7 +22447,7 @@ func (c *ClientWithResponses) ChangeP2pRoleWithBodyWithResponse(ctx context.Cont
 
 // ChangeP2pRoleWithResponse Change p2p AP role
 //
-// Switch p2p AP role from main to client or client to main.
+// Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21951,6 +22462,8 @@ func (c *ClientWithResponses) ChangeP2pRoleWithResponse(ctx context.Context, oma
 
 // GetApListChannelInfoWithBodyWithResponse Get ap list channel info.
 //
+// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/channel-info (the `GetApListChannelInfo` operationId).
@@ -21963,6 +22476,8 @@ func (c *ClientWithResponses) GetApListChannelInfoWithBodyWithResponse(ctx conte
 }
 
 // GetApListChannelInfoWithResponse Get ap list channel info.
+//
+// Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21977,6 +22492,8 @@ func (c *ClientWithResponses) GetApListChannelInfoWithResponse(ctx context.Conte
 
 // BatchModifyApLagConfigWithBodyWithResponse Batch modify AP lag config
 //
+// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
@@ -21990,6 +22507,8 @@ func (c *ClientWithResponses) BatchModifyApLagConfigWithBodyWithResponse(ctx con
 
 // BatchModifyApLagConfigWithResponse Batch modify AP lag config
 //
+// Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/lag (the `BatchModifyApLagConfig` operationId).
@@ -22001,15 +22520,13 @@ func (c *ClientWithResponses) BatchModifyApLagConfigWithResponse(ctx context.Con
 	return ParseBatchModifyApLagConfigResponse(rsp)
 }
 
-// GetMultiApPortListWithBodyWithResponse Get multiple APs port capability
+// GetMultiApPortListWithBodyWithResponse Get multiple APs port list
 //
-// Get port capability information for multiple APs. This interface has been deprecated.
+// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) GetMultiApPortListWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetMultiApPortListResponse, error) {
 	rsp, err := c.GetMultiApPortListWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
 	if err != nil {
@@ -22018,14 +22535,13 @@ func (c *ClientWithResponses) GetMultiApPortListWithBodyWithResponse(ctx context
 	return ParseGetMultiApPortListResponse(rsp)
 }
 
-// GetMultiApPortListWithResponse Get multiple APs port capability
+// GetMultiApPortListWithResponse Get multiple APs port list
 //
-// Get port capability information for multiple APs. This interface has been deprecated.
+// Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/ports/capability (the `GetMultiApPortList` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) GetMultiApPortListWithResponse(ctx context.Context, omadacId string, siteId string, body GetMultiApPortListJSONRequestBody, reqEditors ...RequestEditorFn) (*GetMultiApPortListResponse, error) {
 	rsp, err := c.GetMultiApPortList(ctx, omadacId, siteId, body, reqEditors...)
 	if err != nil {
@@ -22036,7 +22552,7 @@ func (c *ClientWithResponses) GetMultiApPortListWithResponse(ctx context.Context
 
 // BatchModifyMultiApPortsWithBodyWithResponse Batch modify multiple APs port config
 //
-// Batch modify multiple APs port config.
+// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22051,7 +22567,7 @@ func (c *ClientWithResponses) BatchModifyMultiApPortsWithBodyWithResponse(ctx co
 
 // BatchModifyMultiApPortsWithResponse Batch modify multiple APs port config
 //
-// Batch modify multiple APs port config.
+// Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22066,6 +22582,8 @@ func (c *ClientWithResponses) BatchModifyMultiApPortsWithResponse(ctx context.Co
 
 // GetOverviewDetailWithResponse Get AP info
 //
+// Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac} (the `GetOverviewDetail` operationId).
@@ -22079,7 +22597,7 @@ func (c *ClientWithResponses) GetOverviewDetailWithResponse(ctx context.Context,
 
 // GetAfcInfoWithResponse Get AP AFC Status Info
 //
-// Get AP AFC Status Info.
+// Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22094,7 +22612,7 @@ func (c *ClientWithResponses) GetAfcInfoWithResponse(ctx context.Context, omadac
 
 // GetAfcConfigWithResponse Get AP AFC config
 //
-// Get AP AFC config.
+// Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22109,7 +22627,7 @@ func (c *ClientWithResponses) GetAfcConfigWithResponse(ctx context.Context, omad
 
 // ModifyAfcConfigWithBodyWithResponse Modify AP AFC config
 //
-// Modify AP AFC config.
+// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22124,7 +22642,7 @@ func (c *ClientWithResponses) ModifyAfcConfigWithBodyWithResponse(ctx context.Co
 
 // ModifyAfcConfigWithResponse Modify AP AFC config
 //
-// Modify AP AFC config.
+// Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22139,6 +22657,8 @@ func (c *ClientWithResponses) ModifyAfcConfigWithResponse(ctx context.Context, o
 
 // GetAntSwitchConfigWithResponse Get AP antSwitch setting
 //
+// Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `GetAntSwitchConfig` operationId).
@@ -22151,6 +22671,8 @@ func (c *ClientWithResponses) GetAntSwitchConfigWithResponse(ctx context.Context
 }
 
 // ModifyAntSwitchConfigWithBodyWithResponse Modify AP antSwitch setting
+//
+// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22165,6 +22687,8 @@ func (c *ClientWithResponses) ModifyAntSwitchConfigWithBodyWithResponse(ctx cont
 
 // ModifyAntSwitchConfigWithResponse Modify AP antSwitch setting
 //
+// Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ant-switch (the `ModifyAntSwitchConfig` operationId).
@@ -22178,7 +22702,7 @@ func (c *ClientWithResponses) ModifyAntSwitchConfigWithResponse(ctx context.Cont
 
 // GetAntennaGainConfigWithResponse Get AP antenna gain config
 //
-// Get AP antenna gain config.
+// Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22193,7 +22717,7 @@ func (c *ClientWithResponses) GetAntennaGainConfigWithResponse(ctx context.Conte
 
 // ModifyAntennaGainConfigWithBodyWithResponse Modify AP antenna gain config
 //
-// Modify AP antenna gain config.
+// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22208,7 +22732,7 @@ func (c *ClientWithResponses) ModifyAntennaGainConfigWithBodyWithResponse(ctx co
 
 // ModifyAntennaGainConfigWithResponse Modify AP antenna gain config
 //
-// Modify AP antenna gain config.
+// Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22223,6 +22747,8 @@ func (c *ClientWithResponses) ModifyAntennaGainConfigWithResponse(ctx context.Co
 
 // GetAvailableChannelOfApWithResponse Get available channel list of AP
 //
+// Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/available-channel (the `GetAvailableChannelOfAp` operationId).
@@ -22235,6 +22761,8 @@ func (c *ClientWithResponses) GetAvailableChannelOfApWithResponse(ctx context.Co
 }
 
 // GetApBridgeInfoWithResponse Get P2P bridge config
+//
+// Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22249,6 +22777,8 @@ func (c *ClientWithResponses) GetApBridgeInfoWithResponse(ctx context.Context, o
 
 // ModifyApBridgeInfoWithBodyWithResponse Modify P2P bridge config
 //
+// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/bridge (the `ModifyApBridgeInfo` operationId).
@@ -22261,6 +22791,8 @@ func (c *ClientWithResponses) ModifyApBridgeInfoWithBodyWithResponse(ctx context
 }
 
 // ModifyApBridgeInfoWithResponse Modify P2P bridge config
+//
+// Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22275,6 +22807,8 @@ func (c *ClientWithResponses) ModifyApBridgeInfoWithResponse(ctx context.Context
 
 // ModifyApChannelConfigWithBodyWithResponse Modify AP channel config
 //
+// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/channel-config (the `ModifyApChannelConfig` operationId).
@@ -22287,6 +22821,8 @@ func (c *ClientWithResponses) ModifyApChannelConfigWithBodyWithResponse(ctx cont
 }
 
 // ModifyApChannelConfigWithResponse Modify AP channel config
+//
+// Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22301,7 +22837,7 @@ func (c *ClientWithResponses) ModifyApChannelConfigWithResponse(ctx context.Cont
 
 // GetChannelLimitConfigWithResponse Get AP channel limit config
 //
-// Get AP channel limit config.
+// Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22316,7 +22852,7 @@ func (c *ClientWithResponses) GetChannelLimitConfigWithResponse(ctx context.Cont
 
 // ModifyChannelLimitConfigWithBodyWithResponse Modify AP channel limit config
 //
-// Modify AP channel limit config.
+// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22331,7 +22867,7 @@ func (c *ClientWithResponses) ModifyChannelLimitConfigWithBodyWithResponse(ctx c
 
 // ModifyChannelLimitConfigWithResponse Modify AP channel limit config
 //
-// Modify AP channel limit config.
+// Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22346,6 +22882,8 @@ func (c *ClientWithResponses) ModifyChannelLimitConfigWithResponse(ctx context.C
 
 // GetGeneralConfig2WithResponse Get AP general config
 //
+// Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `GetGeneralConfig2` operationId).
@@ -22358,6 +22896,8 @@ func (c *ClientWithResponses) GetGeneralConfig2WithResponse(ctx context.Context,
 }
 
 // ModifyGeneralConfig2WithBodyWithResponse Modify AP general config
+//
+// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22372,6 +22912,8 @@ func (c *ClientWithResponses) ModifyGeneralConfig2WithBodyWithResponse(ctx conte
 
 // ModifyGeneralConfig2WithResponse Modify AP general config
 //
+// Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/general-config (the `ModifyGeneralConfig2` operationId).
@@ -22385,7 +22927,7 @@ func (c *ClientWithResponses) ModifyGeneralConfig2WithResponse(ctx context.Conte
 
 // GetGridMeshCandiParentsForAdoptWithResponse Get the candidate parent AP of the mesh AP
 //
-// Get the candidate parent AP of the mesh AP, call before adoption.
+// Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22400,7 +22942,7 @@ func (c *ClientWithResponses) GetGridMeshCandiParentsForAdoptWithResponse(ctx co
 
 // GetIpSettingConfigWithResponse Get AP ip setting
 //
-// Get AP IP setting.
+// Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22415,7 +22957,7 @@ func (c *ClientWithResponses) GetIpSettingConfigWithResponse(ctx context.Context
 
 // ModifyIpSettingConfigWithBodyWithResponse Modify AP ip setting
 //
-// Modify AP IP setting.
+// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22430,7 +22972,7 @@ func (c *ClientWithResponses) ModifyIpSettingConfigWithBodyWithResponse(ctx cont
 
 // ModifyIpSettingConfigWithResponse Modify AP ip setting
 //
-// Modify AP IP setting.
+// Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22445,7 +22987,7 @@ func (c *ClientWithResponses) ModifyIpSettingConfigWithResponse(ctx context.Cont
 
 // GetIpv6SettingConfigWithResponse Get AP ipv6 setting
 //
-// # Get AP ipv6 setting, the AP should support ipv6
+// Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22460,7 +23002,7 @@ func (c *ClientWithResponses) GetIpv6SettingConfigWithResponse(ctx context.Conte
 
 // ModifyIpv6SettingConfigWithBodyWithResponse Modify AP ipv6 setting
 //
-// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22475,7 +23017,7 @@ func (c *ClientWithResponses) ModifyIpv6SettingConfigWithBodyWithResponse(ctx co
 
 // ModifyIpv6SettingConfigWithResponse Modify AP ipv6 setting
 //
-// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.
+// Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22490,6 +23032,8 @@ func (c *ClientWithResponses) ModifyIpv6SettingConfigWithResponse(ctx context.Co
 
 // GetApL3AccessConfigWithResponse Get AP l3Access config
 //
+// Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/l3access (the `GetApL3AccessConfig` operationId).
@@ -22502,6 +23046,8 @@ func (c *ClientWithResponses) GetApL3AccessConfigWithResponse(ctx context.Contex
 }
 
 // GetApLagConfigWithResponse Get AP lag config
+//
+// Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22516,6 +23062,8 @@ func (c *ClientWithResponses) GetApLagConfigWithResponse(ctx context.Context, om
 
 // ModifyApLagConfigWithBodyWithResponse Modify AP lag config
 //
+// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lag (the `ModifyApLagConfig` operationId).
@@ -22528,6 +23076,8 @@ func (c *ClientWithResponses) ModifyApLagConfigWithBodyWithResponse(ctx context.
 }
 
 // ModifyApLagConfigWithResponse Modify AP lag config
+//
+// Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22542,6 +23092,8 @@ func (c *ClientWithResponses) ModifyApLagConfigWithResponse(ctx context.Context,
 
 // GetLanDetailWithResponse Get AP lan traffic info
 //
+// Get AP lan traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/lan-traffic-info (the `GetLanDetail` operationId).
@@ -22554,6 +23106,8 @@ func (c *ClientWithResponses) GetLanDetailWithResponse(ctx context.Context, omad
 }
 
 // GetApLldpConfigWithResponse Get AP lldp config
+//
+// Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22568,6 +23122,8 @@ func (c *ClientWithResponses) GetApLldpConfigWithResponse(ctx context.Context, o
 
 // GetApLoadBalanceConfigWithResponse Get AP load balance config
 //
+// Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `GetApLoadBalanceConfig` operationId).
@@ -22580,6 +23136,8 @@ func (c *ClientWithResponses) GetApLoadBalanceConfigWithResponse(ctx context.Con
 }
 
 // ModifyApLoadBalanceConfigWithBodyWithResponse Modify AP load balance config
+//
+// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22594,6 +23152,8 @@ func (c *ClientWithResponses) ModifyApLoadBalanceConfigWithBodyWithResponse(ctx 
 
 // ModifyApLoadBalanceConfigWithResponse Modify AP load balance config
 //
+// Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/load-balance (the `ModifyApLoadBalanceConfig` operationId).
@@ -22607,7 +23167,7 @@ func (c *ClientWithResponses) ModifyApLoadBalanceConfigWithResponse(ctx context.
 
 // UpdateApLocationUseGpsWithResponse Update AP location info use GPS
 //
-// Update AP location info use GPS, only support gps function aps can get valid data.
+// Update AP location info use GPS, only support gps function aps can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22622,6 +23182,8 @@ func (c *ClientWithResponses) UpdateApLocationUseGpsWithResponse(ctx context.Con
 
 // GetApManagementSsidConfigWithResponse Get AP management ssid config
 //
+// Get AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `GetApManagementSsidConfig` operationId).
@@ -22634,6 +23196,8 @@ func (c *ClientWithResponses) GetApManagementSsidConfigWithResponse(ctx context.
 }
 
 // ModifyApManagementSsidConfigWithBodyWithResponse Modify AP management ssid config
+//
+// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22648,6 +23212,8 @@ func (c *ClientWithResponses) ModifyApManagementSsidConfigWithBodyWithResponse(c
 
 // ModifyApManagementSsidConfigWithResponse Modify AP management ssid config
 //
+// Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/management-wlan (the `ModifyApManagementSsidConfig` operationId).
@@ -22660,6 +23226,8 @@ func (c *ClientWithResponses) ModifyApManagementSsidConfigWithResponse(ctx conte
 }
 
 // GetMeshStatisticsWithResponse Get AP mesh statistics
+//
+// Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22674,6 +23242,8 @@ func (c *ClientWithResponses) GetMeshStatisticsWithResponse(ctx context.Context,
 
 // GetApOfdmaConfigWithResponse Get AP OFDMA config
 //
+// Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ofdma (the `GetApOfdmaConfig` operationId).
@@ -22687,7 +23257,7 @@ func (c *ClientWithResponses) GetApOfdmaConfigWithResponse(ctx context.Context, 
 
 // ModifyApOfdmaConfigWithBodyWithResponse Modify AP OFDMA config
 //
-// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22702,7 +23272,7 @@ func (c *ClientWithResponses) ModifyApOfdmaConfigWithBodyWithResponse(ctx contex
 
 // ModifyApOfdmaConfigWithResponse Modify AP OFDMA config
 //
-// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22717,6 +23287,8 @@ func (c *ClientWithResponses) ModifyApOfdmaConfigWithResponse(ctx context.Contex
 
 // GetApP2pInfoWithResponse Get P2P bridge group info
 //
+// Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/p2pInfo (the `GetApP2pInfo` operationId).
@@ -22729,6 +23301,8 @@ func (c *ClientWithResponses) GetApP2pInfoWithResponse(ctx context.Context, omad
 }
 
 // GetParingWindowResultWithResponse Get Paring Window Result
+//
+// Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22743,7 +23317,7 @@ func (c *ClientWithResponses) GetParingWindowResultWithResponse(ctx context.Cont
 
 // GetApPortVlansWithResponse Get AP current vlans config
 //
-// get AP current vlans config.
+// get AP current vlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22758,6 +23332,8 @@ func (c *ClientWithResponses) GetApPortVlansWithResponse(ctx context.Context, om
 
 // GetApPortListWithResponse Get AP port list
 //
+// Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports (the `GetApPortList` operationId).
@@ -22770,6 +23346,8 @@ func (c *ClientWithResponses) GetApPortListWithResponse(ctx context.Context, oma
 }
 
 // ModifyApPortWithBodyWithResponse Modify AP port config
+//
+// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22784,6 +23362,8 @@ func (c *ClientWithResponses) ModifyApPortWithBodyWithResponse(ctx context.Conte
 
 // ModifyApPortWithResponse Modify AP port config
 //
+// Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ports/{port} (the `ModifyApPort` operationId).
@@ -22796,6 +23376,8 @@ func (c *ClientWithResponses) ModifyApPortWithResponse(ctx context.Context, omad
 }
 
 // GetPowerSavingConfigWithResponse Get AP power saving config
+//
+// Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22810,7 +23392,7 @@ func (c *ClientWithResponses) GetPowerSavingConfigWithResponse(ctx context.Conte
 
 // ModifyPowerSavingConfigWithBodyWithResponse Modify AP power saving config
 //
-// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22825,7 +23407,7 @@ func (c *ClientWithResponses) ModifyPowerSavingConfigWithBodyWithResponse(ctx co
 
 // ModifyPowerSavingConfigWithResponse Modify AP power saving config
 //
-// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.
+// Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22840,6 +23422,8 @@ func (c *ClientWithResponses) ModifyPowerSavingConfigWithResponse(ctx context.Co
 
 // GetApQoSConfigWithResponse Get AP qos config
 //
+// Get AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `GetApQoSConfig` operationId).
@@ -22852,6 +23436,8 @@ func (c *ClientWithResponses) GetApQoSConfigWithResponse(ctx context.Context, om
 }
 
 // ModifyApQosConfigWithBodyWithResponse Modify AP qos config
+//
+// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22866,6 +23452,8 @@ func (c *ClientWithResponses) ModifyApQosConfigWithBodyWithResponse(ctx context.
 
 // ModifyApQosConfigWithResponse Modify AP qos config
 //
+// Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/qos (the `ModifyApQosConfig` operationId).
@@ -22878,6 +23466,8 @@ func (c *ClientWithResponses) ModifyApQosConfigWithResponse(ctx context.Context,
 }
 
 // GetRadiosConfigWithResponse Get AP radio config
+//
+// Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22892,6 +23482,8 @@ func (c *ClientWithResponses) GetRadiosConfigWithResponse(ctx context.Context, o
 
 // ModifyRadiosConfigWithBodyWithResponse Modify AP radio config
 //
+// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radio-config (the `ModifyRadiosConfig` operationId).
@@ -22904,6 +23496,8 @@ func (c *ClientWithResponses) ModifyRadiosConfigWithBodyWithResponse(ctx context
 }
 
 // ModifyRadiosConfigWithResponse Modify AP radio config
+//
+// Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22918,6 +23512,8 @@ func (c *ClientWithResponses) ModifyRadiosConfigWithResponse(ctx context.Context
 
 // GetRadiosDetailWithResponse Get AP radio detail
 //
+// Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/radios (the `GetRadiosDetail` operationId).
@@ -22931,7 +23527,7 @@ func (c *ClientWithResponses) GetRadiosDetailWithResponse(ctx context.Context, o
 
 // GetRFScanResultWithResponse Get rf scan result
 //
-// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.
+// Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22948,6 +23544,8 @@ func (c *ClientWithResponses) GetRFScanResultWithResponse(ctx context.Context, o
 
 // ModifyApServicesConfigWithBodyWithResponse Modify AP service config
 //
+// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/service-config (the `ModifyApServicesConfig` operationId).
@@ -22960,6 +23558,8 @@ func (c *ClientWithResponses) ModifyApServicesConfigWithBodyWithResponse(ctx con
 }
 
 // ModifyApServicesConfigWithResponse Modify AP service config
+//
+// Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22974,6 +23574,8 @@ func (c *ClientWithResponses) ModifyApServicesConfigWithResponse(ctx context.Con
 
 // GetApSnmpConfigWithResponse Get AP snmp config
 //
+// Get AP snmp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/snmp (the `GetApSnmpConfig` operationId).
@@ -22987,7 +23589,7 @@ func (c *ClientWithResponses) GetApSnmpConfigWithResponse(ctx context.Context, o
 
 // GetSpeedTestResultsWithResponse Get speed test result
 //
-// Get the test results of the speed from device [apMac].(Only for P2P device)
+// Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23002,6 +23604,8 @@ func (c *ClientWithResponses) GetSpeedTestResultsWithResponse(ctx context.Contex
 
 // StartParingWindowWithResponse Bridge AP Start Paring Window
 //
+// Bridge AP Start Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-paring-window (the `StartParingWindow` operationId).
@@ -23015,7 +23619,7 @@ func (c *ClientWithResponses) StartParingWindowWithResponse(ctx context.Context,
 
 // TriggerRadioFrequencyScanWithResponse Start rf scan
 //
-// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.
+// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23032,7 +23636,7 @@ func (c *ClientWithResponses) TriggerRadioFrequencyScanWithResponse(ctx context.
 
 // TriggerSpeedTestWithBodyWithResponse Start speed test
 //
-// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23047,7 +23651,7 @@ func (c *ClientWithResponses) TriggerSpeedTestWithBodyWithResponse(ctx context.C
 
 // TriggerSpeedTestWithResponse Start speed test
 //
-// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)
+// The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23062,6 +23666,8 @@ func (c *ClientWithResponses) TriggerSpeedTestWithResponse(ctx context.Context, 
 
 // StopParingWindowWithResponse Bridge AP Stop Paring Window
 //
+// Bridge AP Stop Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/stop-paring-window (the `StopParingWindow` operationId).
@@ -23075,7 +23681,7 @@ func (c *ClientWithResponses) StopParingWindowWithResponse(ctx context.Context, 
 
 // GetApTrunkSettingConfigWithResponse Get AP trunk setting config
 //
-// Get AP trunk setting (LAG) config.
+// Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23090,7 +23696,7 @@ func (c *ClientWithResponses) GetApTrunkSettingConfigWithResponse(ctx context.Co
 
 // ModifyApTrunkSettingConfigWithBodyWithResponse Modify AP trunk setting config
 //
-// Modify AP trunk setting (LAG) config.
+// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23105,7 +23711,7 @@ func (c *ClientWithResponses) ModifyApTrunkSettingConfigWithBodyWithResponse(ctx
 
 // ModifyApTrunkSettingConfigWithResponse Modify AP trunk setting config
 //
-// Modify AP trunk setting (LAG) config.
+// Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23120,6 +23726,8 @@ func (c *ClientWithResponses) ModifyApTrunkSettingConfigWithResponse(ctx context
 
 // GetApUplinkConfigWithResponse Get AP uplink config
 //
+// Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `GetApUplinkConfig` operationId).
@@ -23132,6 +23740,8 @@ func (c *ClientWithResponses) GetApUplinkConfigWithResponse(ctx context.Context,
 }
 
 // ModifyApUpLinkConfigWithBodyWithResponse Modify AP uplink config
+//
+// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23146,6 +23756,8 @@ func (c *ClientWithResponses) ModifyApUpLinkConfigWithBodyWithResponse(ctx conte
 
 // ModifyApUpLinkConfigWithResponse Modify AP uplink config
 //
+// Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/uplink-config (the `ModifyApUpLinkConfig` operationId).
@@ -23159,7 +23771,7 @@ func (c *ClientWithResponses) ModifyApUpLinkConfigWithResponse(ctx context.Conte
 
 // GetApVlanConfigWithResponse Get AP vlan config
 //
-// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.
+// Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23176,6 +23788,8 @@ func (c *ClientWithResponses) GetApVlanConfigWithResponse(ctx context.Context, o
 
 // GetDownlinkWiredDevicesWithResponse Get AP downlink(wired) device list
 //
+// Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wired-downlink (the `GetDownlinkWiredDevices` operationId).
@@ -23188,6 +23802,8 @@ func (c *ClientWithResponses) GetDownlinkWiredDevicesWithResponse(ctx context.Co
 }
 
 // GetUplinkWiredDetailWithResponse Get AP uplink(wired) detail
+//
+// Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23202,6 +23818,8 @@ func (c *ClientWithResponses) GetUplinkWiredDetailWithResponse(ctx context.Conte
 
 // ModifyApWlanGroupWithBodyWithResponse Switch AP's wlan group
 //
+// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/wlan-group (the `ModifyApWlanGroup` operationId).
@@ -23214,6 +23832,8 @@ func (c *ClientWithResponses) ModifyApWlanGroupWithBodyWithResponse(ctx context.
 }
 
 // ModifyApWlanGroupWithResponse Switch AP's wlan group
+//
+// Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23228,6 +23848,8 @@ func (c *ClientWithResponses) ModifyApWlanGroupWithResponse(ctx context.Context,
 
 // BatchModifyAntSwitchConfigWithBodyWithResponse Batch modify AP antSwitch setting
 //
+// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/ant-switch (the `BatchModifyAntSwitchConfig` operationId).
@@ -23240,6 +23862,8 @@ func (c *ClientWithResponses) BatchModifyAntSwitchConfigWithBodyWithResponse(ctx
 }
 
 // BatchModifyAntSwitchConfigWithResponse Batch modify AP antSwitch setting
+//
+// Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23254,6 +23878,8 @@ func (c *ClientWithResponses) BatchModifyAntSwitchConfigWithResponse(ctx context
 
 // BatchModifyPowerSavingConfigWithBodyWithResponse Batch Modify ap power saving config
 //
+// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/config/power-saving (the `BatchModifyPowerSavingConfig` operationId).
@@ -23266,6 +23892,8 @@ func (c *ClientWithResponses) BatchModifyPowerSavingConfigWithBodyWithResponse(c
 }
 
 // BatchModifyPowerSavingConfigWithResponse Batch Modify ap power saving config
+//
+// Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23280,6 +23908,8 @@ func (c *ClientWithResponses) BatchModifyPowerSavingConfigWithResponse(ctx conte
 
 // CancelRadioFrequencyPlanningWithResponse cancel Radio Frequency Planning
 //
+// cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/cancel (the `CancelRadioFrequencyPlanning` operationId).
@@ -23292,6 +23922,8 @@ func (c *ClientWithResponses) CancelRadioFrequencyPlanningWithResponse(ctx conte
 }
 
 // StartOptimizationWithBodyWithResponse start Optimization
+//
+// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23306,6 +23938,8 @@ func (c *ClientWithResponses) StartOptimizationWithBodyWithResponse(ctx context.
 
 // StartOptimizationWithResponse start Optimization
 //
+// start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/optimization (the `StartOptimization` operationId).
@@ -23318,6 +23952,8 @@ func (c *ClientWithResponses) StartOptimizationWithResponse(ctx context.Context,
 }
 
 // StartRrmOptimizationWithBodyWithResponse start Rrm Optimization
+//
+// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23332,6 +23968,8 @@ func (c *ClientWithResponses) StartRrmOptimizationWithBodyWithResponse(ctx conte
 
 // StartRrmOptimizationWithResponse start Rrm Optimization
 //
+// start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/rrmOptimization (the `StartRrmOptimization` operationId).
@@ -23344,6 +23982,8 @@ func (c *ClientWithResponses) StartRrmOptimizationWithResponse(ctx context.Conte
 }
 
 // GetExperienceIndexWithResponse get Experience Index
+//
+// get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23358,6 +23998,8 @@ func (c *ClientWithResponses) GetExperienceIndexWithResponse(ctx context.Context
 
 // GetGirdPlanningHistorysWithResponse get Gird Planning Historys
 //
+// get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory (the `GetGirdPlanningHistorys` operationId).
@@ -23370,6 +24012,8 @@ func (c *ClientWithResponses) GetGirdPlanningHistorysWithResponse(ctx context.Co
 }
 
 // BatchDeletePlanningHistoryWithBodyWithResponse Batch Delete PlanningHistory
+//
+// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23384,6 +24028,8 @@ func (c *ClientWithResponses) BatchDeletePlanningHistoryWithBodyWithResponse(ctx
 
 // BatchDeletePlanningHistoryWithResponse Batch Delete PlanningHistory
 //
+// Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/batch/delete (the `BatchDeletePlanningHistory` operationId).
@@ -23396,6 +24042,8 @@ func (c *ClientWithResponses) BatchDeletePlanningHistoryWithResponse(ctx context
 }
 
 // DeletePlanningHistoryWithResponse delete Planning History
+//
+// delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23410,6 +24058,8 @@ func (c *ClientWithResponses) DeletePlanningHistoryWithResponse(ctx context.Cont
 
 // GetPlanningHistoryWithResponse Get Planning History
 //
+// Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `GetPlanningHistory` operationId).
@@ -23422,6 +24072,8 @@ func (c *ClientWithResponses) GetPlanningHistoryWithResponse(ctx context.Context
 }
 
 // ApplyPlanningHistoryWithBodyWithResponse apply Planning History
+//
+// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23436,6 +24088,8 @@ func (c *ClientWithResponses) ApplyPlanningHistoryWithBodyWithResponse(ctx conte
 
 // ApplyPlanningHistoryWithResponse apply Planning History
 //
+// apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/planningHistory/{id} (the `ApplyPlanningHistory` operationId).
@@ -23449,7 +24103,7 @@ func (c *ClientWithResponses) ApplyPlanningHistoryWithResponse(ctx context.Conte
 
 // GetPlanningHistorysByTimeWithResponse Get the planningHistory
 //
-// Get the planningHistory by time.
+// Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23464,7 +24118,7 @@ func (c *ClientWithResponses) GetPlanningHistorysByTimeWithResponse(ctx context.
 
 // GetGridWifiCallingTrafficResultWithResponse Get Wi-Fi Calling Summary
 //
-// Get Wi-Fi Calling Summary.
+// Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23479,6 +24133,8 @@ func (c *ClientWithResponses) GetGridWifiCallingTrafficResultWithResponse(ctx co
 
 // GetRadioFrequencyPlanningConfigWithResponse get Radio Frequency Planning Config
 //
+// get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning (the `GetRadioFrequencyPlanningConfig` operationId).
@@ -23491,6 +24147,8 @@ func (c *ClientWithResponses) GetRadioFrequencyPlanningConfigWithResponse(ctx co
 }
 
 // ModifyRFPlanningDeployConfigWithBodyWithResponse modify RF Planning Deploy Config
+//
+// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23505,6 +24163,8 @@ func (c *ClientWithResponses) ModifyRFPlanningDeployConfigWithBodyWithResponse(c
 
 // ModifyRFPlanningDeployConfigWithResponse modify RF Planning Deploy Config
 //
+// modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/config (the `ModifyRFPlanningDeployConfig` operationId).
@@ -23517,6 +24177,8 @@ func (c *ClientWithResponses) ModifyRFPlanningDeployConfigWithResponse(ctx conte
 }
 
 // QueryRFPlanningBoardWithResponse Get RRM AI time line
+//
+// Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23531,6 +24193,8 @@ func (c *ClientWithResponses) QueryRFPlanningBoardWithResponse(ctx context.Conte
 
 // QueryRFPlanningDashboardHistoryWithResponse Get RRM AI dashboard history time line
 //
+// Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/dashboard/history (the `QueryRFPlanningDashboardHistory` operationId).
@@ -23543,6 +24207,8 @@ func (c *ClientWithResponses) QueryRFPlanningDashboardHistoryWithResponse(ctx co
 }
 
 // QueryRFPlanningBoardStatusWithResponse Get RRM AI dashboard status
+//
+// Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23557,6 +24223,8 @@ func (c *ClientWithResponses) QueryRFPlanningBoardStatusWithResponse(ctx context
 
 // GetExcludeApsWithResponse get ExcludeAps
 //
+// get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `GetExcludeAps` operationId).
@@ -23569,6 +24237,8 @@ func (c *ClientWithResponses) GetExcludeApsWithResponse(ctx context.Context, oma
 }
 
 // ModifyExcludeApsWithBodyWithResponse modify Exclude Aps
+//
+// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23583,6 +24253,8 @@ func (c *ClientWithResponses) ModifyExcludeApsWithBodyWithResponse(ctx context.C
 
 // ModifyExcludeApsWithResponse modify Exclude Aps
 //
+// modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps (the `ModifyExcludeAps` operationId).
@@ -23595,6 +24267,8 @@ func (c *ClientWithResponses) ModifyExcludeApsWithResponse(ctx context.Context, 
 }
 
 // DeleteExcludeApsWithBodyWithResponse Delete ExcludeAps
+//
+// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23609,6 +24283,8 @@ func (c *ClientWithResponses) DeleteExcludeApsWithBodyWithResponse(ctx context.C
 
 // DeleteExcludeApsWithResponse Delete ExcludeAps
 //
+// Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps/delete (the `DeleteExcludeAps` operationId).
@@ -23621,6 +24297,8 @@ func (c *ClientWithResponses) DeleteExcludeApsWithResponse(ctx context.Context, 
 }
 
 // GetLast20PlanningHistorysWithResponse get Last 20 PlanningHistorys
+//
+// get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23635,7 +24313,7 @@ func (c *ClientWithResponses) GetLast20PlanningHistorysWithResponse(ctx context.
 
 // GetTimeLinePlanningHistorysWithResponse Get the planningHistory Time Line
 //
-// Get the planningHistory drawing of the past period of time.
+// Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23650,6 +24328,8 @@ func (c *ClientWithResponses) GetTimeLinePlanningHistorysWithResponse(ctx contex
 
 // GetRadioFrequencyPlanningResultWithResponse get Radio Frequency Planning Result
 //
+// get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/result (the `GetRadioFrequencyPlanningResult` operationId).
@@ -23662,6 +24342,8 @@ func (c *ClientWithResponses) GetRadioFrequencyPlanningResultWithResponse(ctx co
 }
 
 // ModifyRFPlanningScheduleConfigWithBodyWithResponse modify RF Planning Schedule Config
+//
+// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23676,6 +24358,8 @@ func (c *ClientWithResponses) ModifyRFPlanningScheduleConfigWithBodyWithResponse
 
 // ModifyRFPlanningScheduleConfigWithResponse modify RF Planning Schedule Config
 //
+// modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/schedule/config (the `ModifyRFPlanningScheduleConfig` operationId).
@@ -23689,7 +24373,7 @@ func (c *ClientWithResponses) ModifyRFPlanningScheduleConfigWithResponse(ctx con
 
 // GetRFPlanningDeployHistoryWithResponse get RF Planning Deploy History
 //
-// check whether RF Planning has been successfully executed before.
+// check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23704,7 +24388,7 @@ func (c *ClientWithResponses) GetRFPlanningDeployHistoryWithResponse(ctx context
 
 // GetRrmSettingWithResponse Get Rrm setting
 //
-// Get RRM setting.
+// Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23719,6 +24403,8 @@ func (c *ClientWithResponses) GetRrmSettingWithResponse(ctx context.Context, oma
 
 // ModifyRrmSettingWithBodyWithResponse Modify Rrm setting
 //
+// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/rrm/config (the `ModifyRrmSetting` operationId).
@@ -23731,6 +24417,8 @@ func (c *ClientWithResponses) ModifyRrmSettingWithBodyWithResponse(ctx context.C
 }
 
 // ModifyRrmSettingWithResponse Modify Rrm setting
+//
+// Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23745,6 +24433,8 @@ func (c *ClientWithResponses) ModifyRrmSettingWithResponse(ctx context.Context, 
 
 // GetRrmIncompatibleApsWithResponse Get incompatible rrm ap list
 //
+// Get incompatible rrm ap list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rrm/incompatible (the `GetRrmIncompatibleAps` operationId).
@@ -23757,6 +24447,8 @@ func (c *ClientWithResponses) GetRrmIncompatibleApsWithResponse(ctx context.Cont
 }
 
 // GetRadioFrequencyPlanningConfigTemplateWithResponse get Radio Frequency Planning Config Template
+//
+// get Radio Frequency Planning Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23771,6 +24463,8 @@ func (c *ClientWithResponses) GetRadioFrequencyPlanningConfigTemplateWithRespons
 
 // ModifyRFPlanningDeployConfigTemplateWithBodyWithResponse modify RF Planning Deploy Config Template
 //
+// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config (the `ModifyRFPlanningDeployConfigTemplate` operationId).
@@ -23783,6 +24477,8 @@ func (c *ClientWithResponses) ModifyRFPlanningDeployConfigTemplateWithBodyWithRe
 }
 
 // ModifyRFPlanningDeployConfigTemplateWithResponse modify RF Planning Deploy Config Template
+//
+// modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23797,7 +24493,7 @@ func (c *ClientWithResponses) ModifyRFPlanningDeployConfigTemplateWithResponse(c
 
 // GetRrmSettingTemplateWithResponse Get Rrm template setting
 //
-// Get RRM template setting.
+// Get RRM template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23812,6 +24508,8 @@ func (c *ClientWithResponses) GetRrmSettingTemplateWithResponse(ctx context.Cont
 
 // ModifyRrmSettingTemplateWithBodyWithResponse Modify Rrm template setting
 //
+// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config (the `ModifyRrmSettingTemplate` operationId).
@@ -23824,6 +24522,8 @@ func (c *ClientWithResponses) ModifyRrmSettingTemplateWithBodyWithResponse(ctx c
 }
 
 // ModifyRrmSettingTemplateWithResponse Modify Rrm template setting
+//
+// Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23838,6 +24538,8 @@ func (c *ClientWithResponses) ModifyRrmSettingTemplateWithResponse(ctx context.C
 
 // BatchModifyApVlanConfigWithBodyWithResponse Batch modify AP vlan config
 //
+// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/vlan (the `BatchModifyApVlanConfig` operationId).
@@ -23850,6 +24552,8 @@ func (c *ClientWithResponses) BatchModifyApVlanConfigWithBodyWithResponse(ctx co
 }
 
 // BatchModifyApVlanConfigWithResponse Batch modify AP vlan config
+//
+// Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23864,7 +24568,7 @@ func (c *ClientWithResponses) BatchModifyApVlanConfigWithResponse(ctx context.Co
 
 // GetWlansConfigV2WithResponse Get AP WLANs override config V2
 //
-// Get AP WLANs override config.
+// Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23879,7 +24583,7 @@ func (c *ClientWithResponses) GetWlansConfigV2WithResponse(ctx context.Context, 
 
 // ModifyWlansConfigV2WithBodyWithResponse Modify AP WLANs override config V2
 //
-// Modify AP WLANs override config.
+// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23894,7 +24598,7 @@ func (c *ClientWithResponses) ModifyWlansConfigV2WithBodyWithResponse(ctx contex
 
 // ModifyWlansConfigV2WithResponse Modify AP WLANs override config V2
 //
-// Modify AP WLANs override config.
+// Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23909,6 +24613,8 @@ func (c *ClientWithResponses) ModifyWlansConfigV2WithResponse(ctx context.Contex
 
 // GetRFScanResultV2WithResponse Get rf scan result v2
 //
+// Get rf scan result v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result (the `GetRFScanResultV2` operationId).
@@ -23922,7 +24628,7 @@ func (c *ClientWithResponses) GetRFScanResultV2WithResponse(ctx context.Context,
 
 // TriggerRadioFrequencyScanV2WithBodyWithResponse Start rf scan v2
 //
-// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23937,7 +24643,7 @@ func (c *ClientWithResponses) TriggerRadioFrequencyScanV2WithBodyWithResponse(ct
 
 // TriggerRadioFrequencyScanV2WithResponse Start rf scan v2
 //
-// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.
+// Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23952,6 +24658,8 @@ func (c *ClientWithResponses) TriggerRadioFrequencyScanV2WithResponse(ctx contex
 
 // GetApVlanConfigV2WithResponse Get AP vlan config v2
 //
+// Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `GetApVlanConfigV2` operationId).
@@ -23964,6 +24672,8 @@ func (c *ClientWithResponses) GetApVlanConfigV2WithResponse(ctx context.Context,
 }
 
 // ModifyApVlanConfigWithBodyWithResponse Modify AP vlan config
+//
+// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23978,6 +24688,8 @@ func (c *ClientWithResponses) ModifyApVlanConfigWithBodyWithResponse(ctx context
 
 // ModifyApVlanConfigWithResponse Modify AP vlan config
 //
+// Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v2/{omadacId}/sites/{siteId}/aps/{apMac}/vlan (the `ModifyApVlanConfig` operationId).
@@ -23990,6 +24702,8 @@ func (c *ClientWithResponses) ModifyApVlanConfigWithResponse(ctx context.Context
 }
 
 // GetAllApBriefInfosBySiteWithResponse Get lock to AP brief APs
+//
+// Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //

@@ -78,8 +78,11 @@ a flat `Client` struct. It folds the `ValueError` family into
 ## Cloud northbound client (`cloud/`)
 
 `cloud/` is a Go client for the Omada cloud northbound API
-(`use1-omada-northbound.tplinkcloud.com`). It covers all 2,510 public
-operations from the published OpenAPI spec (`/v3/api-docs`). It groups them
+(`use1-omada-northbound.tplinkcloud.com`). It covers all 2,438 public
+operations from the published OpenAPI spec for the Omada Cloud-Based
+Controller (Standard) 6.3.0. TP-Link publishes the spec on its
+[Open API docs site](https://omada-northbound-docs.tplinkcloud.com/llms.txt).
+It groups them
 into 19 domain packages: `ap`, `client`, `device`, `gateway`, `insight`, `lan`,
 `log`, `msp`, `remote`, `security`, `sim`, `site`, `stack`, `switch`,
 `topology`, `user`, `voip`, `vpn`, and `wireless`.
@@ -244,8 +247,11 @@ The `*.gen.go` files are checked in.
 
 ### Spec drift
 
-`gen/spec.sha256` records the SHA-256 fingerprint of the raw upstream spec.
-The checked-in generated code was built from that spec. The scheduled
+`gen/spec.sha256` records the SHA-256 fingerprint of the upstream spec.
+TP-Link wraps the spec in a `{"code": "OK", "data": {...}}` envelope.
+`gen/fetch_spec.py` removes the envelope and writes the spec with sorted keys.
+Because of this, the fingerprint changes only for a change in the spec. The
+checked-in generated code was built from that spec. The scheduled
 `.github/workflows/spec-regen.yml` workflow fetches the spec fresh. It never
 uses a cache. A fresh fetch shows when the upstream spec changes. It exits
 early when the fingerprint is unchanged.

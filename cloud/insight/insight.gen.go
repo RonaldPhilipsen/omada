@@ -3459,7 +3459,7 @@ type MirroredPort struct {
 	StandardPort *string `json:"standardPort,omitempty"`
 }
 
-// MlagMsgVO The mlag info if it belongs to a mlag.
+// MlagMsgVO M-LAG Message
 type MlagMsgVO struct {
 	// DadLinkPort Set of DAD Link Ports
 	DadLinkPort *[]int32 `json:"dadLinkPort,omitempty"`
@@ -5665,7 +5665,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -6038,45 +6038,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -7455,7 +7416,7 @@ type StatQueryVO struct {
 
 // StatisticsOswVO defines model for StatisticsOswVO.
 type StatisticsOswVO struct {
-	// MlagMsg The mlag info if it belongs to a mlag.
+	// MlagMsg M-LAG Message
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 
 	// Name Device name,default value is the mac address of device
@@ -7527,69 +7488,6 @@ type SwitchAlertVO struct {
 
 	// WarningAlerts Total number of warning alerts
 	WarningAlerts *int64 `json:"warningAlerts,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // SwitchPacketErrorVO Top switches by packet error
@@ -10050,10 +9948,14 @@ type ClientInterface interface {
 
 	// GetMspClientDetailInfoSetting Get MSP client detail information setting.
 	//
+	// Get MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/client-detail-information (the `GetMspClientDetailInfoSetting` operationId).
 	GetMspClientDetailInfoSetting(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMspClientDetailInfoSettingWithBody Modify MSP client detail information setting.
+	//
+	// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10062,6 +9964,8 @@ type ClientInterface interface {
 
 	// ModifyMspClientDetailInfoSetting Modify MSP client detail information setting.
 	//
+	// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/client-detail-information (the `ModifyMspClientDetailInfoSetting` operationId).
@@ -10069,42 +9973,56 @@ type ClientInterface interface {
 
 	// GetMspApHealthDetail Get msp ap health detail
 	//
+	// Get msp ap health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/detail (the `GetMspApHealthDetail` operationId).
 	GetMspApHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, apMac string, params *GetMspApHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspApHealthTimeList Get msp ap health time line
+	//
+	// Get msp ap health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/timeline (the `GetMspApHealthTimeList` operationId).
 	GetMspApHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, apMac string, params *GetMspApHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspOsgHealthDetail Get msp gateway health detail
 	//
+	// Get msp gateway health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/detail (the `GetMspOsgHealthDetail` operationId).
 	GetMspOsgHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, params *GetMspOsgHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspOsgHealthTimeList Get msp gateway health time line
+	//
+	// Get msp gateway health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline (the `GetMspOsgHealthTimeList` operationId).
 	GetMspOsgHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, params *GetMspOsgHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspOswHealthDetail Get msp switch health detail
 	//
+	// Get msp switch health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/detail (the `GetMspOswHealthDetail` operationId).
 	GetMspOswHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, switchMac string, params *GetMspOswHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspOswHealthTimeList Get msp switch health time line
+	//
+	// Get msp switch health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetMspOswHealthTimeList` operationId).
 	GetMspOswHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, switchMac string, params *GetMspOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGernalSettings1 Get global dashboard overview
 	//
-	// global dashboard overview.
+	// global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/dashboard/overview-without-client (the `GetGernalSettings1` operationId).
 	GetGernalSettings1(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportRogueApsGlobalWithBody Export global Rogue AP scan results
+	//
+	// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10113,6 +10031,8 @@ type ClientInterface interface {
 
 	// ExportRogueApsGlobal Export global Rogue AP scan results
 	//
+	// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/neighbors (the `ExportRogueApsGlobal` operationId).
@@ -10120,12 +10040,14 @@ type ClientInterface interface {
 
 	// ExportFullChannelDetectResult Export interference detection results
 	//
+	// Export interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/aps/{apMac}/full-channel-detect/export (the `ExportFullChannelDetectResult` operationId).
 	ExportFullChannelDetectResult(ctx context.Context, omadacId string, siteId string, apMac string, params *ExportFullChannelDetectResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DownloadCaptureFileWithBody Download package capture file
 	//
-	// Download package capture file.
+	// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10134,7 +10056,7 @@ type ClientInterface interface {
 
 	// DownloadCaptureFile Download package capture file
 	//
-	// Download package capture file.
+	// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10143,19 +10065,21 @@ type ClientInterface interface {
 
 	// ExportBatchFullChannelDetectResultData1 Export batch interference detection results
 	//
+	// Export batch interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/full-channel-detect/{historyId} (the `ExportBatchFullChannelDetectResultData1` operationId).
 	ExportBatchFullChannelDetectResultData1(ctx context.Context, omadacId string, siteId string, historyId string, params *ExportBatchFullChannelDetectResultData1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDataRetention Get history data retention configuration
 	//
-	// Get data retention configuration.
+	// Get data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/retention (the `GetDataRetention` operationId).
 	GetDataRetention(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRetentionWithBody Modify history data retention configuration
 	//
-	// Modify history data retention configuration.
+	// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10164,7 +10088,7 @@ type ClientInterface interface {
 
 	// ModifyRetention Modify history data retention configuration
 	//
-	// Modify history data retention configuration.
+	// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10173,14 +10097,14 @@ type ClientInterface interface {
 
 	// GetCategoryEventCount Get incident category event count
 	//
-	// Get incident category event count statistics.
+	// Get incident category event count statistics.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/category (the `GetCategoryEventCount` operationId).
 	GetCategoryEventCount(ctx context.Context, omadacId string, siteId string, params *GetCategoryEventCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteIncidentsWithBody Delete incidents
 	//
-	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10189,7 +10113,7 @@ type ClientInterface interface {
 
 	// DeleteIncidents Delete incidents
 	//
-	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10198,7 +10122,7 @@ type ClientInterface interface {
 
 	// ModifyIncidentStatusWithBody Modify incident status
 	//
-	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10207,7 +10131,7 @@ type ClientInterface interface {
 
 	// ModifyIncidentStatus Modify incident status
 	//
-	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10216,12 +10140,14 @@ type ClientInterface interface {
 
 	// GetIncidentDetail Get incident detail
 	//
+	// Get incident detail<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/incident/{incidentId} (the `GetIncidentDetail` operationId).
 	GetIncidentDetail(ctx context.Context, omadacId string, siteId string, incidentId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAggregateIncidentWithBody Delete aggregate incident
 	//
-	// Delete aggregate incidents.
+	// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10230,7 +10156,7 @@ type ClientInterface interface {
 
 	// DeleteAggregateIncident Delete aggregate incident
 	//
-	// Delete aggregate incidents.
+	// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10239,14 +10165,14 @@ type ClientInterface interface {
 
 	// GetGridIncidentList Get grid incident List
 	//
-	// Get incident list.
+	// Get incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/incidents (the `GetGridIncidentList` operationId).
 	GetGridIncidentList(ctx context.Context, omadacId string, siteId string, params *GetGridIncidentListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIncidentsRankingWithBody Get incidents ranking cards
 	//
-	// Get incidents ranking cards.
+	// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10255,7 +10181,7 @@ type ClientInterface interface {
 
 	// GetIncidentsRanking Get incidents ranking cards
 	//
-	// Get incidents ranking cards.
+	// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10264,7 +10190,7 @@ type ClientInterface interface {
 
 	// ModifyAggregateIncidentStatusWithBody Modify aggregate incident status
 	//
-	// Modify the status of aggregate incidents.
+	// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10273,7 +10199,7 @@ type ClientInterface interface {
 
 	// ModifyAggregateIncidentStatus Modify aggregate incident status
 	//
-	// Modify the status of aggregate incidents.
+	// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10282,14 +10208,14 @@ type ClientInterface interface {
 
 	// GetNotificationTemplate1 Get incident notification info
 	//
-	// Get incident notification info.
+	// Get incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/notification (the `GetNotificationTemplate1` operationId).
 	GetNotificationTemplate1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyNotificationWithBody Set incident notification info
 	//
-	// Set incident notification info.
+	// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10298,7 +10224,7 @@ type ClientInterface interface {
 
 	// ModifyNotification Set incident notification info
 	//
-	// Set incident notification info.
+	// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10307,14 +10233,14 @@ type ClientInterface interface {
 
 	// GetIncidentDistribution Get incident overview distribution
 	//
-	// Get incident overview distribution.
+	// Get incident overview distribution.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/overview/incident-distribution (the `GetIncidentDistribution` operationId).
 	GetIncidentDistribution(ctx context.Context, omadacId string, siteId string, params *GetIncidentDistributionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRankingCardsWithBody Get incident overview ranking cards
 	//
-	// Get incident overview ranking cards.
+	// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10323,7 +10249,7 @@ type ClientInterface interface {
 
 	// GetRankingCards Get incident overview ranking cards
 	//
-	// Get incident overview ranking cards.
+	// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10332,21 +10258,21 @@ type ClientInterface interface {
 
 	// GetOverviewStatistics Get incident overview statistics
 	//
-	// Get incident overview statistics for the pie chart.
+	// Get incident overview statistics for the pie chart.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/overview/statistics (the `GetOverviewStatistics` operationId).
 	GetOverviewStatistics(ctx context.Context, omadacId string, siteId string, params *GetOverviewStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAnomalyEventSettingForSite Get site incident event setting
 	//
-	// Get site incident event setting.
+	// Get site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting (the `GetAnomalyEventSettingForSite` operationId).
 	GetAnomalyEventSettingForSite(ctx context.Context, omadacId string, siteId string, params *GetAnomalyEventSettingForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAnomalyEventSettingForSiteWithBody Modify site incident event setting
 	//
-	// Modify site incident event setting.
+	// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10355,7 +10281,7 @@ type ClientInterface interface {
 
 	// ModifyAnomalyEventSettingForSite Modify site incident event setting
 	//
-	// Modify site incident event setting.
+	// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10364,22 +10290,28 @@ type ClientInterface interface {
 
 	// GetUnresolvedIncidentCount Get unresolved incident count
 	//
-	// Get unresolved incident count.
+	// Get unresolved incident count.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/unresolved-incidents (the `GetUnresolvedIncidentCount` operationId).
 	GetUnresolvedIncidentCount(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetInfluencingClients Get Influencing Clients by an incident
 	//
+	// Get Influencing Clients by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/{mac}/influencing-clients (the `GetInfluencingClients` operationId).
 	GetInfluencingClients(ctx context.Context, omadacId string, siteId string, mac string, params *GetInfluencingClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetInfluencingDevices Get Influencing Devices by an incident
 	//
+	// Get Influencing Devices by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/{mac}/influencing-devices (the `GetInfluencingDevices` operationId).
 	GetInfluencingDevices(ctx context.Context, omadacId string, siteId string, mac string, params *GetInfluencingDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TriggerFullChannelDetectWithBody Enable interference detection
+	//
+	// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10388,6 +10320,8 @@ type ClientInterface interface {
 
 	// TriggerFullChannelDetect Enable interference detection
 	//
+	// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect-start (the `TriggerFullChannelDetect` operationId).
@@ -10395,53 +10329,63 @@ type ClientInterface interface {
 
 	// GetChannelLoadResult Get channel utilization results of interference detection
 	//
+	// Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/channel-load (the `GetChannelLoadResult` operationId).
 	GetChannelLoadResult(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetInterfResult Get Interference result
+	//
+	// Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/grid/interference (the `GetInterfResult` operationId).
 	GetInterfResult(ctx context.Context, omadacId string, siteId string, apMac string, params *GetInterfResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFullChannelDetectStatus Get the interference detection status of APs
 	//
-	// Get Full Channel Detect Status.
+	// Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/status (the `GetFullChannelDetectStatus` operationId).
 	GetFullChannelDetectStatus(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridWifiInterfResult  Get WiFi interference results of interference detection
 	//
+	//  Get WiFi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/wlan-interference (the `GetGridWifiInterfResult` operationId).
 	GetGridWifiInterfResult(ctx context.Context, omadacId string, siteId string, apMac string, params *GetGridWifiInterfResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TriggerSpectralScan Enable environment scanning
+	//
+	// Enable environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-start (the `TriggerSpectralScan` operationId).
 	TriggerSpectralScan(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StopSpectralScan Stop environment scanning
 	//
+	// Stop environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-stop (the `StopSpectralScan` operationId).
 	StopSpectralScan(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllCaptureDevices Get devices that can capture packages
 	//
-	// Get the grid of devices that can capture packages.
+	// Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/all-devices/device-type/{deviceType} (the `GetAllCaptureDevices` operationId).
 	GetAllCaptureDevices(ctx context.Context, omadacId string, siteId string, deviceType string, params *GetAllCaptureDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDeviceInterfaces Get device interfaces
 	//
-	// Get device interfaces.
+	// Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/interfaces (the `GetDeviceInterfaces` operationId).
 	GetDeviceInterfaces(ctx context.Context, omadacId string, siteId string, deviceType string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartPackageCaptureWithBody Start package capturing
 	//
-	// Start package capturing.
+	// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10450,7 +10394,7 @@ type ClientInterface interface {
 
 	// StartPackageCapture Start package capturing
 	//
-	// Start package capturing.
+	// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10459,26 +10403,28 @@ type ClientInterface interface {
 
 	// StopPackageCapture Stop package capturing
 	//
-	// Stop package capturing.
+	// Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/stop (the `StopPackageCapture` operationId).
 	StopPackageCapture(ctx context.Context, omadacId string, siteId string, deviceType string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QueryPackageCaptureStatus Query package capture status
 	//
-	// Query package capture status.
+	// Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/{requestId}/status (the `QueryPackageCaptureStatus` operationId).
 	QueryPackageCaptureStatus(ctx context.Context, omadacId string, siteId string, deviceType string, deviceMac string, requestId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLastCaptureDevice Get last capture device
 	//
-	// Get last capture device.
+	// Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/lastDevice (the `GetLastCaptureDevice` operationId).
 	GetLastCaptureDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientHealthDetail Get client health detail
+	//
+	// Get client health detail<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail (the `GetClientHealthDetail` operationId).
 	//
@@ -10487,15 +10433,21 @@ type ClientInterface interface {
 
 	// GetClientHealthTimeList Get client health time line
 	//
+	// Get client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/timeline (the `GetClientHealthTimeList` operationId).
 	GetClientHealthTimeList(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ScanRogueAps Scan Rogue APs
 	//
+	// Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rogueaps/scan (the `ScanRogueAps` operationId).
 	ScanRogueAps(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TerminateVpnTunnelWithBody Terminating vpn tunnel
+	//
+	// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10504,6 +10456,8 @@ type ClientInterface interface {
 
 	// TerminateVpnTunnel Terminating vpn tunnel
 	//
+	// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/vpn/stats/tunnel/terminate (the `TerminateVpnTunnel` operationId).
@@ -10511,61 +10465,63 @@ type ClientInterface interface {
 
 	// GetAllNetworkActivity Get grid dashboard open network activity statistic list
 	//
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allNetworkActivity (the `GetAllNetworkActivity` operationId).
 	GetAllNetworkActivity(ctx context.Context, omadacId string, siteId string, params *GetAllNetworkActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCardTopology Get network overview
 	//
-	// Obtain the statistic info of devices.
+	// Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/card/overview (the `GetCardTopology` operationId).
 	GetCardTopology(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetChannels Get channel distribution and usage
 	//
-	// Get channel distribution and usage.
+	// Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/channels (the `GetChannels` operationId).
 	GetChannels(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGatewayIspLoad Get site dashboard isp load inform
 	//
-	// Get site dashboard isp load inform of the site with the given omadacId and siteId.
+	// Get site dashboard isp load inform of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/gateway/isp/load (the `GetGatewayIspLoad` operationId).
 	GetGatewayIspLoad(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIspLoad Get isp load info
 	//
-	// Obtain IPS load data for the gateway within the time range.
+	// Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/isp-load (the `GetIspLoad` operationId).
 	GetIspLoad(ctx context.Context, omadacId string, siteId string, params *GetIspLoadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDashboardIpsecTunnelStats Get grid dashboard lpsec tunnel statistic list
 	//
-	// Obtain the status, IP address, and other information of the established IPsec VPN connection
+	// Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/lpset-tunnel-stats (the `GetGridDashboardIpsecTunnelStats` operationId).
 	GetGridDashboardIpsecTunnelStats(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetActiveAps Get the most active eap list
 	//
-	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-eaps (the `GetActiveAps` operationId).
 	GetActiveAps(ctx context.Context, omadacId string, siteId string, params *GetActiveApsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetActiveSwitches Get most active switch list
 	//
-	// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes).
+	// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-switches (the `GetActiveSwitches` operationId).
 	GetActiveSwitches(ctx context.Context, omadacId string, siteId string, params *GetActiveSwitchesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchConfigTabWithBody Batch set tab config
 	//
-	// Batch set tab configurations, add or delete tabs.
+	// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10574,7 +10530,7 @@ type ClientInterface interface {
 
 	// BatchConfigTab Batch set tab config
 	//
-	// Batch set tab configurations, add or delete tabs.
+	// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10583,47 +10539,49 @@ type ClientInterface interface {
 
 	// GetGridDashboardOpenVpnTunnelStats Get grid dashboard open vpn tunnel statistic list
 	//
-	// Obtain the status, traffic, and other information of the established open VPN connection
+	// Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/open-vpn-tunnel-stats (the `GetGridDashboardOpenVpnTunnelStats` operationId).
 	GetGridDashboardOpenVpnTunnelStats(ctx context.Context, omadacId string, siteId string, params *GetGridDashboardOpenVpnTunnelStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOverview Get site overview diagram info
 	//
-	// Get site overview diagram info.
+	// Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/overview-diagram (the `GetOverview` operationId).
 	GetOverview(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPoeUsage Get poe usage
 	//
-	// Obtain the PoE usage of the switch within the time range.
+	// Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/poe-usage (the `GetPoeUsage` operationId).
 	GetPoeUsage(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRetryAndDroppedRate Get retried rate and dropped rate
 	//
-	// Get retried rate and dropped rate.
+	// Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/retry-dropped-rate (the `GetRetryAndDroppedRate` operationId).
 	GetRetryAndDroppedRate(ctx context.Context, omadacId string, siteId string, params *GetRetryAndDroppedRateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwitchSummary Get switch summary
 	//
+	// Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/switch-summary (the `GetSwitchSummary` operationId).
 	GetSwitchSummary(ctx context.Context, omadacId string, siteId string, params *GetSwitchSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAllTabs Get tab list
 	//
-	// Get tab list.
+	// Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs (the `ListAllTabs` operationId).
 	ListAllTabs(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateTabWithBody Create new tab
 	//
-	// Create tab.
+	// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10632,7 +10590,7 @@ type ClientInterface interface {
 
 	// CreateTab Create new tab
 	//
-	// Create tab.
+	// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10641,14 +10599,14 @@ type ClientInterface interface {
 
 	// RemoveTab Delete an existing tab
 	//
-	// Delete an existing tab.
+	// Delete an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs/{tabId} (the `RemoveTab` operationId).
 	RemoveTab(ctx context.Context, omadacId string, siteId string, tabId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateTabWithBody Modify an existing tab
 	//
-	// Modify an existing tab.
+	// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10657,7 +10615,7 @@ type ClientInterface interface {
 
 	// UpdateTab Modify an existing tab
 	//
-	// Modify an existing tab.
+	// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10666,83 +10624,91 @@ type ClientInterface interface {
 
 	// GetTop5Aps Get Top 5 Aps
 	//
-	// Get Top 5 Aps.
+	// Get Top 5 Aps.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-aps (the `GetTop5Aps` operationId).
 	GetTop5Aps(ctx context.Context, omadacId string, siteId string, params *GetTop5ApsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopCpuUsageWithTimeRange Get top device cpu usage
 	//
-	// Obtain the top 5 CPU usage devices within the time range.
+	// Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-cpu-usage (the `GetTopCpuUsageWithTimeRange` operationId).
 	GetTopCpuUsageWithTimeRange(ctx context.Context, omadacId string, siteId string, params *GetTopCpuUsageWithTimeRangeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopMemoryUsageWithTimeRange Get top device memory usage
 	//
-	// Obtain the top 5 memory usage devices within the time range.
+	// Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-memory-usage (the `GetTopMemoryUsageWithTimeRange` operationId).
 	GetTopMemoryUsageWithTimeRange(ctx context.Context, omadacId string, siteId string, params *GetTopMemoryUsageWithTimeRangeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetInterference Get top interference
 	//
-	// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range.
+	// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-interference (the `GetInterference` operationId).
 	GetInterference(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTrafficActivities Get traffic activity
 	//
-	// Obtain AP and Switch traffic Activities within the time range.
+	// Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/traffic-activities (the `GetTrafficActivities` operationId).
 	GetTrafficActivities(ctx context.Context, omadacId string, siteId string, params *GetTrafficActivitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTrafficDistribution Get traffic distribution
 	//
-	// Obtain wired/wireless traffic distribution data within the time range.
+	// Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/traffic-distribution (the `GetTrafficDistribution` operationId).
 	GetTrafficDistribution(ctx context.Context, omadacId string, siteId string, params *GetTrafficDistributionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDashboardTunnelStats Get grid dashboard tunnel statistic list
 	//
-	// Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection
+	// Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/vpn-tunnel-stats (the `GetGridDashboardTunnelStats` operationId).
 	GetGridDashboardTunnelStats(ctx context.Context, omadacId string, siteId string, params *GetGridDashboardTunnelStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWifiSummary Get wifi summary
 	//
-	// Get wifi summary.
+	// Get wifi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/wifi-summary (the `GetWifiSummary` operationId).
 	GetWifiSummary(ctx context.Context, omadacId string, siteId string, params *GetWifiSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListTabs Get tab without overall tab list
 	//
-	// Get tabs without Overall Tab.
+	// Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/without-overall-tabs (the `ListTabs` operationId).
 	ListTabs(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApHealthDetail Get ap health detail
 	//
+	// Get ap health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/detail (the `GetApHealthDetail` operationId).
 	GetApHealthDetail(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApHealthTimeList Get ap health time line
+	//
+	// Get ap health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/timeline (the `GetApHealthTimeList` operationId).
 	GetApHealthTimeList(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteALLBatchFullChannelDetectHistory Delete all interference detection history
 	//
+	// Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect (the `DeleteALLBatchFullChannelDetectHistory` operationId).
 	DeleteALLBatchFullChannelDetectHistory(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartBatchFullChannelDetectWithBody Enable batch interference detection
+	//
+	// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10751,6 +10717,8 @@ type ClientInterface interface {
 
 	// StartBatchFullChannelDetect Enable batch interference detection
 	//
+	// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect-start (the `StartBatchFullChannelDetect` operationId).
@@ -10758,15 +10726,21 @@ type ClientInterface interface {
 
 	// GetDisableFullChannelDetectApMacList Get the MAC list of APs that cannot perform interference detection
 	//
+	// Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support interference detection.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/batch/info (the `GetDisableFullChannelDetectApMacList` operationId).
 	GetDisableFullChannelDetectApMacList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridFullChannelDetectHistory Get the interference detection history by page
 	//
+	// Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/grid/scan-history (the `GetGridFullChannelDetectHistory` operationId).
 	GetGridFullChannelDetectHistory(ctx context.Context, omadacId string, siteId string, params *GetGridFullChannelDetectHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchFullChannelDetectStatusWithBody Get the interference detection status
+	//
+	// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10775,6 +10749,8 @@ type ClientInterface interface {
 
 	// GetBatchFullChannelDetectStatus Get the interference detection status
 	//
+	// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/status (the `GetBatchFullChannelDetectStatus` operationId).
@@ -10782,42 +10758,56 @@ type ClientInterface interface {
 
 	// DeleteBatchFullChannelDetectHistory Delete the interference detection history
 	//
+	// Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId} (the `DeleteBatchFullChannelDetectHistory` operationId).
 	DeleteBatchFullChannelDetectHistory(ctx context.Context, omadacId string, siteId string, historyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchFullChannelDetectApList Get the AP list of batch interference detection
+	//
+	// Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/ap-list (the `GetBatchFullChannelDetectApList` operationId).
 	GetBatchFullChannelDetectApList(ctx context.Context, omadacId string, siteId string, historyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchChannelLoadsResult Get channel utilization results of batch interference detection
 	//
+	// Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/channel-load (the `GetBatchChannelLoadsResult` operationId).
 	GetBatchChannelLoadsResult(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchChannelLoadsResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchInterferencesResult Get Batch Interferences Result
+	//
+	// Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/interference (the `GetBatchInterferencesResult` operationId).
 	GetBatchInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchInterferencesResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchWifiInterferencesResult Get WiFi interference results of batch interference detection
 	//
+	// Get WiFi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/wifi-interference (the `GetBatchWifiInterferencesResult` operationId).
 	GetBatchWifiInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchWifiInterferencesResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOsgHealthDetail Get gateway health detail
+	//
+	// Get gateway health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/detail (the `GetOsgHealthDetail` operationId).
 	GetOsgHealthDetail(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetOsgHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOsgHealthTimeList Get gateway health time line
 	//
+	// Get gateway health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline (the `GetOsgHealthTimeList` operationId).
 	GetOsgHealthTimeList(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetOsgHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartSpeedTestV2WithBody Start Speed Test
 	//
-	// Start Speed Test.
+	// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10826,7 +10816,7 @@ type ClientInterface interface {
 
 	// StartSpeedTestV2 Start Speed Test
 	//
-	// Start Speed Test.
+	// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10835,14 +10825,14 @@ type ClientInterface interface {
 
 	// GetSpeedTestV2Result Get Speed Test Result
 	//
-	// Get Speed Test Result.
+	// Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speedTestResult (the `GetSpeedTestV2Result` operationId).
 	GetSpeedTestV2Result(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpeedTestV2ResultDateListWithBody Get date list of speed test results
 	//
-	// Get date list of speed test results.
+	// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10851,7 +10841,7 @@ type ClientInterface interface {
 
 	// GetSpeedTestV2ResultDateList Get date list of speed test results
 	//
-	// Get date list of speed test results.
+	// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10860,22 +10850,28 @@ type ClientInterface interface {
 
 	// GetGridEnableFullChannelDetectApList Get the list of devices that can perform interference detection by page
 	//
+	// Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/full-channel-detect/ap-list (the `GetGridEnableFullChannelDetectApList` operationId).
 	GetGridEnableFullChannelDetectApList(ctx context.Context, omadacId string, siteId string, params *GetGridEnableFullChannelDetectApListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteClientHealthTimeList Get site client health time line
+	//
+	// Get site client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/client/timeline (the `GetSiteClientHealthTimeList` operationId).
 	GetSiteClientHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetSiteClientHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetObjectHealthIncident Get device/client health incidents
 	//
-	// Get incident list for device/client health detail page.
+	// Get incident list for device/client health detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/incident/{mac} (the `GetObjectHealthIncident` operationId).
 	GetObjectHealthIncident(ctx context.Context, omadacId string, siteId string, mac string, params *GetObjectHealthIncidentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswRankingCardsWithBody Get switch ranking cards
+	//
+	// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10884,6 +10880,8 @@ type ClientInterface interface {
 
 	// GetOswRankingCards Get switch ranking cards
 	//
+	// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/health/switches/rankingCards (the `GetOswRankingCards` operationId).
@@ -10891,49 +10889,63 @@ type ClientInterface interface {
 
 	// GetSiteHealthTimeList Get site health time line
 	//
+	// Get site health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/timeline (the `GetSiteHealthTimeList` operationId).
 	GetSiteHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetSiteHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridStackIncidentList Get grid stack incident list
 	//
-	// Get incident list for a stack detail page.
+	// Get incident list for a stack detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/incident/stack/{stackId} (the `GetGridStackIncidentList` operationId).
 	GetGridStackIncidentList(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackIncidentListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDeviceIncidentList Get grid device incident List
 	//
-	// Get device incident list.
+	// Get device incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/incident/{mac} (the `GetGridDeviceIncidentList` operationId).
 	GetGridDeviceIncidentList(ctx context.Context, omadacId string, siteId string, mac string, params *GetGridDeviceIncidentListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPortForwardStatus Get Port Forwarding Status
 	//
+	// Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/port-forwarding/{type} (the `GetPortForwardStatus` operationId).
 	GetPortForwardStatus(ctx context.Context, omadacId string, siteId string, pType string, params *GetPortForwardStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridRogueAps Query the Rogue AP scan results
+	//
+	// Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/rogueaps (the `GetGridRogueAps` operationId).
 	GetGridRogueAps(ctx context.Context, omadacId string, siteId string, params *GetGridRogueApsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridRouting Get the routing table data interface
 	//
+	// Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/routing/{type} (the `GetGridRouting` operationId).
 	GetGridRouting(ctx context.Context, omadacId string, siteId string, pType string, params *GetGridRoutingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridWidsData Query the Wireless IDS entry list
+	//
+	// Query the Wireless IDS entry list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/wids (the `GetGridWidsData` operationId).
 	GetGridWidsData(ctx context.Context, omadacId string, siteId string, params *GetGridWidsDataParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridWipsBlackList Get the dynamic blacklist entry data of Wireless IDS
 	//
+	// Get the dynamic blacklist entry data of Wireless IDS<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist (the `GetGridWipsBlackList` operationId).
 	GetGridWipsBlackList(ctx context.Context, omadacId string, siteId string, params *GetGridWipsBlackListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RemoveWipsBlackListWithBody Remove the specified Device MAC from the blacklist of the reported device
+	//
+	// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10942,6 +10954,8 @@ type ClientInterface interface {
 
 	// RemoveWipsBlackList Remove the specified Device MAC from the blacklist of the reported device
 	//
+	// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist/{mac} (the `RemoveWipsBlackList` operationId).
@@ -10949,7 +10963,7 @@ type ClientInterface interface {
 
 	// EmailNetworkReportLaterWithBody Email Network Report Later
 	//
-	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10960,7 +10974,7 @@ type ClientInterface interface {
 
 	// EmailNetworkReportLater Email Network Report Later
 	//
-	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10971,7 +10985,7 @@ type ClientInterface interface {
 
 	// EmailNetworkReportScheduleWithBody Email Network Report Schedule
 	//
-	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10982,7 +10996,7 @@ type ClientInterface interface {
 
 	// EmailNetworkReportSchedule Email Network Report Schedule
 	//
-	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10993,12 +11007,14 @@ type ClientInterface interface {
 
 	// GetAllTabs Get report all tabs
 	//
+	// Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/allTabs (the `GetAllTabs` operationId).
 	GetAllTabs(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCardsInfoWithBody Get cards info
 	//
-	// Get cards info by card names.
+	// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11007,7 +11023,7 @@ type ClientInterface interface {
 
 	// GetCardsInfo Get cards info
 	//
-	// Get cards info by card names.
+	// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11016,12 +11032,16 @@ type ClientInterface interface {
 
 	// RecordTabNetworkReportWithBody Reorder the tab
 	//
+	// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/report/reorder (the `RecordTabNetworkReport` operationId).
 	RecordTabNetworkReportWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RecordTabNetworkReport Reorder the tab
+	//
+	// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11030,7 +11050,7 @@ type ClientInterface interface {
 
 	// AddTabNetworkReportWithBody Add new tab
 	//
-	// Add a new tab by user.
+	// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11039,7 +11059,7 @@ type ClientInterface interface {
 
 	// AddTabNetworkReport Add new tab
 	//
-	// Add a new tab by user.
+	// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11048,7 +11068,7 @@ type ClientInterface interface {
 
 	// UpdateTabNetworkReportWithBody Update tab
 	//
-	// Update the tab config.
+	// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11057,7 +11077,7 @@ type ClientInterface interface {
 
 	// UpdateTabNetworkReport Update tab
 	//
-	// Update the tab config.
+	// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11066,78 +11086,84 @@ type ClientInterface interface {
 
 	// DeleteTabNetworkReport Batch delete tabs
 	//
-	// Batch delete the tabs by id list.
+	// Batch delete the tabs by id list<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/report/tab/{tabIds} (the `DeleteTabNetworkReport` operationId).
 	DeleteTabNetworkReport(ctx context.Context, omadacId string, siteId string, tabIds string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTabById Get all cards in a tab
 	//
+	// Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/{tabId} (the `GetTabById` operationId).
 	GetTabById(ctx context.Context, omadacId string, siteId string, tabId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnClientStatus Get VPN Client status list
 	//
-	// Get VPN Client status list.
+	// Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/client (the `GetGridVpnClientStatus` operationId).
 	GetGridVpnClientStatus(ctx context.Context, omadacId string, siteId string, params *GetGridVpnClientStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnIpSec Query the vpnStats ipsec list
 	//
+	// Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/ipsec (the `GetGridVpnIpSec` operationId).
 	GetGridVpnIpSec(ctx context.Context, omadacId string, siteId string, params *GetGridVpnIpSecParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnS2SStatus Get VPN Site-to-Site status list
 	//
-	// Get VPN Site-to-Site status list.
+	// Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s (the `GetGridVpnS2SStatus` operationId).
 	GetGridVpnS2SStatus(ctx context.Context, omadacId string, siteId string, params *GetGridVpnS2SStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnS2SPeersStatus Get VPN Site-to-Site's peers status list
 	//
-	// Get VPN Site-to-Site's peers status list by VPN ID.
+	// Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s/{vpnId}/peer (the `GetGridVpnS2SPeersStatus` operationId).
 	GetGridVpnS2SPeersStatus(ctx context.Context, omadacId string, siteId string, vpnId string, params *GetGridVpnS2SPeersStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnServerStatus Get VPN Server status list
 	//
-	// Get VPN Server status list.
+	// Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/server (the `GetGridVpnServerStatus` operationId).
 	GetGridVpnServerStatus(ctx context.Context, omadacId string, siteId string, params *GetGridVpnServerStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnServerClientsStatus Get VPN Server's clients status list
 	//
-	// Get VPN Server's clients status list by VPN ID.
+	// Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/server/{vpnId}/client (the `GetGridVpnServerClientsStatus` operationId).
 	GetGridVpnServerClientsStatus(ctx context.Context, omadacId string, siteId string, vpnId string, params *GetGridVpnServerClientsStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnTunnel Query the vpnStats tunnel list
 	//
+	// Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/tunnel (the `GetGridVpnTunnel` operationId).
 	GetGridVpnTunnel(ctx context.Context, omadacId string, siteId string, params *GetGridVpnTunnelParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpectralScanResult Get current results of environment scanning
 	//
-	// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+	// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/spectral-scan/aps/{apMac}/spectral-scan-result (the `GetSpectralScanResult` operationId).
 	GetSpectralScanResult(ctx context.Context, omadacId string, siteId string, apMac string, params *GetSpectralScanResultParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpectralScanHistoryResult Get history results of environment scanning
 	//
-	// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+	// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/spectral-scan/aps/{apMac}/spectral-scan-result/history (the `GetSpectralScanHistoryResult` operationId).
 	GetSpectralScanHistoryResult(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridStackRoutingTable Get stack routing table
 	//
-	// Get stack routing table.
+	// Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/routingTable (the `GetGridStackRoutingTable` operationId).
 	GetGridStackRoutingTable(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackRoutingTableParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11149,6 +11175,7 @@ type ClientInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11162,6 +11189,7 @@ type ClientInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11170,12 +11198,16 @@ type ClientInterface interface {
 
 	// GetOswStackDetailStatWithBody Get switch stack statistics
 	//
+	// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId} (the `GetOswStackDetailStat` operationId).
 	GetOswStackDetailStatWithBody(ctx context.Context, omadacId string, siteId string, stackId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswStackDetailStat Get switch stack statistics
+	//
+	// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11189,6 +11221,7 @@ type ClientInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11202,6 +11235,7 @@ type ClientInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11209,6 +11243,8 @@ type ClientInterface interface {
 	GetStackStatChart(ctx context.Context, omadacId string, siteId string, stackId string, body GetStackStatChartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwitchStat Get switch statistics
+	//
+	// Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stat/switches/{deviceMac} (the `GetSwitchStat` operationId).
 	GetSwitchStat(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11220,6 +11256,7 @@ type ClientInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11233,6 +11270,7 @@ type ClientInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11241,29 +11279,35 @@ type ClientInterface interface {
 
 	// GetMultiOswHealthTimeList Batch get switch health time line
 	//
+	// Batch get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/health/timeline (the `GetMultiOswHealthTimeList` operationId).
 	GetMultiOswHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetMultiOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswHealthDetail Get switch health detail
+	//
+	// Get switch health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/detail (the `GetOswHealthDetail` operationId).
 	GetOswHealthDetail(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetOswHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswHealthTimeList Get switch health time line
 	//
+	// Get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetOswHealthTimeList` operationId).
 	GetOswHealthTimeList(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridOswRoutingTable Get switch routing table
 	//
-	// Get switch routing table.
+	// Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/routingTable (the `GetGridOswRoutingTable` operationId).
 	GetGridOswRoutingTable(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridOswRoutingTableParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ConfigBandwidthForWanPortsWithBody Set site dashboard wan bandwidth
 	//
-	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11272,7 +11316,7 @@ type ClientInterface interface {
 
 	// ConfigBandwidthForWanPorts Set site dashboard wan bandwidth
 	//
-	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11281,7 +11325,7 @@ type ClientInterface interface {
 
 	// GetWifiClientInfoListWithBody Get site wifi top k device/client
 	//
-	// Get site wifi top k device/client.
+	// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11290,7 +11334,7 @@ type ClientInterface interface {
 
 	// GetWifiClientInfoList Get site wifi top k device/client
 	//
-	// Get site wifi top k device/client.
+	// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11299,24 +11343,28 @@ type ClientInterface interface {
 
 	// GetWifiHealthTimeList Get site wifi health time line
 	//
+	// Get site wifi health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/timeline (the `GetWifiHealthTimeList` operationId).
 	GetWifiHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetWifiHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWifiSubHealthTimeList Get site wifi sub health detail
+	//
+	// Get site wifi sub health detail <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/wifi/sub/health/timeline (the `GetWifiSubHealthTimeList` operationId).
 	GetWifiSubHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetWifiSubHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetNotificationTemplate Get abnormal notification template info
 	//
-	// Get abnormal notification template info.
+	// Get abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/anomaly/notification (the `GetNotificationTemplate` operationId).
 	GetNotificationTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyNotificationTemplateWithBody Set abnormal notification template info
 	//
-	// Set abnormal notification template info.
+	// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11325,7 +11373,7 @@ type ClientInterface interface {
 
 	// ModifyNotificationTemplate Set abnormal notification template info
 	//
-	// Set abnormal notification template info.
+	// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11334,14 +11382,14 @@ type ClientInterface interface {
 
 	// GetAnomalyEventSettingForSiteTemlate Get site template anomaly event setting
 	//
-	// Get site template anomaly event setting.
+	// Get site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/anomaly/setting (the `GetAnomalyEventSettingForSiteTemlate` operationId).
 	GetAnomalyEventSettingForSiteTemlate(ctx context.Context, omadacId string, siteTemplateId string, params *GetAnomalyEventSettingForSiteTemlateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAnomalyEventSettingForSiteTemplateWithBody Modify site template anomaly event setting
 	//
-	// Modify site template anomaly event setting.
+	// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11350,7 +11398,7 @@ type ClientInterface interface {
 
 	// ModifyAnomalyEventSettingForSiteTemplate Modify site template anomaly event setting
 	//
-	// Modify site template anomaly event setting.
+	// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11359,7 +11407,7 @@ type ClientInterface interface {
 
 	// ExportNowLocalWithBody Export report now
 	//
-	// Export report.
+	// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11368,7 +11416,7 @@ type ClientInterface interface {
 
 	// ExportNowLocal Export report now
 	//
-	// Export report.
+	// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11377,17 +11425,21 @@ type ClientInterface interface {
 
 	// GetClientHealthDetailV2 Get client health detail (V2)
 	//
+	// Get client health detail (V2)<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail (the `GetClientHealthDetailV2` operationId).
 	GetClientHealthDetailV2(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientHealthDetailV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetActiveApsV2 Get the most active eap list
 	//
-	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/dashboard/most-active-eaps (the `GetActiveApsV2` operationId).
 	GetActiveApsV2(ctx context.Context, omadacId string, siteId string, params *GetActiveApsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportLaterEmailV2WithBody Export report once later
+	//
+	// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11396,12 +11448,16 @@ type ClientInterface interface {
 
 	// ExportLaterEmailV2 Export report once later
 	//
+	// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-later-email (the `ExportLaterEmailV2` operationId).
 	ExportLaterEmailV2(ctx context.Context, omadacId string, siteId string, body ExportLaterEmailV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportNowEmailV2WithBody Export report now for email
+	//
+	// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11410,6 +11466,8 @@ type ClientInterface interface {
 
 	// ExportNowEmailV2 Export report now for email
 	//
+	// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-now-email (the `ExportNowEmailV2` operationId).
@@ -11417,10 +11475,14 @@ type ClientInterface interface {
 
 	// GetScheduleTimeInfoV2 Get schedule time info
 	//
+	// Get schedule time info<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `GetScheduleTimeInfoV2` operationId).
 	GetScheduleTimeInfoV2(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EmailReportScheduleV2WithBody Export report for scheduler
+	//
+	// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11429,6 +11491,8 @@ type ClientInterface interface {
 
 	// EmailReportScheduleV2 Export report for scheduler
 	//
+	// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `EmailReportScheduleV2` operationId).
@@ -11436,7 +11500,7 @@ type ClientInterface interface {
 
 	// GetDevice5MinStatisticWithBody Get device statistic data 5 min
 	//
-	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11445,7 +11509,7 @@ type ClientInterface interface {
 
 	// GetDevice5MinStatistic Get device statistic data 5 min
 	//
-	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11454,7 +11518,7 @@ type ClientInterface interface {
 
 	// GetDeviceDailyStatisticWithBody Get device statistic data daily
 	//
-	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11463,7 +11527,7 @@ type ClientInterface interface {
 
 	// GetDeviceDailyStatistic Get device statistic data daily
 	//
-	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11472,7 +11536,7 @@ type ClientInterface interface {
 
 	// GetDeviceHourlyStatisticWithBody Get device statistic data hourly
 	//
-	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -11481,7 +11545,7 @@ type ClientInterface interface {
 
 	// GetDeviceHourlyStatistic Get device statistic data hourly
 	//
-	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11490,6 +11554,8 @@ type ClientInterface interface {
 }
 
 // GetMspClientDetailInfoSetting Get MSP client detail information setting.
+//
+// Get MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/client-detail-information (the `GetMspClientDetailInfoSetting` operationId).
 func (c *Client) GetMspClientDetailInfoSetting(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11505,6 +11571,8 @@ func (c *Client) GetMspClientDetailInfoSetting(ctx context.Context, mspId string
 }
 
 // ModifyMspClientDetailInfoSettingWithBody Modify MSP client detail information setting.
+//
+// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11523,6 +11591,8 @@ func (c *Client) ModifyMspClientDetailInfoSettingWithBody(ctx context.Context, m
 
 // ModifyMspClientDetailInfoSetting Modify MSP client detail information setting.
 //
+// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/client-detail-information (the `ModifyMspClientDetailInfoSetting` operationId).
@@ -11540,6 +11610,8 @@ func (c *Client) ModifyMspClientDetailInfoSetting(ctx context.Context, mspId str
 
 // GetMspApHealthDetail Get msp ap health detail
 //
+// Get msp ap health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/detail (the `GetMspApHealthDetail` operationId).
 func (c *Client) GetMspApHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, apMac string, params *GetMspApHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspApHealthDetailRequest(c.Server, mspId, customerId, siteId, apMac, params)
@@ -11554,6 +11626,8 @@ func (c *Client) GetMspApHealthDetail(ctx context.Context, mspId string, custome
 }
 
 // GetMspApHealthTimeList Get msp ap health time line
+//
+// Get msp ap health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/timeline (the `GetMspApHealthTimeList` operationId).
 func (c *Client) GetMspApHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, apMac string, params *GetMspApHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11570,6 +11644,8 @@ func (c *Client) GetMspApHealthTimeList(ctx context.Context, mspId string, custo
 
 // GetMspOsgHealthDetail Get msp gateway health detail
 //
+// Get msp gateway health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/detail (the `GetMspOsgHealthDetail` operationId).
 func (c *Client) GetMspOsgHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, params *GetMspOsgHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspOsgHealthDetailRequest(c.Server, mspId, customerId, siteId, gatewayMac, params)
@@ -11584,6 +11660,8 @@ func (c *Client) GetMspOsgHealthDetail(ctx context.Context, mspId string, custom
 }
 
 // GetMspOsgHealthTimeList Get msp gateway health time line
+//
+// Get msp gateway health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline (the `GetMspOsgHealthTimeList` operationId).
 func (c *Client) GetMspOsgHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, params *GetMspOsgHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11600,6 +11678,8 @@ func (c *Client) GetMspOsgHealthTimeList(ctx context.Context, mspId string, cust
 
 // GetMspOswHealthDetail Get msp switch health detail
 //
+// Get msp switch health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/detail (the `GetMspOswHealthDetail` operationId).
 func (c *Client) GetMspOswHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, switchMac string, params *GetMspOswHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspOswHealthDetailRequest(c.Server, mspId, customerId, siteId, switchMac, params)
@@ -11614,6 +11694,8 @@ func (c *Client) GetMspOswHealthDetail(ctx context.Context, mspId string, custom
 }
 
 // GetMspOswHealthTimeList Get msp switch health time line
+//
+// Get msp switch health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetMspOswHealthTimeList` operationId).
 func (c *Client) GetMspOswHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, switchMac string, params *GetMspOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11630,7 +11712,7 @@ func (c *Client) GetMspOswHealthTimeList(ctx context.Context, mspId string, cust
 
 // GetGernalSettings1 Get global dashboard overview
 //
-// global dashboard overview.
+// global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/dashboard/overview-without-client (the `GetGernalSettings1` operationId).
 func (c *Client) GetGernalSettings1(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11646,6 +11728,8 @@ func (c *Client) GetGernalSettings1(ctx context.Context, omadacId string, reqEdi
 }
 
 // ExportRogueApsGlobalWithBody Export global Rogue AP scan results
+//
+// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11664,6 +11748,8 @@ func (c *Client) ExportRogueApsGlobalWithBody(ctx context.Context, omadacId stri
 
 // ExportRogueApsGlobal Export global Rogue AP scan results
 //
+// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/neighbors (the `ExportRogueApsGlobal` operationId).
@@ -11681,6 +11767,8 @@ func (c *Client) ExportRogueApsGlobal(ctx context.Context, omadacId string, body
 
 // ExportFullChannelDetectResult Export interference detection results
 //
+// Export interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/aps/{apMac}/full-channel-detect/export (the `ExportFullChannelDetectResult` operationId).
 func (c *Client) ExportFullChannelDetectResult(ctx context.Context, omadacId string, siteId string, apMac string, params *ExportFullChannelDetectResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportFullChannelDetectResultRequest(c.Server, omadacId, siteId, apMac, params)
@@ -11696,7 +11784,7 @@ func (c *Client) ExportFullChannelDetectResult(ctx context.Context, omadacId str
 
 // DownloadCaptureFileWithBody Download package capture file
 //
-// Download package capture file.
+// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11715,7 +11803,7 @@ func (c *Client) DownloadCaptureFileWithBody(ctx context.Context, omadacId strin
 
 // DownloadCaptureFile Download package capture file
 //
-// Download package capture file.
+// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11734,6 +11822,8 @@ func (c *Client) DownloadCaptureFile(ctx context.Context, omadacId string, siteI
 
 // ExportBatchFullChannelDetectResultData1 Export batch interference detection results
 //
+// Export batch interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/full-channel-detect/{historyId} (the `ExportBatchFullChannelDetectResultData1` operationId).
 func (c *Client) ExportBatchFullChannelDetectResultData1(ctx context.Context, omadacId string, siteId string, historyId string, params *ExportBatchFullChannelDetectResultData1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportBatchFullChannelDetectResultData1Request(c.Server, omadacId, siteId, historyId, params)
@@ -11749,7 +11839,7 @@ func (c *Client) ExportBatchFullChannelDetectResultData1(ctx context.Context, om
 
 // GetDataRetention Get history data retention configuration
 //
-// Get data retention configuration.
+// Get data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/retention (the `GetDataRetention` operationId).
 func (c *Client) GetDataRetention(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11766,7 +11856,7 @@ func (c *Client) GetDataRetention(ctx context.Context, omadacId string, reqEdito
 
 // ModifyRetentionWithBody Modify history data retention configuration
 //
-// Modify history data retention configuration.
+// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11785,7 +11875,7 @@ func (c *Client) ModifyRetentionWithBody(ctx context.Context, omadacId string, c
 
 // ModifyRetention Modify history data retention configuration
 //
-// Modify history data retention configuration.
+// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11804,7 +11894,7 @@ func (c *Client) ModifyRetention(ctx context.Context, omadacId string, body Modi
 
 // GetCategoryEventCount Get incident category event count
 //
-// Get incident category event count statistics.
+// Get incident category event count statistics.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/category (the `GetCategoryEventCount` operationId).
 func (c *Client) GetCategoryEventCount(ctx context.Context, omadacId string, siteId string, params *GetCategoryEventCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11821,7 +11911,7 @@ func (c *Client) GetCategoryEventCount(ctx context.Context, omadacId string, sit
 
 // DeleteIncidentsWithBody Delete incidents
 //
-// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11840,7 +11930,7 @@ func (c *Client) DeleteIncidentsWithBody(ctx context.Context, omadacId string, s
 
 // DeleteIncidents Delete incidents
 //
-// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11859,7 +11949,7 @@ func (c *Client) DeleteIncidents(ctx context.Context, omadacId string, siteId st
 
 // ModifyIncidentStatusWithBody Modify incident status
 //
-// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11878,7 +11968,7 @@ func (c *Client) ModifyIncidentStatusWithBody(ctx context.Context, omadacId stri
 
 // ModifyIncidentStatus Modify incident status
 //
-// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11897,6 +11987,8 @@ func (c *Client) ModifyIncidentStatus(ctx context.Context, omadacId string, site
 
 // GetIncidentDetail Get incident detail
 //
+// Get incident detail<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/incident/{incidentId} (the `GetIncidentDetail` operationId).
 func (c *Client) GetIncidentDetail(ctx context.Context, omadacId string, siteId string, incidentId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIncidentDetailRequest(c.Server, omadacId, siteId, incidentId)
@@ -11912,7 +12004,7 @@ func (c *Client) GetIncidentDetail(ctx context.Context, omadacId string, siteId 
 
 // DeleteAggregateIncidentWithBody Delete aggregate incident
 //
-// Delete aggregate incidents.
+// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11931,7 +12023,7 @@ func (c *Client) DeleteAggregateIncidentWithBody(ctx context.Context, omadacId s
 
 // DeleteAggregateIncident Delete aggregate incident
 //
-// Delete aggregate incidents.
+// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11950,7 +12042,7 @@ func (c *Client) DeleteAggregateIncident(ctx context.Context, omadacId string, s
 
 // GetGridIncidentList Get grid incident List
 //
-// Get incident list.
+// Get incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/incidents (the `GetGridIncidentList` operationId).
 func (c *Client) GetGridIncidentList(ctx context.Context, omadacId string, siteId string, params *GetGridIncidentListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11967,7 +12059,7 @@ func (c *Client) GetGridIncidentList(ctx context.Context, omadacId string, siteI
 
 // GetIncidentsRankingWithBody Get incidents ranking cards
 //
-// Get incidents ranking cards.
+// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -11986,7 +12078,7 @@ func (c *Client) GetIncidentsRankingWithBody(ctx context.Context, omadacId strin
 
 // GetIncidentsRanking Get incidents ranking cards
 //
-// Get incidents ranking cards.
+// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12005,7 +12097,7 @@ func (c *Client) GetIncidentsRanking(ctx context.Context, omadacId string, siteI
 
 // ModifyAggregateIncidentStatusWithBody Modify aggregate incident status
 //
-// Modify the status of aggregate incidents.
+// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12024,7 +12116,7 @@ func (c *Client) ModifyAggregateIncidentStatusWithBody(ctx context.Context, omad
 
 // ModifyAggregateIncidentStatus Modify aggregate incident status
 //
-// Modify the status of aggregate incidents.
+// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12043,7 +12135,7 @@ func (c *Client) ModifyAggregateIncidentStatus(ctx context.Context, omadacId str
 
 // GetNotificationTemplate1 Get incident notification info
 //
-// Get incident notification info.
+// Get incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/notification (the `GetNotificationTemplate1` operationId).
 func (c *Client) GetNotificationTemplate1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12060,7 +12152,7 @@ func (c *Client) GetNotificationTemplate1(ctx context.Context, omadacId string, 
 
 // ModifyNotificationWithBody Set incident notification info
 //
-// Set incident notification info.
+// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12079,7 +12171,7 @@ func (c *Client) ModifyNotificationWithBody(ctx context.Context, omadacId string
 
 // ModifyNotification Set incident notification info
 //
-// Set incident notification info.
+// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12098,7 +12190,7 @@ func (c *Client) ModifyNotification(ctx context.Context, omadacId string, siteId
 
 // GetIncidentDistribution Get incident overview distribution
 //
-// Get incident overview distribution.
+// Get incident overview distribution.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/overview/incident-distribution (the `GetIncidentDistribution` operationId).
 func (c *Client) GetIncidentDistribution(ctx context.Context, omadacId string, siteId string, params *GetIncidentDistributionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12115,7 +12207,7 @@ func (c *Client) GetIncidentDistribution(ctx context.Context, omadacId string, s
 
 // GetRankingCardsWithBody Get incident overview ranking cards
 //
-// Get incident overview ranking cards.
+// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -12134,7 +12226,7 @@ func (c *Client) GetRankingCardsWithBody(ctx context.Context, omadacId string, s
 
 // GetRankingCards Get incident overview ranking cards
 //
-// Get incident overview ranking cards.
+// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12153,7 +12245,7 @@ func (c *Client) GetRankingCards(ctx context.Context, omadacId string, siteId st
 
 // GetOverviewStatistics Get incident overview statistics
 //
-// Get incident overview statistics for the pie chart.
+// Get incident overview statistics for the pie chart.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/overview/statistics (the `GetOverviewStatistics` operationId).
 func (c *Client) GetOverviewStatistics(ctx context.Context, omadacId string, siteId string, params *GetOverviewStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12170,7 +12262,7 @@ func (c *Client) GetOverviewStatistics(ctx context.Context, omadacId string, sit
 
 // GetAnomalyEventSettingForSite Get site incident event setting
 //
-// Get site incident event setting.
+// Get site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting (the `GetAnomalyEventSettingForSite` operationId).
 func (c *Client) GetAnomalyEventSettingForSite(ctx context.Context, omadacId string, siteId string, params *GetAnomalyEventSettingForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12187,7 +12279,7 @@ func (c *Client) GetAnomalyEventSettingForSite(ctx context.Context, omadacId str
 
 // ModifyAnomalyEventSettingForSiteWithBody Modify site incident event setting
 //
-// Modify site incident event setting.
+// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12206,7 +12298,7 @@ func (c *Client) ModifyAnomalyEventSettingForSiteWithBody(ctx context.Context, o
 
 // ModifyAnomalyEventSettingForSite Modify site incident event setting
 //
-// Modify site incident event setting.
+// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12225,7 +12317,7 @@ func (c *Client) ModifyAnomalyEventSettingForSite(ctx context.Context, omadacId 
 
 // GetUnresolvedIncidentCount Get unresolved incident count
 //
-// Get unresolved incident count.
+// Get unresolved incident count.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/unresolved-incidents (the `GetUnresolvedIncidentCount` operationId).
 func (c *Client) GetUnresolvedIncidentCount(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12242,6 +12334,8 @@ func (c *Client) GetUnresolvedIncidentCount(ctx context.Context, omadacId string
 
 // GetInfluencingClients Get Influencing Clients by an incident
 //
+// Get Influencing Clients by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/{mac}/influencing-clients (the `GetInfluencingClients` operationId).
 func (c *Client) GetInfluencingClients(ctx context.Context, omadacId string, siteId string, mac string, params *GetInfluencingClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetInfluencingClientsRequest(c.Server, omadacId, siteId, mac, params)
@@ -12257,6 +12351,8 @@ func (c *Client) GetInfluencingClients(ctx context.Context, omadacId string, sit
 
 // GetInfluencingDevices Get Influencing Devices by an incident
 //
+// Get Influencing Devices by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/{mac}/influencing-devices (the `GetInfluencingDevices` operationId).
 func (c *Client) GetInfluencingDevices(ctx context.Context, omadacId string, siteId string, mac string, params *GetInfluencingDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetInfluencingDevicesRequest(c.Server, omadacId, siteId, mac, params)
@@ -12271,6 +12367,8 @@ func (c *Client) GetInfluencingDevices(ctx context.Context, omadacId string, sit
 }
 
 // TriggerFullChannelDetectWithBody Enable interference detection
+//
+// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12289,6 +12387,8 @@ func (c *Client) TriggerFullChannelDetectWithBody(ctx context.Context, omadacId 
 
 // TriggerFullChannelDetect Enable interference detection
 //
+// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect-start (the `TriggerFullChannelDetect` operationId).
@@ -12306,6 +12406,8 @@ func (c *Client) TriggerFullChannelDetect(ctx context.Context, omadacId string, 
 
 // GetChannelLoadResult Get channel utilization results of interference detection
 //
+// Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/channel-load (the `GetChannelLoadResult` operationId).
 func (c *Client) GetChannelLoadResult(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetChannelLoadResultRequest(c.Server, omadacId, siteId, apMac)
@@ -12320,6 +12422,8 @@ func (c *Client) GetChannelLoadResult(ctx context.Context, omadacId string, site
 }
 
 // GetInterfResult Get Interference result
+//
+// Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/grid/interference (the `GetInterfResult` operationId).
 func (c *Client) GetInterfResult(ctx context.Context, omadacId string, siteId string, apMac string, params *GetInterfResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12336,7 +12440,7 @@ func (c *Client) GetInterfResult(ctx context.Context, omadacId string, siteId st
 
 // GetFullChannelDetectStatus Get the interference detection status of APs
 //
-// Get Full Channel Detect Status.
+// Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/status (the `GetFullChannelDetectStatus` operationId).
 func (c *Client) GetFullChannelDetectStatus(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12353,6 +12457,8 @@ func (c *Client) GetFullChannelDetectStatus(ctx context.Context, omadacId string
 
 // GetGridWifiInterfResult  Get WiFi interference results of interference detection
 //
+//	Get WiFi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/wlan-interference (the `GetGridWifiInterfResult` operationId).
 func (c *Client) GetGridWifiInterfResult(ctx context.Context, omadacId string, siteId string, apMac string, params *GetGridWifiInterfResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridWifiInterfResultRequest(c.Server, omadacId, siteId, apMac, params)
@@ -12367,6 +12473,8 @@ func (c *Client) GetGridWifiInterfResult(ctx context.Context, omadacId string, s
 }
 
 // TriggerSpectralScan Enable environment scanning
+//
+// Enable environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-start (the `TriggerSpectralScan` operationId).
 func (c *Client) TriggerSpectralScan(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12383,6 +12491,8 @@ func (c *Client) TriggerSpectralScan(ctx context.Context, omadacId string, siteI
 
 // StopSpectralScan Stop environment scanning
 //
+// Stop environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-stop (the `StopSpectralScan` operationId).
 func (c *Client) StopSpectralScan(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStopSpectralScanRequest(c.Server, omadacId, siteId, apMac)
@@ -12398,7 +12508,7 @@ func (c *Client) StopSpectralScan(ctx context.Context, omadacId string, siteId s
 
 // GetAllCaptureDevices Get devices that can capture packages
 //
-// Get the grid of devices that can capture packages.
+// Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/all-devices/device-type/{deviceType} (the `GetAllCaptureDevices` operationId).
 func (c *Client) GetAllCaptureDevices(ctx context.Context, omadacId string, siteId string, deviceType string, params *GetAllCaptureDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12415,7 +12525,7 @@ func (c *Client) GetAllCaptureDevices(ctx context.Context, omadacId string, site
 
 // GetDeviceInterfaces Get device interfaces
 //
-// Get device interfaces.
+// Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/interfaces (the `GetDeviceInterfaces` operationId).
 func (c *Client) GetDeviceInterfaces(ctx context.Context, omadacId string, siteId string, deviceType string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12432,7 +12542,7 @@ func (c *Client) GetDeviceInterfaces(ctx context.Context, omadacId string, siteI
 
 // StartPackageCaptureWithBody Start package capturing
 //
-// Start package capturing.
+// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12451,7 +12561,7 @@ func (c *Client) StartPackageCaptureWithBody(ctx context.Context, omadacId strin
 
 // StartPackageCapture Start package capturing
 //
-// Start package capturing.
+// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12470,7 +12580,7 @@ func (c *Client) StartPackageCapture(ctx context.Context, omadacId string, siteI
 
 // StopPackageCapture Stop package capturing
 //
-// Stop package capturing.
+// Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/stop (the `StopPackageCapture` operationId).
 func (c *Client) StopPackageCapture(ctx context.Context, omadacId string, siteId string, deviceType string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12487,7 +12597,7 @@ func (c *Client) StopPackageCapture(ctx context.Context, omadacId string, siteId
 
 // QueryPackageCaptureStatus Query package capture status
 //
-// Query package capture status.
+// Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/{requestId}/status (the `QueryPackageCaptureStatus` operationId).
 func (c *Client) QueryPackageCaptureStatus(ctx context.Context, omadacId string, siteId string, deviceType string, deviceMac string, requestId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12504,7 +12614,7 @@ func (c *Client) QueryPackageCaptureStatus(ctx context.Context, omadacId string,
 
 // GetLastCaptureDevice Get last capture device
 //
-// Get last capture device.
+// Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/capture/lastDevice (the `GetLastCaptureDevice` operationId).
 func (c *Client) GetLastCaptureDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12520,6 +12630,8 @@ func (c *Client) GetLastCaptureDevice(ctx context.Context, omadacId string, site
 }
 
 // GetClientHealthDetail Get client health detail
+//
+// Get client health detail<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail (the `GetClientHealthDetail` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -12537,6 +12649,8 @@ func (c *Client) GetClientHealthDetail(ctx context.Context, omadacId string, sit
 
 // GetClientHealthTimeList Get client health time line
 //
+// Get client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/timeline (the `GetClientHealthTimeList` operationId).
 func (c *Client) GetClientHealthTimeList(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetClientHealthTimeListRequest(c.Server, omadacId, siteId, clientMac, params)
@@ -12552,6 +12666,8 @@ func (c *Client) GetClientHealthTimeList(ctx context.Context, omadacId string, s
 
 // ScanRogueAps Scan Rogue APs
 //
+// Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/rogueaps/scan (the `ScanRogueAps` operationId).
 func (c *Client) ScanRogueAps(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewScanRogueApsRequest(c.Server, omadacId, siteId)
@@ -12566,6 +12682,8 @@ func (c *Client) ScanRogueAps(ctx context.Context, omadacId string, siteId strin
 }
 
 // TerminateVpnTunnelWithBody Terminating vpn tunnel
+//
+// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12584,6 +12702,8 @@ func (c *Client) TerminateVpnTunnelWithBody(ctx context.Context, omadacId string
 
 // TerminateVpnTunnel Terminating vpn tunnel
 //
+// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/vpn/stats/tunnel/terminate (the `TerminateVpnTunnel` operationId).
@@ -12601,6 +12721,8 @@ func (c *Client) TerminateVpnTunnel(ctx context.Context, omadacId string, siteId
 
 // GetAllNetworkActivity Get grid dashboard open network activity statistic list
 //
+// <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allNetworkActivity (the `GetAllNetworkActivity` operationId).
 func (c *Client) GetAllNetworkActivity(ctx context.Context, omadacId string, siteId string, params *GetAllNetworkActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllNetworkActivityRequest(c.Server, omadacId, siteId, params)
@@ -12616,7 +12738,7 @@ func (c *Client) GetAllNetworkActivity(ctx context.Context, omadacId string, sit
 
 // GetCardTopology Get network overview
 //
-// Obtain the statistic info of devices.
+// Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/card/overview (the `GetCardTopology` operationId).
 func (c *Client) GetCardTopology(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12633,7 +12755,7 @@ func (c *Client) GetCardTopology(ctx context.Context, omadacId string, siteId st
 
 // GetChannels Get channel distribution and usage
 //
-// Get channel distribution and usage.
+// Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/channels (the `GetChannels` operationId).
 func (c *Client) GetChannels(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12650,7 +12772,7 @@ func (c *Client) GetChannels(ctx context.Context, omadacId string, siteId string
 
 // GetGatewayIspLoad Get site dashboard isp load inform
 //
-// Get site dashboard isp load inform of the site with the given omadacId and siteId.
+// Get site dashboard isp load inform of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/gateway/isp/load (the `GetGatewayIspLoad` operationId).
 func (c *Client) GetGatewayIspLoad(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12667,7 +12789,7 @@ func (c *Client) GetGatewayIspLoad(ctx context.Context, omadacId string, siteId 
 
 // GetIspLoad Get isp load info
 //
-// Obtain IPS load data for the gateway within the time range.
+// Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/isp-load (the `GetIspLoad` operationId).
 func (c *Client) GetIspLoad(ctx context.Context, omadacId string, siteId string, params *GetIspLoadParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12684,7 +12806,7 @@ func (c *Client) GetIspLoad(ctx context.Context, omadacId string, siteId string,
 
 // GetGridDashboardIpsecTunnelStats Get grid dashboard lpsec tunnel statistic list
 //
-// # Obtain the status, IP address, and other information of the established IPsec VPN connection
+// Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/lpset-tunnel-stats (the `GetGridDashboardIpsecTunnelStats` operationId).
 func (c *Client) GetGridDashboardIpsecTunnelStats(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12701,7 +12823,7 @@ func (c *Client) GetGridDashboardIpsecTunnelStats(ctx context.Context, omadacId 
 
 // GetActiveAps Get the most active eap list
 //
-// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-eaps (the `GetActiveAps` operationId).
 func (c *Client) GetActiveAps(ctx context.Context, omadacId string, siteId string, params *GetActiveApsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12718,7 +12840,7 @@ func (c *Client) GetActiveAps(ctx context.Context, omadacId string, siteId strin
 
 // GetActiveSwitches Get most active switch list
 //
-// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes).
+// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-switches (the `GetActiveSwitches` operationId).
 func (c *Client) GetActiveSwitches(ctx context.Context, omadacId string, siteId string, params *GetActiveSwitchesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12735,7 +12857,7 @@ func (c *Client) GetActiveSwitches(ctx context.Context, omadacId string, siteId 
 
 // BatchConfigTabWithBody Batch set tab config
 //
-// Batch set tab configurations, add or delete tabs.
+// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12754,7 +12876,7 @@ func (c *Client) BatchConfigTabWithBody(ctx context.Context, omadacId string, si
 
 // BatchConfigTab Batch set tab config
 //
-// Batch set tab configurations, add or delete tabs.
+// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12773,7 +12895,7 @@ func (c *Client) BatchConfigTab(ctx context.Context, omadacId string, siteId str
 
 // GetGridDashboardOpenVpnTunnelStats Get grid dashboard open vpn tunnel statistic list
 //
-// # Obtain the status, traffic, and other information of the established open VPN connection
+// Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/open-vpn-tunnel-stats (the `GetGridDashboardOpenVpnTunnelStats` operationId).
 func (c *Client) GetGridDashboardOpenVpnTunnelStats(ctx context.Context, omadacId string, siteId string, params *GetGridDashboardOpenVpnTunnelStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12790,7 +12912,7 @@ func (c *Client) GetGridDashboardOpenVpnTunnelStats(ctx context.Context, omadacI
 
 // GetOverview Get site overview diagram info
 //
-// Get site overview diagram info.
+// Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/overview-diagram (the `GetOverview` operationId).
 func (c *Client) GetOverview(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12807,7 +12929,7 @@ func (c *Client) GetOverview(ctx context.Context, omadacId string, siteId string
 
 // GetPoeUsage Get poe usage
 //
-// Obtain the PoE usage of the switch within the time range.
+// Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/poe-usage (the `GetPoeUsage` operationId).
 func (c *Client) GetPoeUsage(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12824,7 +12946,7 @@ func (c *Client) GetPoeUsage(ctx context.Context, omadacId string, siteId string
 
 // GetRetryAndDroppedRate Get retried rate and dropped rate
 //
-// Get retried rate and dropped rate.
+// Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/retry-dropped-rate (the `GetRetryAndDroppedRate` operationId).
 func (c *Client) GetRetryAndDroppedRate(ctx context.Context, omadacId string, siteId string, params *GetRetryAndDroppedRateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12841,6 +12963,8 @@ func (c *Client) GetRetryAndDroppedRate(ctx context.Context, omadacId string, si
 
 // GetSwitchSummary Get switch summary
 //
+// Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/switch-summary (the `GetSwitchSummary` operationId).
 func (c *Client) GetSwitchSummary(ctx context.Context, omadacId string, siteId string, params *GetSwitchSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSwitchSummaryRequest(c.Server, omadacId, siteId, params)
@@ -12856,7 +12980,7 @@ func (c *Client) GetSwitchSummary(ctx context.Context, omadacId string, siteId s
 
 // ListAllTabs Get tab list
 //
-// Get tab list.
+// Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs (the `ListAllTabs` operationId).
 func (c *Client) ListAllTabs(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12873,7 +12997,7 @@ func (c *Client) ListAllTabs(ctx context.Context, omadacId string, siteId string
 
 // CreateTabWithBody Create new tab
 //
-// Create tab.
+// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12892,7 +13016,7 @@ func (c *Client) CreateTabWithBody(ctx context.Context, omadacId string, siteId 
 
 // CreateTab Create new tab
 //
-// Create tab.
+// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12911,7 +13035,7 @@ func (c *Client) CreateTab(ctx context.Context, omadacId string, siteId string, 
 
 // RemoveTab Delete an existing tab
 //
-// Delete an existing tab.
+// Delete an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs/{tabId} (the `RemoveTab` operationId).
 func (c *Client) RemoveTab(ctx context.Context, omadacId string, siteId string, tabId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12928,7 +13052,7 @@ func (c *Client) RemoveTab(ctx context.Context, omadacId string, siteId string, 
 
 // UpdateTabWithBody Modify an existing tab
 //
-// Modify an existing tab.
+// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12947,7 +13071,7 @@ func (c *Client) UpdateTabWithBody(ctx context.Context, omadacId string, siteId 
 
 // UpdateTab Modify an existing tab
 //
-// Modify an existing tab.
+// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12966,7 +13090,7 @@ func (c *Client) UpdateTab(ctx context.Context, omadacId string, siteId string, 
 
 // GetTop5Aps Get Top 5 Aps
 //
-// Get Top 5 Aps.
+// Get Top 5 Aps.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-aps (the `GetTop5Aps` operationId).
 func (c *Client) GetTop5Aps(ctx context.Context, omadacId string, siteId string, params *GetTop5ApsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12983,7 +13107,7 @@ func (c *Client) GetTop5Aps(ctx context.Context, omadacId string, siteId string,
 
 // GetTopCpuUsageWithTimeRange Get top device cpu usage
 //
-// Obtain the top 5 CPU usage devices within the time range.
+// Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-cpu-usage (the `GetTopCpuUsageWithTimeRange` operationId).
 func (c *Client) GetTopCpuUsageWithTimeRange(ctx context.Context, omadacId string, siteId string, params *GetTopCpuUsageWithTimeRangeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13000,7 +13124,7 @@ func (c *Client) GetTopCpuUsageWithTimeRange(ctx context.Context, omadacId strin
 
 // GetTopMemoryUsageWithTimeRange Get top device memory usage
 //
-// Obtain the top 5 memory usage devices within the time range.
+// Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-memory-usage (the `GetTopMemoryUsageWithTimeRange` operationId).
 func (c *Client) GetTopMemoryUsageWithTimeRange(ctx context.Context, omadacId string, siteId string, params *GetTopMemoryUsageWithTimeRangeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13017,7 +13141,7 @@ func (c *Client) GetTopMemoryUsageWithTimeRange(ctx context.Context, omadacId st
 
 // GetInterference Get top interference
 //
-// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range.
+// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-interference (the `GetInterference` operationId).
 func (c *Client) GetInterference(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13034,7 +13158,7 @@ func (c *Client) GetInterference(ctx context.Context, omadacId string, siteId st
 
 // GetTrafficActivities Get traffic activity
 //
-// Obtain AP and Switch traffic Activities within the time range.
+// Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/traffic-activities (the `GetTrafficActivities` operationId).
 func (c *Client) GetTrafficActivities(ctx context.Context, omadacId string, siteId string, params *GetTrafficActivitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13051,7 +13175,7 @@ func (c *Client) GetTrafficActivities(ctx context.Context, omadacId string, site
 
 // GetTrafficDistribution Get traffic distribution
 //
-// Obtain wired/wireless traffic distribution data within the time range.
+// Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/traffic-distribution (the `GetTrafficDistribution` operationId).
 func (c *Client) GetTrafficDistribution(ctx context.Context, omadacId string, siteId string, params *GetTrafficDistributionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13068,7 +13192,7 @@ func (c *Client) GetTrafficDistribution(ctx context.Context, omadacId string, si
 
 // GetGridDashboardTunnelStats Get grid dashboard tunnel statistic list
 //
-// # Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection
+// Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/vpn-tunnel-stats (the `GetGridDashboardTunnelStats` operationId).
 func (c *Client) GetGridDashboardTunnelStats(ctx context.Context, omadacId string, siteId string, params *GetGridDashboardTunnelStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13085,7 +13209,7 @@ func (c *Client) GetGridDashboardTunnelStats(ctx context.Context, omadacId strin
 
 // GetWifiSummary Get wifi summary
 //
-// Get wifi summary.
+// Get wifi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/wifi-summary (the `GetWifiSummary` operationId).
 func (c *Client) GetWifiSummary(ctx context.Context, omadacId string, siteId string, params *GetWifiSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13102,7 +13226,7 @@ func (c *Client) GetWifiSummary(ctx context.Context, omadacId string, siteId str
 
 // ListTabs Get tab without overall tab list
 //
-// Get tabs without Overall Tab.
+// Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/without-overall-tabs (the `ListTabs` operationId).
 func (c *Client) ListTabs(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13119,6 +13243,8 @@ func (c *Client) ListTabs(ctx context.Context, omadacId string, siteId string, r
 
 // GetApHealthDetail Get ap health detail
 //
+// Get ap health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/detail (the `GetApHealthDetail` operationId).
 func (c *Client) GetApHealthDetail(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApHealthDetailRequest(c.Server, omadacId, siteId, apMac, params)
@@ -13133,6 +13259,8 @@ func (c *Client) GetApHealthDetail(ctx context.Context, omadacId string, siteId 
 }
 
 // GetApHealthTimeList Get ap health time line
+//
+// Get ap health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/timeline (the `GetApHealthTimeList` operationId).
 func (c *Client) GetApHealthTimeList(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13149,6 +13277,8 @@ func (c *Client) GetApHealthTimeList(ctx context.Context, omadacId string, siteI
 
 // DeleteALLBatchFullChannelDetectHistory Delete all interference detection history
 //
+// Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect (the `DeleteALLBatchFullChannelDetectHistory` operationId).
 func (c *Client) DeleteALLBatchFullChannelDetectHistory(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteALLBatchFullChannelDetectHistoryRequest(c.Server, omadacId, siteId)
@@ -13163,6 +13293,8 @@ func (c *Client) DeleteALLBatchFullChannelDetectHistory(ctx context.Context, oma
 }
 
 // StartBatchFullChannelDetectWithBody Enable batch interference detection
+//
+// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13181,6 +13313,8 @@ func (c *Client) StartBatchFullChannelDetectWithBody(ctx context.Context, omadac
 
 // StartBatchFullChannelDetect Enable batch interference detection
 //
+// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect-start (the `StartBatchFullChannelDetect` operationId).
@@ -13198,6 +13332,8 @@ func (c *Client) StartBatchFullChannelDetect(ctx context.Context, omadacId strin
 
 // GetDisableFullChannelDetectApMacList Get the MAC list of APs that cannot perform interference detection
 //
+// Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support interference detection.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/batch/info (the `GetDisableFullChannelDetectApMacList` operationId).
 func (c *Client) GetDisableFullChannelDetectApMacList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDisableFullChannelDetectApMacListRequest(c.Server, omadacId, siteId)
@@ -13213,6 +13349,8 @@ func (c *Client) GetDisableFullChannelDetectApMacList(ctx context.Context, omada
 
 // GetGridFullChannelDetectHistory Get the interference detection history by page
 //
+// Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/grid/scan-history (the `GetGridFullChannelDetectHistory` operationId).
 func (c *Client) GetGridFullChannelDetectHistory(ctx context.Context, omadacId string, siteId string, params *GetGridFullChannelDetectHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridFullChannelDetectHistoryRequest(c.Server, omadacId, siteId, params)
@@ -13227,6 +13365,8 @@ func (c *Client) GetGridFullChannelDetectHistory(ctx context.Context, omadacId s
 }
 
 // GetBatchFullChannelDetectStatusWithBody Get the interference detection status
+//
+// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13245,6 +13385,8 @@ func (c *Client) GetBatchFullChannelDetectStatusWithBody(ctx context.Context, om
 
 // GetBatchFullChannelDetectStatus Get the interference detection status
 //
+// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/status (the `GetBatchFullChannelDetectStatus` operationId).
@@ -13262,6 +13404,8 @@ func (c *Client) GetBatchFullChannelDetectStatus(ctx context.Context, omadacId s
 
 // DeleteBatchFullChannelDetectHistory Delete the interference detection history
 //
+// Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId} (the `DeleteBatchFullChannelDetectHistory` operationId).
 func (c *Client) DeleteBatchFullChannelDetectHistory(ctx context.Context, omadacId string, siteId string, historyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteBatchFullChannelDetectHistoryRequest(c.Server, omadacId, siteId, historyId)
@@ -13276,6 +13420,8 @@ func (c *Client) DeleteBatchFullChannelDetectHistory(ctx context.Context, omadac
 }
 
 // GetBatchFullChannelDetectApList Get the AP list of batch interference detection
+//
+// Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/ap-list (the `GetBatchFullChannelDetectApList` operationId).
 func (c *Client) GetBatchFullChannelDetectApList(ctx context.Context, omadacId string, siteId string, historyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13292,6 +13438,8 @@ func (c *Client) GetBatchFullChannelDetectApList(ctx context.Context, omadacId s
 
 // GetBatchChannelLoadsResult Get channel utilization results of batch interference detection
 //
+// Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/channel-load (the `GetBatchChannelLoadsResult` operationId).
 func (c *Client) GetBatchChannelLoadsResult(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchChannelLoadsResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBatchChannelLoadsResultRequest(c.Server, omadacId, siteId, historyId, params)
@@ -13306,6 +13454,8 @@ func (c *Client) GetBatchChannelLoadsResult(ctx context.Context, omadacId string
 }
 
 // GetBatchInterferencesResult Get Batch Interferences Result
+//
+// Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/interference (the `GetBatchInterferencesResult` operationId).
 func (c *Client) GetBatchInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchInterferencesResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13322,6 +13472,8 @@ func (c *Client) GetBatchInterferencesResult(ctx context.Context, omadacId strin
 
 // GetBatchWifiInterferencesResult Get WiFi interference results of batch interference detection
 //
+// Get WiFi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/wifi-interference (the `GetBatchWifiInterferencesResult` operationId).
 func (c *Client) GetBatchWifiInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchWifiInterferencesResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBatchWifiInterferencesResultRequest(c.Server, omadacId, siteId, historyId, params)
@@ -13336,6 +13488,8 @@ func (c *Client) GetBatchWifiInterferencesResult(ctx context.Context, omadacId s
 }
 
 // GetOsgHealthDetail Get gateway health detail
+//
+// Get gateway health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/detail (the `GetOsgHealthDetail` operationId).
 func (c *Client) GetOsgHealthDetail(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetOsgHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13352,6 +13506,8 @@ func (c *Client) GetOsgHealthDetail(ctx context.Context, omadacId string, siteId
 
 // GetOsgHealthTimeList Get gateway health time line
 //
+// Get gateway health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline (the `GetOsgHealthTimeList` operationId).
 func (c *Client) GetOsgHealthTimeList(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetOsgHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOsgHealthTimeListRequest(c.Server, omadacId, siteId, gatewayMac, params)
@@ -13367,7 +13523,7 @@ func (c *Client) GetOsgHealthTimeList(ctx context.Context, omadacId string, site
 
 // StartSpeedTestV2WithBody Start Speed Test
 //
-// Start Speed Test.
+// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13386,7 +13542,7 @@ func (c *Client) StartSpeedTestV2WithBody(ctx context.Context, omadacId string, 
 
 // StartSpeedTestV2 Start Speed Test
 //
-// Start Speed Test.
+// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13405,7 +13561,7 @@ func (c *Client) StartSpeedTestV2(ctx context.Context, omadacId string, siteId s
 
 // GetSpeedTestV2Result Get Speed Test Result
 //
-// Get Speed Test Result.
+// Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speedTestResult (the `GetSpeedTestV2Result` operationId).
 func (c *Client) GetSpeedTestV2Result(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13422,7 +13578,7 @@ func (c *Client) GetSpeedTestV2Result(ctx context.Context, omadacId string, site
 
 // GetSpeedTestV2ResultDateListWithBody Get date list of speed test results
 //
-// Get date list of speed test results.
+// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13441,7 +13597,7 @@ func (c *Client) GetSpeedTestV2ResultDateListWithBody(ctx context.Context, omada
 
 // GetSpeedTestV2ResultDateList Get date list of speed test results
 //
-// Get date list of speed test results.
+// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13460,6 +13616,8 @@ func (c *Client) GetSpeedTestV2ResultDateList(ctx context.Context, omadacId stri
 
 // GetGridEnableFullChannelDetectApList Get the list of devices that can perform interference detection by page
 //
+// Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/full-channel-detect/ap-list (the `GetGridEnableFullChannelDetectApList` operationId).
 func (c *Client) GetGridEnableFullChannelDetectApList(ctx context.Context, omadacId string, siteId string, params *GetGridEnableFullChannelDetectApListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridEnableFullChannelDetectApListRequest(c.Server, omadacId, siteId, params)
@@ -13474,6 +13632,8 @@ func (c *Client) GetGridEnableFullChannelDetectApList(ctx context.Context, omada
 }
 
 // GetSiteClientHealthTimeList Get site client health time line
+//
+// Get site client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/client/timeline (the `GetSiteClientHealthTimeList` operationId).
 func (c *Client) GetSiteClientHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetSiteClientHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13490,7 +13650,7 @@ func (c *Client) GetSiteClientHealthTimeList(ctx context.Context, omadacId strin
 
 // GetObjectHealthIncident Get device/client health incidents
 //
-// Get incident list for device/client health detail page.
+// Get incident list for device/client health detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/incident/{mac} (the `GetObjectHealthIncident` operationId).
 func (c *Client) GetObjectHealthIncident(ctx context.Context, omadacId string, siteId string, mac string, params *GetObjectHealthIncidentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13506,6 +13666,8 @@ func (c *Client) GetObjectHealthIncident(ctx context.Context, omadacId string, s
 }
 
 // GetOswRankingCardsWithBody Get switch ranking cards
+//
+// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -13524,6 +13686,8 @@ func (c *Client) GetOswRankingCardsWithBody(ctx context.Context, omadacId string
 
 // GetOswRankingCards Get switch ranking cards
 //
+// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/health/switches/rankingCards (the `GetOswRankingCards` operationId).
@@ -13541,6 +13705,8 @@ func (c *Client) GetOswRankingCards(ctx context.Context, omadacId string, siteId
 
 // GetSiteHealthTimeList Get site health time line
 //
+// Get site health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/timeline (the `GetSiteHealthTimeList` operationId).
 func (c *Client) GetSiteHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetSiteHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteHealthTimeListRequest(c.Server, omadacId, siteId, params)
@@ -13556,7 +13722,7 @@ func (c *Client) GetSiteHealthTimeList(ctx context.Context, omadacId string, sit
 
 // GetGridStackIncidentList Get grid stack incident list
 //
-// Get incident list for a stack detail page.
+// Get incident list for a stack detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/incident/stack/{stackId} (the `GetGridStackIncidentList` operationId).
 func (c *Client) GetGridStackIncidentList(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackIncidentListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13573,7 +13739,7 @@ func (c *Client) GetGridStackIncidentList(ctx context.Context, omadacId string, 
 
 // GetGridDeviceIncidentList Get grid device incident List
 //
-// Get device incident list.
+// Get device incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/incident/{mac} (the `GetGridDeviceIncidentList` operationId).
 func (c *Client) GetGridDeviceIncidentList(ctx context.Context, omadacId string, siteId string, mac string, params *GetGridDeviceIncidentListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13590,6 +13756,8 @@ func (c *Client) GetGridDeviceIncidentList(ctx context.Context, omadacId string,
 
 // GetPortForwardStatus Get Port Forwarding Status
 //
+// Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/port-forwarding/{type} (the `GetPortForwardStatus` operationId).
 func (c *Client) GetPortForwardStatus(ctx context.Context, omadacId string, siteId string, pType string, params *GetPortForwardStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortForwardStatusRequest(c.Server, omadacId, siteId, pType, params)
@@ -13604,6 +13772,8 @@ func (c *Client) GetPortForwardStatus(ctx context.Context, omadacId string, site
 }
 
 // GetGridRogueAps Query the Rogue AP scan results
+//
+// Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/rogueaps (the `GetGridRogueAps` operationId).
 func (c *Client) GetGridRogueAps(ctx context.Context, omadacId string, siteId string, params *GetGridRogueApsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13620,6 +13790,8 @@ func (c *Client) GetGridRogueAps(ctx context.Context, omadacId string, siteId st
 
 // GetGridRouting Get the routing table data interface
 //
+// Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/routing/{type} (the `GetGridRouting` operationId).
 func (c *Client) GetGridRouting(ctx context.Context, omadacId string, siteId string, pType string, params *GetGridRoutingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridRoutingRequest(c.Server, omadacId, siteId, pType, params)
@@ -13634,6 +13806,8 @@ func (c *Client) GetGridRouting(ctx context.Context, omadacId string, siteId str
 }
 
 // GetGridWidsData Query the Wireless IDS entry list
+//
+// Query the Wireless IDS entry list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/wids (the `GetGridWidsData` operationId).
 func (c *Client) GetGridWidsData(ctx context.Context, omadacId string, siteId string, params *GetGridWidsDataParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13650,6 +13824,8 @@ func (c *Client) GetGridWidsData(ctx context.Context, omadacId string, siteId st
 
 // GetGridWipsBlackList Get the dynamic blacklist entry data of Wireless IDS
 //
+// Get the dynamic blacklist entry data of Wireless IDS<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist (the `GetGridWipsBlackList` operationId).
 func (c *Client) GetGridWipsBlackList(ctx context.Context, omadacId string, siteId string, params *GetGridWipsBlackListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridWipsBlackListRequest(c.Server, omadacId, siteId, params)
@@ -13664,6 +13840,8 @@ func (c *Client) GetGridWipsBlackList(ctx context.Context, omadacId string, site
 }
 
 // RemoveWipsBlackListWithBody Remove the specified Device MAC from the blacklist of the reported device
+//
+// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13682,6 +13860,8 @@ func (c *Client) RemoveWipsBlackListWithBody(ctx context.Context, omadacId strin
 
 // RemoveWipsBlackList Remove the specified Device MAC from the blacklist of the reported device
 //
+// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist/{mac} (the `RemoveWipsBlackList` operationId).
@@ -13699,7 +13879,7 @@ func (c *Client) RemoveWipsBlackList(ctx context.Context, omadacId string, siteI
 
 // EmailNetworkReportLaterWithBody Email Network Report Later
 //
-// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13719,7 +13899,7 @@ func (c *Client) EmailNetworkReportLaterWithBody(ctx context.Context, omadacId s
 
 // EmailNetworkReportLater Email Network Report Later
 //
-// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13739,7 +13919,7 @@ func (c *Client) EmailNetworkReportLater(ctx context.Context, omadacId string, s
 
 // EmailNetworkReportScheduleWithBody Email Network Report Schedule
 //
-// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13759,7 +13939,7 @@ func (c *Client) EmailNetworkReportScheduleWithBody(ctx context.Context, omadacI
 
 // EmailNetworkReportSchedule Email Network Report Schedule
 //
-// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13779,6 +13959,8 @@ func (c *Client) EmailNetworkReportSchedule(ctx context.Context, omadacId string
 
 // GetAllTabs Get report all tabs
 //
+// Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/allTabs (the `GetAllTabs` operationId).
 func (c *Client) GetAllTabs(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllTabsRequest(c.Server, omadacId, siteId)
@@ -13794,7 +13976,7 @@ func (c *Client) GetAllTabs(ctx context.Context, omadacId string, siteId string,
 
 // GetCardsInfoWithBody Get cards info
 //
-// Get cards info by card names.
+// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13813,7 +13995,7 @@ func (c *Client) GetCardsInfoWithBody(ctx context.Context, omadacId string, site
 
 // GetCardsInfo Get cards info
 //
-// Get cards info by card names.
+// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13832,6 +14014,8 @@ func (c *Client) GetCardsInfo(ctx context.Context, omadacId string, siteId strin
 
 // RecordTabNetworkReportWithBody Reorder the tab
 //
+// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/report/reorder (the `RecordTabNetworkReport` operationId).
@@ -13848,6 +14032,8 @@ func (c *Client) RecordTabNetworkReportWithBody(ctx context.Context, omadacId st
 }
 
 // RecordTabNetworkReport Reorder the tab
+//
+// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13866,7 +14052,7 @@ func (c *Client) RecordTabNetworkReport(ctx context.Context, omadacId string, si
 
 // AddTabNetworkReportWithBody Add new tab
 //
-// Add a new tab by user.
+// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13885,7 +14071,7 @@ func (c *Client) AddTabNetworkReportWithBody(ctx context.Context, omadacId strin
 
 // AddTabNetworkReport Add new tab
 //
-// Add a new tab by user.
+// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13904,7 +14090,7 @@ func (c *Client) AddTabNetworkReport(ctx context.Context, omadacId string, siteI
 
 // UpdateTabNetworkReportWithBody Update tab
 //
-// Update the tab config.
+// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13923,7 +14109,7 @@ func (c *Client) UpdateTabNetworkReportWithBody(ctx context.Context, omadacId st
 
 // UpdateTabNetworkReport Update tab
 //
-// Update the tab config.
+// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13942,7 +14128,7 @@ func (c *Client) UpdateTabNetworkReport(ctx context.Context, omadacId string, si
 
 // DeleteTabNetworkReport Batch delete tabs
 //
-// Batch delete the tabs by id list.
+// Batch delete the tabs by id list<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/report/tab/{tabIds} (the `DeleteTabNetworkReport` operationId).
 func (c *Client) DeleteTabNetworkReport(ctx context.Context, omadacId string, siteId string, tabIds string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13959,6 +14145,8 @@ func (c *Client) DeleteTabNetworkReport(ctx context.Context, omadacId string, si
 
 // GetTabById Get all cards in a tab
 //
+// Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/{tabId} (the `GetTabById` operationId).
 func (c *Client) GetTabById(ctx context.Context, omadacId string, siteId string, tabId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTabByIdRequest(c.Server, omadacId, siteId, tabId)
@@ -13974,7 +14162,7 @@ func (c *Client) GetTabById(ctx context.Context, omadacId string, siteId string,
 
 // GetGridVpnClientStatus Get VPN Client status list
 //
-// Get VPN Client status list.
+// Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/client (the `GetGridVpnClientStatus` operationId).
 func (c *Client) GetGridVpnClientStatus(ctx context.Context, omadacId string, siteId string, params *GetGridVpnClientStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13991,6 +14179,8 @@ func (c *Client) GetGridVpnClientStatus(ctx context.Context, omadacId string, si
 
 // GetGridVpnIpSec Query the vpnStats ipsec list
 //
+// Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/ipsec (the `GetGridVpnIpSec` operationId).
 func (c *Client) GetGridVpnIpSec(ctx context.Context, omadacId string, siteId string, params *GetGridVpnIpSecParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridVpnIpSecRequest(c.Server, omadacId, siteId, params)
@@ -14006,7 +14196,7 @@ func (c *Client) GetGridVpnIpSec(ctx context.Context, omadacId string, siteId st
 
 // GetGridVpnS2SStatus Get VPN Site-to-Site status list
 //
-// Get VPN Site-to-Site status list.
+// Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s (the `GetGridVpnS2SStatus` operationId).
 func (c *Client) GetGridVpnS2SStatus(ctx context.Context, omadacId string, siteId string, params *GetGridVpnS2SStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14023,7 +14213,7 @@ func (c *Client) GetGridVpnS2SStatus(ctx context.Context, omadacId string, siteI
 
 // GetGridVpnS2SPeersStatus Get VPN Site-to-Site's peers status list
 //
-// Get VPN Site-to-Site's peers status list by VPN ID.
+// Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s/{vpnId}/peer (the `GetGridVpnS2SPeersStatus` operationId).
 func (c *Client) GetGridVpnS2SPeersStatus(ctx context.Context, omadacId string, siteId string, vpnId string, params *GetGridVpnS2SPeersStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14040,7 +14230,7 @@ func (c *Client) GetGridVpnS2SPeersStatus(ctx context.Context, omadacId string, 
 
 // GetGridVpnServerStatus Get VPN Server status list
 //
-// Get VPN Server status list.
+// Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/server (the `GetGridVpnServerStatus` operationId).
 func (c *Client) GetGridVpnServerStatus(ctx context.Context, omadacId string, siteId string, params *GetGridVpnServerStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14057,7 +14247,7 @@ func (c *Client) GetGridVpnServerStatus(ctx context.Context, omadacId string, si
 
 // GetGridVpnServerClientsStatus Get VPN Server's clients status list
 //
-// Get VPN Server's clients status list by VPN ID.
+// Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/server/{vpnId}/client (the `GetGridVpnServerClientsStatus` operationId).
 func (c *Client) GetGridVpnServerClientsStatus(ctx context.Context, omadacId string, siteId string, vpnId string, params *GetGridVpnServerClientsStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14074,6 +14264,8 @@ func (c *Client) GetGridVpnServerClientsStatus(ctx context.Context, omadacId str
 
 // GetGridVpnTunnel Query the vpnStats tunnel list
 //
+// Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/tunnel (the `GetGridVpnTunnel` operationId).
 func (c *Client) GetGridVpnTunnel(ctx context.Context, omadacId string, siteId string, params *GetGridVpnTunnelParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridVpnTunnelRequest(c.Server, omadacId, siteId, params)
@@ -14089,7 +14281,7 @@ func (c *Client) GetGridVpnTunnel(ctx context.Context, omadacId string, siteId s
 
 // GetSpectralScanResult Get current results of environment scanning
 //
-// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/spectral-scan/aps/{apMac}/spectral-scan-result (the `GetSpectralScanResult` operationId).
 func (c *Client) GetSpectralScanResult(ctx context.Context, omadacId string, siteId string, apMac string, params *GetSpectralScanResultParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14106,7 +14298,7 @@ func (c *Client) GetSpectralScanResult(ctx context.Context, omadacId string, sit
 
 // GetSpectralScanHistoryResult Get history results of environment scanning
 //
-// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/spectral-scan/aps/{apMac}/spectral-scan-result/history (the `GetSpectralScanHistoryResult` operationId).
 func (c *Client) GetSpectralScanHistoryResult(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14123,7 +14315,7 @@ func (c *Client) GetSpectralScanHistoryResult(ctx context.Context, omadacId stri
 
 // GetGridStackRoutingTable Get stack routing table
 //
-// Get stack routing table.
+// Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/routingTable (the `GetGridStackRoutingTable` operationId).
 func (c *Client) GetGridStackRoutingTable(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackRoutingTableParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14145,6 +14337,7 @@ func (c *Client) GetGridStackRoutingTable(ctx context.Context, omadacId string, 
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14168,6 +14361,7 @@ func (c *Client) GetOltStatChartWithBody(ctx context.Context, omadacId string, s
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14186,6 +14380,8 @@ func (c *Client) GetOltStatChart(ctx context.Context, omadacId string, siteId st
 
 // GetOswStackDetailStatWithBody Get switch stack statistics
 //
+// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId} (the `GetOswStackDetailStat` operationId).
@@ -14202,6 +14398,8 @@ func (c *Client) GetOswStackDetailStatWithBody(ctx context.Context, omadacId str
 }
 
 // GetOswStackDetailStat Get switch stack statistics
+//
+// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14225,6 +14423,7 @@ func (c *Client) GetOswStackDetailStat(ctx context.Context, omadacId string, sit
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14248,6 +14447,7 @@ func (c *Client) GetStackStatChartWithBody(ctx context.Context, omadacId string,
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14265,6 +14465,8 @@ func (c *Client) GetStackStatChart(ctx context.Context, omadacId string, siteId 
 }
 
 // GetSwitchStat Get switch statistics
+//
+// Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stat/switches/{deviceMac} (the `GetSwitchStat` operationId).
 func (c *Client) GetSwitchStat(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14286,6 +14488,7 @@ func (c *Client) GetSwitchStat(ctx context.Context, omadacId string, siteId stri
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14309,6 +14512,7 @@ func (c *Client) GetSwitchStatChartWithBody(ctx context.Context, omadacId string
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14327,6 +14531,8 @@ func (c *Client) GetSwitchStatChart(ctx context.Context, omadacId string, siteId
 
 // GetMultiOswHealthTimeList Batch get switch health time line
 //
+// Batch get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/health/timeline (the `GetMultiOswHealthTimeList` operationId).
 func (c *Client) GetMultiOswHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetMultiOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMultiOswHealthTimeListRequest(c.Server, omadacId, siteId, params)
@@ -14341,6 +14547,8 @@ func (c *Client) GetMultiOswHealthTimeList(ctx context.Context, omadacId string,
 }
 
 // GetOswHealthDetail Get switch health detail
+//
+// Get switch health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/detail (the `GetOswHealthDetail` operationId).
 func (c *Client) GetOswHealthDetail(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetOswHealthDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14357,6 +14565,8 @@ func (c *Client) GetOswHealthDetail(ctx context.Context, omadacId string, siteId
 
 // GetOswHealthTimeList Get switch health time line
 //
+// Get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetOswHealthTimeList` operationId).
 func (c *Client) GetOswHealthTimeList(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOswHealthTimeListRequest(c.Server, omadacId, siteId, switchMac, params)
@@ -14372,7 +14582,7 @@ func (c *Client) GetOswHealthTimeList(ctx context.Context, omadacId string, site
 
 // GetGridOswRoutingTable Get switch routing table
 //
-// Get switch routing table.
+// Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/routingTable (the `GetGridOswRoutingTable` operationId).
 func (c *Client) GetGridOswRoutingTable(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridOswRoutingTableParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14389,7 +14599,7 @@ func (c *Client) GetGridOswRoutingTable(ctx context.Context, omadacId string, si
 
 // ConfigBandwidthForWanPortsWithBody Set site dashboard wan bandwidth
 //
-// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14408,7 +14618,7 @@ func (c *Client) ConfigBandwidthForWanPortsWithBody(ctx context.Context, omadacI
 
 // ConfigBandwidthForWanPorts Set site dashboard wan bandwidth
 //
-// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14427,7 +14637,7 @@ func (c *Client) ConfigBandwidthForWanPorts(ctx context.Context, omadacId string
 
 // GetWifiClientInfoListWithBody Get site wifi top k device/client
 //
-// Get site wifi top k device/client.
+// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14446,7 +14656,7 @@ func (c *Client) GetWifiClientInfoListWithBody(ctx context.Context, omadacId str
 
 // GetWifiClientInfoList Get site wifi top k device/client
 //
-// Get site wifi top k device/client.
+// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14465,6 +14675,8 @@ func (c *Client) GetWifiClientInfoList(ctx context.Context, omadacId string, sit
 
 // GetWifiHealthTimeList Get site wifi health time line
 //
+// Get site wifi health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/timeline (the `GetWifiHealthTimeList` operationId).
 func (c *Client) GetWifiHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetWifiHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWifiHealthTimeListRequest(c.Server, omadacId, siteId, params)
@@ -14479,6 +14691,8 @@ func (c *Client) GetWifiHealthTimeList(ctx context.Context, omadacId string, sit
 }
 
 // GetWifiSubHealthTimeList Get site wifi sub health detail
+//
+// Get site wifi sub health detail <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/wifi/sub/health/timeline (the `GetWifiSubHealthTimeList` operationId).
 func (c *Client) GetWifiSubHealthTimeList(ctx context.Context, omadacId string, siteId string, params *GetWifiSubHealthTimeListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14495,7 +14709,7 @@ func (c *Client) GetWifiSubHealthTimeList(ctx context.Context, omadacId string, 
 
 // GetNotificationTemplate Get abnormal notification template info
 //
-// Get abnormal notification template info.
+// Get abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/anomaly/notification (the `GetNotificationTemplate` operationId).
 func (c *Client) GetNotificationTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14512,7 +14726,7 @@ func (c *Client) GetNotificationTemplate(ctx context.Context, omadacId string, s
 
 // ModifyNotificationTemplateWithBody Set abnormal notification template info
 //
-// Set abnormal notification template info.
+// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14531,7 +14745,7 @@ func (c *Client) ModifyNotificationTemplateWithBody(ctx context.Context, omadacI
 
 // ModifyNotificationTemplate Set abnormal notification template info
 //
-// Set abnormal notification template info.
+// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14550,7 +14764,7 @@ func (c *Client) ModifyNotificationTemplate(ctx context.Context, omadacId string
 
 // GetAnomalyEventSettingForSiteTemlate Get site template anomaly event setting
 //
-// Get site template anomaly event setting.
+// Get site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/anomaly/setting (the `GetAnomalyEventSettingForSiteTemlate` operationId).
 func (c *Client) GetAnomalyEventSettingForSiteTemlate(ctx context.Context, omadacId string, siteTemplateId string, params *GetAnomalyEventSettingForSiteTemlateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14567,7 +14781,7 @@ func (c *Client) GetAnomalyEventSettingForSiteTemlate(ctx context.Context, omada
 
 // ModifyAnomalyEventSettingForSiteTemplateWithBody Modify site template anomaly event setting
 //
-// Modify site template anomaly event setting.
+// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14586,7 +14800,7 @@ func (c *Client) ModifyAnomalyEventSettingForSiteTemplateWithBody(ctx context.Co
 
 // ModifyAnomalyEventSettingForSiteTemplate Modify site template anomaly event setting
 //
-// Modify site template anomaly event setting.
+// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14605,7 +14819,7 @@ func (c *Client) ModifyAnomalyEventSettingForSiteTemplate(ctx context.Context, o
 
 // ExportNowLocalWithBody Export report now
 //
-// Export report.
+// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14624,7 +14838,7 @@ func (c *Client) ExportNowLocalWithBody(ctx context.Context, omadacId string, si
 
 // ExportNowLocal Export report now
 //
-// Export report.
+// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14643,6 +14857,8 @@ func (c *Client) ExportNowLocal(ctx context.Context, omadacId string, siteId str
 
 // GetClientHealthDetailV2 Get client health detail (V2)
 //
+// Get client health detail (V2)<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+//
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail (the `GetClientHealthDetailV2` operationId).
 func (c *Client) GetClientHealthDetailV2(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientHealthDetailV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetClientHealthDetailV2Request(c.Server, omadacId, siteId, clientMac, params)
@@ -14658,7 +14874,7 @@ func (c *Client) GetClientHealthDetailV2(ctx context.Context, omadacId string, s
 
 // GetActiveApsV2 Get the most active eap list
 //
-// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/dashboard/most-active-eaps (the `GetActiveApsV2` operationId).
 func (c *Client) GetActiveApsV2(ctx context.Context, omadacId string, siteId string, params *GetActiveApsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14674,6 +14890,8 @@ func (c *Client) GetActiveApsV2(ctx context.Context, omadacId string, siteId str
 }
 
 // ExportLaterEmailV2WithBody Export report once later
+//
+// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14692,6 +14910,8 @@ func (c *Client) ExportLaterEmailV2WithBody(ctx context.Context, omadacId string
 
 // ExportLaterEmailV2 Export report once later
 //
+// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-later-email (the `ExportLaterEmailV2` operationId).
@@ -14708,6 +14928,8 @@ func (c *Client) ExportLaterEmailV2(ctx context.Context, omadacId string, siteId
 }
 
 // ExportNowEmailV2WithBody Export report now for email
+//
+// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14726,6 +14948,8 @@ func (c *Client) ExportNowEmailV2WithBody(ctx context.Context, omadacId string, 
 
 // ExportNowEmailV2 Export report now for email
 //
+// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-now-email (the `ExportNowEmailV2` operationId).
@@ -14743,6 +14967,8 @@ func (c *Client) ExportNowEmailV2(ctx context.Context, omadacId string, siteId s
 
 // GetScheduleTimeInfoV2 Get schedule time info
 //
+// Get schedule time info<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `GetScheduleTimeInfoV2` operationId).
 func (c *Client) GetScheduleTimeInfoV2(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetScheduleTimeInfoV2Request(c.Server, omadacId, siteId)
@@ -14757,6 +14983,8 @@ func (c *Client) GetScheduleTimeInfoV2(ctx context.Context, omadacId string, sit
 }
 
 // EmailReportScheduleV2WithBody Export report for scheduler
+//
+// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14775,6 +15003,8 @@ func (c *Client) EmailReportScheduleV2WithBody(ctx context.Context, omadacId str
 
 // EmailReportScheduleV2 Export report for scheduler
 //
+// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `EmailReportScheduleV2` operationId).
@@ -14792,7 +15022,7 @@ func (c *Client) EmailReportScheduleV2(ctx context.Context, omadacId string, sit
 
 // GetDevice5MinStatisticWithBody Get device statistic data 5 min
 //
-// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -14811,7 +15041,7 @@ func (c *Client) GetDevice5MinStatisticWithBody(ctx context.Context, omadacId st
 
 // GetDevice5MinStatistic Get device statistic data 5 min
 //
-// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14830,7 +15060,7 @@ func (c *Client) GetDevice5MinStatistic(ctx context.Context, omadacId string, si
 
 // GetDeviceDailyStatisticWithBody Get device statistic data daily
 //
-// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -14849,7 +15079,7 @@ func (c *Client) GetDeviceDailyStatisticWithBody(ctx context.Context, omadacId s
 
 // GetDeviceDailyStatistic Get device statistic data daily
 //
-// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14868,7 +15098,7 @@ func (c *Client) GetDeviceDailyStatistic(ctx context.Context, omadacId string, s
 
 // GetDeviceHourlyStatisticWithBody Get device statistic data hourly
 //
-// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -14887,7 +15117,7 @@ func (c *Client) GetDeviceHourlyStatisticWithBody(ctx context.Context, omadacId 
 
 // GetDeviceHourlyStatistic Get device statistic data hourly
 //
-// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -25143,12 +25373,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspClientDetailInfoSettingWithResponse Get MSP client detail information setting.
 	//
+	// Get MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/client-detail-information (the `GetMspClientDetailInfoSetting` operationId).
 	GetMspClientDetailInfoSettingWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetMspClientDetailInfoSettingResponse, error)
 
 	// ModifyMspClientDetailInfoSettingWithBodyWithResponse Modify MSP client detail information setting.
+	//
+	// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25157,12 +25391,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspClientDetailInfoSettingWithResponse Modify MSP client detail information setting.
 	//
+	// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/client-detail-information (the `ModifyMspClientDetailInfoSetting` operationId).
 	ModifyMspClientDetailInfoSettingWithResponse(ctx context.Context, mspId string, body ModifyMspClientDetailInfoSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyMspClientDetailInfoSettingResponse, error)
 
 	// GetMspApHealthDetailWithResponse Get msp ap health detail
+	//
+	// Get msp ap health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25171,12 +25409,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspApHealthTimeListWithResponse Get msp ap health time line
 	//
+	// Get msp ap health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/timeline (the `GetMspApHealthTimeList` operationId).
 	GetMspApHealthTimeListWithResponse(ctx context.Context, mspId string, customerId string, siteId string, apMac string, params *GetMspApHealthTimeListParams, reqEditors ...RequestEditorFn) (*GetMspApHealthTimeListResponse, error)
 
 	// GetMspOsgHealthDetailWithResponse Get msp gateway health detail
+	//
+	// Get msp gateway health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25185,12 +25427,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspOsgHealthTimeListWithResponse Get msp gateway health time line
 	//
+	// Get msp gateway health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline (the `GetMspOsgHealthTimeList` operationId).
 	GetMspOsgHealthTimeListWithResponse(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string, params *GetMspOsgHealthTimeListParams, reqEditors ...RequestEditorFn) (*GetMspOsgHealthTimeListResponse, error)
 
 	// GetMspOswHealthDetailWithResponse Get msp switch health detail
+	//
+	// Get msp switch health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25199,6 +25445,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspOswHealthTimeListWithResponse Get msp switch health time line
 	//
+	// Get msp switch health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetMspOswHealthTimeList` operationId).
@@ -25206,7 +25454,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGernalSettings1WithResponse Get global dashboard overview
 	//
-	// global dashboard overview.
+	// global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25215,12 +25463,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportRogueApsGlobalWithBodyWithResponse Export global Rogue AP scan results
 	//
+	// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/neighbors (the `ExportRogueApsGlobal` operationId).
 	ExportRogueApsGlobalWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExportRogueApsGlobalResponse, error)
 
 	// ExportRogueApsGlobalWithResponse Export global Rogue AP scan results
+	//
+	// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25229,6 +25481,8 @@ type ClientWithResponsesInterface interface {
 
 	// ExportFullChannelDetectResultWithResponse Export interference detection results
 	//
+	// Export interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/aps/{apMac}/full-channel-detect/export (the `ExportFullChannelDetectResult` operationId).
@@ -25236,7 +25490,7 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadCaptureFileWithBodyWithResponse Download package capture file
 	//
-	// Download package capture file.
+	// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25245,7 +25499,7 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadCaptureFileWithResponse Download package capture file
 	//
-	// Download package capture file.
+	// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25254,6 +25508,8 @@ type ClientWithResponsesInterface interface {
 
 	// ExportBatchFullChannelDetectResultData1WithResponse Export batch interference detection results
 	//
+	// Export batch interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/full-channel-detect/{historyId} (the `ExportBatchFullChannelDetectResultData1` operationId).
@@ -25261,7 +25517,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDataRetentionWithResponse Get history data retention configuration
 	//
-	// Get data retention configuration.
+	// Get data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25270,7 +25526,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRetentionWithBodyWithResponse Modify history data retention configuration
 	//
-	// Modify history data retention configuration.
+	// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25279,7 +25535,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRetentionWithResponse Modify history data retention configuration
 	//
-	// Modify history data retention configuration.
+	// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25288,7 +25544,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCategoryEventCountWithResponse Get incident category event count
 	//
-	// Get incident category event count statistics.
+	// Get incident category event count statistics.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25297,7 +25553,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIncidentsWithBodyWithResponse Delete incidents
 	//
-	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25306,7 +25562,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIncidentsWithResponse Delete incidents
 	//
-	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25315,7 +25571,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIncidentStatusWithBodyWithResponse Modify incident status
 	//
-	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25324,7 +25580,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIncidentStatusWithResponse Modify incident status
 	//
-	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+	// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25333,6 +25589,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetIncidentDetailWithResponse Get incident detail
 	//
+	// Get incident detail<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/incident/{incidentId} (the `GetIncidentDetail` operationId).
@@ -25340,7 +25598,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAggregateIncidentWithBodyWithResponse Delete aggregate incident
 	//
-	// Delete aggregate incidents.
+	// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25349,7 +25607,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAggregateIncidentWithResponse Delete aggregate incident
 	//
-	// Delete aggregate incidents.
+	// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25358,7 +25616,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridIncidentListWithResponse Get grid incident List
 	//
-	// Get incident list.
+	// Get incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25367,7 +25625,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIncidentsRankingWithBodyWithResponse Get incidents ranking cards
 	//
-	// Get incidents ranking cards.
+	// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25376,7 +25634,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIncidentsRankingWithResponse Get incidents ranking cards
 	//
-	// Get incidents ranking cards.
+	// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25385,7 +25643,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAggregateIncidentStatusWithBodyWithResponse Modify aggregate incident status
 	//
-	// Modify the status of aggregate incidents.
+	// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25394,7 +25652,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAggregateIncidentStatusWithResponse Modify aggregate incident status
 	//
-	// Modify the status of aggregate incidents.
+	// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25403,7 +25661,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNotificationTemplate1WithResponse Get incident notification info
 	//
-	// Get incident notification info.
+	// Get incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25412,7 +25670,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyNotificationWithBodyWithResponse Set incident notification info
 	//
-	// Set incident notification info.
+	// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25421,7 +25679,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyNotificationWithResponse Set incident notification info
 	//
-	// Set incident notification info.
+	// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25430,7 +25688,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIncidentDistributionWithResponse Get incident overview distribution
 	//
-	// Get incident overview distribution.
+	// Get incident overview distribution.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25439,7 +25697,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRankingCardsWithBodyWithResponse Get incident overview ranking cards
 	//
-	// Get incident overview ranking cards.
+	// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25448,7 +25706,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRankingCardsWithResponse Get incident overview ranking cards
 	//
-	// Get incident overview ranking cards.
+	// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25457,7 +25715,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOverviewStatisticsWithResponse Get incident overview statistics
 	//
-	// Get incident overview statistics for the pie chart.
+	// Get incident overview statistics for the pie chart.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25466,7 +25724,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAnomalyEventSettingForSiteWithResponse Get site incident event setting
 	//
-	// Get site incident event setting.
+	// Get site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25475,7 +25733,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAnomalyEventSettingForSiteWithBodyWithResponse Modify site incident event setting
 	//
-	// Modify site incident event setting.
+	// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25484,7 +25742,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAnomalyEventSettingForSiteWithResponse Modify site incident event setting
 	//
-	// Modify site incident event setting.
+	// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25493,7 +25751,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUnresolvedIncidentCountWithResponse Get unresolved incident count
 	//
-	// Get unresolved incident count.
+	// Get unresolved incident count.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25502,12 +25760,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetInfluencingClientsWithResponse Get Influencing Clients by an incident
 	//
+	// Get Influencing Clients by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/{mac}/influencing-clients (the `GetInfluencingClients` operationId).
 	GetInfluencingClientsWithResponse(ctx context.Context, omadacId string, siteId string, mac string, params *GetInfluencingClientsParams, reqEditors ...RequestEditorFn) (*GetInfluencingClientsResponse, error)
 
 	// GetInfluencingDevicesWithResponse Get Influencing Devices by an incident
+	//
+	// Get Influencing Devices by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25516,12 +25778,16 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerFullChannelDetectWithBodyWithResponse Enable interference detection
 	//
+	// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect-start (the `TriggerFullChannelDetect` operationId).
 	TriggerFullChannelDetectWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TriggerFullChannelDetectResponse, error)
 
 	// TriggerFullChannelDetectWithResponse Enable interference detection
+	//
+	// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25530,12 +25796,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetChannelLoadResultWithResponse Get channel utilization results of interference detection
 	//
+	// Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/channel-load (the `GetChannelLoadResult` operationId).
 	GetChannelLoadResultWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, reqEditors ...RequestEditorFn) (*GetChannelLoadResultResponse, error)
 
 	// GetInterfResultWithResponse Get Interference result
+	//
+	// Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25544,7 +25814,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFullChannelDetectStatusWithResponse Get the interference detection status of APs
 	//
-	// Get Full Channel Detect Status.
+	// Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25553,12 +25823,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridWifiInterfResultWithResponse  Get WiFi interference results of interference detection
 	//
+	//  Get WiFi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/wlan-interference (the `GetGridWifiInterfResult` operationId).
 	GetGridWifiInterfResultWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, params *GetGridWifiInterfResultParams, reqEditors ...RequestEditorFn) (*GetGridWifiInterfResultResponse, error)
 
 	// TriggerSpectralScanWithResponse Enable environment scanning
+	//
+	// Enable environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25567,6 +25841,8 @@ type ClientWithResponsesInterface interface {
 
 	// StopSpectralScanWithResponse Stop environment scanning
 	//
+	// Stop environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-stop (the `StopSpectralScan` operationId).
@@ -25574,7 +25850,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllCaptureDevicesWithResponse Get devices that can capture packages
 	//
-	// Get the grid of devices that can capture packages.
+	// Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25583,7 +25859,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceInterfacesWithResponse Get device interfaces
 	//
-	// Get device interfaces.
+	// Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25592,7 +25868,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartPackageCaptureWithBodyWithResponse Start package capturing
 	//
-	// Start package capturing.
+	// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25601,7 +25877,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartPackageCaptureWithResponse Start package capturing
 	//
-	// Start package capturing.
+	// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25610,7 +25886,7 @@ type ClientWithResponsesInterface interface {
 
 	// StopPackageCaptureWithResponse Stop package capturing
 	//
-	// Stop package capturing.
+	// Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25619,7 +25895,7 @@ type ClientWithResponsesInterface interface {
 
 	// QueryPackageCaptureStatusWithResponse Query package capture status
 	//
-	// Query package capture status.
+	// Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25628,7 +25904,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLastCaptureDeviceWithResponse Get last capture device
 	//
-	// Get last capture device.
+	// Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25636,6 +25912,8 @@ type ClientWithResponsesInterface interface {
 	GetLastCaptureDeviceWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetLastCaptureDeviceResponse, error)
 
 	// GetClientHealthDetailWithResponse Get client health detail
+	//
+	// Get client health detail<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25646,12 +25924,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientHealthTimeListWithResponse Get client health time line
 	//
+	// Get client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/timeline (the `GetClientHealthTimeList` operationId).
 	GetClientHealthTimeListWithResponse(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientHealthTimeListParams, reqEditors ...RequestEditorFn) (*GetClientHealthTimeListResponse, error)
 
 	// ScanRogueApsWithResponse Scan Rogue APs
+	//
+	// Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25660,12 +25942,16 @@ type ClientWithResponsesInterface interface {
 
 	// TerminateVpnTunnelWithBodyWithResponse Terminating vpn tunnel
 	//
+	// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/vpn/stats/tunnel/terminate (the `TerminateVpnTunnel` operationId).
 	TerminateVpnTunnelWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TerminateVpnTunnelResponse, error)
 
 	// TerminateVpnTunnelWithResponse Terminating vpn tunnel
+	//
+	// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25674,6 +25960,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllNetworkActivityWithResponse Get grid dashboard open network activity statistic list
 	//
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allNetworkActivity (the `GetAllNetworkActivity` operationId).
@@ -25681,7 +25969,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCardTopologyWithResponse Get network overview
 	//
-	// Obtain the statistic info of devices.
+	// Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25690,7 +25978,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetChannelsWithResponse Get channel distribution and usage
 	//
-	// Get channel distribution and usage.
+	// Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25699,7 +25987,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGatewayIspLoadWithResponse Get site dashboard isp load inform
 	//
-	// Get site dashboard isp load inform of the site with the given omadacId and siteId.
+	// Get site dashboard isp load inform of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25708,7 +25996,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIspLoadWithResponse Get isp load info
 	//
-	// Obtain IPS load data for the gateway within the time range.
+	// Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25717,7 +26005,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDashboardIpsecTunnelStatsWithResponse Get grid dashboard lpsec tunnel statistic list
 	//
-	// Obtain the status, IP address, and other information of the established IPsec VPN connection
+	// Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25726,7 +26014,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetActiveApsWithResponse Get the most active eap list
 	//
-	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25735,7 +26023,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetActiveSwitchesWithResponse Get most active switch list
 	//
-	// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes).
+	// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25744,7 +26032,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchConfigTabWithBodyWithResponse Batch set tab config
 	//
-	// Batch set tab configurations, add or delete tabs.
+	// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25753,7 +26041,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchConfigTabWithResponse Batch set tab config
 	//
-	// Batch set tab configurations, add or delete tabs.
+	// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25762,7 +26050,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDashboardOpenVpnTunnelStatsWithResponse Get grid dashboard open vpn tunnel statistic list
 	//
-	// Obtain the status, traffic, and other information of the established open VPN connection
+	// Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25771,7 +26059,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOverviewWithResponse Get site overview diagram info
 	//
-	// Get site overview diagram info.
+	// Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25780,7 +26068,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPoeUsageWithResponse Get poe usage
 	//
-	// Obtain the PoE usage of the switch within the time range.
+	// Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25789,7 +26077,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRetryAndDroppedRateWithResponse Get retried rate and dropped rate
 	//
-	// Get retried rate and dropped rate.
+	// Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25798,6 +26086,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwitchSummaryWithResponse Get switch summary
 	//
+	// Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/switch-summary (the `GetSwitchSummary` operationId).
@@ -25805,7 +26095,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListAllTabsWithResponse Get tab list
 	//
-	// Get tab list.
+	// Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25814,7 +26104,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTabWithBodyWithResponse Create new tab
 	//
-	// Create tab.
+	// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25823,7 +26113,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTabWithResponse Create new tab
 	//
-	// Create tab.
+	// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25832,7 +26122,7 @@ type ClientWithResponsesInterface interface {
 
 	// RemoveTabWithResponse Delete an existing tab
 	//
-	// Delete an existing tab.
+	// Delete an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25841,7 +26131,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateTabWithBodyWithResponse Modify an existing tab
 	//
-	// Modify an existing tab.
+	// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25850,7 +26140,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateTabWithResponse Modify an existing tab
 	//
-	// Modify an existing tab.
+	// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25859,7 +26149,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTop5ApsWithResponse Get Top 5 Aps
 	//
-	// Get Top 5 Aps.
+	// Get Top 5 Aps.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25868,7 +26158,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopCpuUsageWithTimeRangeWithResponse Get top device cpu usage
 	//
-	// Obtain the top 5 CPU usage devices within the time range.
+	// Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25877,7 +26167,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopMemoryUsageWithTimeRangeWithResponse Get top device memory usage
 	//
-	// Obtain the top 5 memory usage devices within the time range.
+	// Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25886,7 +26176,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetInterferenceWithResponse Get top interference
 	//
-	// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range.
+	// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25895,7 +26185,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTrafficActivitiesWithResponse Get traffic activity
 	//
-	// Obtain AP and Switch traffic Activities within the time range.
+	// Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25904,7 +26194,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTrafficDistributionWithResponse Get traffic distribution
 	//
-	// Obtain wired/wireless traffic distribution data within the time range.
+	// Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25913,7 +26203,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDashboardTunnelStatsWithResponse Get grid dashboard tunnel statistic list
 	//
-	// Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection
+	// Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25922,7 +26212,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWifiSummaryWithResponse Get wifi summary
 	//
-	// Get wifi summary.
+	// Get wifi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25931,7 +26221,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListTabsWithResponse Get tab without overall tab list
 	//
-	// Get tabs without Overall Tab.
+	// Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25940,12 +26230,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApHealthDetailWithResponse Get ap health detail
 	//
+	// Get ap health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/detail (the `GetApHealthDetail` operationId).
 	GetApHealthDetailWithResponse(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApHealthDetailParams, reqEditors ...RequestEditorFn) (*GetApHealthDetailResponse, error)
 
 	// GetApHealthTimeListWithResponse Get ap health time line
+	//
+	// Get ap health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25954,12 +26248,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteALLBatchFullChannelDetectHistoryWithResponse Delete all interference detection history
 	//
+	// Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect (the `DeleteALLBatchFullChannelDetectHistory` operationId).
 	DeleteALLBatchFullChannelDetectHistoryWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*DeleteALLBatchFullChannelDetectHistoryResponse, error)
 
 	// StartBatchFullChannelDetectWithBodyWithResponse Enable batch interference detection
+	//
+	// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25968,12 +26266,16 @@ type ClientWithResponsesInterface interface {
 
 	// StartBatchFullChannelDetectWithResponse Enable batch interference detection
 	//
+	// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect-start (the `StartBatchFullChannelDetect` operationId).
 	StartBatchFullChannelDetectWithResponse(ctx context.Context, omadacId string, siteId string, body StartBatchFullChannelDetectJSONRequestBody, reqEditors ...RequestEditorFn) (*StartBatchFullChannelDetectResponse, error)
 
 	// GetDisableFullChannelDetectApMacListWithResponse Get the MAC list of APs that cannot perform interference detection
+	//
+	// Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support interference detection.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25982,12 +26284,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridFullChannelDetectHistoryWithResponse Get the interference detection history by page
 	//
+	// Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/grid/scan-history (the `GetGridFullChannelDetectHistory` operationId).
 	GetGridFullChannelDetectHistoryWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridFullChannelDetectHistoryParams, reqEditors ...RequestEditorFn) (*GetGridFullChannelDetectHistoryResponse, error)
 
 	// GetBatchFullChannelDetectStatusWithBodyWithResponse Get the interference detection status
+	//
+	// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25996,12 +26302,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchFullChannelDetectStatusWithResponse Get the interference detection status
 	//
+	// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/status (the `GetBatchFullChannelDetectStatus` operationId).
 	GetBatchFullChannelDetectStatusWithResponse(ctx context.Context, omadacId string, siteId string, body GetBatchFullChannelDetectStatusJSONRequestBody, reqEditors ...RequestEditorFn) (*GetBatchFullChannelDetectStatusResponse, error)
 
 	// DeleteBatchFullChannelDetectHistoryWithResponse Delete the interference detection history
+	//
+	// Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26010,12 +26320,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchFullChannelDetectApListWithResponse Get the AP list of batch interference detection
 	//
+	// Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/ap-list (the `GetBatchFullChannelDetectApList` operationId).
 	GetBatchFullChannelDetectApListWithResponse(ctx context.Context, omadacId string, siteId string, historyId string, reqEditors ...RequestEditorFn) (*GetBatchFullChannelDetectApListResponse, error)
 
 	// GetBatchChannelLoadsResultWithResponse Get channel utilization results of batch interference detection
+	//
+	// Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26024,12 +26338,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchInterferencesResultWithResponse Get Batch Interferences Result
 	//
+	// Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/interference (the `GetBatchInterferencesResult` operationId).
 	GetBatchInterferencesResultWithResponse(ctx context.Context, omadacId string, siteId string, historyId string, params *GetBatchInterferencesResultParams, reqEditors ...RequestEditorFn) (*GetBatchInterferencesResultResponse, error)
 
 	// GetBatchWifiInterferencesResultWithResponse Get WiFi interference results of batch interference detection
+	//
+	// Get WiFi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26038,12 +26356,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOsgHealthDetailWithResponse Get gateway health detail
 	//
+	// Get gateway health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/detail (the `GetOsgHealthDetail` operationId).
 	GetOsgHealthDetailWithResponse(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetOsgHealthDetailParams, reqEditors ...RequestEditorFn) (*GetOsgHealthDetailResponse, error)
 
 	// GetOsgHealthTimeListWithResponse Get gateway health time line
+	//
+	// Get gateway health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26052,7 +26374,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartSpeedTestV2WithBodyWithResponse Start Speed Test
 	//
-	// Start Speed Test.
+	// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26061,7 +26383,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartSpeedTestV2WithResponse Start Speed Test
 	//
-	// Start Speed Test.
+	// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26070,7 +26392,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpeedTestV2ResultWithResponse Get Speed Test Result
 	//
-	// Get Speed Test Result.
+	// Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26079,7 +26401,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpeedTestV2ResultDateListWithBodyWithResponse Get date list of speed test results
 	//
-	// Get date list of speed test results.
+	// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26088,7 +26410,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpeedTestV2ResultDateListWithResponse Get date list of speed test results
 	//
-	// Get date list of speed test results.
+	// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26097,12 +26419,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridEnableFullChannelDetectApListWithResponse Get the list of devices that can perform interference detection by page
 	//
+	// Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/full-channel-detect/ap-list (the `GetGridEnableFullChannelDetectApList` operationId).
 	GetGridEnableFullChannelDetectApListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridEnableFullChannelDetectApListParams, reqEditors ...RequestEditorFn) (*GetGridEnableFullChannelDetectApListResponse, error)
 
 	// GetSiteClientHealthTimeListWithResponse Get site client health time line
+	//
+	// Get site client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26111,7 +26437,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetObjectHealthIncidentWithResponse Get device/client health incidents
 	//
-	// Get incident list for device/client health detail page.
+	// Get incident list for device/client health detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26120,12 +26446,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswRankingCardsWithBodyWithResponse Get switch ranking cards
 	//
+	// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/health/switches/rankingCards (the `GetOswRankingCards` operationId).
 	GetOswRankingCardsWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetOswRankingCardsResponse, error)
 
 	// GetOswRankingCardsWithResponse Get switch ranking cards
+	//
+	// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26134,6 +26464,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteHealthTimeListWithResponse Get site health time line
 	//
+	// Get site health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/timeline (the `GetSiteHealthTimeList` operationId).
@@ -26141,7 +26473,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackIncidentListWithResponse Get grid stack incident list
 	//
-	// Get incident list for a stack detail page.
+	// Get incident list for a stack detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26150,7 +26482,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDeviceIncidentListWithResponse Get grid device incident List
 	//
-	// Get device incident list.
+	// Get device incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26159,12 +26491,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortForwardStatusWithResponse Get Port Forwarding Status
 	//
+	// Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/port-forwarding/{type} (the `GetPortForwardStatus` operationId).
 	GetPortForwardStatusWithResponse(ctx context.Context, omadacId string, siteId string, pType string, params *GetPortForwardStatusParams, reqEditors ...RequestEditorFn) (*GetPortForwardStatusResponse, error)
 
 	// GetGridRogueApsWithResponse Query the Rogue AP scan results
+	//
+	// Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26173,12 +26509,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridRoutingWithResponse Get the routing table data interface
 	//
+	// Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/routing/{type} (the `GetGridRouting` operationId).
 	GetGridRoutingWithResponse(ctx context.Context, omadacId string, siteId string, pType string, params *GetGridRoutingParams, reqEditors ...RequestEditorFn) (*GetGridRoutingResponse, error)
 
 	// GetGridWidsDataWithResponse Query the Wireless IDS entry list
+	//
+	// Query the Wireless IDS entry list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26187,12 +26527,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridWipsBlackListWithResponse Get the dynamic blacklist entry data of Wireless IDS
 	//
+	// Get the dynamic blacklist entry data of Wireless IDS<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist (the `GetGridWipsBlackList` operationId).
 	GetGridWipsBlackListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridWipsBlackListParams, reqEditors ...RequestEditorFn) (*GetGridWipsBlackListResponse, error)
 
 	// RemoveWipsBlackListWithBodyWithResponse Remove the specified Device MAC from the blacklist of the reported device
+	//
+	// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26201,6 +26545,8 @@ type ClientWithResponsesInterface interface {
 
 	// RemoveWipsBlackListWithResponse Remove the specified Device MAC from the blacklist of the reported device
 	//
+	// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist/{mac} (the `RemoveWipsBlackList` operationId).
@@ -26208,7 +26554,7 @@ type ClientWithResponsesInterface interface {
 
 	// EmailNetworkReportLaterWithBodyWithResponse Email Network Report Later
 	//
-	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26219,7 +26565,7 @@ type ClientWithResponsesInterface interface {
 
 	// EmailNetworkReportLaterWithResponse Email Network Report Later
 	//
-	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+	// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26230,7 +26576,7 @@ type ClientWithResponsesInterface interface {
 
 	// EmailNetworkReportScheduleWithBodyWithResponse Email Network Report Schedule
 	//
-	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26241,7 +26587,7 @@ type ClientWithResponsesInterface interface {
 
 	// EmailNetworkReportScheduleWithResponse Email Network Report Schedule
 	//
-	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+	// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26252,6 +26598,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllTabsWithResponse Get report all tabs
 	//
+	// Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/allTabs (the `GetAllTabs` operationId).
@@ -26259,7 +26607,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCardsInfoWithBodyWithResponse Get cards info
 	//
-	// Get cards info by card names.
+	// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26268,7 +26616,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCardsInfoWithResponse Get cards info
 	//
-	// Get cards info by card names.
+	// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26277,12 +26625,16 @@ type ClientWithResponsesInterface interface {
 
 	// RecordTabNetworkReportWithBodyWithResponse Reorder the tab
 	//
+	// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/report/reorder (the `RecordTabNetworkReport` operationId).
 	RecordTabNetworkReportWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordTabNetworkReportResponse, error)
 
 	// RecordTabNetworkReportWithResponse Reorder the tab
+	//
+	// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26291,7 +26643,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddTabNetworkReportWithBodyWithResponse Add new tab
 	//
-	// Add a new tab by user.
+	// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26300,7 +26652,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddTabNetworkReportWithResponse Add new tab
 	//
-	// Add a new tab by user.
+	// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26309,7 +26661,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateTabNetworkReportWithBodyWithResponse Update tab
 	//
-	// Update the tab config.
+	// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26318,7 +26670,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateTabNetworkReportWithResponse Update tab
 	//
-	// Update the tab config.
+	// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26327,7 +26679,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTabNetworkReportWithResponse Batch delete tabs
 	//
-	// Batch delete the tabs by id list.
+	// Batch delete the tabs by id list<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26336,6 +26688,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetTabByIdWithResponse Get all cards in a tab
 	//
+	// Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/{tabId} (the `GetTabById` operationId).
@@ -26343,7 +26697,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnClientStatusWithResponse Get VPN Client status list
 	//
-	// Get VPN Client status list.
+	// Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26352,6 +26706,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnIpSecWithResponse Query the vpnStats ipsec list
 	//
+	// Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/ipsec (the `GetGridVpnIpSec` operationId).
@@ -26359,7 +26715,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnS2SStatusWithResponse Get VPN Site-to-Site status list
 	//
-	// Get VPN Site-to-Site status list.
+	// Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26368,7 +26724,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnS2SPeersStatusWithResponse Get VPN Site-to-Site's peers status list
 	//
-	// Get VPN Site-to-Site's peers status list by VPN ID.
+	// Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26377,7 +26733,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnServerStatusWithResponse Get VPN Server status list
 	//
-	// Get VPN Server status list.
+	// Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26386,7 +26742,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnServerClientsStatusWithResponse Get VPN Server's clients status list
 	//
-	// Get VPN Server's clients status list by VPN ID.
+	// Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26395,6 +26751,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnTunnelWithResponse Query the vpnStats tunnel list
 	//
+	// Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/tunnel (the `GetGridVpnTunnel` operationId).
@@ -26402,7 +26760,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpectralScanResultWithResponse Get current results of environment scanning
 	//
-	// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+	// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26411,7 +26769,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpectralScanHistoryResultWithResponse Get history results of environment scanning
 	//
-	// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+	// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26420,7 +26778,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackRoutingTableWithResponse Get stack routing table
 	//
-	// Get stack routing table.
+	// Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26434,6 +26792,7 @@ type ClientWithResponsesInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26447,6 +26806,7 @@ type ClientWithResponsesInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26455,12 +26815,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswStackDetailStatWithBodyWithResponse Get switch stack statistics
 	//
+	// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId} (the `GetOswStackDetailStat` operationId).
 	GetOswStackDetailStatWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, stackId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetOswStackDetailStatResponse, error)
 
 	// GetOswStackDetailStatWithResponse Get switch stack statistics
+	//
+	// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26474,6 +26838,7 @@ type ClientWithResponsesInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26487,6 +26852,7 @@ type ClientWithResponsesInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26494,6 +26860,8 @@ type ClientWithResponsesInterface interface {
 	GetStackStatChartWithResponse(ctx context.Context, omadacId string, siteId string, stackId string, body GetStackStatChartJSONRequestBody, reqEditors ...RequestEditorFn) (*GetStackStatChartResponse, error)
 
 	// GetSwitchStatWithResponse Get switch statistics
+	//
+	// Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26507,6 +26875,7 @@ type ClientWithResponsesInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26520,6 +26889,7 @@ type ClientWithResponsesInterface interface {
 	// 26 hours to 7 days 2 hours, showing hourly statistics
 	// 7 days 2 hours to 120 days 2 hours, showing daily statistics
 	// 120 days 2 hours or more, showing weekly statistics
+	// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26528,12 +26898,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMultiOswHealthTimeListWithResponse Batch get switch health time line
 	//
+	// Batch get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/health/timeline (the `GetMultiOswHealthTimeList` operationId).
 	GetMultiOswHealthTimeListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetMultiOswHealthTimeListParams, reqEditors ...RequestEditorFn) (*GetMultiOswHealthTimeListResponse, error)
 
 	// GetOswHealthDetailWithResponse Get switch health detail
+	//
+	// Get switch health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26542,6 +26916,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswHealthTimeListWithResponse Get switch health time line
 	//
+	// Get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetOswHealthTimeList` operationId).
@@ -26549,7 +26925,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridOswRoutingTableWithResponse Get switch routing table
 	//
-	// Get switch routing table.
+	// Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26558,7 +26934,7 @@ type ClientWithResponsesInterface interface {
 
 	// ConfigBandwidthForWanPortsWithBodyWithResponse Set site dashboard wan bandwidth
 	//
-	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26567,7 +26943,7 @@ type ClientWithResponsesInterface interface {
 
 	// ConfigBandwidthForWanPortsWithResponse Set site dashboard wan bandwidth
 	//
-	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+	// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26576,7 +26952,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWifiClientInfoListWithBodyWithResponse Get site wifi top k device/client
 	//
-	// Get site wifi top k device/client.
+	// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26585,7 +26961,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWifiClientInfoListWithResponse Get site wifi top k device/client
 	//
-	// Get site wifi top k device/client.
+	// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26594,12 +26970,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetWifiHealthTimeListWithResponse Get site wifi health time line
 	//
+	// Get site wifi health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/timeline (the `GetWifiHealthTimeList` operationId).
 	GetWifiHealthTimeListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetWifiHealthTimeListParams, reqEditors ...RequestEditorFn) (*GetWifiHealthTimeListResponse, error)
 
 	// GetWifiSubHealthTimeListWithResponse Get site wifi sub health detail
+	//
+	// Get site wifi sub health detail <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26608,7 +26988,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNotificationTemplateWithResponse Get abnormal notification template info
 	//
-	// Get abnormal notification template info.
+	// Get abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26617,7 +26997,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyNotificationTemplateWithBodyWithResponse Set abnormal notification template info
 	//
-	// Set abnormal notification template info.
+	// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26626,7 +27006,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyNotificationTemplateWithResponse Set abnormal notification template info
 	//
-	// Set abnormal notification template info.
+	// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26635,7 +27015,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAnomalyEventSettingForSiteTemlateWithResponse Get site template anomaly event setting
 	//
-	// Get site template anomaly event setting.
+	// Get site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26644,7 +27024,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAnomalyEventSettingForSiteTemplateWithBodyWithResponse Modify site template anomaly event setting
 	//
-	// Modify site template anomaly event setting.
+	// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26653,7 +27033,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAnomalyEventSettingForSiteTemplateWithResponse Modify site template anomaly event setting
 	//
-	// Modify site template anomaly event setting.
+	// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26662,7 +27042,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportNowLocalWithBodyWithResponse Export report now
 	//
-	// Export report.
+	// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26671,7 +27051,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportNowLocalWithResponse Export report now
 	//
-	// Export report.
+	// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26680,6 +27060,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientHealthDetailV2WithResponse Get client health detail (V2)
 	//
+	// Get client health detail (V2)<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail (the `GetClientHealthDetailV2` operationId).
@@ -26687,7 +27069,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetActiveApsV2WithResponse Get the most active eap list
 	//
-	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+	// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26696,12 +27078,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportLaterEmailV2WithBodyWithResponse Export report once later
 	//
+	// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-later-email (the `ExportLaterEmailV2` operationId).
 	ExportLaterEmailV2WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExportLaterEmailV2Response, error)
 
 	// ExportLaterEmailV2WithResponse Export report once later
+	//
+	// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26710,12 +27096,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportNowEmailV2WithBodyWithResponse Export report now for email
 	//
+	// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-now-email (the `ExportNowEmailV2` operationId).
 	ExportNowEmailV2WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExportNowEmailV2Response, error)
 
 	// ExportNowEmailV2WithResponse Export report now for email
+	//
+	// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26724,12 +27114,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetScheduleTimeInfoV2WithResponse Get schedule time info
 	//
+	// Get schedule time info<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `GetScheduleTimeInfoV2` operationId).
 	GetScheduleTimeInfoV2WithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetScheduleTimeInfoV2Response, error)
 
 	// EmailReportScheduleV2WithBodyWithResponse Export report for scheduler
+	//
+	// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26738,6 +27132,8 @@ type ClientWithResponsesInterface interface {
 
 	// EmailReportScheduleV2WithResponse Export report for scheduler
 	//
+	// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `EmailReportScheduleV2` operationId).
@@ -26745,7 +27141,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDevice5MinStatisticWithBodyWithResponse Get device statistic data 5 min
 	//
-	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26754,7 +27150,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDevice5MinStatisticWithResponse Get device statistic data 5 min
 	//
-	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26763,7 +27159,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceDailyStatisticWithBodyWithResponse Get device statistic data daily
 	//
-	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26772,7 +27168,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceDailyStatisticWithResponse Get device statistic data daily
 	//
-	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26781,7 +27177,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceHourlyStatisticWithBodyWithResponse Get device statistic data hourly
 	//
-	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26790,7 +27186,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceHourlyStatisticWithResponse Get device statistic data hourly
 	//
-	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+	// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -32002,6 +32398,8 @@ func (r GetDeviceHourlyStatisticResponse) ContentType() string {
 
 // GetMspClientDetailInfoSettingWithResponse Get MSP client detail information setting.
 //
+// Get MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/client-detail-information (the `GetMspClientDetailInfoSetting` operationId).
@@ -32014,6 +32412,8 @@ func (c *ClientWithResponses) GetMspClientDetailInfoSettingWithResponse(ctx cont
 }
 
 // ModifyMspClientDetailInfoSettingWithBodyWithResponse Modify MSP client detail information setting.
+//
+// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32028,6 +32428,8 @@ func (c *ClientWithResponses) ModifyMspClientDetailInfoSettingWithBodyWithRespon
 
 // ModifyMspClientDetailInfoSettingWithResponse Modify MSP client detail information setting.
 //
+// Modify MSP client detail information setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/client-detail-information (the `ModifyMspClientDetailInfoSetting` operationId).
@@ -32040,6 +32442,8 @@ func (c *ClientWithResponses) ModifyMspClientDetailInfoSettingWithResponse(ctx c
 }
 
 // GetMspApHealthDetailWithResponse Get msp ap health detail
+//
+// Get msp ap health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32054,6 +32458,8 @@ func (c *ClientWithResponses) GetMspApHealthDetailWithResponse(ctx context.Conte
 
 // GetMspApHealthTimeListWithResponse Get msp ap health time line
 //
+// Get msp ap health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/timeline (the `GetMspApHealthTimeList` operationId).
@@ -32066,6 +32472,8 @@ func (c *ClientWithResponses) GetMspApHealthTimeListWithResponse(ctx context.Con
 }
 
 // GetMspOsgHealthDetailWithResponse Get msp gateway health detail
+//
+// Get msp gateway health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32080,6 +32488,8 @@ func (c *ClientWithResponses) GetMspOsgHealthDetailWithResponse(ctx context.Cont
 
 // GetMspOsgHealthTimeListWithResponse Get msp gateway health time line
 //
+// Get msp gateway health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline (the `GetMspOsgHealthTimeList` operationId).
@@ -32092,6 +32502,8 @@ func (c *ClientWithResponses) GetMspOsgHealthTimeListWithResponse(ctx context.Co
 }
 
 // GetMspOswHealthDetailWithResponse Get msp switch health detail
+//
+// Get msp switch health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32106,6 +32518,8 @@ func (c *ClientWithResponses) GetMspOswHealthDetailWithResponse(ctx context.Cont
 
 // GetMspOswHealthTimeListWithResponse Get msp switch health time line
 //
+// Get msp switch health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetMspOswHealthTimeList` operationId).
@@ -32119,7 +32533,7 @@ func (c *ClientWithResponses) GetMspOswHealthTimeListWithResponse(ctx context.Co
 
 // GetGernalSettings1WithResponse Get global dashboard overview
 //
-// global dashboard overview.
+// global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32134,6 +32548,8 @@ func (c *ClientWithResponses) GetGernalSettings1WithResponse(ctx context.Context
 
 // ExportRogueApsGlobalWithBodyWithResponse Export global Rogue AP scan results
 //
+// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/neighbors (the `ExportRogueApsGlobal` operationId).
@@ -32146,6 +32562,8 @@ func (c *ClientWithResponses) ExportRogueApsGlobalWithBodyWithResponse(ctx conte
 }
 
 // ExportRogueApsGlobalWithResponse Export global Rogue AP scan results
+//
+// Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32160,6 +32578,8 @@ func (c *ClientWithResponses) ExportRogueApsGlobalWithResponse(ctx context.Conte
 
 // ExportFullChannelDetectResultWithResponse Export interference detection results
 //
+// Export interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/aps/{apMac}/full-channel-detect/export (the `ExportFullChannelDetectResult` operationId).
@@ -32173,7 +32593,7 @@ func (c *ClientWithResponses) ExportFullChannelDetectResultWithResponse(ctx cont
 
 // DownloadCaptureFileWithBodyWithResponse Download package capture file
 //
-// Download package capture file.
+// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32188,7 +32608,7 @@ func (c *ClientWithResponses) DownloadCaptureFileWithBodyWithResponse(ctx contex
 
 // DownloadCaptureFileWithResponse Download package capture file
 //
-// Download package capture file.
+// Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32203,6 +32623,8 @@ func (c *ClientWithResponses) DownloadCaptureFileWithResponse(ctx context.Contex
 
 // ExportBatchFullChannelDetectResultData1WithResponse Export batch interference detection results
 //
+// Export batch interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/full-channel-detect/{historyId} (the `ExportBatchFullChannelDetectResultData1` operationId).
@@ -32216,7 +32638,7 @@ func (c *ClientWithResponses) ExportBatchFullChannelDetectResultData1WithRespons
 
 // GetDataRetentionWithResponse Get history data retention configuration
 //
-// Get data retention configuration.
+// Get data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32231,7 +32653,7 @@ func (c *ClientWithResponses) GetDataRetentionWithResponse(ctx context.Context, 
 
 // ModifyRetentionWithBodyWithResponse Modify history data retention configuration
 //
-// Modify history data retention configuration.
+// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32246,7 +32668,7 @@ func (c *ClientWithResponses) ModifyRetentionWithBodyWithResponse(ctx context.Co
 
 // ModifyRetentionWithResponse Modify history data retention configuration
 //
-// Modify history data retention configuration.
+// Modify history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32261,7 +32683,7 @@ func (c *ClientWithResponses) ModifyRetentionWithResponse(ctx context.Context, o
 
 // GetCategoryEventCountWithResponse Get incident category event count
 //
-// Get incident category event count statistics.
+// Get incident category event count statistics.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32276,7 +32698,7 @@ func (c *ClientWithResponses) GetCategoryEventCountWithResponse(ctx context.Cont
 
 // DeleteIncidentsWithBodyWithResponse Delete incidents
 //
-// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32291,7 +32713,7 @@ func (c *ClientWithResponses) DeleteIncidentsWithBodyWithResponse(ctx context.Co
 
 // DeleteIncidentsWithResponse Delete incidents
 //
-// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32306,7 +32728,7 @@ func (c *ClientWithResponses) DeleteIncidentsWithResponse(ctx context.Context, o
 
 // ModifyIncidentStatusWithBodyWithResponse Modify incident status
 //
-// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32321,7 +32743,7 @@ func (c *ClientWithResponses) ModifyIncidentStatusWithBodyWithResponse(ctx conte
 
 // ModifyIncidentStatusWithResponse Modify incident status
 //
-// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.
+// Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32336,6 +32758,8 @@ func (c *ClientWithResponses) ModifyIncidentStatusWithResponse(ctx context.Conte
 
 // GetIncidentDetailWithResponse Get incident detail
 //
+// Get incident detail<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/incident/{incidentId} (the `GetIncidentDetail` operationId).
@@ -32349,7 +32773,7 @@ func (c *ClientWithResponses) GetIncidentDetailWithResponse(ctx context.Context,
 
 // DeleteAggregateIncidentWithBodyWithResponse Delete aggregate incident
 //
-// Delete aggregate incidents.
+// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32364,7 +32788,7 @@ func (c *ClientWithResponses) DeleteAggregateIncidentWithBodyWithResponse(ctx co
 
 // DeleteAggregateIncidentWithResponse Delete aggregate incident
 //
-// Delete aggregate incidents.
+// Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32379,7 +32803,7 @@ func (c *ClientWithResponses) DeleteAggregateIncidentWithResponse(ctx context.Co
 
 // GetGridIncidentListWithResponse Get grid incident List
 //
-// Get incident list.
+// Get incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32394,7 +32818,7 @@ func (c *ClientWithResponses) GetGridIncidentListWithResponse(ctx context.Contex
 
 // GetIncidentsRankingWithBodyWithResponse Get incidents ranking cards
 //
-// Get incidents ranking cards.
+// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32409,7 +32833,7 @@ func (c *ClientWithResponses) GetIncidentsRankingWithBodyWithResponse(ctx contex
 
 // GetIncidentsRankingWithResponse Get incidents ranking cards
 //
-// Get incidents ranking cards.
+// Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32424,7 +32848,7 @@ func (c *ClientWithResponses) GetIncidentsRankingWithResponse(ctx context.Contex
 
 // ModifyAggregateIncidentStatusWithBodyWithResponse Modify aggregate incident status
 //
-// Modify the status of aggregate incidents.
+// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32439,7 +32863,7 @@ func (c *ClientWithResponses) ModifyAggregateIncidentStatusWithBodyWithResponse(
 
 // ModifyAggregateIncidentStatusWithResponse Modify aggregate incident status
 //
-// Modify the status of aggregate incidents.
+// Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32454,7 +32878,7 @@ func (c *ClientWithResponses) ModifyAggregateIncidentStatusWithResponse(ctx cont
 
 // GetNotificationTemplate1WithResponse Get incident notification info
 //
-// Get incident notification info.
+// Get incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32469,7 +32893,7 @@ func (c *ClientWithResponses) GetNotificationTemplate1WithResponse(ctx context.C
 
 // ModifyNotificationWithBodyWithResponse Set incident notification info
 //
-// Set incident notification info.
+// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32484,7 +32908,7 @@ func (c *ClientWithResponses) ModifyNotificationWithBodyWithResponse(ctx context
 
 // ModifyNotificationWithResponse Set incident notification info
 //
-// Set incident notification info.
+// Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32499,7 +32923,7 @@ func (c *ClientWithResponses) ModifyNotificationWithResponse(ctx context.Context
 
 // GetIncidentDistributionWithResponse Get incident overview distribution
 //
-// Get incident overview distribution.
+// Get incident overview distribution.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32514,7 +32938,7 @@ func (c *ClientWithResponses) GetIncidentDistributionWithResponse(ctx context.Co
 
 // GetRankingCardsWithBodyWithResponse Get incident overview ranking cards
 //
-// Get incident overview ranking cards.
+// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32529,7 +32953,7 @@ func (c *ClientWithResponses) GetRankingCardsWithBodyWithResponse(ctx context.Co
 
 // GetRankingCardsWithResponse Get incident overview ranking cards
 //
-// Get incident overview ranking cards.
+// Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32544,7 +32968,7 @@ func (c *ClientWithResponses) GetRankingCardsWithResponse(ctx context.Context, o
 
 // GetOverviewStatisticsWithResponse Get incident overview statistics
 //
-// Get incident overview statistics for the pie chart.
+// Get incident overview statistics for the pie chart.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32559,7 +32983,7 @@ func (c *ClientWithResponses) GetOverviewStatisticsWithResponse(ctx context.Cont
 
 // GetAnomalyEventSettingForSiteWithResponse Get site incident event setting
 //
-// Get site incident event setting.
+// Get site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32574,7 +32998,7 @@ func (c *ClientWithResponses) GetAnomalyEventSettingForSiteWithResponse(ctx cont
 
 // ModifyAnomalyEventSettingForSiteWithBodyWithResponse Modify site incident event setting
 //
-// Modify site incident event setting.
+// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32589,7 +33013,7 @@ func (c *ClientWithResponses) ModifyAnomalyEventSettingForSiteWithBodyWithRespon
 
 // ModifyAnomalyEventSettingForSiteWithResponse Modify site incident event setting
 //
-// Modify site incident event setting.
+// Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32604,7 +33028,7 @@ func (c *ClientWithResponses) ModifyAnomalyEventSettingForSiteWithResponse(ctx c
 
 // GetUnresolvedIncidentCountWithResponse Get unresolved incident count
 //
-// Get unresolved incident count.
+// Get unresolved incident count.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32619,6 +33043,8 @@ func (c *ClientWithResponses) GetUnresolvedIncidentCountWithResponse(ctx context
 
 // GetInfluencingClientsWithResponse Get Influencing Clients by an incident
 //
+// Get Influencing Clients by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/anomaly/{mac}/influencing-clients (the `GetInfluencingClients` operationId).
@@ -32631,6 +33057,8 @@ func (c *ClientWithResponses) GetInfluencingClientsWithResponse(ctx context.Cont
 }
 
 // GetInfluencingDevicesWithResponse Get Influencing Devices by an incident
+//
+// Get Influencing Devices by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32645,6 +33073,8 @@ func (c *ClientWithResponses) GetInfluencingDevicesWithResponse(ctx context.Cont
 
 // TriggerFullChannelDetectWithBodyWithResponse Enable interference detection
 //
+// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect-start (the `TriggerFullChannelDetect` operationId).
@@ -32657,6 +33087,8 @@ func (c *ClientWithResponses) TriggerFullChannelDetectWithBodyWithResponse(ctx c
 }
 
 // TriggerFullChannelDetectWithResponse Enable interference detection
+//
+// Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32671,6 +33103,8 @@ func (c *ClientWithResponses) TriggerFullChannelDetectWithResponse(ctx context.C
 
 // GetChannelLoadResultWithResponse Get channel utilization results of interference detection
 //
+// Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/channel-load (the `GetChannelLoadResult` operationId).
@@ -32683,6 +33117,8 @@ func (c *ClientWithResponses) GetChannelLoadResultWithResponse(ctx context.Conte
 }
 
 // GetInterfResultWithResponse Get Interference result
+//
+// Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32697,7 +33133,7 @@ func (c *ClientWithResponses) GetInterfResultWithResponse(ctx context.Context, o
 
 // GetFullChannelDetectStatusWithResponse Get the interference detection status of APs
 //
-// Get Full Channel Detect Status.
+// Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32712,6 +33148,8 @@ func (c *ClientWithResponses) GetFullChannelDetectStatusWithResponse(ctx context
 
 // GetGridWifiInterfResultWithResponse  Get WiFi interference results of interference detection
 //
+//	Get WiFi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/wlan-interference (the `GetGridWifiInterfResult` operationId).
@@ -32724,6 +33162,8 @@ func (c *ClientWithResponses) GetGridWifiInterfResultWithResponse(ctx context.Co
 }
 
 // TriggerSpectralScanWithResponse Enable environment scanning
+//
+// Enable environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32738,6 +33178,8 @@ func (c *ClientWithResponses) TriggerSpectralScanWithResponse(ctx context.Contex
 
 // StopSpectralScanWithResponse Stop environment scanning
 //
+// Stop environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-stop (the `StopSpectralScan` operationId).
@@ -32751,7 +33193,7 @@ func (c *ClientWithResponses) StopSpectralScanWithResponse(ctx context.Context, 
 
 // GetAllCaptureDevicesWithResponse Get devices that can capture packages
 //
-// Get the grid of devices that can capture packages.
+// Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32766,7 +33208,7 @@ func (c *ClientWithResponses) GetAllCaptureDevicesWithResponse(ctx context.Conte
 
 // GetDeviceInterfacesWithResponse Get device interfaces
 //
-// Get device interfaces.
+// Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32781,7 +33223,7 @@ func (c *ClientWithResponses) GetDeviceInterfacesWithResponse(ctx context.Contex
 
 // StartPackageCaptureWithBodyWithResponse Start package capturing
 //
-// Start package capturing.
+// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32796,7 +33238,7 @@ func (c *ClientWithResponses) StartPackageCaptureWithBodyWithResponse(ctx contex
 
 // StartPackageCaptureWithResponse Start package capturing
 //
-// Start package capturing.
+// Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32811,7 +33253,7 @@ func (c *ClientWithResponses) StartPackageCaptureWithResponse(ctx context.Contex
 
 // StopPackageCaptureWithResponse Stop package capturing
 //
-// Stop package capturing.
+// Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32826,7 +33268,7 @@ func (c *ClientWithResponses) StopPackageCaptureWithResponse(ctx context.Context
 
 // QueryPackageCaptureStatusWithResponse Query package capture status
 //
-// Query package capture status.
+// Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32841,7 +33283,7 @@ func (c *ClientWithResponses) QueryPackageCaptureStatusWithResponse(ctx context.
 
 // GetLastCaptureDeviceWithResponse Get last capture device
 //
-// Get last capture device.
+// Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32855,6 +33297,8 @@ func (c *ClientWithResponses) GetLastCaptureDeviceWithResponse(ctx context.Conte
 }
 
 // GetClientHealthDetailWithResponse Get client health detail
+//
+// Get client health detail<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32871,6 +33315,8 @@ func (c *ClientWithResponses) GetClientHealthDetailWithResponse(ctx context.Cont
 
 // GetClientHealthTimeListWithResponse Get client health time line
 //
+// Get client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/timeline (the `GetClientHealthTimeList` operationId).
@@ -32883,6 +33329,8 @@ func (c *ClientWithResponses) GetClientHealthTimeListWithResponse(ctx context.Co
 }
 
 // ScanRogueApsWithResponse Scan Rogue APs
+//
+// Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32897,6 +33345,8 @@ func (c *ClientWithResponses) ScanRogueApsWithResponse(ctx context.Context, omad
 
 // TerminateVpnTunnelWithBodyWithResponse Terminating vpn tunnel
 //
+// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/vpn/stats/tunnel/terminate (the `TerminateVpnTunnel` operationId).
@@ -32909,6 +33359,8 @@ func (c *ClientWithResponses) TerminateVpnTunnelWithBodyWithResponse(ctx context
 }
 
 // TerminateVpnTunnelWithResponse Terminating vpn tunnel
+//
+// Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32923,6 +33375,8 @@ func (c *ClientWithResponses) TerminateVpnTunnelWithResponse(ctx context.Context
 
 // GetAllNetworkActivityWithResponse Get grid dashboard open network activity statistic list
 //
+// <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allNetworkActivity (the `GetAllNetworkActivity` operationId).
@@ -32936,7 +33390,7 @@ func (c *ClientWithResponses) GetAllNetworkActivityWithResponse(ctx context.Cont
 
 // GetCardTopologyWithResponse Get network overview
 //
-// Obtain the statistic info of devices.
+// Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32951,7 +33405,7 @@ func (c *ClientWithResponses) GetCardTopologyWithResponse(ctx context.Context, o
 
 // GetChannelsWithResponse Get channel distribution and usage
 //
-// Get channel distribution and usage.
+// Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32966,7 +33420,7 @@ func (c *ClientWithResponses) GetChannelsWithResponse(ctx context.Context, omada
 
 // GetGatewayIspLoadWithResponse Get site dashboard isp load inform
 //
-// Get site dashboard isp load inform of the site with the given omadacId and siteId.
+// Get site dashboard isp load inform of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32981,7 +33435,7 @@ func (c *ClientWithResponses) GetGatewayIspLoadWithResponse(ctx context.Context,
 
 // GetIspLoadWithResponse Get isp load info
 //
-// Obtain IPS load data for the gateway within the time range.
+// Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32996,7 +33450,7 @@ func (c *ClientWithResponses) GetIspLoadWithResponse(ctx context.Context, omadac
 
 // GetGridDashboardIpsecTunnelStatsWithResponse Get grid dashboard lpsec tunnel statistic list
 //
-// # Obtain the status, IP address, and other information of the established IPsec VPN connection
+// Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33011,7 +33465,7 @@ func (c *ClientWithResponses) GetGridDashboardIpsecTunnelStatsWithResponse(ctx c
 
 // GetActiveApsWithResponse Get the most active eap list
 //
-// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33026,7 +33480,7 @@ func (c *ClientWithResponses) GetActiveApsWithResponse(ctx context.Context, omad
 
 // GetActiveSwitchesWithResponse Get most active switch list
 //
-// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes).
+// Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33041,7 +33495,7 @@ func (c *ClientWithResponses) GetActiveSwitchesWithResponse(ctx context.Context,
 
 // BatchConfigTabWithBodyWithResponse Batch set tab config
 //
-// Batch set tab configurations, add or delete tabs.
+// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33056,7 +33510,7 @@ func (c *ClientWithResponses) BatchConfigTabWithBodyWithResponse(ctx context.Con
 
 // BatchConfigTabWithResponse Batch set tab config
 //
-// Batch set tab configurations, add or delete tabs.
+// Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33071,7 +33525,7 @@ func (c *ClientWithResponses) BatchConfigTabWithResponse(ctx context.Context, om
 
 // GetGridDashboardOpenVpnTunnelStatsWithResponse Get grid dashboard open vpn tunnel statistic list
 //
-// # Obtain the status, traffic, and other information of the established open VPN connection
+// Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33086,7 +33540,7 @@ func (c *ClientWithResponses) GetGridDashboardOpenVpnTunnelStatsWithResponse(ctx
 
 // GetOverviewWithResponse Get site overview diagram info
 //
-// Get site overview diagram info.
+// Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33101,7 +33555,7 @@ func (c *ClientWithResponses) GetOverviewWithResponse(ctx context.Context, omada
 
 // GetPoeUsageWithResponse Get poe usage
 //
-// Obtain the PoE usage of the switch within the time range.
+// Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33116,7 +33570,7 @@ func (c *ClientWithResponses) GetPoeUsageWithResponse(ctx context.Context, omada
 
 // GetRetryAndDroppedRateWithResponse Get retried rate and dropped rate
 //
-// Get retried rate and dropped rate.
+// Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33131,6 +33585,8 @@ func (c *ClientWithResponses) GetRetryAndDroppedRateWithResponse(ctx context.Con
 
 // GetSwitchSummaryWithResponse Get switch summary
 //
+// Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/switch-summary (the `GetSwitchSummary` operationId).
@@ -33144,7 +33600,7 @@ func (c *ClientWithResponses) GetSwitchSummaryWithResponse(ctx context.Context, 
 
 // ListAllTabsWithResponse Get tab list
 //
-// Get tab list.
+// Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33159,7 +33615,7 @@ func (c *ClientWithResponses) ListAllTabsWithResponse(ctx context.Context, omada
 
 // CreateTabWithBodyWithResponse Create new tab
 //
-// Create tab.
+// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33174,7 +33630,7 @@ func (c *ClientWithResponses) CreateTabWithBodyWithResponse(ctx context.Context,
 
 // CreateTabWithResponse Create new tab
 //
-// Create tab.
+// Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33189,7 +33645,7 @@ func (c *ClientWithResponses) CreateTabWithResponse(ctx context.Context, omadacI
 
 // RemoveTabWithResponse Delete an existing tab
 //
-// Delete an existing tab.
+// Delete an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33204,7 +33660,7 @@ func (c *ClientWithResponses) RemoveTabWithResponse(ctx context.Context, omadacI
 
 // UpdateTabWithBodyWithResponse Modify an existing tab
 //
-// Modify an existing tab.
+// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33219,7 +33675,7 @@ func (c *ClientWithResponses) UpdateTabWithBodyWithResponse(ctx context.Context,
 
 // UpdateTabWithResponse Modify an existing tab
 //
-// Modify an existing tab.
+// Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33234,7 +33690,7 @@ func (c *ClientWithResponses) UpdateTabWithResponse(ctx context.Context, omadacI
 
 // GetTop5ApsWithResponse Get Top 5 Aps
 //
-// Get Top 5 Aps.
+// Get Top 5 Aps.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33249,7 +33705,7 @@ func (c *ClientWithResponses) GetTop5ApsWithResponse(ctx context.Context, omadac
 
 // GetTopCpuUsageWithTimeRangeWithResponse Get top device cpu usage
 //
-// Obtain the top 5 CPU usage devices within the time range.
+// Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33264,7 +33720,7 @@ func (c *ClientWithResponses) GetTopCpuUsageWithTimeRangeWithResponse(ctx contex
 
 // GetTopMemoryUsageWithTimeRangeWithResponse Get top device memory usage
 //
-// Obtain the top 5 memory usage devices within the time range.
+// Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33279,7 +33735,7 @@ func (c *ClientWithResponses) GetTopMemoryUsageWithTimeRangeWithResponse(ctx con
 
 // GetInterferenceWithResponse Get top interference
 //
-// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range.
+// Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33294,7 +33750,7 @@ func (c *ClientWithResponses) GetInterferenceWithResponse(ctx context.Context, o
 
 // GetTrafficActivitiesWithResponse Get traffic activity
 //
-// Obtain AP and Switch traffic Activities within the time range.
+// Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33309,7 +33765,7 @@ func (c *ClientWithResponses) GetTrafficActivitiesWithResponse(ctx context.Conte
 
 // GetTrafficDistributionWithResponse Get traffic distribution
 //
-// Obtain wired/wireless traffic distribution data within the time range.
+// Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33324,7 +33780,7 @@ func (c *ClientWithResponses) GetTrafficDistributionWithResponse(ctx context.Con
 
 // GetGridDashboardTunnelStatsWithResponse Get grid dashboard tunnel statistic list
 //
-// # Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection
+// Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33339,7 +33795,7 @@ func (c *ClientWithResponses) GetGridDashboardTunnelStatsWithResponse(ctx contex
 
 // GetWifiSummaryWithResponse Get wifi summary
 //
-// Get wifi summary.
+// Get wifi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33354,7 +33810,7 @@ func (c *ClientWithResponses) GetWifiSummaryWithResponse(ctx context.Context, om
 
 // ListTabsWithResponse Get tab without overall tab list
 //
-// Get tabs without Overall Tab.
+// Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33369,6 +33825,8 @@ func (c *ClientWithResponses) ListTabsWithResponse(ctx context.Context, omadacId
 
 // GetApHealthDetailWithResponse Get ap health detail
 //
+// Get ap health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/detail (the `GetApHealthDetail` operationId).
@@ -33381,6 +33839,8 @@ func (c *ClientWithResponses) GetApHealthDetailWithResponse(ctx context.Context,
 }
 
 // GetApHealthTimeListWithResponse Get ap health time line
+//
+// Get ap health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33395,6 +33855,8 @@ func (c *ClientWithResponses) GetApHealthTimeListWithResponse(ctx context.Contex
 
 // DeleteALLBatchFullChannelDetectHistoryWithResponse Delete all interference detection history
 //
+// Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect (the `DeleteALLBatchFullChannelDetectHistory` operationId).
@@ -33407,6 +33869,8 @@ func (c *ClientWithResponses) DeleteALLBatchFullChannelDetectHistoryWithResponse
 }
 
 // StartBatchFullChannelDetectWithBodyWithResponse Enable batch interference detection
+//
+// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33421,6 +33885,8 @@ func (c *ClientWithResponses) StartBatchFullChannelDetectWithBodyWithResponse(ct
 
 // StartBatchFullChannelDetectWithResponse Enable batch interference detection
 //
+// Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect-start (the `StartBatchFullChannelDetect` operationId).
@@ -33433,6 +33899,8 @@ func (c *ClientWithResponses) StartBatchFullChannelDetectWithResponse(ctx contex
 }
 
 // GetDisableFullChannelDetectApMacListWithResponse Get the MAC list of APs that cannot perform interference detection
+//
+// Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support interference detection.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33447,6 +33915,8 @@ func (c *ClientWithResponses) GetDisableFullChannelDetectApMacListWithResponse(c
 
 // GetGridFullChannelDetectHistoryWithResponse Get the interference detection history by page
 //
+// Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/grid/scan-history (the `GetGridFullChannelDetectHistory` operationId).
@@ -33459,6 +33929,8 @@ func (c *ClientWithResponses) GetGridFullChannelDetectHistoryWithResponse(ctx co
 }
 
 // GetBatchFullChannelDetectStatusWithBodyWithResponse Get the interference detection status
+//
+// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33473,6 +33945,8 @@ func (c *ClientWithResponses) GetBatchFullChannelDetectStatusWithBodyWithRespons
 
 // GetBatchFullChannelDetectStatusWithResponse Get the interference detection status
 //
+// Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/status (the `GetBatchFullChannelDetectStatus` operationId).
@@ -33485,6 +33959,8 @@ func (c *ClientWithResponses) GetBatchFullChannelDetectStatusWithResponse(ctx co
 }
 
 // DeleteBatchFullChannelDetectHistoryWithResponse Delete the interference detection history
+//
+// Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33499,6 +33975,8 @@ func (c *ClientWithResponses) DeleteBatchFullChannelDetectHistoryWithResponse(ct
 
 // GetBatchFullChannelDetectApListWithResponse Get the AP list of batch interference detection
 //
+// Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/ap-list (the `GetBatchFullChannelDetectApList` operationId).
@@ -33511,6 +33989,8 @@ func (c *ClientWithResponses) GetBatchFullChannelDetectApListWithResponse(ctx co
 }
 
 // GetBatchChannelLoadsResultWithResponse Get channel utilization results of batch interference detection
+//
+// Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33525,6 +34005,8 @@ func (c *ClientWithResponses) GetBatchChannelLoadsResultWithResponse(ctx context
 
 // GetBatchInterferencesResultWithResponse Get Batch Interferences Result
 //
+// Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/interference (the `GetBatchInterferencesResult` operationId).
@@ -33537,6 +34019,8 @@ func (c *ClientWithResponses) GetBatchInterferencesResultWithResponse(ctx contex
 }
 
 // GetBatchWifiInterferencesResultWithResponse Get WiFi interference results of batch interference detection
+//
+// Get WiFi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33551,6 +34035,8 @@ func (c *ClientWithResponses) GetBatchWifiInterferencesResultWithResponse(ctx co
 
 // GetOsgHealthDetailWithResponse Get gateway health detail
 //
+// Get gateway health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/detail (the `GetOsgHealthDetail` operationId).
@@ -33563,6 +34049,8 @@ func (c *ClientWithResponses) GetOsgHealthDetailWithResponse(ctx context.Context
 }
 
 // GetOsgHealthTimeListWithResponse Get gateway health time line
+//
+// Get gateway health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33577,7 +34065,7 @@ func (c *ClientWithResponses) GetOsgHealthTimeListWithResponse(ctx context.Conte
 
 // StartSpeedTestV2WithBodyWithResponse Start Speed Test
 //
-// Start Speed Test.
+// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33592,7 +34080,7 @@ func (c *ClientWithResponses) StartSpeedTestV2WithBodyWithResponse(ctx context.C
 
 // StartSpeedTestV2WithResponse Start Speed Test
 //
-// Start Speed Test.
+// Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33607,7 +34095,7 @@ func (c *ClientWithResponses) StartSpeedTestV2WithResponse(ctx context.Context, 
 
 // GetSpeedTestV2ResultWithResponse Get Speed Test Result
 //
-// Get Speed Test Result.
+// Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33622,7 +34110,7 @@ func (c *ClientWithResponses) GetSpeedTestV2ResultWithResponse(ctx context.Conte
 
 // GetSpeedTestV2ResultDateListWithBodyWithResponse Get date list of speed test results
 //
-// Get date list of speed test results.
+// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33637,7 +34125,7 @@ func (c *ClientWithResponses) GetSpeedTestV2ResultDateListWithBodyWithResponse(c
 
 // GetSpeedTestV2ResultDateListWithResponse Get date list of speed test results
 //
-// Get date list of speed test results.
+// Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33652,6 +34140,8 @@ func (c *ClientWithResponses) GetSpeedTestV2ResultDateListWithResponse(ctx conte
 
 // GetGridEnableFullChannelDetectApListWithResponse Get the list of devices that can perform interference detection by page
 //
+// Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/full-channel-detect/ap-list (the `GetGridEnableFullChannelDetectApList` operationId).
@@ -33664,6 +34154,8 @@ func (c *ClientWithResponses) GetGridEnableFullChannelDetectApListWithResponse(c
 }
 
 // GetSiteClientHealthTimeListWithResponse Get site client health time line
+//
+// Get site client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33678,7 +34170,7 @@ func (c *ClientWithResponses) GetSiteClientHealthTimeListWithResponse(ctx contex
 
 // GetObjectHealthIncidentWithResponse Get device/client health incidents
 //
-// Get incident list for device/client health detail page.
+// Get incident list for device/client health detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33693,6 +34185,8 @@ func (c *ClientWithResponses) GetObjectHealthIncidentWithResponse(ctx context.Co
 
 // GetOswRankingCardsWithBodyWithResponse Get switch ranking cards
 //
+// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/health/switches/rankingCards (the `GetOswRankingCards` operationId).
@@ -33705,6 +34199,8 @@ func (c *ClientWithResponses) GetOswRankingCardsWithBodyWithResponse(ctx context
 }
 
 // GetOswRankingCardsWithResponse Get switch ranking cards
+//
+// Get switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33719,6 +34215,8 @@ func (c *ClientWithResponses) GetOswRankingCardsWithResponse(ctx context.Context
 
 // GetSiteHealthTimeListWithResponse Get site health time line
 //
+// Get site health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/health/timeline (the `GetSiteHealthTimeList` operationId).
@@ -33732,7 +34230,7 @@ func (c *ClientWithResponses) GetSiteHealthTimeListWithResponse(ctx context.Cont
 
 // GetGridStackIncidentListWithResponse Get grid stack incident list
 //
-// Get incident list for a stack detail page.
+// Get incident list for a stack detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33747,7 +34245,7 @@ func (c *ClientWithResponses) GetGridStackIncidentListWithResponse(ctx context.C
 
 // GetGridDeviceIncidentListWithResponse Get grid device incident List
 //
-// Get device incident list.
+// Get device incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33762,6 +34260,8 @@ func (c *ClientWithResponses) GetGridDeviceIncidentListWithResponse(ctx context.
 
 // GetPortForwardStatusWithResponse Get Port Forwarding Status
 //
+// Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/port-forwarding/{type} (the `GetPortForwardStatus` operationId).
@@ -33774,6 +34274,8 @@ func (c *ClientWithResponses) GetPortForwardStatusWithResponse(ctx context.Conte
 }
 
 // GetGridRogueApsWithResponse Query the Rogue AP scan results
+//
+// Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33788,6 +34290,8 @@ func (c *ClientWithResponses) GetGridRogueApsWithResponse(ctx context.Context, o
 
 // GetGridRoutingWithResponse Get the routing table data interface
 //
+// Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/routing/{type} (the `GetGridRouting` operationId).
@@ -33800,6 +34304,8 @@ func (c *ClientWithResponses) GetGridRoutingWithResponse(ctx context.Context, om
 }
 
 // GetGridWidsDataWithResponse Query the Wireless IDS entry list
+//
+// Query the Wireless IDS entry list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33814,6 +34320,8 @@ func (c *ClientWithResponses) GetGridWidsDataWithResponse(ctx context.Context, o
 
 // GetGridWipsBlackListWithResponse Get the dynamic blacklist entry data of Wireless IDS
 //
+// Get the dynamic blacklist entry data of Wireless IDS<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist (the `GetGridWipsBlackList` operationId).
@@ -33826,6 +34334,8 @@ func (c *ClientWithResponses) GetGridWipsBlackListWithResponse(ctx context.Conte
 }
 
 // RemoveWipsBlackListWithBodyWithResponse Remove the specified Device MAC from the blacklist of the reported device
+//
+// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33840,6 +34350,8 @@ func (c *ClientWithResponses) RemoveWipsBlackListWithBodyWithResponse(ctx contex
 
 // RemoveWipsBlackListWithResponse Remove the specified Device MAC from the blacklist of the reported device
 //
+// Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist/{mac} (the `RemoveWipsBlackList` operationId).
@@ -33853,7 +34365,7 @@ func (c *ClientWithResponses) RemoveWipsBlackListWithResponse(ctx context.Contex
 
 // EmailNetworkReportLaterWithBodyWithResponse Email Network Report Later
 //
-// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33870,7 +34382,7 @@ func (c *ClientWithResponses) EmailNetworkReportLaterWithBodyWithResponse(ctx co
 
 // EmailNetworkReportLaterWithResponse Email Network Report Later
 //
-// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later
+// Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33886,7 +34398,7 @@ func (c *ClientWithResponses) EmailNetworkReportLaterWithResponse(ctx context.Co
 
 // EmailNetworkReportScheduleWithBodyWithResponse Email Network Report Schedule
 //
-// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33903,7 +34415,7 @@ func (c *ClientWithResponses) EmailNetworkReportScheduleWithBodyWithResponse(ctx
 
 // EmailNetworkReportScheduleWithResponse Email Network Report Schedule
 //
-// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler
+// Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33919,6 +34431,8 @@ func (c *ClientWithResponses) EmailNetworkReportScheduleWithResponse(ctx context
 
 // GetAllTabsWithResponse Get report all tabs
 //
+// Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/allTabs (the `GetAllTabs` operationId).
@@ -33932,7 +34446,7 @@ func (c *ClientWithResponses) GetAllTabsWithResponse(ctx context.Context, omadac
 
 // GetCardsInfoWithBodyWithResponse Get cards info
 //
-// Get cards info by card names.
+// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33947,7 +34461,7 @@ func (c *ClientWithResponses) GetCardsInfoWithBodyWithResponse(ctx context.Conte
 
 // GetCardsInfoWithResponse Get cards info
 //
-// Get cards info by card names.
+// Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33962,6 +34476,8 @@ func (c *ClientWithResponses) GetCardsInfoWithResponse(ctx context.Context, omad
 
 // RecordTabNetworkReportWithBodyWithResponse Reorder the tab
 //
+// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/report/reorder (the `RecordTabNetworkReport` operationId).
@@ -33974,6 +34490,8 @@ func (c *ClientWithResponses) RecordTabNetworkReportWithBodyWithResponse(ctx con
 }
 
 // RecordTabNetworkReportWithResponse Reorder the tab
+//
+// Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33988,7 +34506,7 @@ func (c *ClientWithResponses) RecordTabNetworkReportWithResponse(ctx context.Con
 
 // AddTabNetworkReportWithBodyWithResponse Add new tab
 //
-// Add a new tab by user.
+// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34003,7 +34521,7 @@ func (c *ClientWithResponses) AddTabNetworkReportWithBodyWithResponse(ctx contex
 
 // AddTabNetworkReportWithResponse Add new tab
 //
-// Add a new tab by user.
+// Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34018,7 +34536,7 @@ func (c *ClientWithResponses) AddTabNetworkReportWithResponse(ctx context.Contex
 
 // UpdateTabNetworkReportWithBodyWithResponse Update tab
 //
-// Update the tab config.
+// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34033,7 +34551,7 @@ func (c *ClientWithResponses) UpdateTabNetworkReportWithBodyWithResponse(ctx con
 
 // UpdateTabNetworkReportWithResponse Update tab
 //
-// Update the tab config.
+// Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34048,7 +34566,7 @@ func (c *ClientWithResponses) UpdateTabNetworkReportWithResponse(ctx context.Con
 
 // DeleteTabNetworkReportWithResponse Batch delete tabs
 //
-// Batch delete the tabs by id list.
+// Batch delete the tabs by id list<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34063,6 +34581,8 @@ func (c *ClientWithResponses) DeleteTabNetworkReportWithResponse(ctx context.Con
 
 // GetTabByIdWithResponse Get all cards in a tab
 //
+// Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/report/{tabId} (the `GetTabById` operationId).
@@ -34076,7 +34596,7 @@ func (c *ClientWithResponses) GetTabByIdWithResponse(ctx context.Context, omadac
 
 // GetGridVpnClientStatusWithResponse Get VPN Client status list
 //
-// Get VPN Client status list.
+// Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34091,6 +34611,8 @@ func (c *ClientWithResponses) GetGridVpnClientStatusWithResponse(ctx context.Con
 
 // GetGridVpnIpSecWithResponse Query the vpnStats ipsec list
 //
+// Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/ipsec (the `GetGridVpnIpSec` operationId).
@@ -34104,7 +34626,7 @@ func (c *ClientWithResponses) GetGridVpnIpSecWithResponse(ctx context.Context, o
 
 // GetGridVpnS2SStatusWithResponse Get VPN Site-to-Site status list
 //
-// Get VPN Site-to-Site status list.
+// Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34119,7 +34641,7 @@ func (c *ClientWithResponses) GetGridVpnS2SStatusWithResponse(ctx context.Contex
 
 // GetGridVpnS2SPeersStatusWithResponse Get VPN Site-to-Site's peers status list
 //
-// Get VPN Site-to-Site's peers status list by VPN ID.
+// Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34134,7 +34656,7 @@ func (c *ClientWithResponses) GetGridVpnS2SPeersStatusWithResponse(ctx context.C
 
 // GetGridVpnServerStatusWithResponse Get VPN Server status list
 //
-// Get VPN Server status list.
+// Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34149,7 +34671,7 @@ func (c *ClientWithResponses) GetGridVpnServerStatusWithResponse(ctx context.Con
 
 // GetGridVpnServerClientsStatusWithResponse Get VPN Server's clients status list
 //
-// Get VPN Server's clients status list by VPN ID.
+// Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34164,6 +34686,8 @@ func (c *ClientWithResponses) GetGridVpnServerClientsStatusWithResponse(ctx cont
 
 // GetGridVpnTunnelWithResponse Query the vpnStats tunnel list
 //
+// Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/tunnel (the `GetGridVpnTunnel` operationId).
@@ -34177,7 +34701,7 @@ func (c *ClientWithResponses) GetGridVpnTunnelWithResponse(ctx context.Context, 
 
 // GetSpectralScanResultWithResponse Get current results of environment scanning
 //
-// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+// Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34192,7 +34716,7 @@ func (c *ClientWithResponses) GetSpectralScanResultWithResponse(ctx context.Cont
 
 // GetSpectralScanHistoryResultWithResponse Get history results of environment scanning
 //
-// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.
+// Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34207,7 +34731,7 @@ func (c *ClientWithResponses) GetSpectralScanHistoryResultWithResponse(ctx conte
 
 // GetGridStackRoutingTableWithResponse Get stack routing table
 //
-// Get stack routing table.
+// Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34227,6 +34751,7 @@ func (c *ClientWithResponses) GetGridStackRoutingTableWithResponse(ctx context.C
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34246,6 +34771,7 @@ func (c *ClientWithResponses) GetOltStatChartWithBodyWithResponse(ctx context.Co
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34260,6 +34786,8 @@ func (c *ClientWithResponses) GetOltStatChartWithResponse(ctx context.Context, o
 
 // GetOswStackDetailStatWithBodyWithResponse Get switch stack statistics
 //
+// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId} (the `GetOswStackDetailStat` operationId).
@@ -34272,6 +34800,8 @@ func (c *ClientWithResponses) GetOswStackDetailStatWithBodyWithResponse(ctx cont
 }
 
 // GetOswStackDetailStatWithResponse Get switch stack statistics
+//
+// Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34291,6 +34821,7 @@ func (c *ClientWithResponses) GetOswStackDetailStatWithResponse(ctx context.Cont
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34310,6 +34841,7 @@ func (c *ClientWithResponses) GetStackStatChartWithBodyWithResponse(ctx context.
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34323,6 +34855,8 @@ func (c *ClientWithResponses) GetStackStatChartWithResponse(ctx context.Context,
 }
 
 // GetSwitchStatWithResponse Get switch statistics
+//
+// Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34342,6 +34876,7 @@ func (c *ClientWithResponses) GetSwitchStatWithResponse(ctx context.Context, oma
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34361,6 +34896,7 @@ func (c *ClientWithResponses) GetSwitchStatChartWithBodyWithResponse(ctx context
 // 26 hours to 7 days 2 hours, showing hourly statistics
 // 7 days 2 hours to 120 days 2 hours, showing daily statistics
 // 120 days 2 hours or more, showing weekly statistics
+// <br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34375,6 +34911,8 @@ func (c *ClientWithResponses) GetSwitchStatChartWithResponse(ctx context.Context
 
 // GetMultiOswHealthTimeListWithResponse Batch get switch health time line
 //
+// Batch get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/health/timeline (the `GetMultiOswHealthTimeList` operationId).
@@ -34387,6 +34925,8 @@ func (c *ClientWithResponses) GetMultiOswHealthTimeListWithResponse(ctx context.
 }
 
 // GetOswHealthDetailWithResponse Get switch health detail
+//
+// Get switch health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34401,6 +34941,8 @@ func (c *ClientWithResponses) GetOswHealthDetailWithResponse(ctx context.Context
 
 // GetOswHealthTimeListWithResponse Get switch health time line
 //
+// Get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/timeline (the `GetOswHealthTimeList` operationId).
@@ -34414,7 +34956,7 @@ func (c *ClientWithResponses) GetOswHealthTimeListWithResponse(ctx context.Conte
 
 // GetGridOswRoutingTableWithResponse Get switch routing table
 //
-// Get switch routing table.
+// Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34429,7 +34971,7 @@ func (c *ClientWithResponses) GetGridOswRoutingTableWithResponse(ctx context.Con
 
 // ConfigBandwidthForWanPortsWithBodyWithResponse Set site dashboard wan bandwidth
 //
-// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34444,7 +34986,7 @@ func (c *ClientWithResponses) ConfigBandwidthForWanPortsWithBodyWithResponse(ctx
 
 // ConfigBandwidthForWanPortsWithResponse Set site dashboard wan bandwidth
 //
-// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.
+// Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34459,7 +35001,7 @@ func (c *ClientWithResponses) ConfigBandwidthForWanPortsWithResponse(ctx context
 
 // GetWifiClientInfoListWithBodyWithResponse Get site wifi top k device/client
 //
-// Get site wifi top k device/client.
+// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34474,7 +35016,7 @@ func (c *ClientWithResponses) GetWifiClientInfoListWithBodyWithResponse(ctx cont
 
 // GetWifiClientInfoListWithResponse Get site wifi top k device/client
 //
-// Get site wifi top k device/client.
+// Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34489,6 +35031,8 @@ func (c *ClientWithResponses) GetWifiClientInfoListWithResponse(ctx context.Cont
 
 // GetWifiHealthTimeListWithResponse Get site wifi health time line
 //
+// Get site wifi health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/timeline (the `GetWifiHealthTimeList` operationId).
@@ -34501,6 +35045,8 @@ func (c *ClientWithResponses) GetWifiHealthTimeListWithResponse(ctx context.Cont
 }
 
 // GetWifiSubHealthTimeListWithResponse Get site wifi sub health detail
+//
+// Get site wifi sub health detail <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34515,7 +35061,7 @@ func (c *ClientWithResponses) GetWifiSubHealthTimeListWithResponse(ctx context.C
 
 // GetNotificationTemplateWithResponse Get abnormal notification template info
 //
-// Get abnormal notification template info.
+// Get abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34530,7 +35076,7 @@ func (c *ClientWithResponses) GetNotificationTemplateWithResponse(ctx context.Co
 
 // ModifyNotificationTemplateWithBodyWithResponse Set abnormal notification template info
 //
-// Set abnormal notification template info.
+// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34545,7 +35091,7 @@ func (c *ClientWithResponses) ModifyNotificationTemplateWithBodyWithResponse(ctx
 
 // ModifyNotificationTemplateWithResponse Set abnormal notification template info
 //
-// Set abnormal notification template info.
+// Set abnormal notification template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34560,7 +35106,7 @@ func (c *ClientWithResponses) ModifyNotificationTemplateWithResponse(ctx context
 
 // GetAnomalyEventSettingForSiteTemlateWithResponse Get site template anomaly event setting
 //
-// Get site template anomaly event setting.
+// Get site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34575,7 +35121,7 @@ func (c *ClientWithResponses) GetAnomalyEventSettingForSiteTemlateWithResponse(c
 
 // ModifyAnomalyEventSettingForSiteTemplateWithBodyWithResponse Modify site template anomaly event setting
 //
-// Modify site template anomaly event setting.
+// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34590,7 +35136,7 @@ func (c *ClientWithResponses) ModifyAnomalyEventSettingForSiteTemplateWithBodyWi
 
 // ModifyAnomalyEventSettingForSiteTemplateWithResponse Modify site template anomaly event setting
 //
-// Modify site template anomaly event setting.
+// Modify site template anomaly event setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34605,7 +35151,7 @@ func (c *ClientWithResponses) ModifyAnomalyEventSettingForSiteTemplateWithRespon
 
 // ExportNowLocalWithBodyWithResponse Export report now
 //
-// Export report.
+// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34620,7 +35166,7 @@ func (c *ClientWithResponses) ExportNowLocalWithBodyWithResponse(ctx context.Con
 
 // ExportNowLocalWithResponse Export report now
 //
-// Export report.
+// Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34635,6 +35181,8 @@ func (c *ClientWithResponses) ExportNowLocalWithResponse(ctx context.Context, om
 
 // GetClientHealthDetailV2WithResponse Get client health detail (V2)
 //
+// Get client health detail (V2)<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail (the `GetClientHealthDetailV2` operationId).
@@ -34648,7 +35196,7 @@ func (c *ClientWithResponses) GetClientHealthDetailV2WithResponse(ctx context.Co
 
 // GetActiveApsV2WithResponse Get the most active eap list
 //
-// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..
+// Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34663,6 +35211,8 @@ func (c *ClientWithResponses) GetActiveApsV2WithResponse(ctx context.Context, om
 
 // ExportLaterEmailV2WithBodyWithResponse Export report once later
 //
+// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-later-email (the `ExportLaterEmailV2` operationId).
@@ -34675,6 +35225,8 @@ func (c *ClientWithResponses) ExportLaterEmailV2WithBodyWithResponse(ctx context
 }
 
 // ExportLaterEmailV2WithResponse Export report once later
+//
+// Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34689,6 +35241,8 @@ func (c *ClientWithResponses) ExportLaterEmailV2WithResponse(ctx context.Context
 
 // ExportNowEmailV2WithBodyWithResponse Export report now for email
 //
+// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-now-email (the `ExportNowEmailV2` operationId).
@@ -34701,6 +35255,8 @@ func (c *ClientWithResponses) ExportNowEmailV2WithBodyWithResponse(ctx context.C
 }
 
 // ExportNowEmailV2WithResponse Export report now for email
+//
+// Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34715,6 +35271,8 @@ func (c *ClientWithResponses) ExportNowEmailV2WithResponse(ctx context.Context, 
 
 // GetScheduleTimeInfoV2WithResponse Get schedule time info
 //
+// Get schedule time info<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `GetScheduleTimeInfoV2` operationId).
@@ -34727,6 +35285,8 @@ func (c *ClientWithResponses) GetScheduleTimeInfoV2WithResponse(ctx context.Cont
 }
 
 // EmailReportScheduleV2WithBodyWithResponse Export report for scheduler
+//
+// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34741,6 +35301,8 @@ func (c *ClientWithResponses) EmailReportScheduleV2WithBodyWithResponse(ctx cont
 
 // EmailReportScheduleV2WithResponse Export report for scheduler
 //
+// Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/report/export-schedule-email (the `EmailReportScheduleV2` operationId).
@@ -34754,7 +35316,7 @@ func (c *ClientWithResponses) EmailReportScheduleV2WithResponse(ctx context.Cont
 
 // GetDevice5MinStatisticWithBodyWithResponse Get device statistic data 5 min
 //
-// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34769,7 +35331,7 @@ func (c *ClientWithResponses) GetDevice5MinStatisticWithBodyWithResponse(ctx con
 
 // GetDevice5MinStatisticWithResponse Get device statistic data 5 min
 //
-// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34784,7 +35346,7 @@ func (c *ClientWithResponses) GetDevice5MinStatisticWithResponse(ctx context.Con
 
 // GetDeviceDailyStatisticWithBodyWithResponse Get device statistic data daily
 //
-// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34799,7 +35361,7 @@ func (c *ClientWithResponses) GetDeviceDailyStatisticWithBodyWithResponse(ctx co
 
 // GetDeviceDailyStatisticWithResponse Get device statistic data daily
 //
-// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34814,7 +35376,7 @@ func (c *ClientWithResponses) GetDeviceDailyStatisticWithResponse(ctx context.Co
 
 // GetDeviceHourlyStatisticWithBodyWithResponse Get device statistic data hourly
 //
-// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34829,7 +35391,7 @@ func (c *ClientWithResponses) GetDeviceHourlyStatisticWithBodyWithResponse(ctx c
 
 // GetDeviceHourlyStatisticWithResponse Get device statistic data hourly
 //
-// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.
+// Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

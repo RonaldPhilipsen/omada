@@ -6029,7 +6029,7 @@ type MirroredPort struct {
 	StandardPort *string `json:"standardPort,omitempty"`
 }
 
-// MlagMsgVO The mlag info if it belongs to a mlag.
+// MlagMsgVO M-LAG Message
 type MlagMsgVO struct {
 	// DadLinkPort Set of DAD Link Ports
 	DadLinkPort *[]int32 `json:"dadLinkPort,omitempty"`
@@ -9515,7 +9515,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -9929,45 +9929,6 @@ type OswStackDataVOOswDataVO struct {
 	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
 }
 
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
 // OswStackDetailConfigOpenApiVO defines model for OswStackDetailConfigOpenApiVO.
 type OswStackDetailConfigOpenApiVO struct {
 	// ForwardDelay STP should be should be within the range of 4-30
@@ -10225,7 +10186,7 @@ type OswStackDetailVO struct {
 	// Member Member List
 	Member *[]OswStackMemberVO `json:"member,omitempty"`
 
-	// MlagMsg The mlag info if it belongs to a mlag.
+	// MlagMsg M-LAG Message
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 
 	// MlagPeerInfo M-LAG Peer device info
@@ -10339,7 +10300,7 @@ type OswStackDetailVO struct {
 	// StackLags Stack Lag List
 	StackLags *[]OswStackMemberLagVO `json:"stackLags,omitempty"`
 
-	// StackMsg The stack info if it belongs to a stack.
+	// StackMsg Stack Message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
 
 	// StackPorts Stack Port List
@@ -11938,7 +11899,7 @@ type OswVO struct {
 	// MemUtil Memory utilization
 	MemUtil *int32 `json:"memUtil,omitempty"`
 
-	// MlagMsg The mlag info if it belongs to a mlag.
+	// MlagMsg M-LAG Message
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 
 	// Model Model, such as EAP225.
@@ -12030,7 +11991,7 @@ type OswVO struct {
 	// SpecialModel Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
 
-	// StackMsg The stack info if it belongs to a stack.
+	// StackMsg Stack Message
 	StackMsg     *StackMsgVO          `json:"stackMsg,omitempty"`
 	StackPortCap *map[string][]string `json:"stackPortCap,omitempty"`
 
@@ -14048,7 +14009,7 @@ type StackLagSettingVO struct {
 	VoiceNetworkId *string `json:"voiceNetworkId,omitempty"`
 }
 
-// StackMsgVO The stack info if it belongs to a stack.
+// StackMsgVO Stack Message
 type StackMsgVO struct {
 	// AbnormalReason Causes of abnormal
 	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
@@ -14400,69 +14361,6 @@ type SwitchCustomDHCPOptions struct {
 
 	// Value Value
 	Value *string `json:"value,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // SwitchLoopbackControl defines model for SwitchLoopbackControl.
@@ -16056,12 +15954,16 @@ type ClientInterface interface {
 
 	// MspMoveToCustomer1WithBody Move OLT to another customer(MSP mode)
 	//
+	// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/olts/move (the `MspMoveToCustomer1` operationId).
 	MspMoveToCustomer1WithBody(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MspMoveToCustomer1 Move OLT to another customer(MSP mode)
+	//
+	// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16070,15 +15972,21 @@ type ClientInterface interface {
 
 	// GetEthAndPonListForMsp Get pon port and eth port of OLT(MSP mode)
 	//
+	// Get pon port and eth port of OLT(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eth-port/and/pon-port/list (the `GetEthAndPonListForMsp` operationId).
 	GetEthAndPonListForMsp(ctx context.Context, mspId string, customerId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOltDetailForMsp Get OLT info(MSP mode)
 	//
+	// Get OLT info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} (the `GetOltDetailForMsp` operationId).
 	GetOltDetailForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOltConfigForMspWithBody Modify olt config(MSP mode)
+	//
+	// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16087,6 +15995,8 @@ type ClientInterface interface {
 
 	// ModifyOltConfigForMsp Modify olt config(MSP mode)
 	//
+	// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfigForMsp` operationId).
@@ -16094,20 +16004,28 @@ type ClientInterface interface {
 
 	// GetPortsConfigListForMsp Get ETH Unit1 port list of olt(MSP mode)
 	//
+	// Get ETH Unit1 port list of olt(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list (the `GetPortsConfigListForMsp` operationId).
 	GetPortsConfigListForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPonPortListMsp Get pon port list(msp mode)
+	//
+	// Get pon port list(msp mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/list (the `GetPonPortListMsp` operationId).
 	GetPonPortListMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetConfigForMsp Get OLT description info(MSP mode)
 	//
+	// Get OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfigForMsp` operationId).
 	GetConfigForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditConfigForMspWithBody Modify OLT description info(MSP mode)
+	//
+	// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16116,6 +16034,8 @@ type ClientInterface interface {
 
 	// EditConfigForMsp Modify OLT description info(MSP mode)
 	//
+	// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfigForMsp` operationId).
@@ -16123,56 +16043,56 @@ type ClientInterface interface {
 
 	// GetMspOswStackDetail Get msp stack detail
 	//
-	// Get msp stack detail.
+	// Get msp stack detail.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/stack/{stackId} (the `GetMspOswStackDetail` operationId).
 	GetMspOswStackDetail(ctx context.Context, mspId string, customerId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspOswStackList Get msp stack List
 	//
-	// Get msp stack List.
+	// Get msp stack List.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/stack (the `GetMspOswStackList` operationId).
 	GetMspOswStackList(ctx context.Context, mspId string, params *GetMspOswStackListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CancelStackCableTest Cancel stack cable test
 	//
-	// Cancel stack cable test.
+	// Cancel stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This switch does not support the cable test.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/cancel (the `CancelStackCableTest` operationId).
 	CancelStackCableTest(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackCableTestFullResults Get stack cable test full results
 	//
-	// Get stack cable test full results.
+	// Get stack cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/full-results (the `GetStackCableTestFullResults` operationId).
 	GetStackCableTestFullResults(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackCableTestIncrementResults Get stack cable test increment results
 	//
-	// Get stack cable test increment results.
+	// Get stack cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/increment-results (the `GetStackCableTestIncrementResults` operationId).
 	GetStackCableTestIncrementResults(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackCableTestLogs Get stack cable test logs
 	//
-	// Get stack cable test logs.
+	// Get stack cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/logs (the `GetStackCableTestLogs` operationId).
 	GetStackCableTestLogs(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackCableTestPorts Get the port list of stack used for cable test
 	//
-	// Get the port list of stack used for cable test.
+	// Get the port list of stack used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/ports (the `GetStackCableTestPorts` operationId).
 	GetStackCableTestPorts(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartStackCableTestWithBody Start stack cable test
 	//
-	// Start stack cable test.
+	// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16181,7 +16101,7 @@ type ClientInterface interface {
 
 	// StartStackCableTest Start stack cable test
 	//
-	// Start stack cable test.
+	// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16190,12 +16110,16 @@ type ClientInterface interface {
 
 	// MoveToSiteWithBody Move OLT to another site
 	//
+	// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/olts/move (the `MoveToSite` operationId).
 	MoveToSiteWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MoveToSite Move OLT to another site
+	//
+	// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16204,21 +16128,21 @@ type ClientInterface interface {
 
 	// ForceProvisionStack Force provision stack
 	//
-	// Force provision stack.
+	// Force provision stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forceProvision (the `ForceProvisionStack` operationId).
 	ForceProvisionStack(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ForgetStack Forget stack
 	//
-	// Forget stack.
+	// Forget stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forget (the `ForgetStack` operationId).
 	ForgetStack(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LocateOswStackWithBody Locate switch stack
 	//
-	// Locate switch stack.
+	// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16227,7 +16151,7 @@ type ClientInterface interface {
 
 	// LocateOswStack Locate switch stack
 	//
-	// Locate switch stack.
+	// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16236,7 +16160,7 @@ type ClientInterface interface {
 
 	// RebootOswStackWithBody Reboot switch stack
 	//
-	// Reboot switch stack.
+	// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16245,7 +16169,7 @@ type ClientInterface interface {
 
 	// RebootOswStack Reboot switch stack
 	//
-	// Reboot switch stack.
+	// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16254,10 +16178,14 @@ type ClientInterface interface {
 
 	// GetDetail Get OLT info
 	//
+	// Get OLT info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `GetDetail` operationId).
 	GetDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOltConfigWithBody Modify olt config
+	//
+	// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16266,6 +16194,8 @@ type ClientInterface interface {
 
 	// ModifyOltConfig Modify olt config
 	//
+	// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfig` operationId).
@@ -16273,10 +16203,14 @@ type ClientInterface interface {
 
 	// GetEthAndPonList Get pon port and eth port of OLT
 	//
+	// Get pon port and eth port of OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/eth-port/and/pon-port/list (the `GetEthAndPonList` operationId).
 	GetEthAndPonList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditLagsConfigListWithBody Batch modify ETH LAG(Link Aggregation Group) config
+	//
+	// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16285,6 +16219,8 @@ type ClientInterface interface {
 
 	// EditLagsConfigList Batch modify ETH LAG(Link Aggregation Group) config
 	//
+	// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/edit (the `EditLagsConfigList` operationId).
@@ -16292,10 +16228,14 @@ type ClientInterface interface {
 
 	// GetLagsConfigList Get ETH LAG(Link Aggregation Group) config list
 	//
+	// Get ETH LAG(Link Aggregation Group) config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/list (the `GetLagsConfigList` operationId).
 	GetLagsConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditPortsConfigListWithBody Batch Modify ETH Unit1 port of olt
+	//
+	// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16304,6 +16244,8 @@ type ClientInterface interface {
 
 	// EditPortsConfigList Batch Modify ETH Unit1 port of olt
 	//
+	// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/edit (the `EditPortsConfigList` operationId).
@@ -16311,10 +16253,14 @@ type ClientInterface interface {
 
 	// GetPortsConfigList Get ETH Unit1 port list of olt
 	//
+	// Get ETH Unit1 port list of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list (the `GetPortsConfigList` operationId).
 	GetPortsConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditAutoServicePortWithBody Batch modify auto service port
+	//
+	// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16323,6 +16269,8 @@ type ClientInterface interface {
 
 	// EditAutoServicePort Batch modify auto service port
 	//
+	// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/edit (the `EditAutoServicePort` operationId).
@@ -16330,15 +16278,21 @@ type ClientInterface interface {
 
 	// GetAutoServicePortList Get auto service port list
 	//
+	// Get auto service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/list (the `GetAutoServicePortList` operationId).
 	GetAutoServicePortList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAutoServicePortListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAutoServicePortConfigPage Get auto service port config page
 	//
+	// Get auto service port config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/page (the `GetAutoServicePortConfigPage` operationId).
 	GetAutoServicePortConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAutoServicePortConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuGlobalConfigStatusWithBody Modify an existing ONU global config status
+	//
+	// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16347,6 +16301,8 @@ type ClientInterface interface {
 
 	// EditOnuGlobalConfigStatus Modify an existing ONU global config status
 	//
+	// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/edit (the `EditOnuGlobalConfigStatus` operationId).
@@ -16354,10 +16310,14 @@ type ClientInterface interface {
 
 	// GetOnuGlobalConfigStatus Get ONU global config status
 	//
+	// Get ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/get (the `GetOnuGlobalConfigStatus` operationId).
 	GetOnuGlobalConfigStatus(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuIsolationStatusWithBody Modify an existing ONU  isolation status
+	//
+	// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16366,6 +16326,8 @@ type ClientInterface interface {
 
 	// EditOnuIsolationStatus Modify an existing ONU  isolation status
 	//
+	// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/isolation/edit (the `EditOnuIsolationStatus` operationId).
@@ -16373,10 +16335,14 @@ type ClientInterface interface {
 
 	// GetOnuIsolationStatus Get ONU isolation status
 	//
+	// Get ONU isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/isolation/get (the `GetOnuIsolationStatus` operationId).
 	GetOnuIsolationStatus(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuInformationAdminStatusConfigWithBody Modify an existing ONU admin status config
+	//
+	// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16385,12 +16351,16 @@ type ClientInterface interface {
 
 	// EditOnuInformationAdminStatusConfig Modify an existing ONU admin status config
 	//
+	// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/admin/edit (the `EditOnuInformationAdminStatusConfig` operationId).
 	EditOnuInformationAdminStatusConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditOnuInformationAdminStatusConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuInformationDescriptionConfigWithBody Modify an existing ONU description
+	//
+	// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16399,6 +16369,8 @@ type ClientInterface interface {
 
 	// EditOnuInformationDescriptionConfig Modify an existing ONU description
 	//
+	// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/description/edit (the `EditOnuInformationDescriptionConfig` operationId).
@@ -16406,15 +16378,21 @@ type ClientInterface interface {
 
 	// GetOnuInformationDetail Get ONU information detail
 	//
+	// Get ONU information detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/detail/get (the `GetOnuInformationDetail` operationId).
 	GetOnuInformationDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOnuInformationConfigList Get ONU information config list
 	//
+	// Get ONU information config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/list (the `GetOnuInformationConfigList` operationId).
 	GetOnuInformationConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RebootOnuWithBody Reboot ONU
+	//
+	// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16423,6 +16401,8 @@ type ClientInterface interface {
 
 	// RebootOnu Reboot ONU
 	//
+	// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/onu/reboot (the `RebootOnu` operationId).
@@ -16430,15 +16410,21 @@ type ClientInterface interface {
 
 	// GetOnuInformationConfigPage Get ONU information config page
 	//
+	// Get ONU information config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/page (the `GetOnuInformationConfigPage` operationId).
 	GetOnuInformationConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOnuRebootStatusConfigList Get ONU reboot status
 	//
+	// Get ONU reboot status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/reboot-status/list (the `GetOnuRebootStatusConfigList` operationId).
 	GetOnuRebootStatusConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddAuthenticationConfigWithBody Create authentication config
+	//
+	// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16447,12 +16433,16 @@ type ClientInterface interface {
 
 	// AddAuthenticationConfig Create authentication config
 	//
+	// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/add (the `AddAuthenticationConfig` operationId).
 	AddAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddAuthenticationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuAdminStatusWithBody Modify an existing ONU admin status
+	//
+	// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16461,12 +16451,16 @@ type ClientInterface interface {
 
 	// EditOnuAdminStatus Modify an existing ONU admin status
 	//
+	// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/admin-status/edit (the `EditOnuAdminStatus` operationId).
 	EditOnuAdminStatus(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditOnuAdminStatusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAuthenticationConfigWithBody Batch delete existing authentication config
+	//
+	// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16475,12 +16469,16 @@ type ClientInterface interface {
 
 	// DeleteAuthenticationConfig Batch delete existing authentication config
 	//
+	// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/delete (the `DeleteAuthenticationConfig` operationId).
 	DeleteAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteAuthenticationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditAuthenticationConfigWithBody Modify an existing authentication config
+	//
+	// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16489,6 +16487,8 @@ type ClientInterface interface {
 
 	// EditAuthenticationConfig Modify an existing authentication config
 	//
+	// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/edit (the `EditAuthenticationConfig` operationId).
@@ -16496,15 +16496,21 @@ type ClientInterface interface {
 
 	// GetAuthenticationConfigList Get authentication config list
 	//
+	// Get authentication config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/list (the `GetAuthenticationConfigList` operationId).
 	GetAuthenticationConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAuthenticationConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuthenticationConfigPage Get authentication config page
 	//
+	// Get authentication config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/page (the `GetAuthenticationConfigPage` operationId).
 	GetAuthenticationConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAuthenticationConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuAutoAuthenticationConfigWithBody Modify an existing ONU auto authentication config
+	//
+	// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16513,6 +16519,8 @@ type ClientInterface interface {
 
 	// EditOnuAutoAuthenticationConfig Modify an existing ONU auto authentication config
 	//
+	// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/edit (the `EditOnuAutoAuthenticationConfig` operationId).
@@ -16520,10 +16528,14 @@ type ClientInterface interface {
 
 	// GetOnuAutoAuthenticationConfig Get ONU auto authentication config
 	//
+	// Get ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/get (the `GetOnuAutoAuthenticationConfig` operationId).
 	GetOnuAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuPonAutoAuthenticationConfigWithBody Modify an existing ONU pon auto authentication config
+	//
+	// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16532,6 +16544,8 @@ type ClientInterface interface {
 
 	// EditOnuPonAutoAuthenticationConfig Modify an existing ONU pon auto authentication config
 	//
+	// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/edit (the `EditOnuPonAutoAuthenticationConfig` operationId).
@@ -16539,10 +16553,14 @@ type ClientInterface interface {
 
 	// GetOnuPonAutoAuthenticationConfig Get ONU pon auto authentication config
 	//
+	// Get ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/get (the `GetOnuPonAutoAuthenticationConfig` operationId).
 	GetOnuPonAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuPonAutoAuthenticationConfigParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddOnuAutoAuthenticationRuleConfigWithBody Create ONU auto authentication rule
+	//
+	// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16551,12 +16569,16 @@ type ClientInterface interface {
 
 	// AddOnuAutoAuthenticationRuleConfig Create ONU auto authentication rule
 	//
+	// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/add (the `AddOnuAutoAuthenticationRuleConfig` operationId).
 	AddOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddOnuAutoAuthenticationRuleConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOnuAutoAuthenticationRuleConfigWithBody Delete an existing ONU auto authentication rule
+	//
+	// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16565,12 +16587,16 @@ type ClientInterface interface {
 
 	// DeleteOnuAutoAuthenticationRuleConfig Delete an existing ONU auto authentication rule
 	//
+	// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/delete (the `DeleteOnuAutoAuthenticationRuleConfig` operationId).
 	DeleteOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteOnuAutoAuthenticationRuleConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuAutoAuthenticationRuleConfigWithBody Modify an existing ONU auto authentication rule
+	//
+	// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16579,6 +16605,8 @@ type ClientInterface interface {
 
 	// EditOnuAutoAuthenticationRuleConfig Modify an existing ONU auto authentication rule
 	//
+	// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/edit (the `EditOnuAutoAuthenticationRuleConfig` operationId).
@@ -16586,15 +16614,21 @@ type ClientInterface interface {
 
 	// GetOnuAutoAuthenticationRuleConfigList Get ONU auto authentication rule list
 	//
+	// Get ONU auto authentication rule list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/list (the `GetOnuAutoAuthenticationRuleConfigList` operationId).
 	GetOnuAutoAuthenticationRuleConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutoAuthenticationRuleConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOnuAutoAuthenticationRuleConfigPage Get ONU auto authentication rule page
 	//
+	// Get ONU auto authentication rule page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/page (the `GetOnuAutoAuthenticationRuleConfigPage` operationId).
 	GetOnuAutoAuthenticationRuleConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutoAuthenticationRuleConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOnuRegisterAutofindConfigWithBody Modify an existing ONU register auto find config
+	//
+	// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16603,6 +16637,8 @@ type ClientInterface interface {
 
 	// EditOnuRegisterAutofindConfig Modify an existing ONU register auto find config
 	//
+	// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/edit (the `EditOnuRegisterAutofindConfig` operationId).
@@ -16610,10 +16646,14 @@ type ClientInterface interface {
 
 	// GetOnuRegisterAutofindConfig Get ONU register auto find config
 	//
+	// Get ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/get (the `GetOnuRegisterAutofindConfig` operationId).
 	GetOnuRegisterAutofindConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AuthOnuWithBody Authenticate ONU
+	//
+	// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16622,12 +16662,16 @@ type ClientInterface interface {
 
 	// AuthOnu Authenticate ONU
 	//
+	// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/auth (the `AuthOnu` operationId).
 	AuthOnu(ctx context.Context, omadacId string, siteId string, deviceMac string, body AuthOnuJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ClearOnuAutofindConfigWithBody Batch delete existing ONU auto find config
+	//
+	// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16636,6 +16680,8 @@ type ClientInterface interface {
 
 	// ClearOnuAutofindConfig Batch delete existing ONU auto find config
 	//
+	// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/clear (the `ClearOnuAutofindConfig` operationId).
@@ -16643,25 +16689,35 @@ type ClientInterface interface {
 
 	// GetOnuAutofindConfigList Get ONU auto find config list
 	//
+	// Get ONU auto find config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/list (the `GetOnuAutofindConfigList` operationId).
 	GetOnuAutofindConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutofindConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOnuAutofindConfigPage get ONU auto find config page
+	//
+	// get ONU auto find config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/page (the `GetOnuAutofindConfigPage` operationId).
 	GetOnuAutofindConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutofindConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPonPortList Get pon port list
 	//
+	// Get pon port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/list (the `GetPonPortList` operationId).
 	GetPonPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPonPortPage Get pon port page
 	//
+	// Get pon port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/page (the `GetPonPortPage` operationId).
 	GetPonPortPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetPonPortPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditPonPortWithBody Batch modify pon port
+	//
+	// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16670,6 +16726,8 @@ type ClientInterface interface {
 
 	// EditPonPort Batch modify pon port
 	//
+	// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/edit (the `EditPonPort` operationId).
@@ -16677,15 +16735,21 @@ type ClientInterface interface {
 
 	// GetPonPortInformationList Get pon port information list
 	//
+	// Get pon port information list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/informations/list (the `GetPonPortInformationList` operationId).
 	GetPonPortInformationList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPonPortInformationPage Get pon port information page
 	//
+	// Get pon port information page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/informations/page (the `GetPonPortInformationPage` operationId).
 	GetPonPortInformationPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetPonPortInformationPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddDBAProfileWithBody Create new DBA profile
+	//
+	// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16694,12 +16758,16 @@ type ClientInterface interface {
 
 	// AddDBAProfile Create new DBA profile
 	//
+	// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/add (the `AddDBAProfile` operationId).
 	AddDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddDBAProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDBAProfileWithBody Delete an existing DBA profile
+	//
+	// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16708,12 +16776,16 @@ type ClientInterface interface {
 
 	// DeleteDBAProfile Delete an existing DBA profile
 	//
+	// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/delete (the `DeleteDBAProfile` operationId).
 	DeleteDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteDBAProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditDBAProfileWithBody Modify an existing DBA profile
+	//
+	// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16722,6 +16794,8 @@ type ClientInterface interface {
 
 	// EditDBAProfile Modify an existing DBA profile
 	//
+	// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/edit (the `EditDBAProfile` operationId).
@@ -16729,15 +16803,21 @@ type ClientInterface interface {
 
 	// GetDBAProfileList Get DBA profile list
 	//
+	// Get DBA profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/list (the `GetDBAProfileList` operationId).
 	GetDBAProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetDBAProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDBAProfilePage Get DBA profile page
 	//
+	// Get DBA profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/page (the `GetDBAProfilePage` operationId).
 	GetDBAProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetDBAProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddLineProfileWithBody Create new line profile
+	//
+	// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16746,12 +16826,16 @@ type ClientInterface interface {
 
 	// AddLineProfile Create new line profile
 	//
+	// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/add (the `AddLineProfile` operationId).
 	AddLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddLineProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteLineProfileWithBody Delete an existing line profile
+	//
+	// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16760,12 +16844,16 @@ type ClientInterface interface {
 
 	// DeleteLineProfile Delete an existing line profile
 	//
+	// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/delete (the `DeleteLineProfile` operationId).
 	DeleteLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteLineProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditLineProfileWithBody Modify an existing line profile
+	//
+	// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16774,6 +16862,8 @@ type ClientInterface interface {
 
 	// EditLineProfile Modify an existing line profile
 	//
+	// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/edit (the `EditLineProfile` operationId).
@@ -16781,15 +16871,21 @@ type ClientInterface interface {
 
 	// GetLineProfileList Get line profile list
 	//
+	// Get line profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/list (the `GetLineProfileList` operationId).
 	GetLineProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetLineProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLineProfilePage Get line profile page
 	//
+	// Get line profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/page (the `GetLineProfilePage` operationId).
 	GetLineProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetLineProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddGemMappingWithBody Create new gem mapping
+	//
+	// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16798,12 +16894,16 @@ type ClientInterface interface {
 
 	// AddGemMapping Create new gem mapping
 	//
+	// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/add (the `AddGemMapping` operationId).
 	AddGemMapping(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body AddGemMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteGemMappingWithBody Delete an existing gem mapping
+	//
+	// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16812,12 +16912,16 @@ type ClientInterface interface {
 
 	// DeleteGemMapping Delete an existing gem mapping
 	//
+	// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/delete (the `DeleteGemMapping` operationId).
 	DeleteGemMapping(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body DeleteGemMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditGemMappingWithBody Modify an existing gem mapping
+	//
+	// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16826,6 +16930,8 @@ type ClientInterface interface {
 
 	// EditGemMapping Modify an existing gem mapping
 	//
+	// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/edit (the `EditGemMapping` operationId).
@@ -16833,15 +16939,21 @@ type ClientInterface interface {
 
 	// GetGemMappingList Get gem mapping list
 	//
+	// Get gem mapping list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/list (the `GetGemMappingList` operationId).
 	GetGemMappingList(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemMappingListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGemMappingPage Get gem mapping page
 	//
+	// Get gem mapping page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/page (the `GetGemMappingPage` operationId).
 	GetGemMappingPage(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemMappingPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddGemPortWithBody Create new gem port
+	//
+	// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16850,12 +16962,16 @@ type ClientInterface interface {
 
 	// AddGemPort Create new gem port
 	//
+	// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/add (the `AddGemPort` operationId).
 	AddGemPort(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body AddGemPortJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteGemPortWithBody Delete an existing gem port
+	//
+	// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16864,12 +16980,16 @@ type ClientInterface interface {
 
 	// DeleteGemPort Delete an existing gem port
 	//
+	// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/delete (the `DeleteGemPort` operationId).
 	DeleteGemPort(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body DeleteGemPortJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditGemPortWithBody Modify an existing gem port
+	//
+	// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16878,6 +16998,8 @@ type ClientInterface interface {
 
 	// EditGemPort Modify an existing gem port
 	//
+	// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/edit (the `EditGemPort` operationId).
@@ -16885,15 +17007,21 @@ type ClientInterface interface {
 
 	// GetGemPortList Get gem port list
 	//
+	// Get gem port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/list (the `GetGemPortList` operationId).
 	GetGemPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemPortListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGemPortPage Get gem port page
 	//
+	// Get gem port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/page (the `GetGemPortPage` operationId).
 	GetGemPortPage(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemPortPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddTcontWithBody Create new t-cont
+	//
+	// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16902,12 +17030,16 @@ type ClientInterface interface {
 
 	// AddTcont Create new t-cont
 	//
+	// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/add (the `AddTcont` operationId).
 	AddTcont(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body AddTcontJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteTcontWithBody Delete an existing t-cont
+	//
+	// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16916,12 +17048,16 @@ type ClientInterface interface {
 
 	// DeleteTcont Delete an existing t-cont
 	//
+	// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/delete (the `DeleteTcont` operationId).
 	DeleteTcont(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body DeleteTcontJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditTcontWithBody Modify an existing t-cont
+	//
+	// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16930,6 +17066,8 @@ type ClientInterface interface {
 
 	// EditTcont Modify an existing t-cont
 	//
+	// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/edit (the `EditTcont` operationId).
@@ -16937,15 +17075,21 @@ type ClientInterface interface {
 
 	// GetTcontList Get t-cont list
 	//
+	// Get t-cont list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/list (the `GetTcontList` operationId).
 	GetTcontList(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetTcontListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTcontPage Get t-cont page
 	//
+	// Get t-cont page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/page (the `GetTcontPage` operationId).
 	GetTcontPage(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetTcontPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddServicePortProfileWithBody Create new service port profile
+	//
+	// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16954,12 +17098,16 @@ type ClientInterface interface {
 
 	// AddServicePortProfile Create new service port profile
 	//
+	// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/add (the `AddServicePortProfile` operationId).
 	AddServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServicePortProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteServicePortProfileWithBody Delete an existing service port profile
+	//
+	// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16968,12 +17116,16 @@ type ClientInterface interface {
 
 	// DeleteServicePortProfile Delete an existing service port profile
 	//
+	// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/delete (the `DeleteServicePortProfile` operationId).
 	DeleteServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServicePortProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddServicePortProfileDetailWithBody Create new service port profile detail
+	//
+	// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16982,12 +17134,16 @@ type ClientInterface interface {
 
 	// AddServicePortProfileDetail Create new service port profile detail
 	//
+	// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/add (the `AddServicePortProfileDetail` operationId).
 	AddServicePortProfileDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServicePortProfileDetailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteServicePortProfileDetailWithBody Delete an existing service port profile detail
+	//
+	// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16996,12 +17152,16 @@ type ClientInterface interface {
 
 	// DeleteServicePortProfileDetail Delete an existing service port profile detail
 	//
+	// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/delete (the `DeleteServicePortProfileDetail` operationId).
 	DeleteServicePortProfileDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServicePortProfileDetailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditServicePortProfileDetailWithBody Modify an existing service port profile detail
+	//
+	// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17010,6 +17170,8 @@ type ClientInterface interface {
 
 	// EditServicePortProfileDetail Modify an existing service port profile detail
 	//
+	// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/edit (the `EditServicePortProfileDetail` operationId).
@@ -17017,15 +17179,21 @@ type ClientInterface interface {
 
 	// GetServicePortProfileListDetail Get service port profile list detail
 	//
+	// Get service port profile list detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/list (the `GetServicePortProfileListDetail` operationId).
 	GetServicePortProfileListDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfileListDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServicePortProfilePageDetail Get service port profile page detail
 	//
+	// Get service port profile page detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/page (the `GetServicePortProfilePageDetail` operationId).
 	GetServicePortProfilePageDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfilePageDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditServicePortProfileWithBody Modify an existing service port profile
+	//
+	// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17034,6 +17202,8 @@ type ClientInterface interface {
 
 	// EditServicePortProfile Modify an existing service port profile
 	//
+	// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/edit (the `EditServicePortProfile` operationId).
@@ -17041,15 +17211,21 @@ type ClientInterface interface {
 
 	// GetServicePortProfileList Get service port profile list
 	//
+	// Get service port profile list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/list (the `GetServicePortProfileList` operationId).
 	GetServicePortProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServicePortProfilePage Get service port profile page
 	//
+	// Get service port profile page<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/page (the `GetServicePortProfilePage` operationId).
 	GetServicePortProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddServiceProfileWithBody Create new service profile
+	//
+	// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17058,12 +17234,16 @@ type ClientInterface interface {
 
 	// AddServiceProfile Create new service profile
 	//
+	// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/add (the `AddServiceProfile` operationId).
 	AddServiceProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServiceProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteServiceProfileWithBody Delete an existing service profile
+	//
+	// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17072,12 +17252,16 @@ type ClientInterface interface {
 
 	// DeleteServiceProfile Delete an existing service profile
 	//
+	// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/delete (the `DeleteServiceProfile` operationId).
 	DeleteServiceProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServiceProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditServiceProfileWithBody Modify an existing service profile
+	//
+	// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17086,6 +17270,8 @@ type ClientInterface interface {
 
 	// EditServiceProfile Modify an existing service profile
 	//
+	// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/edit (the `EditServiceProfile` operationId).
@@ -17093,15 +17279,21 @@ type ClientInterface interface {
 
 	// GetServiceProfileList Get service profile list
 	//
+	// Get service profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/list (the `GetServiceProfileList` operationId).
 	GetServiceProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServiceProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceProfilePage Get service profile page
 	//
+	// Get service profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/page (the `GetServiceProfilePage` operationId).
 	GetServiceProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServiceProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOntEthPortWithBody Modify an existing ont eth port
+	//
+	// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17110,6 +17302,8 @@ type ClientInterface interface {
 
 	// EditOntEthPort Modify an existing ont eth port
 	//
+	// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/edit (the `EditOntEthPort` operationId).
@@ -17117,10 +17311,14 @@ type ClientInterface interface {
 
 	// GetOntEthPortList Get ont eth port list
 	//
+	// Get ont eth port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/list (the `GetOntEthPortList` operationId).
 	GetOntEthPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, params *GetOntEthPortListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditOntPotsPortWithBody Modify an existing ont pots port
+	//
+	// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17129,6 +17327,8 @@ type ClientInterface interface {
 
 	// EditOntPotsPort Modify an existing ont pots port
 	//
+	// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/edit (the `EditOntPotsPort` operationId).
@@ -17136,10 +17336,14 @@ type ClientInterface interface {
 
 	// GetOntPotsPortList Get ont pots port list
 	//
+	// Get ont pots port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/list (the `GetOntPotsPortList` operationId).
 	GetOntPotsPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, params *GetOntPotsPortListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddTrafficProfileWithBody Create new traffic profile
+	//
+	// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17148,12 +17352,16 @@ type ClientInterface interface {
 
 	// AddTrafficProfile Create new traffic profile
 	//
+	// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/add (the `AddTrafficProfile` operationId).
 	AddTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddTrafficProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteTrafficProfileWithBody Delete an existing traffic profile
+	//
+	// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17162,12 +17370,16 @@ type ClientInterface interface {
 
 	// DeleteTrafficProfile Delete an existing traffic profile
 	//
+	// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/delete (the `DeleteTrafficProfile` operationId).
 	DeleteTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteTrafficProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditTrafficProfileWithBody Modify an existing traffic profile
+	//
+	// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17176,6 +17388,8 @@ type ClientInterface interface {
 
 	// EditTrafficProfile Modify an existing traffic profile
 	//
+	// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/edit (the `EditTrafficProfile` operationId).
@@ -17183,20 +17397,28 @@ type ClientInterface interface {
 
 	// GetTrafficProfileList Get traffic profile list
 	//
+	// Get traffic profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/list (the `GetTrafficProfileList` operationId).
 	GetTrafficProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetTrafficProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTrafficProfilePage Get traffic profile page
+	//
+	// Get traffic profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/page (the `GetTrafficProfilePage` operationId).
 	GetTrafficProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetTrafficProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAutoRefreshConfig Get auto refresh config
 	//
+	// Get auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs (the `GetAutoRefreshConfig` operationId).
 	GetAutoRefreshConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditAutoRefreshConfigWithBody Modify an existing auto refresh config
+	//
+	// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17205,12 +17427,16 @@ type ClientInterface interface {
 
 	// EditAutoRefreshConfig Modify an existing auto refresh config
 	//
+	// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs/edit (the `EditAutoRefreshConfig` operationId).
 	EditAutoRefreshConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditAutoRefreshConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ClearStatisticInfoWithBody Batch delete existing statistic info
+	//
+	// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17219,6 +17445,8 @@ type ClientInterface interface {
 
 	// ClearStatisticInfo Batch delete existing statistic info
 	//
+	// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/clear (the `ClearStatisticInfo` operationId).
@@ -17226,20 +17454,28 @@ type ClientInterface interface {
 
 	// GetStatisticInfoDetail Get statistic info detail
 	//
+	// Get statistic info detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/detail (the `GetStatisticInfoDetail` operationId).
 	GetStatisticInfoDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStatisticInfoList Get statistic info list
+	//
+	// Get statistic info list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/list (the `GetStatisticInfoList` operationId).
 	GetStatisticInfoList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStatisticInfoPage Get statistic info page
 	//
+	// Get statistic info page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/page (the `GetStatisticInfoPage` operationId).
 	GetStatisticInfoPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddServicePortWithBody Create new service port
+	//
+	// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17248,12 +17484,16 @@ type ClientInterface interface {
 
 	// AddServicePort Create new service port
 	//
+	// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/add (the `AddServicePort` operationId).
 	AddServicePort(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServicePortJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteServicePortWithBody Batch delete existing service port
+	//
+	// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17262,12 +17502,16 @@ type ClientInterface interface {
 
 	// DeleteServicePort Batch delete existing service port
 	//
+	// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/delete (the `DeleteServicePort` operationId).
 	DeleteServicePort(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServicePortJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditServicePortWithBody Modify an existing service port
+	//
+	// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17276,6 +17520,8 @@ type ClientInterface interface {
 
 	// EditServicePort Modify an existing service port
 	//
+	// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/edit (the `EditServicePort` operationId).
@@ -17283,17 +17529,21 @@ type ClientInterface interface {
 
 	// GetServicePortList Get service port list
 	//
+	// Get service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/list (the `GetServicePortList` operationId).
 	GetServicePortList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServicePortPage Get service port page
+	//
+	// Get service port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/page (the `GetServicePortPage` operationId).
 	GetServicePortPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditManagementSystemInterfacesWithBody Modify OLT Management System Interface
 	//
-	// Modify OLT Management System Interface.
+	// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17302,7 +17552,7 @@ type ClientInterface interface {
 
 	// EditManagementSystemInterfaces Modify OLT Management System Interface
 	//
-	// Modify OLT Management System Interface.
+	// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17311,17 +17561,21 @@ type ClientInterface interface {
 
 	// GetManagementSystemInterfaces Get OLT Management System Interface list
 	//
-	// Get OLT Management System Interface list.
+	// Get OLT Management System Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/get (the `GetManagementSystemInterfaces` operationId).
 	GetManagementSystemInterfaces(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetConfig Get OLT description info
 	//
+	// Get OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfig` operationId).
 	GetConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditConfigWithBody Modify OLT description info
+	//
+	// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17330,6 +17584,8 @@ type ClientInterface interface {
 
 	// EditConfig Modify OLT description info
 	//
+	// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfig` operationId).
@@ -17337,43 +17593,49 @@ type ClientInterface interface {
 
 	// RebootNow Reboot OLT
 	//
+	// Reboot OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-tools/reboot/now (the `RebootNow` operationId).
 	RebootNow(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswStackDDMInfo Get stack ddm info.
+	//
+	// Get stack ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ddm/info (the `GetOswStackDDMInfo` operationId).
 	GetOswStackDDMInfo(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridStackDhcpUserList Get stack dhcp user list
 	//
-	// Get stack dhcp user list.
+	// Get stack dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/dhcp/user-list (the `GetGridStackDhcpUserList` operationId).
 	GetGridStackDhcpUserList(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackDhcpUserListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DownloadStackDeviceInfo Download stack device info.
 	//
+	// Download stack device info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/downloadDeviceInfo (the `DownloadStackDeviceInfo` operationId).
 	DownloadStackDeviceInfo(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListStackInterfaces List Stack Interfaces
 	//
-	// List Stack Interfaces, include VLAN Interface and Loopback Interface.
+	// List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces (the `ListStackInterfaces` operationId).
 	ListStackInterfaces(ctx context.Context, omadacId string, siteId string, stackId string, params *ListStackInterfacesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListStackBriefInterfaces List Stack Brief Interfaces
 	//
-	// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+	// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/brief (the `ListStackBriefInterfaces` operationId).
 	ListStackBriefInterfaces(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPmtudStatus2WithBody Modify Stack Path MTU Discovery
 	//
-	// modify Stack Path MTU Discovery.
+	// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17382,7 +17644,7 @@ type ClientInterface interface {
 
 	// ModifyPmtudStatus2 Modify Stack Path MTU Discovery
 	//
-	// modify Stack Path MTU Discovery.
+	// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17391,14 +17653,14 @@ type ClientInterface interface {
 
 	// GetGridStackLldpNeighborTable Get stack lldp neighbor table
 	//
-	// Get stack lldp neighbor table.
+	// Get stack lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/lldp-neighbors (the `GetGridStackLldpNeighborTable` operationId).
 	GetGridStackLldpNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackLldpNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateLoopbackInterface1WithBody Create Stack Loopback Interface
 	//
-	// Create Stack Loopback Interface.
+	// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17407,7 +17669,7 @@ type ClientInterface interface {
 
 	// CreateLoopbackInterface1 Create Stack Loopback Interface
 	//
-	// Create Stack Loopback Interface.
+	// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17416,14 +17678,14 @@ type ClientInterface interface {
 
 	// DeleteLoopbackInterface1 Delete Stack Loopback Interface
 	//
-	// Delete Stack Loopback Interface.
+	// Delete Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface/{loopbackInterfaceId} (the `DeleteLoopbackInterface1` operationId).
 	DeleteLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModfiyLoopbackInterface1WithBody Modify Stack Loopback Interface
 	//
-	// Modify Stack Loopback Interface.
+	// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17432,7 +17694,7 @@ type ClientInterface interface {
 
 	// ModfiyLoopbackInterface1 Modify Stack Loopback Interface
 	//
-	// Modify Stack Loopback Interface.
+	// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17441,28 +17703,28 @@ type ClientInterface interface {
 
 	// GetGridStackOspfNeighborTable Get stack ospf neighbor table
 	//
-	// Get stack ospf neighbor table.
+	// Get stack ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ospf-neighbors (the `GetGridStackOspfNeighborTable` operationId).
 	GetGridStackOspfNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackOspfNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackRpvstInstances Get Stack Rpvst Instances
 	//
-	// Get Stack Rpvst Instances.
+	// Get Stack Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/rpvst-instances (the `GetStackRpvstInstances` operationId).
 	GetStackRpvstInstances(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackUsedSdmNum Get the used sdm template num on the stack
 	//
-	// Get the used template num on the stack.
+	// Get the used template num on the stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/sdm-used (the `GetStackUsedSdmNum` operationId).
 	GetStackUsedSdmNum(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRpvstInstancesDetailWithBody Get Stack StpInstanceDetail
 	//
-	// Get Stack StpInstanceDetail.
+	// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17471,7 +17733,7 @@ type ClientInterface interface {
 
 	// GetRpvstInstancesDetail Get Stack StpInstanceDetail
 	//
-	// Get Stack StpInstanceDetail.
+	// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17480,14 +17742,14 @@ type ClientInterface interface {
 
 	// GetGridOswStackList Get stack list
 	//
-	// Get stack list.
+	// Get stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks (the `GetGridOswStackList` operationId).
 	GetGridOswStackList(ctx context.Context, omadacId string, siteId string, params *GetGridOswStackListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOswStackWithBody Create Switch Stack
 	//
-	// Create Switch Stack.
+	// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17496,7 +17758,7 @@ type ClientInterface interface {
 
 	// CreateOswStack Create Switch Stack
 	//
-	// Create Switch Stack.
+	// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17505,49 +17767,49 @@ type ClientInterface interface {
 
 	// DetectSwitchStackMembersForAllStacks Detect switch stacks members for all stacks
 	//
-	// Detect switch stacks members for all stacks.
+	// Detect switch stacks members for all stacks.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/detect (the `DetectSwitchStackMembersForAllStacks` operationId).
 	DetectSwitchStackMembersForAllStacks(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DetectSwitchStackMembers Detect switch stack members
 	//
-	// Detect switch stack members.
+	// Detect switch stack members.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/detect/{stackId} (the `DetectSwitchStackMembers` operationId).
 	DetectSwitchStackMembers(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDiscoveryStackList Get discovery stack list
 	//
-	// Get discovery stack list.
+	// Get discovery stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/discovery (the `GetGridDiscoveryStackList` operationId).
 	GetGridDiscoveryStackList(ctx context.Context, omadacId string, siteId string, params *GetGridDiscoveryStackListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackableSwitches Get stackable switches
 	//
-	// Get stackable switches.
+	// Get stackable switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/switches (the `GetStackableSwitches` operationId).
 	GetStackableSwitches(ctx context.Context, omadacId string, siteId string, params *GetStackableSwitchesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOswStack Delete Switch Stack
 	//
-	// Delete Switch Stack.
+	// Delete Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} (the `DeleteOswStack` operationId).
 	DeleteOswStack(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswStackDetail Get stack detail
 	//
-	// Get stack detail.
+	// Get stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} (the `GetOswStackDetail` operationId).
 	GetOswStackDetail(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOswStackWithBody Modify Switch Stack
 	//
-	// Modify Switch Stack.
+	// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17556,7 +17818,7 @@ type ClientInterface interface {
 
 	// ModifyOswStack Modify Switch Stack
 	//
-	// Modify Switch Stack.
+	// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17565,7 +17827,7 @@ type ClientInterface interface {
 
 	// ModifyOswStackDetailWithBody Modify stack detail
 	//
-	// Modify stack detail.
+	// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17574,7 +17836,7 @@ type ClientInterface interface {
 
 	// ModifyOswStackDetail Modify stack detail
 	//
-	// Modify stack detail.
+	// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17583,7 +17845,7 @@ type ClientInterface interface {
 
 	// ModifyStackLoopbackControlWithBody Modify stack loopback control
 	//
-	// Modify stack loopback control.
+	// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17592,7 +17854,7 @@ type ClientInterface interface {
 
 	// ModifyStackLoopbackControl Modify stack loopback control
 	//
-	// Modify stack loopback control.
+	// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17601,14 +17863,14 @@ type ClientInterface interface {
 
 	// GetOswStackLagList Get stack lag List
 	//
-	// Get stack lag List.
+	// Get stack lag List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags (the `GetOswStackLagList` operationId).
 	GetOswStackLagList(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOswStackLag Delete stack lag
 	//
-	// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2
+	// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} (the `DeleteOswStackLag` operationId).
 	//
@@ -17617,14 +17879,14 @@ type ClientInterface interface {
 
 	// GetOswStackLag Get stack lag
 	//
-	// Get stack lag.
+	// Get stack lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} (the `GetOswStackLag` operationId).
 	GetOswStackLag(ctx context.Context, omadacId string, siteId string, stackId string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOswStackLagWithBody Modify stack lag
 	//
-	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17635,7 +17897,7 @@ type ClientInterface interface {
 
 	// ModifyOswStackLag Modify stack lag
 	//
-	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17646,14 +17908,14 @@ type ClientInterface interface {
 
 	// GetStackNetworkList Get stack vlan interface List
 	//
-	// Get stack vlan interface List.
+	// Get stack vlan interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks (the `GetStackNetworkList` operationId).
 	GetStackNetworkList(ctx context.Context, omadacId string, siteId string, stackId string, params *GetStackNetworkListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchApplyStackNetworksWithBody Batch modify stack vlan interface status
 	//
-	// Batch modify stack vlan interface status.
+	// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17662,7 +17924,7 @@ type ClientInterface interface {
 
 	// BatchApplyStackNetworks Batch modify stack vlan interface status
 	//
-	// Batch modify stack vlan interface status.
+	// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17671,14 +17933,14 @@ type ClientInterface interface {
 
 	// GetGridStackPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
 	//
-	// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.
+	// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks-detail (the `GetGridStackPortAndLagNetworksDetail` operationId).
 	GetGridStackPortAndLagNetworksDetail(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackPortAndLagNetworksDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyStackNetworkWithBody Modify stack vlan interface
 	//
-	// Modify stack vlan interface.
+	// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17687,7 +17949,7 @@ type ClientInterface interface {
 
 	// ModifyStackNetwork Modify stack vlan interface
 	//
-	// Modify stack vlan interface.
+	// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17696,28 +17958,28 @@ type ClientInterface interface {
 
 	// GetGridStackPortAndLagNetworks Get the networks used on stack's ports and LAGs
 	//
-	// Get the networks used on stack's ports and LAGs.
+	// Get the networks used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks (the `GetGridStackPortAndLagNetworks` operationId).
 	GetGridStackPortAndLagNetworks(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackPortAndLagNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStackPortAndLagNetwork Get the stack's ports and LAGs that the network affects
 	//
-	// Get the stack's ports and LAGs that the network affects.
+	// Get the stack's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks/{networkId}/vlan/{vlan} (the `GetStackPortAndLagNetwork` operationId).
 	GetStackPortAndLagNetwork(ctx context.Context, omadacId string, siteId string, stackId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswStackPortList Get stack port List
 	//
-	// Get stack port List.
+	// Get stack port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports (the `GetOswStackPortList` operationId).
 	GetOswStackPortList(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyOswStackPortsWithBody Batch modify stack port
 	//
-	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17728,7 +17990,7 @@ type ClientInterface interface {
 
 	// BatchModifyOswStackPorts Batch modify stack port
 	//
-	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17739,7 +18001,7 @@ type ClientInterface interface {
 
 	// ModifyOswStackPortWithBody Modify stack port
 	//
-	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17750,7 +18012,7 @@ type ClientInterface interface {
 
 	// ModifyOswStackPort Modify stack port
 	//
-	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17761,14 +18023,14 @@ type ClientInterface interface {
 
 	// GetStackRememberMe Get stack remember Config
 	//
-	// Get stack remember Config.
+	// Get stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember (the `GetStackRememberMe` operationId).
 	GetStackRememberMe(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyStackRememberMeWithBody Modify stack remember Config
 	//
-	// Modify stack remember Config.
+	// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17777,7 +18039,7 @@ type ClientInterface interface {
 
 	// ModifyStackRememberMe Modify stack remember Config
 	//
-	// Modify stack remember Config.
+	// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17786,14 +18048,14 @@ type ClientInterface interface {
 
 	// GetGridStackStaticRouting Get grid stack staticRouting
 	//
-	// Get grid stack staticRouting.
+	// Get grid stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings (the `GetGridStackStaticRouting` operationId).
 	GetGridStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackStaticRoutingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateStackStaticRoutingWithBody Create stack staticRouting
 	//
-	// Create stack staticRouting.
+	// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17802,7 +18064,7 @@ type ClientInterface interface {
 
 	// CreateStackStaticRouting Create stack staticRouting
 	//
-	// Create stack staticRouting.
+	// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17811,14 +18073,14 @@ type ClientInterface interface {
 
 	// DeleteStackStaticRouting Delete stack staticRouting
 	//
-	// Delete stack staticRouting.
+	// Delete stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings/{staticRoutingId} (the `DeleteStackStaticRouting` operationId).
 	DeleteStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyStackStaticRoutingWithBody Modify stack staticRouting
 	//
-	// Modify stack staticRouting.
+	// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17827,7 +18089,7 @@ type ClientInterface interface {
 
 	// ModifyStackStaticRouting Modify stack staticRouting
 	//
-	// Modify stack staticRouting.
+	// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17836,10 +18098,14 @@ type ClientInterface interface {
 
 	// GetStackGridVrf Get stack vrf page
 	//
+	// Get stack vrf page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `GetStackGridVrf` operationId).
 	GetStackGridVrf(ctx context.Context, omadacId string, siteId string, stackId string, params *GetStackGridVrfParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateStackVrfWithBody Create new stack vrf
+	//
+	// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17848,6 +18114,8 @@ type ClientInterface interface {
 
 	// CreateStackVrf Create new stack vrf
 	//
+	// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `CreateStackVrf` operationId).
@@ -17855,10 +18123,14 @@ type ClientInterface interface {
 
 	// DeleteStackVrf Delete an existing stack vrf
 	//
+	// Delete an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} (the `DeleteStackVrf` operationId).
 	DeleteStackVrf(ctx context.Context, omadacId string, siteId string, stackId string, vrfId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyStackVrfWithBody Modify an existing stack vrf
+	//
+	// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17867,12 +18139,16 @@ type ClientInterface interface {
 
 	// ModifyStackVrf Modify an existing stack vrf
 	//
+	// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} (the `ModifyStackVrf` operationId).
 	ModifyStackVrf(ctx context.Context, omadacId string, siteId string, stackId string, vrfId string, body ModifyStackVrfJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOltPortsDDMStatusWithBody Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
+	//
+	// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17881,6 +18157,8 @@ type ClientInterface interface {
 
 	// GetOltPortsDDMStatus Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
 	//
+	// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/olt/{deviceMac}/ddm/info (the `GetOltPortsDDMStatus` operationId).
@@ -17888,14 +18166,14 @@ type ClientInterface interface {
 
 	// DeleteSwitchStackLagSetting Delete stack lag V2
 	//
-	// Delete stack lag V2.
+	// Delete stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Corresponds with DELETE /openapi/v2/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} (the `DeleteSwitchStackLagSetting` operationId).
 	DeleteSwitchStackLagSetting(ctx context.Context, omadacId string, siteId string, stackId string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchStackLagSettingWithBody Modify stack lag V2
 	//
-	// Modify stack lag V2.
+	// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17904,7 +18182,7 @@ type ClientInterface interface {
 
 	// ModifySwitchStackLagSetting Modify stack lag V2
 	//
-	// Modify stack lag V2.
+	// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17913,7 +18191,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchStackPortSettingWithBody Batch modify stack port V2
 	//
-	// Batch modify stack port V2.
+	// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17922,7 +18200,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchStackPortSetting Batch modify stack port V2
 	//
-	// Batch modify stack port V2.
+	// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17931,7 +18209,7 @@ type ClientInterface interface {
 
 	// ModifySwitchStackPortSettingWithBody Modify stack port V2
 	//
-	// Modify stack port V2.
+	// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17940,7 +18218,7 @@ type ClientInterface interface {
 
 	// ModifySwitchStackPortSetting Modify stack port V2
 	//
-	// Modify stack port V2.
+	// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17949,6 +18227,8 @@ type ClientInterface interface {
 }
 
 // MspMoveToCustomer1WithBody Move OLT to another customer(MSP mode)
+//
+// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17967,6 +18247,8 @@ func (c *Client) MspMoveToCustomer1WithBody(ctx context.Context, mspId string, c
 
 // MspMoveToCustomer1 Move OLT to another customer(MSP mode)
 //
+// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/olts/move (the `MspMoveToCustomer1` operationId).
@@ -17984,6 +18266,8 @@ func (c *Client) MspMoveToCustomer1(ctx context.Context, mspId string, customerI
 
 // GetEthAndPonListForMsp Get pon port and eth port of OLT(MSP mode)
 //
+// Get pon port and eth port of OLT(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eth-port/and/pon-port/list (the `GetEthAndPonListForMsp` operationId).
 func (c *Client) GetEthAndPonListForMsp(ctx context.Context, mspId string, customerId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEthAndPonListForMspRequest(c.Server, mspId, customerId, siteId)
@@ -17999,6 +18283,8 @@ func (c *Client) GetEthAndPonListForMsp(ctx context.Context, mspId string, custo
 
 // GetOltDetailForMsp Get OLT info(MSP mode)
 //
+// Get OLT info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} (the `GetOltDetailForMsp` operationId).
 func (c *Client) GetOltDetailForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOltDetailForMspRequest(c.Server, mspId, customerId, siteId, deviceMac)
@@ -18013,6 +18299,8 @@ func (c *Client) GetOltDetailForMsp(ctx context.Context, mspId string, customerI
 }
 
 // ModifyOltConfigForMspWithBody Modify olt config(MSP mode)
+//
+// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18031,6 +18319,8 @@ func (c *Client) ModifyOltConfigForMspWithBody(ctx context.Context, mspId string
 
 // ModifyOltConfigForMsp Modify olt config(MSP mode)
 //
+// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfigForMsp` operationId).
@@ -18048,6 +18338,8 @@ func (c *Client) ModifyOltConfigForMsp(ctx context.Context, mspId string, custom
 
 // GetPortsConfigListForMsp Get ETH Unit1 port list of olt(MSP mode)
 //
+// Get ETH Unit1 port list of olt(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list (the `GetPortsConfigListForMsp` operationId).
 func (c *Client) GetPortsConfigListForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortsConfigListForMspRequest(c.Server, mspId, customerId, siteId, deviceMac)
@@ -18062,6 +18354,8 @@ func (c *Client) GetPortsConfigListForMsp(ctx context.Context, mspId string, cus
 }
 
 // GetPonPortListMsp Get pon port list(msp mode)
+//
+// Get pon port list(msp mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/list (the `GetPonPortListMsp` operationId).
 func (c *Client) GetPonPortListMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18078,6 +18372,8 @@ func (c *Client) GetPonPortListMsp(ctx context.Context, mspId string, customerId
 
 // GetConfigForMsp Get OLT description info(MSP mode)
 //
+// Get OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfigForMsp` operationId).
 func (c *Client) GetConfigForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetConfigForMspRequest(c.Server, mspId, customerId, siteId, deviceMac)
@@ -18092,6 +18388,8 @@ func (c *Client) GetConfigForMsp(ctx context.Context, mspId string, customerId s
 }
 
 // EditConfigForMspWithBody Modify OLT description info(MSP mode)
+//
+// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18110,6 +18408,8 @@ func (c *Client) EditConfigForMspWithBody(ctx context.Context, mspId string, cus
 
 // EditConfigForMsp Modify OLT description info(MSP mode)
 //
+// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfigForMsp` operationId).
@@ -18127,7 +18427,7 @@ func (c *Client) EditConfigForMsp(ctx context.Context, mspId string, customerId 
 
 // GetMspOswStackDetail Get msp stack detail
 //
-// Get msp stack detail.
+// Get msp stack detail.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/stack/{stackId} (the `GetMspOswStackDetail` operationId).
 func (c *Client) GetMspOswStackDetail(ctx context.Context, mspId string, customerId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18144,7 +18444,7 @@ func (c *Client) GetMspOswStackDetail(ctx context.Context, mspId string, custome
 
 // GetMspOswStackList Get msp stack List
 //
-// Get msp stack List.
+// Get msp stack List.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/stack (the `GetMspOswStackList` operationId).
 func (c *Client) GetMspOswStackList(ctx context.Context, mspId string, params *GetMspOswStackListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18161,7 +18461,7 @@ func (c *Client) GetMspOswStackList(ctx context.Context, mspId string, params *G
 
 // CancelStackCableTest Cancel stack cable test
 //
-// Cancel stack cable test.
+// Cancel stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This switch does not support the cable test.<br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/cancel (the `CancelStackCableTest` operationId).
 func (c *Client) CancelStackCableTest(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18178,7 +18478,7 @@ func (c *Client) CancelStackCableTest(ctx context.Context, omadacId string, site
 
 // GetStackCableTestFullResults Get stack cable test full results
 //
-// Get stack cable test full results.
+// Get stack cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/full-results (the `GetStackCableTestFullResults` operationId).
 func (c *Client) GetStackCableTestFullResults(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18195,7 +18495,7 @@ func (c *Client) GetStackCableTestFullResults(ctx context.Context, omadacId stri
 
 // GetStackCableTestIncrementResults Get stack cable test increment results
 //
-// Get stack cable test increment results.
+// Get stack cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/increment-results (the `GetStackCableTestIncrementResults` operationId).
 func (c *Client) GetStackCableTestIncrementResults(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18212,7 +18512,7 @@ func (c *Client) GetStackCableTestIncrementResults(ctx context.Context, omadacId
 
 // GetStackCableTestLogs Get stack cable test logs
 //
-// Get stack cable test logs.
+// Get stack cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/logs (the `GetStackCableTestLogs` operationId).
 func (c *Client) GetStackCableTestLogs(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18229,7 +18529,7 @@ func (c *Client) GetStackCableTestLogs(ctx context.Context, omadacId string, sit
 
 // GetStackCableTestPorts Get the port list of stack used for cable test
 //
-// Get the port list of stack used for cable test.
+// Get the port list of stack used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/ports (the `GetStackCableTestPorts` operationId).
 func (c *Client) GetStackCableTestPorts(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18246,7 +18546,7 @@ func (c *Client) GetStackCableTestPorts(ctx context.Context, omadacId string, si
 
 // StartStackCableTestWithBody Start stack cable test
 //
-// Start stack cable test.
+// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18265,7 +18565,7 @@ func (c *Client) StartStackCableTestWithBody(ctx context.Context, omadacId strin
 
 // StartStackCableTest Start stack cable test
 //
-// Start stack cable test.
+// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18284,6 +18584,8 @@ func (c *Client) StartStackCableTest(ctx context.Context, omadacId string, siteI
 
 // MoveToSiteWithBody Move OLT to another site
 //
+// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/olts/move (the `MoveToSite` operationId).
@@ -18300,6 +18602,8 @@ func (c *Client) MoveToSiteWithBody(ctx context.Context, omadacId string, siteId
 }
 
 // MoveToSite Move OLT to another site
+//
+// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18318,7 +18622,7 @@ func (c *Client) MoveToSite(ctx context.Context, omadacId string, siteId string,
 
 // ForceProvisionStack Force provision stack
 //
-// Force provision stack.
+// Force provision stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forceProvision (the `ForceProvisionStack` operationId).
 func (c *Client) ForceProvisionStack(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18335,7 +18639,7 @@ func (c *Client) ForceProvisionStack(ctx context.Context, omadacId string, siteI
 
 // ForgetStack Forget stack
 //
-// Forget stack.
+// Forget stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forget (the `ForgetStack` operationId).
 func (c *Client) ForgetStack(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18352,7 +18656,7 @@ func (c *Client) ForgetStack(ctx context.Context, omadacId string, siteId string
 
 // LocateOswStackWithBody Locate switch stack
 //
-// Locate switch stack.
+// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18371,7 +18675,7 @@ func (c *Client) LocateOswStackWithBody(ctx context.Context, omadacId string, si
 
 // LocateOswStack Locate switch stack
 //
-// Locate switch stack.
+// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18390,7 +18694,7 @@ func (c *Client) LocateOswStack(ctx context.Context, omadacId string, siteId str
 
 // RebootOswStackWithBody Reboot switch stack
 //
-// Reboot switch stack.
+// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18409,7 +18713,7 @@ func (c *Client) RebootOswStackWithBody(ctx context.Context, omadacId string, si
 
 // RebootOswStack Reboot switch stack
 //
-// Reboot switch stack.
+// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18428,6 +18732,8 @@ func (c *Client) RebootOswStack(ctx context.Context, omadacId string, siteId str
 
 // GetDetail Get OLT info
 //
+// Get OLT info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `GetDetail` operationId).
 func (c *Client) GetDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDetailRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18442,6 +18748,8 @@ func (c *Client) GetDetail(ctx context.Context, omadacId string, siteId string, 
 }
 
 // ModifyOltConfigWithBody Modify olt config
+//
+// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18460,6 +18768,8 @@ func (c *Client) ModifyOltConfigWithBody(ctx context.Context, omadacId string, s
 
 // ModifyOltConfig Modify olt config
 //
+// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfig` operationId).
@@ -18477,6 +18787,8 @@ func (c *Client) ModifyOltConfig(ctx context.Context, omadacId string, siteId st
 
 // GetEthAndPonList Get pon port and eth port of OLT
 //
+// Get pon port and eth port of OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/eth-port/and/pon-port/list (the `GetEthAndPonList` operationId).
 func (c *Client) GetEthAndPonList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEthAndPonListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18491,6 +18803,8 @@ func (c *Client) GetEthAndPonList(ctx context.Context, omadacId string, siteId s
 }
 
 // EditLagsConfigListWithBody Batch modify ETH LAG(Link Aggregation Group) config
+//
+// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 //
 // Takes any type of body and a specified content type.
 //
@@ -18509,6 +18823,8 @@ func (c *Client) EditLagsConfigListWithBody(ctx context.Context, omadacId string
 
 // EditLagsConfigList Batch modify ETH LAG(Link Aggregation Group) config
 //
+// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/edit (the `EditLagsConfigList` operationId).
@@ -18526,6 +18842,8 @@ func (c *Client) EditLagsConfigList(ctx context.Context, omadacId string, siteId
 
 // GetLagsConfigList Get ETH LAG(Link Aggregation Group) config list
 //
+// Get ETH LAG(Link Aggregation Group) config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/list (the `GetLagsConfigList` operationId).
 func (c *Client) GetLagsConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLagsConfigListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18540,6 +18858,8 @@ func (c *Client) GetLagsConfigList(ctx context.Context, omadacId string, siteId 
 }
 
 // EditPortsConfigListWithBody Batch Modify ETH Unit1 port of olt
+//
+// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 //
 // Takes any type of body and a specified content type.
 //
@@ -18558,6 +18878,8 @@ func (c *Client) EditPortsConfigListWithBody(ctx context.Context, omadacId strin
 
 // EditPortsConfigList Batch Modify ETH Unit1 port of olt
 //
+// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/edit (the `EditPortsConfigList` operationId).
@@ -18575,6 +18897,8 @@ func (c *Client) EditPortsConfigList(ctx context.Context, omadacId string, siteI
 
 // GetPortsConfigList Get ETH Unit1 port list of olt
 //
+// Get ETH Unit1 port list of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list (the `GetPortsConfigList` operationId).
 func (c *Client) GetPortsConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortsConfigListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18589,6 +18913,8 @@ func (c *Client) GetPortsConfigList(ctx context.Context, omadacId string, siteId
 }
 
 // EditAutoServicePortWithBody Batch modify auto service port
+//
+// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18607,6 +18933,8 @@ func (c *Client) EditAutoServicePortWithBody(ctx context.Context, omadacId strin
 
 // EditAutoServicePort Batch modify auto service port
 //
+// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/edit (the `EditAutoServicePort` operationId).
@@ -18624,6 +18952,8 @@ func (c *Client) EditAutoServicePort(ctx context.Context, omadacId string, siteI
 
 // GetAutoServicePortList Get auto service port list
 //
+// Get auto service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/list (the `GetAutoServicePortList` operationId).
 func (c *Client) GetAutoServicePortList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAutoServicePortListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAutoServicePortListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -18639,6 +18969,8 @@ func (c *Client) GetAutoServicePortList(ctx context.Context, omadacId string, si
 
 // GetAutoServicePortConfigPage Get auto service port config page
 //
+// Get auto service port config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/page (the `GetAutoServicePortConfigPage` operationId).
 func (c *Client) GetAutoServicePortConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAutoServicePortConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAutoServicePortConfigPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -18653,6 +18985,8 @@ func (c *Client) GetAutoServicePortConfigPage(ctx context.Context, omadacId stri
 }
 
 // EditOnuGlobalConfigStatusWithBody Modify an existing ONU global config status
+//
+// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18671,6 +19005,8 @@ func (c *Client) EditOnuGlobalConfigStatusWithBody(ctx context.Context, omadacId
 
 // EditOnuGlobalConfigStatus Modify an existing ONU global config status
 //
+// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/edit (the `EditOnuGlobalConfigStatus` operationId).
@@ -18688,6 +19024,8 @@ func (c *Client) EditOnuGlobalConfigStatus(ctx context.Context, omadacId string,
 
 // GetOnuGlobalConfigStatus Get ONU global config status
 //
+// Get ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/get (the `GetOnuGlobalConfigStatus` operationId).
 func (c *Client) GetOnuGlobalConfigStatus(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuGlobalConfigStatusRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18702,6 +19040,8 @@ func (c *Client) GetOnuGlobalConfigStatus(ctx context.Context, omadacId string, 
 }
 
 // EditOnuIsolationStatusWithBody Modify an existing ONU  isolation status
+//
+// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18720,6 +19060,8 @@ func (c *Client) EditOnuIsolationStatusWithBody(ctx context.Context, omadacId st
 
 // EditOnuIsolationStatus Modify an existing ONU  isolation status
 //
+// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/isolation/edit (the `EditOnuIsolationStatus` operationId).
@@ -18737,6 +19079,8 @@ func (c *Client) EditOnuIsolationStatus(ctx context.Context, omadacId string, si
 
 // GetOnuIsolationStatus Get ONU isolation status
 //
+// Get ONU isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/isolation/get (the `GetOnuIsolationStatus` operationId).
 func (c *Client) GetOnuIsolationStatus(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuIsolationStatusRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18751,6 +19095,8 @@ func (c *Client) GetOnuIsolationStatus(ctx context.Context, omadacId string, sit
 }
 
 // EditOnuInformationAdminStatusConfigWithBody Modify an existing ONU admin status config
+//
+// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18769,6 +19115,8 @@ func (c *Client) EditOnuInformationAdminStatusConfigWithBody(ctx context.Context
 
 // EditOnuInformationAdminStatusConfig Modify an existing ONU admin status config
 //
+// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/admin/edit (the `EditOnuInformationAdminStatusConfig` operationId).
@@ -18785,6 +19133,8 @@ func (c *Client) EditOnuInformationAdminStatusConfig(ctx context.Context, omadac
 }
 
 // EditOnuInformationDescriptionConfigWithBody Modify an existing ONU description
+//
+// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18803,6 +19153,8 @@ func (c *Client) EditOnuInformationDescriptionConfigWithBody(ctx context.Context
 
 // EditOnuInformationDescriptionConfig Modify an existing ONU description
 //
+// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/description/edit (the `EditOnuInformationDescriptionConfig` operationId).
@@ -18820,6 +19172,8 @@ func (c *Client) EditOnuInformationDescriptionConfig(ctx context.Context, omadac
 
 // GetOnuInformationDetail Get ONU information detail
 //
+// Get ONU information detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/detail/get (the `GetOnuInformationDetail` operationId).
 func (c *Client) GetOnuInformationDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuInformationDetailRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -18835,6 +19189,8 @@ func (c *Client) GetOnuInformationDetail(ctx context.Context, omadacId string, s
 
 // GetOnuInformationConfigList Get ONU information config list
 //
+// Get ONU information config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/list (the `GetOnuInformationConfigList` operationId).
 func (c *Client) GetOnuInformationConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuInformationConfigListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -18849,6 +19205,8 @@ func (c *Client) GetOnuInformationConfigList(ctx context.Context, omadacId strin
 }
 
 // RebootOnuWithBody Reboot ONU
+//
+// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 //
 // Takes any type of body and a specified content type.
 //
@@ -18867,6 +19225,8 @@ func (c *Client) RebootOnuWithBody(ctx context.Context, omadacId string, siteId 
 
 // RebootOnu Reboot ONU
 //
+// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/onu/reboot (the `RebootOnu` operationId).
@@ -18884,6 +19244,8 @@ func (c *Client) RebootOnu(ctx context.Context, omadacId string, siteId string, 
 
 // GetOnuInformationConfigPage Get ONU information config page
 //
+// Get ONU information config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/page (the `GetOnuInformationConfigPage` operationId).
 func (c *Client) GetOnuInformationConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuInformationConfigPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -18899,6 +19261,8 @@ func (c *Client) GetOnuInformationConfigPage(ctx context.Context, omadacId strin
 
 // GetOnuRebootStatusConfigList Get ONU reboot status
 //
+// Get ONU reboot status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/reboot-status/list (the `GetOnuRebootStatusConfigList` operationId).
 func (c *Client) GetOnuRebootStatusConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuRebootStatusConfigListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -18913,6 +19277,8 @@ func (c *Client) GetOnuRebootStatusConfigList(ctx context.Context, omadacId stri
 }
 
 // AddAuthenticationConfigWithBody Create authentication config
+//
+// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18931,6 +19297,8 @@ func (c *Client) AddAuthenticationConfigWithBody(ctx context.Context, omadacId s
 
 // AddAuthenticationConfig Create authentication config
 //
+// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/add (the `AddAuthenticationConfig` operationId).
@@ -18947,6 +19315,8 @@ func (c *Client) AddAuthenticationConfig(ctx context.Context, omadacId string, s
 }
 
 // EditOnuAdminStatusWithBody Modify an existing ONU admin status
+//
+// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18965,6 +19335,8 @@ func (c *Client) EditOnuAdminStatusWithBody(ctx context.Context, omadacId string
 
 // EditOnuAdminStatus Modify an existing ONU admin status
 //
+// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/admin-status/edit (the `EditOnuAdminStatus` operationId).
@@ -18981,6 +19353,8 @@ func (c *Client) EditOnuAdminStatus(ctx context.Context, omadacId string, siteId
 }
 
 // DeleteAuthenticationConfigWithBody Batch delete existing authentication config
+//
+// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18999,6 +19373,8 @@ func (c *Client) DeleteAuthenticationConfigWithBody(ctx context.Context, omadacI
 
 // DeleteAuthenticationConfig Batch delete existing authentication config
 //
+// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/delete (the `DeleteAuthenticationConfig` operationId).
@@ -19015,6 +19391,8 @@ func (c *Client) DeleteAuthenticationConfig(ctx context.Context, omadacId string
 }
 
 // EditAuthenticationConfigWithBody Modify an existing authentication config
+//
+// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19033,6 +19411,8 @@ func (c *Client) EditAuthenticationConfigWithBody(ctx context.Context, omadacId 
 
 // EditAuthenticationConfig Modify an existing authentication config
 //
+// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/edit (the `EditAuthenticationConfig` operationId).
@@ -19050,6 +19430,8 @@ func (c *Client) EditAuthenticationConfig(ctx context.Context, omadacId string, 
 
 // GetAuthenticationConfigList Get authentication config list
 //
+// Get authentication config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/list (the `GetAuthenticationConfigList` operationId).
 func (c *Client) GetAuthenticationConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAuthenticationConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAuthenticationConfigListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19065,6 +19447,8 @@ func (c *Client) GetAuthenticationConfigList(ctx context.Context, omadacId strin
 
 // GetAuthenticationConfigPage Get authentication config page
 //
+// Get authentication config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/page (the `GetAuthenticationConfigPage` operationId).
 func (c *Client) GetAuthenticationConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAuthenticationConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAuthenticationConfigPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19079,6 +19463,8 @@ func (c *Client) GetAuthenticationConfigPage(ctx context.Context, omadacId strin
 }
 
 // EditOnuAutoAuthenticationConfigWithBody Modify an existing ONU auto authentication config
+//
+// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19097,6 +19483,8 @@ func (c *Client) EditOnuAutoAuthenticationConfigWithBody(ctx context.Context, om
 
 // EditOnuAutoAuthenticationConfig Modify an existing ONU auto authentication config
 //
+// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/edit (the `EditOnuAutoAuthenticationConfig` operationId).
@@ -19114,6 +19502,8 @@ func (c *Client) EditOnuAutoAuthenticationConfig(ctx context.Context, omadacId s
 
 // GetOnuAutoAuthenticationConfig Get ONU auto authentication config
 //
+// Get ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/get (the `GetOnuAutoAuthenticationConfig` operationId).
 func (c *Client) GetOnuAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuAutoAuthenticationConfigRequest(c.Server, omadacId, siteId, deviceMac)
@@ -19128,6 +19518,8 @@ func (c *Client) GetOnuAutoAuthenticationConfig(ctx context.Context, omadacId st
 }
 
 // EditOnuPonAutoAuthenticationConfigWithBody Modify an existing ONU pon auto authentication config
+//
+// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19146,6 +19538,8 @@ func (c *Client) EditOnuPonAutoAuthenticationConfigWithBody(ctx context.Context,
 
 // EditOnuPonAutoAuthenticationConfig Modify an existing ONU pon auto authentication config
 //
+// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/edit (the `EditOnuPonAutoAuthenticationConfig` operationId).
@@ -19163,6 +19557,8 @@ func (c *Client) EditOnuPonAutoAuthenticationConfig(ctx context.Context, omadacI
 
 // GetOnuPonAutoAuthenticationConfig Get ONU pon auto authentication config
 //
+// Get ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/get (the `GetOnuPonAutoAuthenticationConfig` operationId).
 func (c *Client) GetOnuPonAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuPonAutoAuthenticationConfigParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuPonAutoAuthenticationConfigRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19177,6 +19573,8 @@ func (c *Client) GetOnuPonAutoAuthenticationConfig(ctx context.Context, omadacId
 }
 
 // AddOnuAutoAuthenticationRuleConfigWithBody Create ONU auto authentication rule
+//
+// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19195,6 +19593,8 @@ func (c *Client) AddOnuAutoAuthenticationRuleConfigWithBody(ctx context.Context,
 
 // AddOnuAutoAuthenticationRuleConfig Create ONU auto authentication rule
 //
+// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/add (the `AddOnuAutoAuthenticationRuleConfig` operationId).
@@ -19211,6 +19611,8 @@ func (c *Client) AddOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacI
 }
 
 // DeleteOnuAutoAuthenticationRuleConfigWithBody Delete an existing ONU auto authentication rule
+//
+// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19229,6 +19631,8 @@ func (c *Client) DeleteOnuAutoAuthenticationRuleConfigWithBody(ctx context.Conte
 
 // DeleteOnuAutoAuthenticationRuleConfig Delete an existing ONU auto authentication rule
 //
+// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/delete (the `DeleteOnuAutoAuthenticationRuleConfig` operationId).
@@ -19245,6 +19649,8 @@ func (c *Client) DeleteOnuAutoAuthenticationRuleConfig(ctx context.Context, omad
 }
 
 // EditOnuAutoAuthenticationRuleConfigWithBody Modify an existing ONU auto authentication rule
+//
+// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19263,6 +19669,8 @@ func (c *Client) EditOnuAutoAuthenticationRuleConfigWithBody(ctx context.Context
 
 // EditOnuAutoAuthenticationRuleConfig Modify an existing ONU auto authentication rule
 //
+// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/edit (the `EditOnuAutoAuthenticationRuleConfig` operationId).
@@ -19280,6 +19688,8 @@ func (c *Client) EditOnuAutoAuthenticationRuleConfig(ctx context.Context, omadac
 
 // GetOnuAutoAuthenticationRuleConfigList Get ONU auto authentication rule list
 //
+// Get ONU auto authentication rule list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/list (the `GetOnuAutoAuthenticationRuleConfigList` operationId).
 func (c *Client) GetOnuAutoAuthenticationRuleConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutoAuthenticationRuleConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuAutoAuthenticationRuleConfigListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19295,6 +19705,8 @@ func (c *Client) GetOnuAutoAuthenticationRuleConfigList(ctx context.Context, oma
 
 // GetOnuAutoAuthenticationRuleConfigPage Get ONU auto authentication rule page
 //
+// Get ONU auto authentication rule page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/page (the `GetOnuAutoAuthenticationRuleConfigPage` operationId).
 func (c *Client) GetOnuAutoAuthenticationRuleConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutoAuthenticationRuleConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuAutoAuthenticationRuleConfigPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19309,6 +19721,8 @@ func (c *Client) GetOnuAutoAuthenticationRuleConfigPage(ctx context.Context, oma
 }
 
 // EditOnuRegisterAutofindConfigWithBody Modify an existing ONU register auto find config
+//
+// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19327,6 +19741,8 @@ func (c *Client) EditOnuRegisterAutofindConfigWithBody(ctx context.Context, omad
 
 // EditOnuRegisterAutofindConfig Modify an existing ONU register auto find config
 //
+// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/edit (the `EditOnuRegisterAutofindConfig` operationId).
@@ -19344,6 +19760,8 @@ func (c *Client) EditOnuRegisterAutofindConfig(ctx context.Context, omadacId str
 
 // GetOnuRegisterAutofindConfig Get ONU register auto find config
 //
+// Get ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/get (the `GetOnuRegisterAutofindConfig` operationId).
 func (c *Client) GetOnuRegisterAutofindConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuRegisterAutofindConfigRequest(c.Server, omadacId, siteId, deviceMac)
@@ -19358,6 +19776,8 @@ func (c *Client) GetOnuRegisterAutofindConfig(ctx context.Context, omadacId stri
 }
 
 // AuthOnuWithBody Authenticate ONU
+//
+// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19376,6 +19796,8 @@ func (c *Client) AuthOnuWithBody(ctx context.Context, omadacId string, siteId st
 
 // AuthOnu Authenticate ONU
 //
+// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/auth (the `AuthOnu` operationId).
@@ -19392,6 +19814,8 @@ func (c *Client) AuthOnu(ctx context.Context, omadacId string, siteId string, de
 }
 
 // ClearOnuAutofindConfigWithBody Batch delete existing ONU auto find config
+//
+// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19410,6 +19834,8 @@ func (c *Client) ClearOnuAutofindConfigWithBody(ctx context.Context, omadacId st
 
 // ClearOnuAutofindConfig Batch delete existing ONU auto find config
 //
+// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/clear (the `ClearOnuAutofindConfig` operationId).
@@ -19427,6 +19853,8 @@ func (c *Client) ClearOnuAutofindConfig(ctx context.Context, omadacId string, si
 
 // GetOnuAutofindConfigList Get ONU auto find config list
 //
+// Get ONU auto find config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/list (the `GetOnuAutofindConfigList` operationId).
 func (c *Client) GetOnuAutofindConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutofindConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnuAutofindConfigListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19441,6 +19869,8 @@ func (c *Client) GetOnuAutofindConfigList(ctx context.Context, omadacId string, 
 }
 
 // GetOnuAutofindConfigPage get ONU auto find config page
+//
+// get ONU auto find config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/page (the `GetOnuAutofindConfigPage` operationId).
 func (c *Client) GetOnuAutofindConfigPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutofindConfigPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19457,6 +19887,8 @@ func (c *Client) GetOnuAutofindConfigPage(ctx context.Context, omadacId string, 
 
 // GetPonPortList Get pon port list
 //
+// Get pon port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/list (the `GetPonPortList` operationId).
 func (c *Client) GetPonPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPonPortListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -19472,6 +19904,8 @@ func (c *Client) GetPonPortList(ctx context.Context, omadacId string, siteId str
 
 // GetPonPortPage Get pon port page
 //
+// Get pon port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/page (the `GetPonPortPage` operationId).
 func (c *Client) GetPonPortPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetPonPortPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPonPortPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19486,6 +19920,8 @@ func (c *Client) GetPonPortPage(ctx context.Context, omadacId string, siteId str
 }
 
 // EditPonPortWithBody Batch modify pon port
+//
+// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19504,6 +19940,8 @@ func (c *Client) EditPonPortWithBody(ctx context.Context, omadacId string, siteI
 
 // EditPonPort Batch modify pon port
 //
+// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/edit (the `EditPonPort` operationId).
@@ -19521,6 +19959,8 @@ func (c *Client) EditPonPort(ctx context.Context, omadacId string, siteId string
 
 // GetPonPortInformationList Get pon port information list
 //
+// Get pon port information list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/informations/list (the `GetPonPortInformationList` operationId).
 func (c *Client) GetPonPortInformationList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPonPortInformationListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -19536,6 +19976,8 @@ func (c *Client) GetPonPortInformationList(ctx context.Context, omadacId string,
 
 // GetPonPortInformationPage Get pon port information page
 //
+// Get pon port information page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/informations/page (the `GetPonPortInformationPage` operationId).
 func (c *Client) GetPonPortInformationPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetPonPortInformationPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPonPortInformationPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19550,6 +19992,8 @@ func (c *Client) GetPonPortInformationPage(ctx context.Context, omadacId string,
 }
 
 // AddDBAProfileWithBody Create new DBA profile
+//
+// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19568,6 +20012,8 @@ func (c *Client) AddDBAProfileWithBody(ctx context.Context, omadacId string, sit
 
 // AddDBAProfile Create new DBA profile
 //
+// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/add (the `AddDBAProfile` operationId).
@@ -19584,6 +20030,8 @@ func (c *Client) AddDBAProfile(ctx context.Context, omadacId string, siteId stri
 }
 
 // DeleteDBAProfileWithBody Delete an existing DBA profile
+//
+// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19602,6 +20050,8 @@ func (c *Client) DeleteDBAProfileWithBody(ctx context.Context, omadacId string, 
 
 // DeleteDBAProfile Delete an existing DBA profile
 //
+// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/delete (the `DeleteDBAProfile` operationId).
@@ -19618,6 +20068,8 @@ func (c *Client) DeleteDBAProfile(ctx context.Context, omadacId string, siteId s
 }
 
 // EditDBAProfileWithBody Modify an existing DBA profile
+//
+// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19636,6 +20088,8 @@ func (c *Client) EditDBAProfileWithBody(ctx context.Context, omadacId string, si
 
 // EditDBAProfile Modify an existing DBA profile
 //
+// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/edit (the `EditDBAProfile` operationId).
@@ -19653,6 +20107,8 @@ func (c *Client) EditDBAProfile(ctx context.Context, omadacId string, siteId str
 
 // GetDBAProfileList Get DBA profile list
 //
+// Get DBA profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/list (the `GetDBAProfileList` operationId).
 func (c *Client) GetDBAProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetDBAProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDBAProfileListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19668,6 +20124,8 @@ func (c *Client) GetDBAProfileList(ctx context.Context, omadacId string, siteId 
 
 // GetDBAProfilePage Get DBA profile page
 //
+// Get DBA profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/page (the `GetDBAProfilePage` operationId).
 func (c *Client) GetDBAProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetDBAProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDBAProfilePageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19682,6 +20140,8 @@ func (c *Client) GetDBAProfilePage(ctx context.Context, omadacId string, siteId 
 }
 
 // AddLineProfileWithBody Create new line profile
+//
+// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19700,6 +20160,8 @@ func (c *Client) AddLineProfileWithBody(ctx context.Context, omadacId string, si
 
 // AddLineProfile Create new line profile
 //
+// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/add (the `AddLineProfile` operationId).
@@ -19716,6 +20178,8 @@ func (c *Client) AddLineProfile(ctx context.Context, omadacId string, siteId str
 }
 
 // DeleteLineProfileWithBody Delete an existing line profile
+//
+// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19734,6 +20198,8 @@ func (c *Client) DeleteLineProfileWithBody(ctx context.Context, omadacId string,
 
 // DeleteLineProfile Delete an existing line profile
 //
+// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/delete (the `DeleteLineProfile` operationId).
@@ -19750,6 +20216,8 @@ func (c *Client) DeleteLineProfile(ctx context.Context, omadacId string, siteId 
 }
 
 // EditLineProfileWithBody Modify an existing line profile
+//
+// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19768,6 +20236,8 @@ func (c *Client) EditLineProfileWithBody(ctx context.Context, omadacId string, s
 
 // EditLineProfile Modify an existing line profile
 //
+// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/edit (the `EditLineProfile` operationId).
@@ -19785,6 +20255,8 @@ func (c *Client) EditLineProfile(ctx context.Context, omadacId string, siteId st
 
 // GetLineProfileList Get line profile list
 //
+// Get line profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/list (the `GetLineProfileList` operationId).
 func (c *Client) GetLineProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetLineProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLineProfileListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19800,6 +20272,8 @@ func (c *Client) GetLineProfileList(ctx context.Context, omadacId string, siteId
 
 // GetLineProfilePage Get line profile page
 //
+// Get line profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/page (the `GetLineProfilePage` operationId).
 func (c *Client) GetLineProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetLineProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLineProfilePageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -19814,6 +20288,8 @@ func (c *Client) GetLineProfilePage(ctx context.Context, omadacId string, siteId
 }
 
 // AddGemMappingWithBody Create new gem mapping
+//
+// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19832,6 +20308,8 @@ func (c *Client) AddGemMappingWithBody(ctx context.Context, omadacId string, sit
 
 // AddGemMapping Create new gem mapping
 //
+// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/add (the `AddGemMapping` operationId).
@@ -19848,6 +20326,8 @@ func (c *Client) AddGemMapping(ctx context.Context, omadacId string, siteId stri
 }
 
 // DeleteGemMappingWithBody Delete an existing gem mapping
+//
+// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19866,6 +20346,8 @@ func (c *Client) DeleteGemMappingWithBody(ctx context.Context, omadacId string, 
 
 // DeleteGemMapping Delete an existing gem mapping
 //
+// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/delete (the `DeleteGemMapping` operationId).
@@ -19882,6 +20364,8 @@ func (c *Client) DeleteGemMapping(ctx context.Context, omadacId string, siteId s
 }
 
 // EditGemMappingWithBody Modify an existing gem mapping
+//
+// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19900,6 +20384,8 @@ func (c *Client) EditGemMappingWithBody(ctx context.Context, omadacId string, si
 
 // EditGemMapping Modify an existing gem mapping
 //
+// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/edit (the `EditGemMapping` operationId).
@@ -19917,6 +20403,8 @@ func (c *Client) EditGemMapping(ctx context.Context, omadacId string, siteId str
 
 // GetGemMappingList Get gem mapping list
 //
+// Get gem mapping list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/list (the `GetGemMappingList` operationId).
 func (c *Client) GetGemMappingList(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemMappingListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGemMappingListRequest(c.Server, omadacId, siteId, deviceMac, lineProfileId, params)
@@ -19932,6 +20420,8 @@ func (c *Client) GetGemMappingList(ctx context.Context, omadacId string, siteId 
 
 // GetGemMappingPage Get gem mapping page
 //
+// Get gem mapping page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/page (the `GetGemMappingPage` operationId).
 func (c *Client) GetGemMappingPage(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemMappingPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGemMappingPageRequest(c.Server, omadacId, siteId, deviceMac, lineProfileId, params)
@@ -19946,6 +20436,8 @@ func (c *Client) GetGemMappingPage(ctx context.Context, omadacId string, siteId 
 }
 
 // AddGemPortWithBody Create new gem port
+//
+// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19964,6 +20456,8 @@ func (c *Client) AddGemPortWithBody(ctx context.Context, omadacId string, siteId
 
 // AddGemPort Create new gem port
 //
+// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/add (the `AddGemPort` operationId).
@@ -19980,6 +20474,8 @@ func (c *Client) AddGemPort(ctx context.Context, omadacId string, siteId string,
 }
 
 // DeleteGemPortWithBody Delete an existing gem port
+//
+// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19998,6 +20494,8 @@ func (c *Client) DeleteGemPortWithBody(ctx context.Context, omadacId string, sit
 
 // DeleteGemPort Delete an existing gem port
 //
+// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/delete (the `DeleteGemPort` operationId).
@@ -20014,6 +20512,8 @@ func (c *Client) DeleteGemPort(ctx context.Context, omadacId string, siteId stri
 }
 
 // EditGemPortWithBody Modify an existing gem port
+//
+// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20032,6 +20532,8 @@ func (c *Client) EditGemPortWithBody(ctx context.Context, omadacId string, siteI
 
 // EditGemPort Modify an existing gem port
 //
+// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/edit (the `EditGemPort` operationId).
@@ -20049,6 +20551,8 @@ func (c *Client) EditGemPort(ctx context.Context, omadacId string, siteId string
 
 // GetGemPortList Get gem port list
 //
+// Get gem port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/list (the `GetGemPortList` operationId).
 func (c *Client) GetGemPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemPortListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGemPortListRequest(c.Server, omadacId, siteId, deviceMac, lineProfileId, params)
@@ -20064,6 +20568,8 @@ func (c *Client) GetGemPortList(ctx context.Context, omadacId string, siteId str
 
 // GetGemPortPage Get gem port page
 //
+// Get gem port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/page (the `GetGemPortPage` operationId).
 func (c *Client) GetGemPortPage(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemPortPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGemPortPageRequest(c.Server, omadacId, siteId, deviceMac, lineProfileId, params)
@@ -20078,6 +20584,8 @@ func (c *Client) GetGemPortPage(ctx context.Context, omadacId string, siteId str
 }
 
 // AddTcontWithBody Create new t-cont
+//
+// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20096,6 +20604,8 @@ func (c *Client) AddTcontWithBody(ctx context.Context, omadacId string, siteId s
 
 // AddTcont Create new t-cont
 //
+// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/add (the `AddTcont` operationId).
@@ -20112,6 +20622,8 @@ func (c *Client) AddTcont(ctx context.Context, omadacId string, siteId string, d
 }
 
 // DeleteTcontWithBody Delete an existing t-cont
+//
+// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20130,6 +20642,8 @@ func (c *Client) DeleteTcontWithBody(ctx context.Context, omadacId string, siteI
 
 // DeleteTcont Delete an existing t-cont
 //
+// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/delete (the `DeleteTcont` operationId).
@@ -20146,6 +20660,8 @@ func (c *Client) DeleteTcont(ctx context.Context, omadacId string, siteId string
 }
 
 // EditTcontWithBody Modify an existing t-cont
+//
+// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20164,6 +20680,8 @@ func (c *Client) EditTcontWithBody(ctx context.Context, omadacId string, siteId 
 
 // EditTcont Modify an existing t-cont
 //
+// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/edit (the `EditTcont` operationId).
@@ -20181,6 +20699,8 @@ func (c *Client) EditTcont(ctx context.Context, omadacId string, siteId string, 
 
 // GetTcontList Get t-cont list
 //
+// Get t-cont list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/list (the `GetTcontList` operationId).
 func (c *Client) GetTcontList(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetTcontListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTcontListRequest(c.Server, omadacId, siteId, deviceMac, lineProfileId, params)
@@ -20196,6 +20716,8 @@ func (c *Client) GetTcontList(ctx context.Context, omadacId string, siteId strin
 
 // GetTcontPage Get t-cont page
 //
+// Get t-cont page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/page (the `GetTcontPage` operationId).
 func (c *Client) GetTcontPage(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetTcontPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTcontPageRequest(c.Server, omadacId, siteId, deviceMac, lineProfileId, params)
@@ -20210,6 +20732,8 @@ func (c *Client) GetTcontPage(ctx context.Context, omadacId string, siteId strin
 }
 
 // AddServicePortProfileWithBody Create new service port profile
+//
+// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20228,6 +20752,8 @@ func (c *Client) AddServicePortProfileWithBody(ctx context.Context, omadacId str
 
 // AddServicePortProfile Create new service port profile
 //
+// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/add (the `AddServicePortProfile` operationId).
@@ -20244,6 +20770,8 @@ func (c *Client) AddServicePortProfile(ctx context.Context, omadacId string, sit
 }
 
 // DeleteServicePortProfileWithBody Delete an existing service port profile
+//
+// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20262,6 +20790,8 @@ func (c *Client) DeleteServicePortProfileWithBody(ctx context.Context, omadacId 
 
 // DeleteServicePortProfile Delete an existing service port profile
 //
+// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/delete (the `DeleteServicePortProfile` operationId).
@@ -20278,6 +20808,8 @@ func (c *Client) DeleteServicePortProfile(ctx context.Context, omadacId string, 
 }
 
 // AddServicePortProfileDetailWithBody Create new service port profile detail
+//
+// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20296,6 +20828,8 @@ func (c *Client) AddServicePortProfileDetailWithBody(ctx context.Context, omadac
 
 // AddServicePortProfileDetail Create new service port profile detail
 //
+// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/add (the `AddServicePortProfileDetail` operationId).
@@ -20312,6 +20846,8 @@ func (c *Client) AddServicePortProfileDetail(ctx context.Context, omadacId strin
 }
 
 // DeleteServicePortProfileDetailWithBody Delete an existing service port profile detail
+//
+// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20330,6 +20866,8 @@ func (c *Client) DeleteServicePortProfileDetailWithBody(ctx context.Context, oma
 
 // DeleteServicePortProfileDetail Delete an existing service port profile detail
 //
+// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/delete (the `DeleteServicePortProfileDetail` operationId).
@@ -20346,6 +20884,8 @@ func (c *Client) DeleteServicePortProfileDetail(ctx context.Context, omadacId st
 }
 
 // EditServicePortProfileDetailWithBody Modify an existing service port profile detail
+//
+// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20364,6 +20904,8 @@ func (c *Client) EditServicePortProfileDetailWithBody(ctx context.Context, omada
 
 // EditServicePortProfileDetail Modify an existing service port profile detail
 //
+// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/edit (the `EditServicePortProfileDetail` operationId).
@@ -20381,6 +20923,8 @@ func (c *Client) EditServicePortProfileDetail(ctx context.Context, omadacId stri
 
 // GetServicePortProfileListDetail Get service port profile list detail
 //
+// Get service port profile list detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/list (the `GetServicePortProfileListDetail` operationId).
 func (c *Client) GetServicePortProfileListDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfileListDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServicePortProfileListDetailRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20396,6 +20940,8 @@ func (c *Client) GetServicePortProfileListDetail(ctx context.Context, omadacId s
 
 // GetServicePortProfilePageDetail Get service port profile page detail
 //
+// Get service port profile page detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/page (the `GetServicePortProfilePageDetail` operationId).
 func (c *Client) GetServicePortProfilePageDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfilePageDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServicePortProfilePageDetailRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20410,6 +20956,8 @@ func (c *Client) GetServicePortProfilePageDetail(ctx context.Context, omadacId s
 }
 
 // EditServicePortProfileWithBody Modify an existing service port profile
+//
+// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20428,6 +20976,8 @@ func (c *Client) EditServicePortProfileWithBody(ctx context.Context, omadacId st
 
 // EditServicePortProfile Modify an existing service port profile
 //
+// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/edit (the `EditServicePortProfile` operationId).
@@ -20445,6 +20995,8 @@ func (c *Client) EditServicePortProfile(ctx context.Context, omadacId string, si
 
 // GetServicePortProfileList Get service port profile list
 //
+// Get service port profile list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/list (the `GetServicePortProfileList` operationId).
 func (c *Client) GetServicePortProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServicePortProfileListRequest(c.Server, omadacId, siteId, deviceMac)
@@ -20460,6 +21012,8 @@ func (c *Client) GetServicePortProfileList(ctx context.Context, omadacId string,
 
 // GetServicePortProfilePage Get service port profile page
 //
+// Get service port profile page<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/page (the `GetServicePortProfilePage` operationId).
 func (c *Client) GetServicePortProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServicePortProfilePageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20474,6 +21028,8 @@ func (c *Client) GetServicePortProfilePage(ctx context.Context, omadacId string,
 }
 
 // AddServiceProfileWithBody Create new service profile
+//
+// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20492,6 +21048,8 @@ func (c *Client) AddServiceProfileWithBody(ctx context.Context, omadacId string,
 
 // AddServiceProfile Create new service profile
 //
+// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/add (the `AddServiceProfile` operationId).
@@ -20508,6 +21066,8 @@ func (c *Client) AddServiceProfile(ctx context.Context, omadacId string, siteId 
 }
 
 // DeleteServiceProfileWithBody Delete an existing service profile
+//
+// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20526,6 +21086,8 @@ func (c *Client) DeleteServiceProfileWithBody(ctx context.Context, omadacId stri
 
 // DeleteServiceProfile Delete an existing service profile
 //
+// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/delete (the `DeleteServiceProfile` operationId).
@@ -20542,6 +21104,8 @@ func (c *Client) DeleteServiceProfile(ctx context.Context, omadacId string, site
 }
 
 // EditServiceProfileWithBody Modify an existing service profile
+//
+// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20560,6 +21124,8 @@ func (c *Client) EditServiceProfileWithBody(ctx context.Context, omadacId string
 
 // EditServiceProfile Modify an existing service profile
 //
+// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/edit (the `EditServiceProfile` operationId).
@@ -20577,6 +21143,8 @@ func (c *Client) EditServiceProfile(ctx context.Context, omadacId string, siteId
 
 // GetServiceProfileList Get service profile list
 //
+// Get service profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/list (the `GetServiceProfileList` operationId).
 func (c *Client) GetServiceProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServiceProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceProfileListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20592,6 +21160,8 @@ func (c *Client) GetServiceProfileList(ctx context.Context, omadacId string, sit
 
 // GetServiceProfilePage Get service profile page
 //
+// Get service profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/page (the `GetServiceProfilePage` operationId).
 func (c *Client) GetServiceProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServiceProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceProfilePageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20606,6 +21176,8 @@ func (c *Client) GetServiceProfilePage(ctx context.Context, omadacId string, sit
 }
 
 // EditOntEthPortWithBody Modify an existing ont eth port
+//
+// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20624,6 +21196,8 @@ func (c *Client) EditOntEthPortWithBody(ctx context.Context, omadacId string, si
 
 // EditOntEthPort Modify an existing ont eth port
 //
+// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/edit (the `EditOntEthPort` operationId).
@@ -20641,6 +21215,8 @@ func (c *Client) EditOntEthPort(ctx context.Context, omadacId string, siteId str
 
 // GetOntEthPortList Get ont eth port list
 //
+// Get ont eth port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/list (the `GetOntEthPortList` operationId).
 func (c *Client) GetOntEthPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, params *GetOntEthPortListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOntEthPortListRequest(c.Server, omadacId, siteId, deviceMac, serviceId, params)
@@ -20655,6 +21231,8 @@ func (c *Client) GetOntEthPortList(ctx context.Context, omadacId string, siteId 
 }
 
 // EditOntPotsPortWithBody Modify an existing ont pots port
+//
+// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20673,6 +21251,8 @@ func (c *Client) EditOntPotsPortWithBody(ctx context.Context, omadacId string, s
 
 // EditOntPotsPort Modify an existing ont pots port
 //
+// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/edit (the `EditOntPotsPort` operationId).
@@ -20690,6 +21270,8 @@ func (c *Client) EditOntPotsPort(ctx context.Context, omadacId string, siteId st
 
 // GetOntPotsPortList Get ont pots port list
 //
+// Get ont pots port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/list (the `GetOntPotsPortList` operationId).
 func (c *Client) GetOntPotsPortList(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, params *GetOntPotsPortListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOntPotsPortListRequest(c.Server, omadacId, siteId, deviceMac, serviceId, params)
@@ -20704,6 +21286,8 @@ func (c *Client) GetOntPotsPortList(ctx context.Context, omadacId string, siteId
 }
 
 // AddTrafficProfileWithBody Create new traffic profile
+//
+// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20722,6 +21306,8 @@ func (c *Client) AddTrafficProfileWithBody(ctx context.Context, omadacId string,
 
 // AddTrafficProfile Create new traffic profile
 //
+// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/add (the `AddTrafficProfile` operationId).
@@ -20738,6 +21324,8 @@ func (c *Client) AddTrafficProfile(ctx context.Context, omadacId string, siteId 
 }
 
 // DeleteTrafficProfileWithBody Delete an existing traffic profile
+//
+// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20756,6 +21344,8 @@ func (c *Client) DeleteTrafficProfileWithBody(ctx context.Context, omadacId stri
 
 // DeleteTrafficProfile Delete an existing traffic profile
 //
+// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/delete (the `DeleteTrafficProfile` operationId).
@@ -20772,6 +21362,8 @@ func (c *Client) DeleteTrafficProfile(ctx context.Context, omadacId string, site
 }
 
 // EditTrafficProfileWithBody Modify an existing traffic profile
+//
+// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20790,6 +21382,8 @@ func (c *Client) EditTrafficProfileWithBody(ctx context.Context, omadacId string
 
 // EditTrafficProfile Modify an existing traffic profile
 //
+// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/edit (the `EditTrafficProfile` operationId).
@@ -20807,6 +21401,8 @@ func (c *Client) EditTrafficProfile(ctx context.Context, omadacId string, siteId
 
 // GetTrafficProfileList Get traffic profile list
 //
+// Get traffic profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/list (the `GetTrafficProfileList` operationId).
 func (c *Client) GetTrafficProfileList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetTrafficProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTrafficProfileListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20821,6 +21417,8 @@ func (c *Client) GetTrafficProfileList(ctx context.Context, omadacId string, sit
 }
 
 // GetTrafficProfilePage Get traffic profile page
+//
+// Get traffic profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/page (the `GetTrafficProfilePage` operationId).
 func (c *Client) GetTrafficProfilePage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetTrafficProfilePageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -20837,6 +21435,8 @@ func (c *Client) GetTrafficProfilePage(ctx context.Context, omadacId string, sit
 
 // GetAutoRefreshConfig Get auto refresh config
 //
+// Get auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs (the `GetAutoRefreshConfig` operationId).
 func (c *Client) GetAutoRefreshConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAutoRefreshConfigRequest(c.Server, omadacId, siteId, deviceMac)
@@ -20851,6 +21451,8 @@ func (c *Client) GetAutoRefreshConfig(ctx context.Context, omadacId string, site
 }
 
 // EditAutoRefreshConfigWithBody Modify an existing auto refresh config
+//
+// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20869,6 +21471,8 @@ func (c *Client) EditAutoRefreshConfigWithBody(ctx context.Context, omadacId str
 
 // EditAutoRefreshConfig Modify an existing auto refresh config
 //
+// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs/edit (the `EditAutoRefreshConfig` operationId).
@@ -20885,6 +21489,8 @@ func (c *Client) EditAutoRefreshConfig(ctx context.Context, omadacId string, sit
 }
 
 // ClearStatisticInfoWithBody Batch delete existing statistic info
+//
+// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20903,6 +21509,8 @@ func (c *Client) ClearStatisticInfoWithBody(ctx context.Context, omadacId string
 
 // ClearStatisticInfo Batch delete existing statistic info
 //
+// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/clear (the `ClearStatisticInfo` operationId).
@@ -20920,6 +21528,8 @@ func (c *Client) ClearStatisticInfo(ctx context.Context, omadacId string, siteId
 
 // GetStatisticInfoDetail Get statistic info detail
 //
+// Get statistic info detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/detail (the `GetStatisticInfoDetail` operationId).
 func (c *Client) GetStatisticInfoDetail(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetStatisticInfoDetailRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20934,6 +21544,8 @@ func (c *Client) GetStatisticInfoDetail(ctx context.Context, omadacId string, si
 }
 
 // GetStatisticInfoList Get statistic info list
+//
+// Get statistic info list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/list (the `GetStatisticInfoList` operationId).
 func (c *Client) GetStatisticInfoList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -20950,6 +21562,8 @@ func (c *Client) GetStatisticInfoList(ctx context.Context, omadacId string, site
 
 // GetStatisticInfoPage Get statistic info page
 //
+// Get statistic info page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/page (the `GetStatisticInfoPage` operationId).
 func (c *Client) GetStatisticInfoPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetStatisticInfoPageRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -20964,6 +21578,8 @@ func (c *Client) GetStatisticInfoPage(ctx context.Context, omadacId string, site
 }
 
 // AddServicePortWithBody Create new service port
+//
+// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -20982,6 +21598,8 @@ func (c *Client) AddServicePortWithBody(ctx context.Context, omadacId string, si
 
 // AddServicePort Create new service port
 //
+// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/add (the `AddServicePort` operationId).
@@ -20998,6 +21616,8 @@ func (c *Client) AddServicePort(ctx context.Context, omadacId string, siteId str
 }
 
 // DeleteServicePortWithBody Batch delete existing service port
+//
+// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21016,6 +21636,8 @@ func (c *Client) DeleteServicePortWithBody(ctx context.Context, omadacId string,
 
 // DeleteServicePort Batch delete existing service port
 //
+// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/delete (the `DeleteServicePort` operationId).
@@ -21032,6 +21654,8 @@ func (c *Client) DeleteServicePort(ctx context.Context, omadacId string, siteId 
 }
 
 // EditServicePortWithBody Modify an existing service port
+//
+// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21050,6 +21674,8 @@ func (c *Client) EditServicePortWithBody(ctx context.Context, omadacId string, s
 
 // EditServicePort Modify an existing service port
 //
+// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/edit (the `EditServicePort` operationId).
@@ -21067,6 +21693,8 @@ func (c *Client) EditServicePort(ctx context.Context, omadacId string, siteId st
 
 // GetServicePortList Get service port list
 //
+// Get service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/list (the `GetServicePortList` operationId).
 func (c *Client) GetServicePortList(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServicePortListRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -21081,6 +21709,8 @@ func (c *Client) GetServicePortList(ctx context.Context, omadacId string, siteId
 }
 
 // GetServicePortPage Get service port page
+//
+// Get service port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/page (the `GetServicePortPage` operationId).
 func (c *Client) GetServicePortPage(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21097,7 +21727,7 @@ func (c *Client) GetServicePortPage(ctx context.Context, omadacId string, siteId
 
 // EditManagementSystemInterfacesWithBody Modify OLT Management System Interface
 //
-// Modify OLT Management System Interface.
+// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21116,7 +21746,7 @@ func (c *Client) EditManagementSystemInterfacesWithBody(ctx context.Context, oma
 
 // EditManagementSystemInterfaces Modify OLT Management System Interface
 //
-// Modify OLT Management System Interface.
+// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21135,7 +21765,7 @@ func (c *Client) EditManagementSystemInterfaces(ctx context.Context, omadacId st
 
 // GetManagementSystemInterfaces Get OLT Management System Interface list
 //
-// Get OLT Management System Interface list.
+// Get OLT Management System Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/get (the `GetManagementSystemInterfaces` operationId).
 func (c *Client) GetManagementSystemInterfaces(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21152,6 +21782,8 @@ func (c *Client) GetManagementSystemInterfaces(ctx context.Context, omadacId str
 
 // GetConfig Get OLT description info
 //
+// Get OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfig` operationId).
 func (c *Client) GetConfig(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetConfigRequest(c.Server, omadacId, siteId, deviceMac)
@@ -21166,6 +21798,8 @@ func (c *Client) GetConfig(ctx context.Context, omadacId string, siteId string, 
 }
 
 // EditConfigWithBody Modify OLT description info
+//
+// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21184,6 +21818,8 @@ func (c *Client) EditConfigWithBody(ctx context.Context, omadacId string, siteId
 
 // EditConfig Modify OLT description info
 //
+// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfig` operationId).
@@ -21201,6 +21837,8 @@ func (c *Client) EditConfig(ctx context.Context, omadacId string, siteId string,
 
 // RebootNow Reboot OLT
 //
+// Reboot OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-tools/reboot/now (the `RebootNow` operationId).
 func (c *Client) RebootNow(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRebootNowRequest(c.Server, omadacId, siteId, deviceMac)
@@ -21215,6 +21853,8 @@ func (c *Client) RebootNow(ctx context.Context, omadacId string, siteId string, 
 }
 
 // GetOswStackDDMInfo Get stack ddm info.
+//
+// Get stack ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ddm/info (the `GetOswStackDDMInfo` operationId).
 func (c *Client) GetOswStackDDMInfo(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21231,7 +21871,7 @@ func (c *Client) GetOswStackDDMInfo(ctx context.Context, omadacId string, siteId
 
 // GetGridStackDhcpUserList Get stack dhcp user list
 //
-// Get stack dhcp user list.
+// Get stack dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/dhcp/user-list (the `GetGridStackDhcpUserList` operationId).
 func (c *Client) GetGridStackDhcpUserList(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackDhcpUserListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21248,6 +21888,8 @@ func (c *Client) GetGridStackDhcpUserList(ctx context.Context, omadacId string, 
 
 // DownloadStackDeviceInfo Download stack device info.
 //
+// Download stack device info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/downloadDeviceInfo (the `DownloadStackDeviceInfo` operationId).
 func (c *Client) DownloadStackDeviceInfo(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDownloadStackDeviceInfoRequest(c.Server, omadacId, siteId, stackId)
@@ -21263,7 +21905,7 @@ func (c *Client) DownloadStackDeviceInfo(ctx context.Context, omadacId string, s
 
 // ListStackInterfaces List Stack Interfaces
 //
-// List Stack Interfaces, include VLAN Interface and Loopback Interface.
+// List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces (the `ListStackInterfaces` operationId).
 func (c *Client) ListStackInterfaces(ctx context.Context, omadacId string, siteId string, stackId string, params *ListStackInterfacesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21280,7 +21922,7 @@ func (c *Client) ListStackInterfaces(ctx context.Context, omadacId string, siteI
 
 // ListStackBriefInterfaces List Stack Brief Interfaces
 //
-// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/brief (the `ListStackBriefInterfaces` operationId).
 func (c *Client) ListStackBriefInterfaces(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21297,7 +21939,7 @@ func (c *Client) ListStackBriefInterfaces(ctx context.Context, omadacId string, 
 
 // ModifyPmtudStatus2WithBody Modify Stack Path MTU Discovery
 //
-// modify Stack Path MTU Discovery.
+// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -21316,7 +21958,7 @@ func (c *Client) ModifyPmtudStatus2WithBody(ctx context.Context, omadacId string
 
 // ModifyPmtudStatus2 Modify Stack Path MTU Discovery
 //
-// modify Stack Path MTU Discovery.
+// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21335,7 +21977,7 @@ func (c *Client) ModifyPmtudStatus2(ctx context.Context, omadacId string, siteId
 
 // GetGridStackLldpNeighborTable Get stack lldp neighbor table
 //
-// Get stack lldp neighbor table.
+// Get stack lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/lldp-neighbors (the `GetGridStackLldpNeighborTable` operationId).
 func (c *Client) GetGridStackLldpNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackLldpNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21352,7 +21994,7 @@ func (c *Client) GetGridStackLldpNeighborTable(ctx context.Context, omadacId str
 
 // CreateLoopbackInterface1WithBody Create Stack Loopback Interface
 //
-// Create Stack Loopback Interface.
+// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -21371,7 +22013,7 @@ func (c *Client) CreateLoopbackInterface1WithBody(ctx context.Context, omadacId 
 
 // CreateLoopbackInterface1 Create Stack Loopback Interface
 //
-// Create Stack Loopback Interface.
+// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21390,7 +22032,7 @@ func (c *Client) CreateLoopbackInterface1(ctx context.Context, omadacId string, 
 
 // DeleteLoopbackInterface1 Delete Stack Loopback Interface
 //
-// Delete Stack Loopback Interface.
+// Delete Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface/{loopbackInterfaceId} (the `DeleteLoopbackInterface1` operationId).
 func (c *Client) DeleteLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21407,7 +22049,7 @@ func (c *Client) DeleteLoopbackInterface1(ctx context.Context, omadacId string, 
 
 // ModfiyLoopbackInterface1WithBody Modify Stack Loopback Interface
 //
-// Modify Stack Loopback Interface.
+// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -21426,7 +22068,7 @@ func (c *Client) ModfiyLoopbackInterface1WithBody(ctx context.Context, omadacId 
 
 // ModfiyLoopbackInterface1 Modify Stack Loopback Interface
 //
-// Modify Stack Loopback Interface.
+// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21445,7 +22087,7 @@ func (c *Client) ModfiyLoopbackInterface1(ctx context.Context, omadacId string, 
 
 // GetGridStackOspfNeighborTable Get stack ospf neighbor table
 //
-// Get stack ospf neighbor table.
+// Get stack ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ospf-neighbors (the `GetGridStackOspfNeighborTable` operationId).
 func (c *Client) GetGridStackOspfNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackOspfNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21462,7 +22104,7 @@ func (c *Client) GetGridStackOspfNeighborTable(ctx context.Context, omadacId str
 
 // GetStackRpvstInstances Get Stack Rpvst Instances
 //
-// Get Stack Rpvst Instances.
+// Get Stack Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/rpvst-instances (the `GetStackRpvstInstances` operationId).
 func (c *Client) GetStackRpvstInstances(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21479,7 +22121,7 @@ func (c *Client) GetStackRpvstInstances(ctx context.Context, omadacId string, si
 
 // GetStackUsedSdmNum Get the used sdm template num on the stack
 //
-// Get the used template num on the stack.
+// Get the used template num on the stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/sdm-used (the `GetStackUsedSdmNum` operationId).
 func (c *Client) GetStackUsedSdmNum(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21496,7 +22138,7 @@ func (c *Client) GetStackUsedSdmNum(ctx context.Context, omadacId string, siteId
 
 // GetRpvstInstancesDetailWithBody Get Stack StpInstanceDetail
 //
-// Get Stack StpInstanceDetail.
+// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21515,7 +22157,7 @@ func (c *Client) GetRpvstInstancesDetailWithBody(ctx context.Context, omadacId s
 
 // GetRpvstInstancesDetail Get Stack StpInstanceDetail
 //
-// Get Stack StpInstanceDetail.
+// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21534,7 +22176,7 @@ func (c *Client) GetRpvstInstancesDetail(ctx context.Context, omadacId string, s
 
 // GetGridOswStackList Get stack list
 //
-// Get stack list.
+// Get stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks (the `GetGridOswStackList` operationId).
 func (c *Client) GetGridOswStackList(ctx context.Context, omadacId string, siteId string, params *GetGridOswStackListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21551,7 +22193,7 @@ func (c *Client) GetGridOswStackList(ctx context.Context, omadacId string, siteI
 
 // CreateOswStackWithBody Create Switch Stack
 //
-// Create Switch Stack.
+// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21570,7 +22212,7 @@ func (c *Client) CreateOswStackWithBody(ctx context.Context, omadacId string, si
 
 // CreateOswStack Create Switch Stack
 //
-// Create Switch Stack.
+// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21589,7 +22231,7 @@ func (c *Client) CreateOswStack(ctx context.Context, omadacId string, siteId str
 
 // DetectSwitchStackMembersForAllStacks Detect switch stacks members for all stacks
 //
-// Detect switch stacks members for all stacks.
+// Detect switch stacks members for all stacks.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/detect (the `DetectSwitchStackMembersForAllStacks` operationId).
 func (c *Client) DetectSwitchStackMembersForAllStacks(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21606,7 +22248,7 @@ func (c *Client) DetectSwitchStackMembersForAllStacks(ctx context.Context, omada
 
 // DetectSwitchStackMembers Detect switch stack members
 //
-// Detect switch stack members.
+// Detect switch stack members.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/detect/{stackId} (the `DetectSwitchStackMembers` operationId).
 func (c *Client) DetectSwitchStackMembers(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21623,7 +22265,7 @@ func (c *Client) DetectSwitchStackMembers(ctx context.Context, omadacId string, 
 
 // GetGridDiscoveryStackList Get discovery stack list
 //
-// Get discovery stack list.
+// Get discovery stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/discovery (the `GetGridDiscoveryStackList` operationId).
 func (c *Client) GetGridDiscoveryStackList(ctx context.Context, omadacId string, siteId string, params *GetGridDiscoveryStackListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21640,7 +22282,7 @@ func (c *Client) GetGridDiscoveryStackList(ctx context.Context, omadacId string,
 
 // GetStackableSwitches Get stackable switches
 //
-// Get stackable switches.
+// Get stackable switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/switches (the `GetStackableSwitches` operationId).
 func (c *Client) GetStackableSwitches(ctx context.Context, omadacId string, siteId string, params *GetStackableSwitchesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21657,7 +22299,7 @@ func (c *Client) GetStackableSwitches(ctx context.Context, omadacId string, site
 
 // DeleteOswStack Delete Switch Stack
 //
-// Delete Switch Stack.
+// Delete Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} (the `DeleteOswStack` operationId).
 func (c *Client) DeleteOswStack(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21674,7 +22316,7 @@ func (c *Client) DeleteOswStack(ctx context.Context, omadacId string, siteId str
 
 // GetOswStackDetail Get stack detail
 //
-// Get stack detail.
+// Get stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} (the `GetOswStackDetail` operationId).
 func (c *Client) GetOswStackDetail(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21691,7 +22333,7 @@ func (c *Client) GetOswStackDetail(ctx context.Context, omadacId string, siteId 
 
 // ModifyOswStackWithBody Modify Switch Stack
 //
-// Modify Switch Stack.
+// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21710,7 +22352,7 @@ func (c *Client) ModifyOswStackWithBody(ctx context.Context, omadacId string, si
 
 // ModifyOswStack Modify Switch Stack
 //
-// Modify Switch Stack.
+// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21729,7 +22371,7 @@ func (c *Client) ModifyOswStack(ctx context.Context, omadacId string, siteId str
 
 // ModifyOswStackDetailWithBody Modify stack detail
 //
-// Modify stack detail.
+// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21748,7 +22390,7 @@ func (c *Client) ModifyOswStackDetailWithBody(ctx context.Context, omadacId stri
 
 // ModifyOswStackDetail Modify stack detail
 //
-// Modify stack detail.
+// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21767,7 +22409,7 @@ func (c *Client) ModifyOswStackDetail(ctx context.Context, omadacId string, site
 
 // ModifyStackLoopbackControlWithBody Modify stack loopback control
 //
-// Modify stack loopback control.
+// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21786,7 +22428,7 @@ func (c *Client) ModifyStackLoopbackControlWithBody(ctx context.Context, omadacI
 
 // ModifyStackLoopbackControl Modify stack loopback control
 //
-// Modify stack loopback control.
+// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21805,7 +22447,7 @@ func (c *Client) ModifyStackLoopbackControl(ctx context.Context, omadacId string
 
 // GetOswStackLagList Get stack lag List
 //
-// Get stack lag List.
+// Get stack lag List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags (the `GetOswStackLagList` operationId).
 func (c *Client) GetOswStackLagList(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21822,7 +22464,7 @@ func (c *Client) GetOswStackLagList(ctx context.Context, omadacId string, siteId
 
 // DeleteOswStackLag Delete stack lag
 //
-// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2
+// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} (the `DeleteOswStackLag` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -21840,7 +22482,7 @@ func (c *Client) DeleteOswStackLag(ctx context.Context, omadacId string, siteId 
 
 // GetOswStackLag Get stack lag
 //
-// Get stack lag.
+// Get stack lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} (the `GetOswStackLag` operationId).
 func (c *Client) GetOswStackLag(ctx context.Context, omadacId string, siteId string, stackId string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21857,7 +22499,7 @@ func (c *Client) GetOswStackLag(ctx context.Context, omadacId string, siteId str
 
 // ModifyOswStackLagWithBody Modify stack lag
 //
-// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21877,7 +22519,7 @@ func (c *Client) ModifyOswStackLagWithBody(ctx context.Context, omadacId string,
 
 // ModifyOswStackLag Modify stack lag
 //
-// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21897,7 +22539,7 @@ func (c *Client) ModifyOswStackLag(ctx context.Context, omadacId string, siteId 
 
 // GetStackNetworkList Get stack vlan interface List
 //
-// Get stack vlan interface List.
+// Get stack vlan interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks (the `GetStackNetworkList` operationId).
 func (c *Client) GetStackNetworkList(ctx context.Context, omadacId string, siteId string, stackId string, params *GetStackNetworkListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21914,7 +22556,7 @@ func (c *Client) GetStackNetworkList(ctx context.Context, omadacId string, siteI
 
 // BatchApplyStackNetworksWithBody Batch modify stack vlan interface status
 //
-// Batch modify stack vlan interface status.
+// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21933,7 +22575,7 @@ func (c *Client) BatchApplyStackNetworksWithBody(ctx context.Context, omadacId s
 
 // BatchApplyStackNetworks Batch modify stack vlan interface status
 //
-// Batch modify stack vlan interface status.
+// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21952,7 +22594,7 @@ func (c *Client) BatchApplyStackNetworks(ctx context.Context, omadacId string, s
 
 // GetGridStackPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
 //
-// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.
+// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks-detail (the `GetGridStackPortAndLagNetworksDetail` operationId).
 func (c *Client) GetGridStackPortAndLagNetworksDetail(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackPortAndLagNetworksDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21969,7 +22611,7 @@ func (c *Client) GetGridStackPortAndLagNetworksDetail(ctx context.Context, omada
 
 // ModifyStackNetworkWithBody Modify stack vlan interface
 //
-// Modify stack vlan interface.
+// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21988,7 +22630,7 @@ func (c *Client) ModifyStackNetworkWithBody(ctx context.Context, omadacId string
 
 // ModifyStackNetwork Modify stack vlan interface
 //
-// Modify stack vlan interface.
+// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22007,7 +22649,7 @@ func (c *Client) ModifyStackNetwork(ctx context.Context, omadacId string, siteId
 
 // GetGridStackPortAndLagNetworks Get the networks used on stack's ports and LAGs
 //
-// Get the networks used on stack's ports and LAGs.
+// Get the networks used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks (the `GetGridStackPortAndLagNetworks` operationId).
 func (c *Client) GetGridStackPortAndLagNetworks(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackPortAndLagNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22024,7 +22666,7 @@ func (c *Client) GetGridStackPortAndLagNetworks(ctx context.Context, omadacId st
 
 // GetStackPortAndLagNetwork Get the stack's ports and LAGs that the network affects
 //
-// Get the stack's ports and LAGs that the network affects.
+// Get the stack's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks/{networkId}/vlan/{vlan} (the `GetStackPortAndLagNetwork` operationId).
 func (c *Client) GetStackPortAndLagNetwork(ctx context.Context, omadacId string, siteId string, stackId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22041,7 +22683,7 @@ func (c *Client) GetStackPortAndLagNetwork(ctx context.Context, omadacId string,
 
 // GetOswStackPortList Get stack port List
 //
-// Get stack port List.
+// Get stack port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports (the `GetOswStackPortList` operationId).
 func (c *Client) GetOswStackPortList(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22058,7 +22700,7 @@ func (c *Client) GetOswStackPortList(ctx context.Context, omadacId string, siteI
 
 // BatchModifyOswStackPortsWithBody Batch modify stack port
 //
-// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22078,7 +22720,7 @@ func (c *Client) BatchModifyOswStackPortsWithBody(ctx context.Context, omadacId 
 
 // BatchModifyOswStackPorts Batch modify stack port
 //
-// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22098,7 +22740,7 @@ func (c *Client) BatchModifyOswStackPorts(ctx context.Context, omadacId string, 
 
 // ModifyOswStackPortWithBody Modify stack port
 //
-// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22118,7 +22760,7 @@ func (c *Client) ModifyOswStackPortWithBody(ctx context.Context, omadacId string
 
 // ModifyOswStackPort Modify stack port
 //
-// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22138,7 +22780,7 @@ func (c *Client) ModifyOswStackPort(ctx context.Context, omadacId string, siteId
 
 // GetStackRememberMe Get stack remember Config
 //
-// Get stack remember Config.
+// Get stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember (the `GetStackRememberMe` operationId).
 func (c *Client) GetStackRememberMe(ctx context.Context, omadacId string, siteId string, stackId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22155,7 +22797,7 @@ func (c *Client) GetStackRememberMe(ctx context.Context, omadacId string, siteId
 
 // ModifyStackRememberMeWithBody Modify stack remember Config
 //
-// Modify stack remember Config.
+// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -22174,7 +22816,7 @@ func (c *Client) ModifyStackRememberMeWithBody(ctx context.Context, omadacId str
 
 // ModifyStackRememberMe Modify stack remember Config
 //
-// Modify stack remember Config.
+// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22193,7 +22835,7 @@ func (c *Client) ModifyStackRememberMe(ctx context.Context, omadacId string, sit
 
 // GetGridStackStaticRouting Get grid stack staticRouting
 //
-// Get grid stack staticRouting.
+// Get grid stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings (the `GetGridStackStaticRouting` operationId).
 func (c *Client) GetGridStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, params *GetGridStackStaticRoutingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22210,7 +22852,7 @@ func (c *Client) GetGridStackStaticRouting(ctx context.Context, omadacId string,
 
 // CreateStackStaticRoutingWithBody Create stack staticRouting
 //
-// Create stack staticRouting.
+// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22229,7 +22871,7 @@ func (c *Client) CreateStackStaticRoutingWithBody(ctx context.Context, omadacId 
 
 // CreateStackStaticRouting Create stack staticRouting
 //
-// Create stack staticRouting.
+// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22248,7 +22890,7 @@ func (c *Client) CreateStackStaticRouting(ctx context.Context, omadacId string, 
 
 // DeleteStackStaticRouting Delete stack staticRouting
 //
-// Delete stack staticRouting.
+// Delete stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings/{staticRoutingId} (the `DeleteStackStaticRouting` operationId).
 func (c *Client) DeleteStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22265,7 +22907,7 @@ func (c *Client) DeleteStackStaticRouting(ctx context.Context, omadacId string, 
 
 // ModifyStackStaticRoutingWithBody Modify stack staticRouting
 //
-// Modify stack staticRouting.
+// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22284,7 +22926,7 @@ func (c *Client) ModifyStackStaticRoutingWithBody(ctx context.Context, omadacId 
 
 // ModifyStackStaticRouting Modify stack staticRouting
 //
-// Modify stack staticRouting.
+// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22303,6 +22945,8 @@ func (c *Client) ModifyStackStaticRouting(ctx context.Context, omadacId string, 
 
 // GetStackGridVrf Get stack vrf page
 //
+// Get stack vrf page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `GetStackGridVrf` operationId).
 func (c *Client) GetStackGridVrf(ctx context.Context, omadacId string, siteId string, stackId string, params *GetStackGridVrfParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetStackGridVrfRequest(c.Server, omadacId, siteId, stackId, params)
@@ -22317,6 +22961,8 @@ func (c *Client) GetStackGridVrf(ctx context.Context, omadacId string, siteId st
 }
 
 // CreateStackVrfWithBody Create new stack vrf
+//
+// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22335,6 +22981,8 @@ func (c *Client) CreateStackVrfWithBody(ctx context.Context, omadacId string, si
 
 // CreateStackVrf Create new stack vrf
 //
+// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `CreateStackVrf` operationId).
@@ -22352,6 +23000,8 @@ func (c *Client) CreateStackVrf(ctx context.Context, omadacId string, siteId str
 
 // DeleteStackVrf Delete an existing stack vrf
 //
+// Delete an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} (the `DeleteStackVrf` operationId).
 func (c *Client) DeleteStackVrf(ctx context.Context, omadacId string, siteId string, stackId string, vrfId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteStackVrfRequest(c.Server, omadacId, siteId, stackId, vrfId)
@@ -22366,6 +23016,8 @@ func (c *Client) DeleteStackVrf(ctx context.Context, omadacId string, siteId str
 }
 
 // ModifyStackVrfWithBody Modify an existing stack vrf
+//
+// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22384,6 +23036,8 @@ func (c *Client) ModifyStackVrfWithBody(ctx context.Context, omadacId string, si
 
 // ModifyStackVrf Modify an existing stack vrf
 //
+// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} (the `ModifyStackVrf` operationId).
@@ -22400,6 +23054,8 @@ func (c *Client) ModifyStackVrf(ctx context.Context, omadacId string, siteId str
 }
 
 // GetOltPortsDDMStatusWithBody Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
+//
+// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22418,6 +23074,8 @@ func (c *Client) GetOltPortsDDMStatusWithBody(ctx context.Context, omadacId stri
 
 // GetOltPortsDDMStatus Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
 //
+// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/olt/{deviceMac}/ddm/info (the `GetOltPortsDDMStatus` operationId).
@@ -22435,7 +23093,7 @@ func (c *Client) GetOltPortsDDMStatus(ctx context.Context, omadacId string, site
 
 // DeleteSwitchStackLagSetting Delete stack lag V2
 //
-// Delete stack lag V2.
+// Delete stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Corresponds with DELETE /openapi/v2/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} (the `DeleteSwitchStackLagSetting` operationId).
 func (c *Client) DeleteSwitchStackLagSetting(ctx context.Context, omadacId string, siteId string, stackId string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -22452,7 +23110,7 @@ func (c *Client) DeleteSwitchStackLagSetting(ctx context.Context, omadacId strin
 
 // ModifySwitchStackLagSettingWithBody Modify stack lag V2
 //
-// Modify stack lag V2.
+// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22471,7 +23129,7 @@ func (c *Client) ModifySwitchStackLagSettingWithBody(ctx context.Context, omadac
 
 // ModifySwitchStackLagSetting Modify stack lag V2
 //
-// Modify stack lag V2.
+// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22490,7 +23148,7 @@ func (c *Client) ModifySwitchStackLagSetting(ctx context.Context, omadacId strin
 
 // BatchModifySwitchStackPortSettingWithBody Batch modify stack port V2
 //
-// Batch modify stack port V2.
+// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22509,7 +23167,7 @@ func (c *Client) BatchModifySwitchStackPortSettingWithBody(ctx context.Context, 
 
 // BatchModifySwitchStackPortSetting Batch modify stack port V2
 //
-// Batch modify stack port V2.
+// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22528,7 +23186,7 @@ func (c *Client) BatchModifySwitchStackPortSetting(ctx context.Context, omadacId
 
 // ModifySwitchStackPortSettingWithBody Modify stack port V2
 //
-// Modify stack port V2.
+// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -22547,7 +23205,7 @@ func (c *Client) ModifySwitchStackPortSettingWithBody(ctx context.Context, omada
 
 // ModifySwitchStackPortSetting Modify stack port V2
 //
-// Modify stack port V2.
+// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -34248,12 +34906,16 @@ type ClientWithResponsesInterface interface {
 
 	// MspMoveToCustomer1WithBodyWithResponse Move OLT to another customer(MSP mode)
 	//
+	// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/olts/move (the `MspMoveToCustomer1` operationId).
 	MspMoveToCustomer1WithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MspMoveToCustomer1Response, error)
 
 	// MspMoveToCustomer1WithResponse Move OLT to another customer(MSP mode)
+	//
+	// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34262,12 +34924,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetEthAndPonListForMspWithResponse Get pon port and eth port of OLT(MSP mode)
 	//
+	// Get pon port and eth port of OLT(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eth-port/and/pon-port/list (the `GetEthAndPonListForMsp` operationId).
 	GetEthAndPonListForMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, reqEditors ...RequestEditorFn) (*GetEthAndPonListForMspResponse, error)
 
 	// GetOltDetailForMspWithResponse Get OLT info(MSP mode)
+	//
+	// Get OLT info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34276,12 +34942,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOltConfigForMspWithBodyWithResponse Modify olt config(MSP mode)
 	//
+	// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfigForMsp` operationId).
 	ModifyOltConfigForMspWithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyOltConfigForMspResponse, error)
 
 	// ModifyOltConfigForMspWithResponse Modify olt config(MSP mode)
+	//
+	// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34290,12 +34960,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortsConfigListForMspWithResponse Get ETH Unit1 port list of olt(MSP mode)
 	//
+	// Get ETH Unit1 port list of olt(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list (the `GetPortsConfigListForMsp` operationId).
 	GetPortsConfigListForMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetPortsConfigListForMspResponse, error)
 
 	// GetPonPortListMspWithResponse Get pon port list(msp mode)
+	//
+	// Get pon port list(msp mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34304,12 +34978,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetConfigForMspWithResponse Get OLT description info(MSP mode)
 	//
+	// Get OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfigForMsp` operationId).
 	GetConfigForMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetConfigForMspResponse, error)
 
 	// EditConfigForMspWithBodyWithResponse Modify OLT description info(MSP mode)
+	//
+	// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34318,6 +34996,8 @@ type ClientWithResponsesInterface interface {
 
 	// EditConfigForMspWithResponse Modify OLT description info(MSP mode)
 	//
+	// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfigForMsp` operationId).
@@ -34325,7 +35005,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspOswStackDetailWithResponse Get msp stack detail
 	//
-	// Get msp stack detail.
+	// Get msp stack detail.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34334,7 +35014,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspOswStackListWithResponse Get msp stack List
 	//
-	// Get msp stack List.
+	// Get msp stack List.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34343,7 +35023,7 @@ type ClientWithResponsesInterface interface {
 
 	// CancelStackCableTestWithResponse Cancel stack cable test
 	//
-	// Cancel stack cable test.
+	// Cancel stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This switch does not support the cable test.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34352,7 +35032,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackCableTestFullResultsWithResponse Get stack cable test full results
 	//
-	// Get stack cable test full results.
+	// Get stack cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34361,7 +35041,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackCableTestIncrementResultsWithResponse Get stack cable test increment results
 	//
-	// Get stack cable test increment results.
+	// Get stack cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34370,7 +35050,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackCableTestLogsWithResponse Get stack cable test logs
 	//
-	// Get stack cable test logs.
+	// Get stack cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34379,7 +35059,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackCableTestPortsWithResponse Get the port list of stack used for cable test
 	//
-	// Get the port list of stack used for cable test.
+	// Get the port list of stack used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34388,7 +35068,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartStackCableTestWithBodyWithResponse Start stack cable test
 	//
-	// Start stack cable test.
+	// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34397,7 +35077,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartStackCableTestWithResponse Start stack cable test
 	//
-	// Start stack cable test.
+	// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34406,12 +35086,16 @@ type ClientWithResponsesInterface interface {
 
 	// MoveToSiteWithBodyWithResponse Move OLT to another site
 	//
+	// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/olts/move (the `MoveToSite` operationId).
 	MoveToSiteWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MoveToSiteResponse, error)
 
 	// MoveToSiteWithResponse Move OLT to another site
+	//
+	// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34420,7 +35104,7 @@ type ClientWithResponsesInterface interface {
 
 	// ForceProvisionStackWithResponse Force provision stack
 	//
-	// Force provision stack.
+	// Force provision stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34429,7 +35113,7 @@ type ClientWithResponsesInterface interface {
 
 	// ForgetStackWithResponse Forget stack
 	//
-	// Forget stack.
+	// Forget stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34438,7 +35122,7 @@ type ClientWithResponsesInterface interface {
 
 	// LocateOswStackWithBodyWithResponse Locate switch stack
 	//
-	// Locate switch stack.
+	// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34447,7 +35131,7 @@ type ClientWithResponsesInterface interface {
 
 	// LocateOswStackWithResponse Locate switch stack
 	//
-	// Locate switch stack.
+	// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34456,7 +35140,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootOswStackWithBodyWithResponse Reboot switch stack
 	//
-	// Reboot switch stack.
+	// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34465,7 +35149,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootOswStackWithResponse Reboot switch stack
 	//
-	// Reboot switch stack.
+	// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34474,12 +35158,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDetailWithResponse Get OLT info
 	//
+	// Get OLT info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `GetDetail` operationId).
 	GetDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetDetailResponse, error)
 
 	// ModifyOltConfigWithBodyWithResponse Modify olt config
+	//
+	// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34488,12 +35176,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOltConfigWithResponse Modify olt config
 	//
+	// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfig` operationId).
 	ModifyOltConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body ModifyOltConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyOltConfigResponse, error)
 
 	// GetEthAndPonListWithResponse Get pon port and eth port of OLT
+	//
+	// Get pon port and eth port of OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34502,12 +35194,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditLagsConfigListWithBodyWithResponse Batch modify ETH LAG(Link Aggregation Group) config
 	//
+	// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/edit (the `EditLagsConfigList` operationId).
 	EditLagsConfigListWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditLagsConfigListResponse, error)
 
 	// EditLagsConfigListWithResponse Batch modify ETH LAG(Link Aggregation Group) config
+	//
+	// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34516,12 +35212,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetLagsConfigListWithResponse Get ETH LAG(Link Aggregation Group) config list
 	//
+	// Get ETH LAG(Link Aggregation Group) config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/list (the `GetLagsConfigList` operationId).
 	GetLagsConfigListWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetLagsConfigListResponse, error)
 
 	// EditPortsConfigListWithBodyWithResponse Batch Modify ETH Unit1 port of olt
+	//
+	// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34530,12 +35230,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditPortsConfigListWithResponse Batch Modify ETH Unit1 port of olt
 	//
+	// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/edit (the `EditPortsConfigList` operationId).
 	EditPortsConfigListWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditPortsConfigListJSONRequestBody, reqEditors ...RequestEditorFn) (*EditPortsConfigListResponse, error)
 
 	// GetPortsConfigListWithResponse Get ETH Unit1 port list of olt
+	//
+	// Get ETH Unit1 port list of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34544,12 +35248,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditAutoServicePortWithBodyWithResponse Batch modify auto service port
 	//
+	// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/edit (the `EditAutoServicePort` operationId).
 	EditAutoServicePortWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditAutoServicePortResponse, error)
 
 	// EditAutoServicePortWithResponse Batch modify auto service port
+	//
+	// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34558,12 +35266,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAutoServicePortListWithResponse Get auto service port list
 	//
+	// Get auto service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/list (the `GetAutoServicePortList` operationId).
 	GetAutoServicePortListWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAutoServicePortListParams, reqEditors ...RequestEditorFn) (*GetAutoServicePortListResponse, error)
 
 	// GetAutoServicePortConfigPageWithResponse Get auto service port config page
+	//
+	// Get auto service port config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34572,12 +35284,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuGlobalConfigStatusWithBodyWithResponse Modify an existing ONU global config status
 	//
+	// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/edit (the `EditOnuGlobalConfigStatus` operationId).
 	EditOnuGlobalConfigStatusWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuGlobalConfigStatusResponse, error)
 
 	// EditOnuGlobalConfigStatusWithResponse Modify an existing ONU global config status
+	//
+	// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34586,12 +35302,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuGlobalConfigStatusWithResponse Get ONU global config status
 	//
+	// Get ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/get (the `GetOnuGlobalConfigStatus` operationId).
 	GetOnuGlobalConfigStatusWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetOnuGlobalConfigStatusResponse, error)
 
 	// EditOnuIsolationStatusWithBodyWithResponse Modify an existing ONU  isolation status
+	//
+	// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34600,12 +35320,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuIsolationStatusWithResponse Modify an existing ONU  isolation status
 	//
+	// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/isolation/edit (the `EditOnuIsolationStatus` operationId).
 	EditOnuIsolationStatusWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditOnuIsolationStatusJSONRequestBody, reqEditors ...RequestEditorFn) (*EditOnuIsolationStatusResponse, error)
 
 	// GetOnuIsolationStatusWithResponse Get ONU isolation status
+	//
+	// Get ONU isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34614,12 +35338,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuInformationAdminStatusConfigWithBodyWithResponse Modify an existing ONU admin status config
 	//
+	// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/admin/edit (the `EditOnuInformationAdminStatusConfig` operationId).
 	EditOnuInformationAdminStatusConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuInformationAdminStatusConfigResponse, error)
 
 	// EditOnuInformationAdminStatusConfigWithResponse Modify an existing ONU admin status config
+	//
+	// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34628,12 +35356,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuInformationDescriptionConfigWithBodyWithResponse Modify an existing ONU description
 	//
+	// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/description/edit (the `EditOnuInformationDescriptionConfig` operationId).
 	EditOnuInformationDescriptionConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuInformationDescriptionConfigResponse, error)
 
 	// EditOnuInformationDescriptionConfigWithResponse Modify an existing ONU description
+	//
+	// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34642,12 +35374,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuInformationDetailWithResponse Get ONU information detail
 	//
+	// Get ONU information detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/detail/get (the `GetOnuInformationDetail` operationId).
 	GetOnuInformationDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationDetailParams, reqEditors ...RequestEditorFn) (*GetOnuInformationDetailResponse, error)
 
 	// GetOnuInformationConfigListWithResponse Get ONU information config list
+	//
+	// Get ONU information config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34656,12 +35392,16 @@ type ClientWithResponsesInterface interface {
 
 	// RebootOnuWithBodyWithResponse Reboot ONU
 	//
+	// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/onu/reboot (the `RebootOnu` operationId).
 	RebootOnuWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RebootOnuResponse, error)
 
 	// RebootOnuWithResponse Reboot ONU
+	//
+	// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34670,12 +35410,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuInformationConfigPageWithResponse Get ONU information config page
 	//
+	// Get ONU information config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/page (the `GetOnuInformationConfigPage` operationId).
 	GetOnuInformationConfigPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuInformationConfigPageParams, reqEditors ...RequestEditorFn) (*GetOnuInformationConfigPageResponse, error)
 
 	// GetOnuRebootStatusConfigListWithResponse Get ONU reboot status
+	//
+	// Get ONU reboot status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34684,12 +35428,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddAuthenticationConfigWithBodyWithResponse Create authentication config
 	//
+	// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/add (the `AddAuthenticationConfig` operationId).
 	AddAuthenticationConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddAuthenticationConfigResponse, error)
 
 	// AddAuthenticationConfigWithResponse Create authentication config
+	//
+	// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34698,12 +35446,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuAdminStatusWithBodyWithResponse Modify an existing ONU admin status
 	//
+	// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/admin-status/edit (the `EditOnuAdminStatus` operationId).
 	EditOnuAdminStatusWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuAdminStatusResponse, error)
 
 	// EditOnuAdminStatusWithResponse Modify an existing ONU admin status
+	//
+	// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34712,12 +35464,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAuthenticationConfigWithBodyWithResponse Batch delete existing authentication config
 	//
+	// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/delete (the `DeleteAuthenticationConfig` operationId).
 	DeleteAuthenticationConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteAuthenticationConfigResponse, error)
 
 	// DeleteAuthenticationConfigWithResponse Batch delete existing authentication config
+	//
+	// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34726,12 +35482,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditAuthenticationConfigWithBodyWithResponse Modify an existing authentication config
 	//
+	// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/edit (the `EditAuthenticationConfig` operationId).
 	EditAuthenticationConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditAuthenticationConfigResponse, error)
 
 	// EditAuthenticationConfigWithResponse Modify an existing authentication config
+	//
+	// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34740,12 +35500,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuthenticationConfigListWithResponse Get authentication config list
 	//
+	// Get authentication config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/list (the `GetAuthenticationConfigList` operationId).
 	GetAuthenticationConfigListWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetAuthenticationConfigListParams, reqEditors ...RequestEditorFn) (*GetAuthenticationConfigListResponse, error)
 
 	// GetAuthenticationConfigPageWithResponse Get authentication config page
+	//
+	// Get authentication config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34754,12 +35518,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuAutoAuthenticationConfigWithBodyWithResponse Modify an existing ONU auto authentication config
 	//
+	// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/edit (the `EditOnuAutoAuthenticationConfig` operationId).
 	EditOnuAutoAuthenticationConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuAutoAuthenticationConfigResponse, error)
 
 	// EditOnuAutoAuthenticationConfigWithResponse Modify an existing ONU auto authentication config
+	//
+	// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34768,12 +35536,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuAutoAuthenticationConfigWithResponse Get ONU auto authentication config
 	//
+	// Get ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/get (the `GetOnuAutoAuthenticationConfig` operationId).
 	GetOnuAutoAuthenticationConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetOnuAutoAuthenticationConfigResponse, error)
 
 	// EditOnuPonAutoAuthenticationConfigWithBodyWithResponse Modify an existing ONU pon auto authentication config
+	//
+	// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34782,12 +35554,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuPonAutoAuthenticationConfigWithResponse Modify an existing ONU pon auto authentication config
 	//
+	// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/edit (the `EditOnuPonAutoAuthenticationConfig` operationId).
 	EditOnuPonAutoAuthenticationConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditOnuPonAutoAuthenticationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*EditOnuPonAutoAuthenticationConfigResponse, error)
 
 	// GetOnuPonAutoAuthenticationConfigWithResponse Get ONU pon auto authentication config
+	//
+	// Get ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34796,12 +35572,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddOnuAutoAuthenticationRuleConfigWithBodyWithResponse Create ONU auto authentication rule
 	//
+	// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/add (the `AddOnuAutoAuthenticationRuleConfig` operationId).
 	AddOnuAutoAuthenticationRuleConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddOnuAutoAuthenticationRuleConfigResponse, error)
 
 	// AddOnuAutoAuthenticationRuleConfigWithResponse Create ONU auto authentication rule
+	//
+	// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34810,12 +35590,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOnuAutoAuthenticationRuleConfigWithBodyWithResponse Delete an existing ONU auto authentication rule
 	//
+	// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/delete (the `DeleteOnuAutoAuthenticationRuleConfig` operationId).
 	DeleteOnuAutoAuthenticationRuleConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteOnuAutoAuthenticationRuleConfigResponse, error)
 
 	// DeleteOnuAutoAuthenticationRuleConfigWithResponse Delete an existing ONU auto authentication rule
+	//
+	// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34824,12 +35608,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuAutoAuthenticationRuleConfigWithBodyWithResponse Modify an existing ONU auto authentication rule
 	//
+	// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/edit (the `EditOnuAutoAuthenticationRuleConfig` operationId).
 	EditOnuAutoAuthenticationRuleConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuAutoAuthenticationRuleConfigResponse, error)
 
 	// EditOnuAutoAuthenticationRuleConfigWithResponse Modify an existing ONU auto authentication rule
+	//
+	// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34838,12 +35626,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuAutoAuthenticationRuleConfigListWithResponse Get ONU auto authentication rule list
 	//
+	// Get ONU auto authentication rule list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/list (the `GetOnuAutoAuthenticationRuleConfigList` operationId).
 	GetOnuAutoAuthenticationRuleConfigListWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutoAuthenticationRuleConfigListParams, reqEditors ...RequestEditorFn) (*GetOnuAutoAuthenticationRuleConfigListResponse, error)
 
 	// GetOnuAutoAuthenticationRuleConfigPageWithResponse Get ONU auto authentication rule page
+	//
+	// Get ONU auto authentication rule page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34852,12 +35644,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOnuRegisterAutofindConfigWithBodyWithResponse Modify an existing ONU register auto find config
 	//
+	// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/edit (the `EditOnuRegisterAutofindConfig` operationId).
 	EditOnuRegisterAutofindConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOnuRegisterAutofindConfigResponse, error)
 
 	// EditOnuRegisterAutofindConfigWithResponse Modify an existing ONU register auto find config
+	//
+	// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34866,12 +35662,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuRegisterAutofindConfigWithResponse Get ONU register auto find config
 	//
+	// Get ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/get (the `GetOnuRegisterAutofindConfig` operationId).
 	GetOnuRegisterAutofindConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetOnuRegisterAutofindConfigResponse, error)
 
 	// AuthOnuWithBodyWithResponse Authenticate ONU
+	//
+	// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34880,12 +35680,16 @@ type ClientWithResponsesInterface interface {
 
 	// AuthOnuWithResponse Authenticate ONU
 	//
+	// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/auth (the `AuthOnu` operationId).
 	AuthOnuWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AuthOnuJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthOnuResponse, error)
 
 	// ClearOnuAutofindConfigWithBodyWithResponse Batch delete existing ONU auto find config
+	//
+	// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34894,12 +35698,16 @@ type ClientWithResponsesInterface interface {
 
 	// ClearOnuAutofindConfigWithResponse Batch delete existing ONU auto find config
 	//
+	// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/clear (the `ClearOnuAutofindConfig` operationId).
 	ClearOnuAutofindConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body ClearOnuAutofindConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ClearOnuAutofindConfigResponse, error)
 
 	// GetOnuAutofindConfigListWithResponse Get ONU auto find config list
+	//
+	// Get ONU auto find config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34908,12 +35716,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnuAutofindConfigPageWithResponse get ONU auto find config page
 	//
+	// get ONU auto find config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/page (the `GetOnuAutofindConfigPage` operationId).
 	GetOnuAutofindConfigPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnuAutofindConfigPageParams, reqEditors ...RequestEditorFn) (*GetOnuAutofindConfigPageResponse, error)
 
 	// GetPonPortListWithResponse Get pon port list
+	//
+	// Get pon port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34922,12 +35734,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPonPortPageWithResponse Get pon port page
 	//
+	// Get pon port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/page (the `GetPonPortPage` operationId).
 	GetPonPortPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetPonPortPageParams, reqEditors ...RequestEditorFn) (*GetPonPortPageResponse, error)
 
 	// EditPonPortWithBodyWithResponse Batch modify pon port
+	//
+	// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34936,12 +35752,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditPonPortWithResponse Batch modify pon port
 	//
+	// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/edit (the `EditPonPort` operationId).
 	EditPonPortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditPonPortJSONRequestBody, reqEditors ...RequestEditorFn) (*EditPonPortResponse, error)
 
 	// GetPonPortInformationListWithResponse Get pon port information list
+	//
+	// Get pon port information list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34950,12 +35770,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPonPortInformationPageWithResponse Get pon port information page
 	//
+	// Get pon port information page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/informations/page (the `GetPonPortInformationPage` operationId).
 	GetPonPortInformationPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetPonPortInformationPageParams, reqEditors ...RequestEditorFn) (*GetPonPortInformationPageResponse, error)
 
 	// AddDBAProfileWithBodyWithResponse Create new DBA profile
+	//
+	// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34964,12 +35788,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddDBAProfileWithResponse Create new DBA profile
 	//
+	// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/add (the `AddDBAProfile` operationId).
 	AddDBAProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddDBAProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDBAProfileResponse, error)
 
 	// DeleteDBAProfileWithBodyWithResponse Delete an existing DBA profile
+	//
+	// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34978,12 +35806,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDBAProfileWithResponse Delete an existing DBA profile
 	//
+	// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/delete (the `DeleteDBAProfile` operationId).
 	DeleteDBAProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteDBAProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteDBAProfileResponse, error)
 
 	// EditDBAProfileWithBodyWithResponse Modify an existing DBA profile
+	//
+	// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34992,12 +35824,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditDBAProfileWithResponse Modify an existing DBA profile
 	//
+	// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/edit (the `EditDBAProfile` operationId).
 	EditDBAProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditDBAProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*EditDBAProfileResponse, error)
 
 	// GetDBAProfileListWithResponse Get DBA profile list
+	//
+	// Get DBA profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35006,12 +35842,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDBAProfilePageWithResponse Get DBA profile page
 	//
+	// Get DBA profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/page (the `GetDBAProfilePage` operationId).
 	GetDBAProfilePageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetDBAProfilePageParams, reqEditors ...RequestEditorFn) (*GetDBAProfilePageResponse, error)
 
 	// AddLineProfileWithBodyWithResponse Create new line profile
+	//
+	// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35020,12 +35860,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddLineProfileWithResponse Create new line profile
 	//
+	// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/add (the `AddLineProfile` operationId).
 	AddLineProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddLineProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*AddLineProfileResponse, error)
 
 	// DeleteLineProfileWithBodyWithResponse Delete an existing line profile
+	//
+	// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35034,12 +35878,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteLineProfileWithResponse Delete an existing line profile
 	//
+	// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/delete (the `DeleteLineProfile` operationId).
 	DeleteLineProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteLineProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteLineProfileResponse, error)
 
 	// EditLineProfileWithBodyWithResponse Modify an existing line profile
+	//
+	// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35048,12 +35896,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditLineProfileWithResponse Modify an existing line profile
 	//
+	// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/edit (the `EditLineProfile` operationId).
 	EditLineProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditLineProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*EditLineProfileResponse, error)
 
 	// GetLineProfileListWithResponse Get line profile list
+	//
+	// Get line profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35062,12 +35914,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetLineProfilePageWithResponse Get line profile page
 	//
+	// Get line profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/page (the `GetLineProfilePage` operationId).
 	GetLineProfilePageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetLineProfilePageParams, reqEditors ...RequestEditorFn) (*GetLineProfilePageResponse, error)
 
 	// AddGemMappingWithBodyWithResponse Create new gem mapping
+	//
+	// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35076,12 +35932,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddGemMappingWithResponse Create new gem mapping
 	//
+	// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/add (the `AddGemMapping` operationId).
 	AddGemMappingWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body AddGemMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*AddGemMappingResponse, error)
 
 	// DeleteGemMappingWithBodyWithResponse Delete an existing gem mapping
+	//
+	// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35090,12 +35950,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteGemMappingWithResponse Delete an existing gem mapping
 	//
+	// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/delete (the `DeleteGemMapping` operationId).
 	DeleteGemMappingWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body DeleteGemMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteGemMappingResponse, error)
 
 	// EditGemMappingWithBodyWithResponse Modify an existing gem mapping
+	//
+	// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35104,12 +35968,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditGemMappingWithResponse Modify an existing gem mapping
 	//
+	// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/edit (the `EditGemMapping` operationId).
 	EditGemMappingWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body EditGemMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*EditGemMappingResponse, error)
 
 	// GetGemMappingListWithResponse Get gem mapping list
+	//
+	// Get gem mapping list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35118,12 +35986,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGemMappingPageWithResponse Get gem mapping page
 	//
+	// Get gem mapping page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/page (the `GetGemMappingPage` operationId).
 	GetGemMappingPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemMappingPageParams, reqEditors ...RequestEditorFn) (*GetGemMappingPageResponse, error)
 
 	// AddGemPortWithBodyWithResponse Create new gem port
+	//
+	// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35132,12 +36004,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddGemPortWithResponse Create new gem port
 	//
+	// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/add (the `AddGemPort` operationId).
 	AddGemPortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body AddGemPortJSONRequestBody, reqEditors ...RequestEditorFn) (*AddGemPortResponse, error)
 
 	// DeleteGemPortWithBodyWithResponse Delete an existing gem port
+	//
+	// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35146,12 +36022,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteGemPortWithResponse Delete an existing gem port
 	//
+	// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/delete (the `DeleteGemPort` operationId).
 	DeleteGemPortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body DeleteGemPortJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteGemPortResponse, error)
 
 	// EditGemPortWithBodyWithResponse Modify an existing gem port
+	//
+	// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35160,12 +36040,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditGemPortWithResponse Modify an existing gem port
 	//
+	// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/edit (the `EditGemPort` operationId).
 	EditGemPortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body EditGemPortJSONRequestBody, reqEditors ...RequestEditorFn) (*EditGemPortResponse, error)
 
 	// GetGemPortListWithResponse Get gem port list
+	//
+	// Get gem port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35174,12 +36058,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGemPortPageWithResponse Get gem port page
 	//
+	// Get gem port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/page (the `GetGemPortPage` operationId).
 	GetGemPortPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetGemPortPageParams, reqEditors ...RequestEditorFn) (*GetGemPortPageResponse, error)
 
 	// AddTcontWithBodyWithResponse Create new t-cont
+	//
+	// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35188,12 +36076,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddTcontWithResponse Create new t-cont
 	//
+	// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/add (the `AddTcont` operationId).
 	AddTcontWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body AddTcontJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTcontResponse, error)
 
 	// DeleteTcontWithBodyWithResponse Delete an existing t-cont
+	//
+	// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35202,12 +36094,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTcontWithResponse Delete an existing t-cont
 	//
+	// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/delete (the `DeleteTcont` operationId).
 	DeleteTcontWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body DeleteTcontJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteTcontResponse, error)
 
 	// EditTcontWithBodyWithResponse Modify an existing t-cont
+	//
+	// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35216,12 +36112,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditTcontWithResponse Modify an existing t-cont
 	//
+	// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/edit (the `EditTcont` operationId).
 	EditTcontWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, body EditTcontJSONRequestBody, reqEditors ...RequestEditorFn) (*EditTcontResponse, error)
 
 	// GetTcontListWithResponse Get t-cont list
+	//
+	// Get t-cont list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35230,12 +36130,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetTcontPageWithResponse Get t-cont page
 	//
+	// Get t-cont page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/page (the `GetTcontPage` operationId).
 	GetTcontPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string, params *GetTcontPageParams, reqEditors ...RequestEditorFn) (*GetTcontPageResponse, error)
 
 	// AddServicePortProfileWithBodyWithResponse Create new service port profile
+	//
+	// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35244,12 +36148,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddServicePortProfileWithResponse Create new service port profile
 	//
+	// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/add (the `AddServicePortProfile` operationId).
 	AddServicePortProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServicePortProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*AddServicePortProfileResponse, error)
 
 	// DeleteServicePortProfileWithBodyWithResponse Delete an existing service port profile
+	//
+	// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35258,12 +36166,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteServicePortProfileWithResponse Delete an existing service port profile
 	//
+	// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/delete (the `DeleteServicePortProfile` operationId).
 	DeleteServicePortProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServicePortProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteServicePortProfileResponse, error)
 
 	// AddServicePortProfileDetailWithBodyWithResponse Create new service port profile detail
+	//
+	// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35272,12 +36184,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddServicePortProfileDetailWithResponse Create new service port profile detail
 	//
+	// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/add (the `AddServicePortProfileDetail` operationId).
 	AddServicePortProfileDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServicePortProfileDetailJSONRequestBody, reqEditors ...RequestEditorFn) (*AddServicePortProfileDetailResponse, error)
 
 	// DeleteServicePortProfileDetailWithBodyWithResponse Delete an existing service port profile detail
+	//
+	// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35286,12 +36202,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteServicePortProfileDetailWithResponse Delete an existing service port profile detail
 	//
+	// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/delete (the `DeleteServicePortProfileDetail` operationId).
 	DeleteServicePortProfileDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServicePortProfileDetailJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteServicePortProfileDetailResponse, error)
 
 	// EditServicePortProfileDetailWithBodyWithResponse Modify an existing service port profile detail
+	//
+	// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35300,12 +36220,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditServicePortProfileDetailWithResponse Modify an existing service port profile detail
 	//
+	// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/edit (the `EditServicePortProfileDetail` operationId).
 	EditServicePortProfileDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditServicePortProfileDetailJSONRequestBody, reqEditors ...RequestEditorFn) (*EditServicePortProfileDetailResponse, error)
 
 	// GetServicePortProfileListDetailWithResponse Get service port profile list detail
+	//
+	// Get service port profile list detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35314,12 +36238,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetServicePortProfilePageDetailWithResponse Get service port profile page detail
 	//
+	// Get service port profile page detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/page (the `GetServicePortProfilePageDetail` operationId).
 	GetServicePortProfilePageDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfilePageDetailParams, reqEditors ...RequestEditorFn) (*GetServicePortProfilePageDetailResponse, error)
 
 	// EditServicePortProfileWithBodyWithResponse Modify an existing service port profile
+	//
+	// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35328,12 +36256,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditServicePortProfileWithResponse Modify an existing service port profile
 	//
+	// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/edit (the `EditServicePortProfile` operationId).
 	EditServicePortProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditServicePortProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*EditServicePortProfileResponse, error)
 
 	// GetServicePortProfileListWithResponse Get service port profile list
+	//
+	// Get service port profile list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35342,12 +36274,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetServicePortProfilePageWithResponse Get service port profile page
 	//
+	// Get service port profile page<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/page (the `GetServicePortProfilePage` operationId).
 	GetServicePortProfilePageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServicePortProfilePageParams, reqEditors ...RequestEditorFn) (*GetServicePortProfilePageResponse, error)
 
 	// AddServiceProfileWithBodyWithResponse Create new service profile
+	//
+	// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35356,12 +36292,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddServiceProfileWithResponse Create new service profile
 	//
+	// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/add (the `AddServiceProfile` operationId).
 	AddServiceProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServiceProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*AddServiceProfileResponse, error)
 
 	// DeleteServiceProfileWithBodyWithResponse Delete an existing service profile
+	//
+	// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35370,12 +36310,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteServiceProfileWithResponse Delete an existing service profile
 	//
+	// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/delete (the `DeleteServiceProfile` operationId).
 	DeleteServiceProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServiceProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteServiceProfileResponse, error)
 
 	// EditServiceProfileWithBodyWithResponse Modify an existing service profile
+	//
+	// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35384,12 +36328,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditServiceProfileWithResponse Modify an existing service profile
 	//
+	// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/edit (the `EditServiceProfile` operationId).
 	EditServiceProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditServiceProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*EditServiceProfileResponse, error)
 
 	// GetServiceProfileListWithResponse Get service profile list
+	//
+	// Get service profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35398,12 +36346,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetServiceProfilePageWithResponse Get service profile page
 	//
+	// Get service profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/page (the `GetServiceProfilePage` operationId).
 	GetServiceProfilePageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetServiceProfilePageParams, reqEditors ...RequestEditorFn) (*GetServiceProfilePageResponse, error)
 
 	// EditOntEthPortWithBodyWithResponse Modify an existing ont eth port
+	//
+	// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35412,12 +36364,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOntEthPortWithResponse Modify an existing ont eth port
 	//
+	// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/edit (the `EditOntEthPort` operationId).
 	EditOntEthPortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, body EditOntEthPortJSONRequestBody, reqEditors ...RequestEditorFn) (*EditOntEthPortResponse, error)
 
 	// GetOntEthPortListWithResponse Get ont eth port list
+	//
+	// Get ont eth port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35426,12 +36382,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditOntPotsPortWithBodyWithResponse Modify an existing ont pots port
 	//
+	// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/edit (the `EditOntPotsPort` operationId).
 	EditOntPotsPortWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditOntPotsPortResponse, error)
 
 	// EditOntPotsPortWithResponse Modify an existing ont pots port
+	//
+	// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35440,12 +36400,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOntPotsPortListWithResponse Get ont pots port list
 	//
+	// Get ont pots port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/list (the `GetOntPotsPortList` operationId).
 	GetOntPotsPortListWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, serviceId string, params *GetOntPotsPortListParams, reqEditors ...RequestEditorFn) (*GetOntPotsPortListResponse, error)
 
 	// AddTrafficProfileWithBodyWithResponse Create new traffic profile
+	//
+	// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35454,12 +36418,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddTrafficProfileWithResponse Create new traffic profile
 	//
+	// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/add (the `AddTrafficProfile` operationId).
 	AddTrafficProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddTrafficProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTrafficProfileResponse, error)
 
 	// DeleteTrafficProfileWithBodyWithResponse Delete an existing traffic profile
+	//
+	// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35468,12 +36436,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTrafficProfileWithResponse Delete an existing traffic profile
 	//
+	// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/delete (the `DeleteTrafficProfile` operationId).
 	DeleteTrafficProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteTrafficProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteTrafficProfileResponse, error)
 
 	// EditTrafficProfileWithBodyWithResponse Modify an existing traffic profile
+	//
+	// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35482,12 +36454,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditTrafficProfileWithResponse Modify an existing traffic profile
 	//
+	// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/edit (the `EditTrafficProfile` operationId).
 	EditTrafficProfileWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditTrafficProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*EditTrafficProfileResponse, error)
 
 	// GetTrafficProfileListWithResponse Get traffic profile list
+	//
+	// Get traffic profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35496,12 +36472,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetTrafficProfilePageWithResponse Get traffic profile page
 	//
+	// Get traffic profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/page (the `GetTrafficProfilePage` operationId).
 	GetTrafficProfilePageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetTrafficProfilePageParams, reqEditors ...RequestEditorFn) (*GetTrafficProfilePageResponse, error)
 
 	// GetAutoRefreshConfigWithResponse Get auto refresh config
+	//
+	// Get auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35510,12 +36490,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditAutoRefreshConfigWithBodyWithResponse Modify an existing auto refresh config
 	//
+	// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs/edit (the `EditAutoRefreshConfig` operationId).
 	EditAutoRefreshConfigWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditAutoRefreshConfigResponse, error)
 
 	// EditAutoRefreshConfigWithResponse Modify an existing auto refresh config
+	//
+	// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35524,12 +36508,16 @@ type ClientWithResponsesInterface interface {
 
 	// ClearStatisticInfoWithBodyWithResponse Batch delete existing statistic info
 	//
+	// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/clear (the `ClearStatisticInfo` operationId).
 	ClearStatisticInfoWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClearStatisticInfoResponse, error)
 
 	// ClearStatisticInfoWithResponse Batch delete existing statistic info
+	//
+	// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35538,12 +36526,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetStatisticInfoDetailWithResponse Get statistic info detail
 	//
+	// Get statistic info detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/detail (the `GetStatisticInfoDetail` operationId).
 	GetStatisticInfoDetailWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoDetailParams, reqEditors ...RequestEditorFn) (*GetStatisticInfoDetailResponse, error)
 
 	// GetStatisticInfoListWithResponse Get statistic info list
+	//
+	// Get statistic info list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35552,12 +36544,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetStatisticInfoPageWithResponse Get statistic info page
 	//
+	// Get statistic info page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/page (the `GetStatisticInfoPage` operationId).
 	GetStatisticInfoPageWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetStatisticInfoPageParams, reqEditors ...RequestEditorFn) (*GetStatisticInfoPageResponse, error)
 
 	// AddServicePortWithBodyWithResponse Create new service port
+	//
+	// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35566,12 +36562,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddServicePortWithResponse Create new service port
 	//
+	// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/add (the `AddServicePort` operationId).
 	AddServicePortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body AddServicePortJSONRequestBody, reqEditors ...RequestEditorFn) (*AddServicePortResponse, error)
 
 	// DeleteServicePortWithBodyWithResponse Batch delete existing service port
+	//
+	// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35580,12 +36580,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteServicePortWithResponse Batch delete existing service port
 	//
+	// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/delete (the `DeleteServicePort` operationId).
 	DeleteServicePortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body DeleteServicePortJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteServicePortResponse, error)
 
 	// EditServicePortWithBodyWithResponse Modify an existing service port
+	//
+	// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35594,12 +36598,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditServicePortWithResponse Modify an existing service port
 	//
+	// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/edit (the `EditServicePort` operationId).
 	EditServicePortWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditServicePortJSONRequestBody, reqEditors ...RequestEditorFn) (*EditServicePortResponse, error)
 
 	// GetServicePortListWithResponse Get service port list
+	//
+	// Get service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35608,6 +36616,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetServicePortPageWithResponse Get service port page
 	//
+	// Get service port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/page (the `GetServicePortPage` operationId).
@@ -35615,7 +36625,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditManagementSystemInterfacesWithBodyWithResponse Modify OLT Management System Interface
 	//
-	// Modify OLT Management System Interface.
+	// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35624,7 +36634,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditManagementSystemInterfacesWithResponse Modify OLT Management System Interface
 	//
-	// Modify OLT Management System Interface.
+	// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35633,7 +36643,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetManagementSystemInterfacesWithResponse Get OLT Management System Interface list
 	//
-	// Get OLT Management System Interface list.
+	// Get OLT Management System Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35642,12 +36652,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetConfigWithResponse Get OLT description info
 	//
+	// Get OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfig` operationId).
 	GetConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetConfigResponse, error)
 
 	// EditConfigWithBodyWithResponse Modify OLT description info
+	//
+	// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35656,12 +36670,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditConfigWithResponse Modify OLT description info
 	//
+	// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfig` operationId).
 	EditConfigWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, body EditConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*EditConfigResponse, error)
 
 	// RebootNowWithResponse Reboot OLT
+	//
+	// Reboot OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35670,6 +36688,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswStackDDMInfoWithResponse Get stack ddm info.
 	//
+	// Get stack ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ddm/info (the `GetOswStackDDMInfo` operationId).
@@ -35677,7 +36697,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackDhcpUserListWithResponse Get stack dhcp user list
 	//
-	// Get stack dhcp user list.
+	// Get stack dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35686,6 +36706,8 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadStackDeviceInfoWithResponse Download stack device info.
 	//
+	// Download stack device info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/downloadDeviceInfo (the `DownloadStackDeviceInfo` operationId).
@@ -35693,7 +36715,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListStackInterfacesWithResponse List Stack Interfaces
 	//
-	// List Stack Interfaces, include VLAN Interface and Loopback Interface.
+	// List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35702,7 +36724,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListStackBriefInterfacesWithResponse List Stack Brief Interfaces
 	//
-	// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+	// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35711,7 +36733,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPmtudStatus2WithBodyWithResponse Modify Stack Path MTU Discovery
 	//
-	// modify Stack Path MTU Discovery.
+	// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35720,7 +36742,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPmtudStatus2WithResponse Modify Stack Path MTU Discovery
 	//
-	// modify Stack Path MTU Discovery.
+	// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35729,7 +36751,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackLldpNeighborTableWithResponse Get stack lldp neighbor table
 	//
-	// Get stack lldp neighbor table.
+	// Get stack lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35738,7 +36760,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLoopbackInterface1WithBodyWithResponse Create Stack Loopback Interface
 	//
-	// Create Stack Loopback Interface.
+	// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35747,7 +36769,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLoopbackInterface1WithResponse Create Stack Loopback Interface
 	//
-	// Create Stack Loopback Interface.
+	// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35756,7 +36778,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteLoopbackInterface1WithResponse Delete Stack Loopback Interface
 	//
-	// Delete Stack Loopback Interface.
+	// Delete Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35765,7 +36787,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModfiyLoopbackInterface1WithBodyWithResponse Modify Stack Loopback Interface
 	//
-	// Modify Stack Loopback Interface.
+	// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35774,7 +36796,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModfiyLoopbackInterface1WithResponse Modify Stack Loopback Interface
 	//
-	// Modify Stack Loopback Interface.
+	// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35783,7 +36805,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackOspfNeighborTableWithResponse Get stack ospf neighbor table
 	//
-	// Get stack ospf neighbor table.
+	// Get stack ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35792,7 +36814,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackRpvstInstancesWithResponse Get Stack Rpvst Instances
 	//
-	// Get Stack Rpvst Instances.
+	// Get Stack Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35801,7 +36823,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackUsedSdmNumWithResponse Get the used sdm template num on the stack
 	//
-	// Get the used template num on the stack.
+	// Get the used template num on the stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35810,7 +36832,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRpvstInstancesDetailWithBodyWithResponse Get Stack StpInstanceDetail
 	//
-	// Get Stack StpInstanceDetail.
+	// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35819,7 +36841,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRpvstInstancesDetailWithResponse Get Stack StpInstanceDetail
 	//
-	// Get Stack StpInstanceDetail.
+	// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35828,7 +36850,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridOswStackListWithResponse Get stack list
 	//
-	// Get stack list.
+	// Get stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35837,7 +36859,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswStackWithBodyWithResponse Create Switch Stack
 	//
-	// Create Switch Stack.
+	// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35846,7 +36868,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswStackWithResponse Create Switch Stack
 	//
-	// Create Switch Stack.
+	// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35855,7 +36877,7 @@ type ClientWithResponsesInterface interface {
 
 	// DetectSwitchStackMembersForAllStacksWithResponse Detect switch stacks members for all stacks
 	//
-	// Detect switch stacks members for all stacks.
+	// Detect switch stacks members for all stacks.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35864,7 +36886,7 @@ type ClientWithResponsesInterface interface {
 
 	// DetectSwitchStackMembersWithResponse Detect switch stack members
 	//
-	// Detect switch stack members.
+	// Detect switch stack members.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35873,7 +36895,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDiscoveryStackListWithResponse Get discovery stack list
 	//
-	// Get discovery stack list.
+	// Get discovery stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35882,7 +36904,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackableSwitchesWithResponse Get stackable switches
 	//
-	// Get stackable switches.
+	// Get stackable switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35891,7 +36913,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOswStackWithResponse Delete Switch Stack
 	//
-	// Delete Switch Stack.
+	// Delete Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35900,7 +36922,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswStackDetailWithResponse Get stack detail
 	//
-	// Get stack detail.
+	// Get stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35909,7 +36931,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackWithBodyWithResponse Modify Switch Stack
 	//
-	// Modify Switch Stack.
+	// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35918,7 +36940,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackWithResponse Modify Switch Stack
 	//
-	// Modify Switch Stack.
+	// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35927,7 +36949,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackDetailWithBodyWithResponse Modify stack detail
 	//
-	// Modify stack detail.
+	// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35936,7 +36958,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackDetailWithResponse Modify stack detail
 	//
-	// Modify stack detail.
+	// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35945,7 +36967,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackLoopbackControlWithBodyWithResponse Modify stack loopback control
 	//
-	// Modify stack loopback control.
+	// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35954,7 +36976,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackLoopbackControlWithResponse Modify stack loopback control
 	//
-	// Modify stack loopback control.
+	// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35963,7 +36985,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswStackLagListWithResponse Get stack lag List
 	//
-	// Get stack lag List.
+	// Get stack lag List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35972,7 +36994,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOswStackLagWithResponse Delete stack lag
 	//
-	// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2
+	// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35983,7 +37005,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswStackLagWithResponse Get stack lag
 	//
-	// Get stack lag.
+	// Get stack lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35992,7 +37014,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackLagWithBodyWithResponse Modify stack lag
 	//
-	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36003,7 +37025,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackLagWithResponse Modify stack lag
 	//
-	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+	// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36014,7 +37036,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackNetworkListWithResponse Get stack vlan interface List
 	//
-	// Get stack vlan interface List.
+	// Get stack vlan interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36023,7 +37045,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchApplyStackNetworksWithBodyWithResponse Batch modify stack vlan interface status
 	//
-	// Batch modify stack vlan interface status.
+	// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36032,7 +37054,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchApplyStackNetworksWithResponse Batch modify stack vlan interface status
 	//
-	// Batch modify stack vlan interface status.
+	// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36041,7 +37063,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackPortAndLagNetworksDetailWithResponse Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
 	//
-	// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.
+	// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36050,7 +37072,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackNetworkWithBodyWithResponse Modify stack vlan interface
 	//
-	// Modify stack vlan interface.
+	// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36059,7 +37081,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackNetworkWithResponse Modify stack vlan interface
 	//
-	// Modify stack vlan interface.
+	// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36068,7 +37090,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackPortAndLagNetworksWithResponse Get the networks used on stack's ports and LAGs
 	//
-	// Get the networks used on stack's ports and LAGs.
+	// Get the networks used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36077,7 +37099,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackPortAndLagNetworkWithResponse Get the stack's ports and LAGs that the network affects
 	//
-	// Get the stack's ports and LAGs that the network affects.
+	// Get the stack's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36086,7 +37108,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswStackPortListWithResponse Get stack port List
 	//
-	// Get stack port List.
+	// Get stack port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36095,7 +37117,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyOswStackPortsWithBodyWithResponse Batch modify stack port
 	//
-	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36106,7 +37128,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyOswStackPortsWithResponse Batch modify stack port
 	//
-	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+	// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36117,7 +37139,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackPortWithBodyWithResponse Modify stack port
 	//
-	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36128,7 +37150,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswStackPortWithResponse Modify stack port
 	//
-	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+	// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36139,7 +37161,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackRememberMeWithResponse Get stack remember Config
 	//
-	// Get stack remember Config.
+	// Get stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36148,7 +37170,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackRememberMeWithBodyWithResponse Modify stack remember Config
 	//
-	// Modify stack remember Config.
+	// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36157,7 +37179,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackRememberMeWithResponse Modify stack remember Config
 	//
-	// Modify stack remember Config.
+	// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36166,7 +37188,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStackStaticRoutingWithResponse Get grid stack staticRouting
 	//
-	// Get grid stack staticRouting.
+	// Get grid stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36175,7 +37197,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateStackStaticRoutingWithBodyWithResponse Create stack staticRouting
 	//
-	// Create stack staticRouting.
+	// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36184,7 +37206,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateStackStaticRoutingWithResponse Create stack staticRouting
 	//
-	// Create stack staticRouting.
+	// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36193,7 +37215,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteStackStaticRoutingWithResponse Delete stack staticRouting
 	//
-	// Delete stack staticRouting.
+	// Delete stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36202,7 +37224,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackStaticRoutingWithBodyWithResponse Modify stack staticRouting
 	//
-	// Modify stack staticRouting.
+	// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36211,7 +37233,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackStaticRoutingWithResponse Modify stack staticRouting
 	//
-	// Modify stack staticRouting.
+	// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36220,12 +37242,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackGridVrfWithResponse Get stack vrf page
 	//
+	// Get stack vrf page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `GetStackGridVrf` operationId).
 	GetStackGridVrfWithResponse(ctx context.Context, omadacId string, siteId string, stackId string, params *GetStackGridVrfParams, reqEditors ...RequestEditorFn) (*GetStackGridVrfResponse, error)
 
 	// CreateStackVrfWithBodyWithResponse Create new stack vrf
+	//
+	// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36234,12 +37260,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateStackVrfWithResponse Create new stack vrf
 	//
+	// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `CreateStackVrf` operationId).
 	CreateStackVrfWithResponse(ctx context.Context, omadacId string, siteId string, stackId string, body CreateStackVrfJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStackVrfResponse, error)
 
 	// DeleteStackVrfWithResponse Delete an existing stack vrf
+	//
+	// Delete an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36248,12 +37278,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStackVrfWithBodyWithResponse Modify an existing stack vrf
 	//
+	// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} (the `ModifyStackVrf` operationId).
 	ModifyStackVrfWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, stackId string, vrfId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyStackVrfResponse, error)
 
 	// ModifyStackVrfWithResponse Modify an existing stack vrf
+	//
+	// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36262,12 +37296,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOltPortsDDMStatusWithBodyWithResponse Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
 	//
+	// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/olt/{deviceMac}/ddm/info (the `GetOltPortsDDMStatus` operationId).
 	GetOltPortsDDMStatusWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetOltPortsDDMStatusResponse, error)
 
 	// GetOltPortsDDMStatusWithResponse Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
+	//
+	// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36276,7 +37314,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSwitchStackLagSettingWithResponse Delete stack lag V2
 	//
-	// Delete stack lag V2.
+	// Delete stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36285,7 +37323,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchStackLagSettingWithBodyWithResponse Modify stack lag V2
 	//
-	// Modify stack lag V2.
+	// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36294,7 +37332,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchStackLagSettingWithResponse Modify stack lag V2
 	//
-	// Modify stack lag V2.
+	// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36303,7 +37341,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchStackPortSettingWithBodyWithResponse Batch modify stack port V2
 	//
-	// Batch modify stack port V2.
+	// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36312,7 +37350,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchStackPortSettingWithResponse Batch modify stack port V2
 	//
-	// Batch modify stack port V2.
+	// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36321,7 +37359,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchStackPortSettingWithBodyWithResponse Modify stack port V2
 	//
-	// Modify stack port V2.
+	// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36330,7 +37368,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchStackPortSettingWithResponse Modify stack port V2
 	//
-	// Modify stack port V2.
+	// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42664,6 +43702,8 @@ func (r ModifySwitchStackPortSettingResponse) ContentType() string {
 
 // MspMoveToCustomer1WithBodyWithResponse Move OLT to another customer(MSP mode)
 //
+// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/olts/move (the `MspMoveToCustomer1` operationId).
@@ -42676,6 +43716,8 @@ func (c *ClientWithResponses) MspMoveToCustomer1WithBodyWithResponse(ctx context
 }
 
 // MspMoveToCustomer1WithResponse Move OLT to another customer(MSP mode)
+//
+// Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42690,6 +43732,8 @@ func (c *ClientWithResponses) MspMoveToCustomer1WithResponse(ctx context.Context
 
 // GetEthAndPonListForMspWithResponse Get pon port and eth port of OLT(MSP mode)
 //
+// Get pon port and eth port of OLT(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eth-port/and/pon-port/list (the `GetEthAndPonListForMsp` operationId).
@@ -42702,6 +43746,8 @@ func (c *ClientWithResponses) GetEthAndPonListForMspWithResponse(ctx context.Con
 }
 
 // GetOltDetailForMspWithResponse Get OLT info(MSP mode)
+//
+// Get OLT info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42716,6 +43762,8 @@ func (c *ClientWithResponses) GetOltDetailForMspWithResponse(ctx context.Context
 
 // ModifyOltConfigForMspWithBodyWithResponse Modify olt config(MSP mode)
 //
+// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfigForMsp` operationId).
@@ -42728,6 +43776,8 @@ func (c *ClientWithResponses) ModifyOltConfigForMspWithBodyWithResponse(ctx cont
 }
 
 // ModifyOltConfigForMspWithResponse Modify olt config(MSP mode)
+//
+// Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42742,6 +43792,8 @@ func (c *ClientWithResponses) ModifyOltConfigForMspWithResponse(ctx context.Cont
 
 // GetPortsConfigListForMspWithResponse Get ETH Unit1 port list of olt(MSP mode)
 //
+// Get ETH Unit1 port list of olt(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list (the `GetPortsConfigListForMsp` operationId).
@@ -42754,6 +43806,8 @@ func (c *ClientWithResponses) GetPortsConfigListForMspWithResponse(ctx context.C
 }
 
 // GetPonPortListMspWithResponse Get pon port list(msp mode)
+//
+// Get pon port list(msp mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42768,6 +43822,8 @@ func (c *ClientWithResponses) GetPonPortListMspWithResponse(ctx context.Context,
 
 // GetConfigForMspWithResponse Get OLT description info(MSP mode)
 //
+// Get OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfigForMsp` operationId).
@@ -42780,6 +43836,8 @@ func (c *ClientWithResponses) GetConfigForMspWithResponse(ctx context.Context, m
 }
 
 // EditConfigForMspWithBodyWithResponse Modify OLT description info(MSP mode)
+//
+// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42794,6 +43852,8 @@ func (c *ClientWithResponses) EditConfigForMspWithBodyWithResponse(ctx context.C
 
 // EditConfigForMspWithResponse Modify OLT description info(MSP mode)
 //
+// Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfigForMsp` operationId).
@@ -42807,7 +43867,7 @@ func (c *ClientWithResponses) EditConfigForMspWithResponse(ctx context.Context, 
 
 // GetMspOswStackDetailWithResponse Get msp stack detail
 //
-// Get msp stack detail.
+// Get msp stack detail.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42822,7 +43882,7 @@ func (c *ClientWithResponses) GetMspOswStackDetailWithResponse(ctx context.Conte
 
 // GetMspOswStackListWithResponse Get msp stack List
 //
-// Get msp stack List.
+// Get msp stack List.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42837,7 +43897,7 @@ func (c *ClientWithResponses) GetMspOswStackListWithResponse(ctx context.Context
 
 // CancelStackCableTestWithResponse Cancel stack cable test
 //
-// Cancel stack cable test.
+// Cancel stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This switch does not support the cable test.<br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42852,7 +43912,7 @@ func (c *ClientWithResponses) CancelStackCableTestWithResponse(ctx context.Conte
 
 // GetStackCableTestFullResultsWithResponse Get stack cable test full results
 //
-// Get stack cable test full results.
+// Get stack cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42867,7 +43927,7 @@ func (c *ClientWithResponses) GetStackCableTestFullResultsWithResponse(ctx conte
 
 // GetStackCableTestIncrementResultsWithResponse Get stack cable test increment results
 //
-// Get stack cable test increment results.
+// Get stack cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42882,7 +43942,7 @@ func (c *ClientWithResponses) GetStackCableTestIncrementResultsWithResponse(ctx 
 
 // GetStackCableTestLogsWithResponse Get stack cable test logs
 //
-// Get stack cable test logs.
+// Get stack cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42897,7 +43957,7 @@ func (c *ClientWithResponses) GetStackCableTestLogsWithResponse(ctx context.Cont
 
 // GetStackCableTestPortsWithResponse Get the port list of stack used for cable test
 //
-// Get the port list of stack used for cable test.
+// Get the port list of stack used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42912,7 +43972,7 @@ func (c *ClientWithResponses) GetStackCableTestPortsWithResponse(ctx context.Con
 
 // StartStackCableTestWithBodyWithResponse Start stack cable test
 //
-// Start stack cable test.
+// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42927,7 +43987,7 @@ func (c *ClientWithResponses) StartStackCableTestWithBodyWithResponse(ctx contex
 
 // StartStackCableTestWithResponse Start stack cable test
 //
-// Start stack cable test.
+// Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42942,6 +44002,8 @@ func (c *ClientWithResponses) StartStackCableTestWithResponse(ctx context.Contex
 
 // MoveToSiteWithBodyWithResponse Move OLT to another site
 //
+// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cmd/olts/move (the `MoveToSite` operationId).
@@ -42954,6 +44016,8 @@ func (c *ClientWithResponses) MoveToSiteWithBodyWithResponse(ctx context.Context
 }
 
 // MoveToSiteWithResponse Move OLT to another site
+//
+// Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42968,7 +44032,7 @@ func (c *ClientWithResponses) MoveToSiteWithResponse(ctx context.Context, omadac
 
 // ForceProvisionStackWithResponse Force provision stack
 //
-// Force provision stack.
+// Force provision stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42983,7 +44047,7 @@ func (c *ClientWithResponses) ForceProvisionStackWithResponse(ctx context.Contex
 
 // ForgetStackWithResponse Forget stack
 //
-// Forget stack.
+// Forget stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42998,7 +44062,7 @@ func (c *ClientWithResponses) ForgetStackWithResponse(ctx context.Context, omada
 
 // LocateOswStackWithBodyWithResponse Locate switch stack
 //
-// Locate switch stack.
+// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43013,7 +44077,7 @@ func (c *ClientWithResponses) LocateOswStackWithBodyWithResponse(ctx context.Con
 
 // LocateOswStackWithResponse Locate switch stack
 //
-// Locate switch stack.
+// Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43028,7 +44092,7 @@ func (c *ClientWithResponses) LocateOswStackWithResponse(ctx context.Context, om
 
 // RebootOswStackWithBodyWithResponse Reboot switch stack
 //
-// Reboot switch stack.
+// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43043,7 +44107,7 @@ func (c *ClientWithResponses) RebootOswStackWithBodyWithResponse(ctx context.Con
 
 // RebootOswStackWithResponse Reboot switch stack
 //
-// Reboot switch stack.
+// Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43058,6 +44122,8 @@ func (c *ClientWithResponses) RebootOswStackWithResponse(ctx context.Context, om
 
 // GetDetailWithResponse Get OLT info
 //
+// Get OLT info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `GetDetail` operationId).
@@ -43070,6 +44136,8 @@ func (c *ClientWithResponses) GetDetailWithResponse(ctx context.Context, omadacI
 }
 
 // ModifyOltConfigWithBodyWithResponse Modify olt config
+//
+// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43084,6 +44152,8 @@ func (c *ClientWithResponses) ModifyOltConfigWithBodyWithResponse(ctx context.Co
 
 // ModifyOltConfigWithResponse Modify olt config
 //
+// Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} (the `ModifyOltConfig` operationId).
@@ -43096,6 +44166,8 @@ func (c *ClientWithResponses) ModifyOltConfigWithResponse(ctx context.Context, o
 }
 
 // GetEthAndPonListWithResponse Get pon port and eth port of OLT
+//
+// Get pon port and eth port of OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43110,6 +44182,8 @@ func (c *ClientWithResponses) GetEthAndPonListWithResponse(ctx context.Context, 
 
 // EditLagsConfigListWithBodyWithResponse Batch modify ETH LAG(Link Aggregation Group) config
 //
+// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/edit (the `EditLagsConfigList` operationId).
@@ -43122,6 +44196,8 @@ func (c *ClientWithResponses) EditLagsConfigListWithBodyWithResponse(ctx context
 }
 
 // EditLagsConfigListWithResponse Batch modify ETH LAG(Link Aggregation Group) config
+//
+// Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43136,6 +44212,8 @@ func (c *ClientWithResponses) EditLagsConfigListWithResponse(ctx context.Context
 
 // GetLagsConfigListWithResponse Get ETH LAG(Link Aggregation Group) config list
 //
+// Get ETH LAG(Link Aggregation Group) config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/list (the `GetLagsConfigList` operationId).
@@ -43148,6 +44226,8 @@ func (c *ClientWithResponses) GetLagsConfigListWithResponse(ctx context.Context,
 }
 
 // EditPortsConfigListWithBodyWithResponse Batch Modify ETH Unit1 port of olt
+//
+// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43162,6 +44242,8 @@ func (c *ClientWithResponses) EditPortsConfigListWithBodyWithResponse(ctx contex
 
 // EditPortsConfigListWithResponse Batch Modify ETH Unit1 port of olt
 //
+// Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/edit (the `EditPortsConfigList` operationId).
@@ -43174,6 +44256,8 @@ func (c *ClientWithResponses) EditPortsConfigListWithResponse(ctx context.Contex
 }
 
 // GetPortsConfigListWithResponse Get ETH Unit1 port list of olt
+//
+// Get ETH Unit1 port list of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43188,6 +44272,8 @@ func (c *ClientWithResponses) GetPortsConfigListWithResponse(ctx context.Context
 
 // EditAutoServicePortWithBodyWithResponse Batch modify auto service port
 //
+// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/edit (the `EditAutoServicePort` operationId).
@@ -43200,6 +44286,8 @@ func (c *ClientWithResponses) EditAutoServicePortWithBodyWithResponse(ctx contex
 }
 
 // EditAutoServicePortWithResponse Batch modify auto service port
+//
+// Batch modify auto service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43214,6 +44302,8 @@ func (c *ClientWithResponses) EditAutoServicePortWithResponse(ctx context.Contex
 
 // GetAutoServicePortListWithResponse Get auto service port list
 //
+// Get auto service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/list (the `GetAutoServicePortList` operationId).
@@ -43226,6 +44316,8 @@ func (c *ClientWithResponses) GetAutoServicePortListWithResponse(ctx context.Con
 }
 
 // GetAutoServicePortConfigPageWithResponse Get auto service port config page
+//
+// Get auto service port config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43240,6 +44332,8 @@ func (c *ClientWithResponses) GetAutoServicePortConfigPageWithResponse(ctx conte
 
 // EditOnuGlobalConfigStatusWithBodyWithResponse Modify an existing ONU global config status
 //
+// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/edit (the `EditOnuGlobalConfigStatus` operationId).
@@ -43252,6 +44346,8 @@ func (c *ClientWithResponses) EditOnuGlobalConfigStatusWithBodyWithResponse(ctx 
 }
 
 // EditOnuGlobalConfigStatusWithResponse Modify an existing ONU global config status
+//
+// Modify an existing ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43266,6 +44362,8 @@ func (c *ClientWithResponses) EditOnuGlobalConfigStatusWithResponse(ctx context.
 
 // GetOnuGlobalConfigStatusWithResponse Get ONU global config status
 //
+// Get ONU global config status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/get (the `GetOnuGlobalConfigStatus` operationId).
@@ -43278,6 +44376,8 @@ func (c *ClientWithResponses) GetOnuGlobalConfigStatusWithResponse(ctx context.C
 }
 
 // EditOnuIsolationStatusWithBodyWithResponse Modify an existing ONU  isolation status
+//
+// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43292,6 +44392,8 @@ func (c *ClientWithResponses) EditOnuIsolationStatusWithBodyWithResponse(ctx con
 
 // EditOnuIsolationStatusWithResponse Modify an existing ONU  isolation status
 //
+// Modify an existing ONU  isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/global-config/isolation/edit (the `EditOnuIsolationStatus` operationId).
@@ -43304,6 +44406,8 @@ func (c *ClientWithResponses) EditOnuIsolationStatusWithResponse(ctx context.Con
 }
 
 // GetOnuIsolationStatusWithResponse Get ONU isolation status
+//
+// Get ONU isolation status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43318,6 +44422,8 @@ func (c *ClientWithResponses) GetOnuIsolationStatusWithResponse(ctx context.Cont
 
 // EditOnuInformationAdminStatusConfigWithBodyWithResponse Modify an existing ONU admin status config
 //
+// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/admin/edit (the `EditOnuInformationAdminStatusConfig` operationId).
@@ -43330,6 +44436,8 @@ func (c *ClientWithResponses) EditOnuInformationAdminStatusConfigWithBodyWithRes
 }
 
 // EditOnuInformationAdminStatusConfigWithResponse Modify an existing ONU admin status config
+//
+// Modify an existing ONU admin status config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43344,6 +44452,8 @@ func (c *ClientWithResponses) EditOnuInformationAdminStatusConfigWithResponse(ct
 
 // EditOnuInformationDescriptionConfigWithBodyWithResponse Modify an existing ONU description
 //
+// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/description/edit (the `EditOnuInformationDescriptionConfig` operationId).
@@ -43356,6 +44466,8 @@ func (c *ClientWithResponses) EditOnuInformationDescriptionConfigWithBodyWithRes
 }
 
 // EditOnuInformationDescriptionConfigWithResponse Modify an existing ONU description
+//
+// Modify an existing ONU description<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43370,6 +44482,8 @@ func (c *ClientWithResponses) EditOnuInformationDescriptionConfigWithResponse(ct
 
 // GetOnuInformationDetailWithResponse Get ONU information detail
 //
+// Get ONU information detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/detail/get (the `GetOnuInformationDetail` operationId).
@@ -43382,6 +44496,8 @@ func (c *ClientWithResponses) GetOnuInformationDetailWithResponse(ctx context.Co
 }
 
 // GetOnuInformationConfigListWithResponse Get ONU information config list
+//
+// Get ONU information config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43396,6 +44512,8 @@ func (c *ClientWithResponses) GetOnuInformationConfigListWithResponse(ctx contex
 
 // RebootOnuWithBodyWithResponse Reboot ONU
 //
+// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/onu/reboot (the `RebootOnu` operationId).
@@ -43408,6 +44526,8 @@ func (c *ClientWithResponses) RebootOnuWithBodyWithResponse(ctx context.Context,
 }
 
 // RebootOnuWithResponse Reboot ONU
+//
+// Reboot ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43422,6 +44542,8 @@ func (c *ClientWithResponses) RebootOnuWithResponse(ctx context.Context, omadacI
 
 // GetOnuInformationConfigPageWithResponse Get ONU information config page
 //
+// Get ONU information config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-management/informations/page (the `GetOnuInformationConfigPage` operationId).
@@ -43434,6 +44556,8 @@ func (c *ClientWithResponses) GetOnuInformationConfigPageWithResponse(ctx contex
 }
 
 // GetOnuRebootStatusConfigListWithResponse Get ONU reboot status
+//
+// Get ONU reboot status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43448,6 +44572,8 @@ func (c *ClientWithResponses) GetOnuRebootStatusConfigListWithResponse(ctx conte
 
 // AddAuthenticationConfigWithBodyWithResponse Create authentication config
 //
+// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/add (the `AddAuthenticationConfig` operationId).
@@ -43460,6 +44586,8 @@ func (c *ClientWithResponses) AddAuthenticationConfigWithBodyWithResponse(ctx co
 }
 
 // AddAuthenticationConfigWithResponse Create authentication config
+//
+// Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43474,6 +44602,8 @@ func (c *ClientWithResponses) AddAuthenticationConfigWithResponse(ctx context.Co
 
 // EditOnuAdminStatusWithBodyWithResponse Modify an existing ONU admin status
 //
+// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/admin-status/edit (the `EditOnuAdminStatus` operationId).
@@ -43486,6 +44616,8 @@ func (c *ClientWithResponses) EditOnuAdminStatusWithBodyWithResponse(ctx context
 }
 
 // EditOnuAdminStatusWithResponse Modify an existing ONU admin status
+//
+// Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43500,6 +44632,8 @@ func (c *ClientWithResponses) EditOnuAdminStatusWithResponse(ctx context.Context
 
 // DeleteAuthenticationConfigWithBodyWithResponse Batch delete existing authentication config
 //
+// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/delete (the `DeleteAuthenticationConfig` operationId).
@@ -43512,6 +44646,8 @@ func (c *ClientWithResponses) DeleteAuthenticationConfigWithBodyWithResponse(ctx
 }
 
 // DeleteAuthenticationConfigWithResponse Batch delete existing authentication config
+//
+// Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43526,6 +44662,8 @@ func (c *ClientWithResponses) DeleteAuthenticationConfigWithResponse(ctx context
 
 // EditAuthenticationConfigWithBodyWithResponse Modify an existing authentication config
 //
+// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/edit (the `EditAuthenticationConfig` operationId).
@@ -43538,6 +44676,8 @@ func (c *ClientWithResponses) EditAuthenticationConfigWithBodyWithResponse(ctx c
 }
 
 // EditAuthenticationConfigWithResponse Modify an existing authentication config
+//
+// Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43552,6 +44692,8 @@ func (c *ClientWithResponses) EditAuthenticationConfigWithResponse(ctx context.C
 
 // GetAuthenticationConfigListWithResponse Get authentication config list
 //
+// Get authentication config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/list (the `GetAuthenticationConfigList` operationId).
@@ -43564,6 +44706,8 @@ func (c *ClientWithResponses) GetAuthenticationConfigListWithResponse(ctx contex
 }
 
 // GetAuthenticationConfigPageWithResponse Get authentication config page
+//
+// Get authentication config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43578,6 +44722,8 @@ func (c *ClientWithResponses) GetAuthenticationConfigPageWithResponse(ctx contex
 
 // EditOnuAutoAuthenticationConfigWithBodyWithResponse Modify an existing ONU auto authentication config
 //
+// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/edit (the `EditOnuAutoAuthenticationConfig` operationId).
@@ -43590,6 +44736,8 @@ func (c *ClientWithResponses) EditOnuAutoAuthenticationConfigWithBodyWithRespons
 }
 
 // EditOnuAutoAuthenticationConfigWithResponse Modify an existing ONU auto authentication config
+//
+// Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43604,6 +44752,8 @@ func (c *ClientWithResponses) EditOnuAutoAuthenticationConfigWithResponse(ctx co
 
 // GetOnuAutoAuthenticationConfigWithResponse Get ONU auto authentication config
 //
+// Get ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/get (the `GetOnuAutoAuthenticationConfig` operationId).
@@ -43616,6 +44766,8 @@ func (c *ClientWithResponses) GetOnuAutoAuthenticationConfigWithResponse(ctx con
 }
 
 // EditOnuPonAutoAuthenticationConfigWithBodyWithResponse Modify an existing ONU pon auto authentication config
+//
+// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43630,6 +44782,8 @@ func (c *ClientWithResponses) EditOnuPonAutoAuthenticationConfigWithBodyWithResp
 
 // EditOnuPonAutoAuthenticationConfigWithResponse Modify an existing ONU pon auto authentication config
 //
+// Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/edit (the `EditOnuPonAutoAuthenticationConfig` operationId).
@@ -43642,6 +44796,8 @@ func (c *ClientWithResponses) EditOnuPonAutoAuthenticationConfigWithResponse(ctx
 }
 
 // GetOnuPonAutoAuthenticationConfigWithResponse Get ONU pon auto authentication config
+//
+// Get ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43656,6 +44812,8 @@ func (c *ClientWithResponses) GetOnuPonAutoAuthenticationConfigWithResponse(ctx 
 
 // AddOnuAutoAuthenticationRuleConfigWithBodyWithResponse Create ONU auto authentication rule
 //
+// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/add (the `AddOnuAutoAuthenticationRuleConfig` operationId).
@@ -43668,6 +44826,8 @@ func (c *ClientWithResponses) AddOnuAutoAuthenticationRuleConfigWithBodyWithResp
 }
 
 // AddOnuAutoAuthenticationRuleConfigWithResponse Create ONU auto authentication rule
+//
+// Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43682,6 +44842,8 @@ func (c *ClientWithResponses) AddOnuAutoAuthenticationRuleConfigWithResponse(ctx
 
 // DeleteOnuAutoAuthenticationRuleConfigWithBodyWithResponse Delete an existing ONU auto authentication rule
 //
+// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/delete (the `DeleteOnuAutoAuthenticationRuleConfig` operationId).
@@ -43694,6 +44856,8 @@ func (c *ClientWithResponses) DeleteOnuAutoAuthenticationRuleConfigWithBodyWithR
 }
 
 // DeleteOnuAutoAuthenticationRuleConfigWithResponse Delete an existing ONU auto authentication rule
+//
+// Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43708,6 +44872,8 @@ func (c *ClientWithResponses) DeleteOnuAutoAuthenticationRuleConfigWithResponse(
 
 // EditOnuAutoAuthenticationRuleConfigWithBodyWithResponse Modify an existing ONU auto authentication rule
 //
+// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/edit (the `EditOnuAutoAuthenticationRuleConfig` operationId).
@@ -43720,6 +44886,8 @@ func (c *ClientWithResponses) EditOnuAutoAuthenticationRuleConfigWithBodyWithRes
 }
 
 // EditOnuAutoAuthenticationRuleConfigWithResponse Modify an existing ONU auto authentication rule
+//
+// Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43734,6 +44902,8 @@ func (c *ClientWithResponses) EditOnuAutoAuthenticationRuleConfigWithResponse(ct
 
 // GetOnuAutoAuthenticationRuleConfigListWithResponse Get ONU auto authentication rule list
 //
+// Get ONU auto authentication rule list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/list (the `GetOnuAutoAuthenticationRuleConfigList` operationId).
@@ -43746,6 +44916,8 @@ func (c *ClientWithResponses) GetOnuAutoAuthenticationRuleConfigListWithResponse
 }
 
 // GetOnuAutoAuthenticationRuleConfigPageWithResponse Get ONU auto authentication rule page
+//
+// Get ONU auto authentication rule page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43760,6 +44932,8 @@ func (c *ClientWithResponses) GetOnuAutoAuthenticationRuleConfigPageWithResponse
 
 // EditOnuRegisterAutofindConfigWithBodyWithResponse Modify an existing ONU register auto find config
 //
+// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/edit (the `EditOnuRegisterAutofindConfig` operationId).
@@ -43772,6 +44946,8 @@ func (c *ClientWithResponses) EditOnuRegisterAutofindConfigWithBodyWithResponse(
 }
 
 // EditOnuRegisterAutofindConfigWithResponse Modify an existing ONU register auto find config
+//
+// Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43786,6 +44962,8 @@ func (c *ClientWithResponses) EditOnuRegisterAutofindConfigWithResponse(ctx cont
 
 // GetOnuRegisterAutofindConfigWithResponse Get ONU register auto find config
 //
+// Get ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/get (the `GetOnuRegisterAutofindConfig` operationId).
@@ -43798,6 +44976,8 @@ func (c *ClientWithResponses) GetOnuRegisterAutofindConfigWithResponse(ctx conte
 }
 
 // AuthOnuWithBodyWithResponse Authenticate ONU
+//
+// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43812,6 +44992,8 @@ func (c *ClientWithResponses) AuthOnuWithBodyWithResponse(ctx context.Context, o
 
 // AuthOnuWithResponse Authenticate ONU
 //
+// Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/auth (the `AuthOnu` operationId).
@@ -43824,6 +45006,8 @@ func (c *ClientWithResponses) AuthOnuWithResponse(ctx context.Context, omadacId 
 }
 
 // ClearOnuAutofindConfigWithBodyWithResponse Batch delete existing ONU auto find config
+//
+// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43838,6 +45022,8 @@ func (c *ClientWithResponses) ClearOnuAutofindConfigWithBodyWithResponse(ctx con
 
 // ClearOnuAutofindConfigWithResponse Batch delete existing ONU auto find config
 //
+// Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/clear (the `ClearOnuAutofindConfig` operationId).
@@ -43850,6 +45036,8 @@ func (c *ClientWithResponses) ClearOnuAutofindConfigWithResponse(ctx context.Con
 }
 
 // GetOnuAutofindConfigListWithResponse Get ONU auto find config list
+//
+// Get ONU auto find config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43864,6 +45052,8 @@ func (c *ClientWithResponses) GetOnuAutofindConfigListWithResponse(ctx context.C
 
 // GetOnuAutofindConfigPageWithResponse get ONU auto find config page
 //
+// get ONU auto find config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/page (the `GetOnuAutofindConfigPage` operationId).
@@ -43876,6 +45066,8 @@ func (c *ClientWithResponses) GetOnuAutofindConfigPageWithResponse(ctx context.C
 }
 
 // GetPonPortListWithResponse Get pon port list
+//
+// Get pon port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43890,6 +45082,8 @@ func (c *ClientWithResponses) GetPonPortListWithResponse(ctx context.Context, om
 
 // GetPonPortPageWithResponse Get pon port page
 //
+// Get pon port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/configs/page (the `GetPonPortPage` operationId).
@@ -43902,6 +45096,8 @@ func (c *ClientWithResponses) GetPonPortPageWithResponse(ctx context.Context, om
 }
 
 // EditPonPortWithBodyWithResponse Batch modify pon port
+//
+// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43916,6 +45112,8 @@ func (c *ClientWithResponses) EditPonPortWithBodyWithResponse(ctx context.Contex
 
 // EditPonPortWithResponse Batch modify pon port
 //
+// Batch modify pon port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/edit (the `EditPonPort` operationId).
@@ -43928,6 +45126,8 @@ func (c *ClientWithResponses) EditPonPortWithResponse(ctx context.Context, omada
 }
 
 // GetPonPortInformationListWithResponse Get pon port information list
+//
+// Get pon port information list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43942,6 +45142,8 @@ func (c *ClientWithResponses) GetPonPortInformationListWithResponse(ctx context.
 
 // GetPonPortInformationPageWithResponse Get pon port information page
 //
+// Get pon port information page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/pon-port/informations/page (the `GetPonPortInformationPage` operationId).
@@ -43954,6 +45156,8 @@ func (c *ClientWithResponses) GetPonPortInformationPageWithResponse(ctx context.
 }
 
 // AddDBAProfileWithBodyWithResponse Create new DBA profile
+//
+// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43968,6 +45172,8 @@ func (c *ClientWithResponses) AddDBAProfileWithBodyWithResponse(ctx context.Cont
 
 // AddDBAProfileWithResponse Create new DBA profile
 //
+// Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/add (the `AddDBAProfile` operationId).
@@ -43980,6 +45186,8 @@ func (c *ClientWithResponses) AddDBAProfileWithResponse(ctx context.Context, oma
 }
 
 // DeleteDBAProfileWithBodyWithResponse Delete an existing DBA profile
+//
+// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43994,6 +45202,8 @@ func (c *ClientWithResponses) DeleteDBAProfileWithBodyWithResponse(ctx context.C
 
 // DeleteDBAProfileWithResponse Delete an existing DBA profile
 //
+// Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/delete (the `DeleteDBAProfile` operationId).
@@ -44006,6 +45216,8 @@ func (c *ClientWithResponses) DeleteDBAProfileWithResponse(ctx context.Context, 
 }
 
 // EditDBAProfileWithBodyWithResponse Modify an existing DBA profile
+//
+// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44020,6 +45232,8 @@ func (c *ClientWithResponses) EditDBAProfileWithBodyWithResponse(ctx context.Con
 
 // EditDBAProfileWithResponse Modify an existing DBA profile
 //
+// Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/edit (the `EditDBAProfile` operationId).
@@ -44032,6 +45246,8 @@ func (c *ClientWithResponses) EditDBAProfileWithResponse(ctx context.Context, om
 }
 
 // GetDBAProfileListWithResponse Get DBA profile list
+//
+// Get DBA profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44046,6 +45262,8 @@ func (c *ClientWithResponses) GetDBAProfileListWithResponse(ctx context.Context,
 
 // GetDBAProfilePageWithResponse Get DBA profile page
 //
+// Get DBA profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/page (the `GetDBAProfilePage` operationId).
@@ -44058,6 +45276,8 @@ func (c *ClientWithResponses) GetDBAProfilePageWithResponse(ctx context.Context,
 }
 
 // AddLineProfileWithBodyWithResponse Create new line profile
+//
+// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44072,6 +45292,8 @@ func (c *ClientWithResponses) AddLineProfileWithBodyWithResponse(ctx context.Con
 
 // AddLineProfileWithResponse Create new line profile
 //
+// Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/add (the `AddLineProfile` operationId).
@@ -44084,6 +45306,8 @@ func (c *ClientWithResponses) AddLineProfileWithResponse(ctx context.Context, om
 }
 
 // DeleteLineProfileWithBodyWithResponse Delete an existing line profile
+//
+// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44098,6 +45322,8 @@ func (c *ClientWithResponses) DeleteLineProfileWithBodyWithResponse(ctx context.
 
 // DeleteLineProfileWithResponse Delete an existing line profile
 //
+// Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/delete (the `DeleteLineProfile` operationId).
@@ -44110,6 +45336,8 @@ func (c *ClientWithResponses) DeleteLineProfileWithResponse(ctx context.Context,
 }
 
 // EditLineProfileWithBodyWithResponse Modify an existing line profile
+//
+// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44124,6 +45352,8 @@ func (c *ClientWithResponses) EditLineProfileWithBodyWithResponse(ctx context.Co
 
 // EditLineProfileWithResponse Modify an existing line profile
 //
+// Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/edit (the `EditLineProfile` operationId).
@@ -44136,6 +45366,8 @@ func (c *ClientWithResponses) EditLineProfileWithResponse(ctx context.Context, o
 }
 
 // GetLineProfileListWithResponse Get line profile list
+//
+// Get line profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44150,6 +45382,8 @@ func (c *ClientWithResponses) GetLineProfileListWithResponse(ctx context.Context
 
 // GetLineProfilePageWithResponse Get line profile page
 //
+// Get line profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/page (the `GetLineProfilePage` operationId).
@@ -44162,6 +45396,8 @@ func (c *ClientWithResponses) GetLineProfilePageWithResponse(ctx context.Context
 }
 
 // AddGemMappingWithBodyWithResponse Create new gem mapping
+//
+// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44176,6 +45412,8 @@ func (c *ClientWithResponses) AddGemMappingWithBodyWithResponse(ctx context.Cont
 
 // AddGemMappingWithResponse Create new gem mapping
 //
+// Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/add (the `AddGemMapping` operationId).
@@ -44188,6 +45426,8 @@ func (c *ClientWithResponses) AddGemMappingWithResponse(ctx context.Context, oma
 }
 
 // DeleteGemMappingWithBodyWithResponse Delete an existing gem mapping
+//
+// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44202,6 +45442,8 @@ func (c *ClientWithResponses) DeleteGemMappingWithBodyWithResponse(ctx context.C
 
 // DeleteGemMappingWithResponse Delete an existing gem mapping
 //
+// Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/delete (the `DeleteGemMapping` operationId).
@@ -44214,6 +45456,8 @@ func (c *ClientWithResponses) DeleteGemMappingWithResponse(ctx context.Context, 
 }
 
 // EditGemMappingWithBodyWithResponse Modify an existing gem mapping
+//
+// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44228,6 +45472,8 @@ func (c *ClientWithResponses) EditGemMappingWithBodyWithResponse(ctx context.Con
 
 // EditGemMappingWithResponse Modify an existing gem mapping
 //
+// Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/edit (the `EditGemMapping` operationId).
@@ -44240,6 +45486,8 @@ func (c *ClientWithResponses) EditGemMappingWithResponse(ctx context.Context, om
 }
 
 // GetGemMappingListWithResponse Get gem mapping list
+//
+// Get gem mapping list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44254,6 +45502,8 @@ func (c *ClientWithResponses) GetGemMappingListWithResponse(ctx context.Context,
 
 // GetGemMappingPageWithResponse Get gem mapping page
 //
+// Get gem mapping page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/page (the `GetGemMappingPage` operationId).
@@ -44266,6 +45516,8 @@ func (c *ClientWithResponses) GetGemMappingPageWithResponse(ctx context.Context,
 }
 
 // AddGemPortWithBodyWithResponse Create new gem port
+//
+// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44280,6 +45532,8 @@ func (c *ClientWithResponses) AddGemPortWithBodyWithResponse(ctx context.Context
 
 // AddGemPortWithResponse Create new gem port
 //
+// Create new gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/add (the `AddGemPort` operationId).
@@ -44292,6 +45546,8 @@ func (c *ClientWithResponses) AddGemPortWithResponse(ctx context.Context, omadac
 }
 
 // DeleteGemPortWithBodyWithResponse Delete an existing gem port
+//
+// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44306,6 +45562,8 @@ func (c *ClientWithResponses) DeleteGemPortWithBodyWithResponse(ctx context.Cont
 
 // DeleteGemPortWithResponse Delete an existing gem port
 //
+// Delete an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/delete (the `DeleteGemPort` operationId).
@@ -44318,6 +45576,8 @@ func (c *ClientWithResponses) DeleteGemPortWithResponse(ctx context.Context, oma
 }
 
 // EditGemPortWithBodyWithResponse Modify an existing gem port
+//
+// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44332,6 +45592,8 @@ func (c *ClientWithResponses) EditGemPortWithBodyWithResponse(ctx context.Contex
 
 // EditGemPortWithResponse Modify an existing gem port
 //
+// Modify an existing gem port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/edit (the `EditGemPort` operationId).
@@ -44344,6 +45606,8 @@ func (c *ClientWithResponses) EditGemPortWithResponse(ctx context.Context, omada
 }
 
 // GetGemPortListWithResponse Get gem port list
+//
+// Get gem port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44358,6 +45622,8 @@ func (c *ClientWithResponses) GetGemPortListWithResponse(ctx context.Context, om
 
 // GetGemPortPageWithResponse Get gem port page
 //
+// Get gem port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-ports/page (the `GetGemPortPage` operationId).
@@ -44370,6 +45636,8 @@ func (c *ClientWithResponses) GetGemPortPageWithResponse(ctx context.Context, om
 }
 
 // AddTcontWithBodyWithResponse Create new t-cont
+//
+// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44384,6 +45652,8 @@ func (c *ClientWithResponses) AddTcontWithBodyWithResponse(ctx context.Context, 
 
 // AddTcontWithResponse Create new t-cont
 //
+// Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/add (the `AddTcont` operationId).
@@ -44396,6 +45666,8 @@ func (c *ClientWithResponses) AddTcontWithResponse(ctx context.Context, omadacId
 }
 
 // DeleteTcontWithBodyWithResponse Delete an existing t-cont
+//
+// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44410,6 +45682,8 @@ func (c *ClientWithResponses) DeleteTcontWithBodyWithResponse(ctx context.Contex
 
 // DeleteTcontWithResponse Delete an existing t-cont
 //
+// Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/delete (the `DeleteTcont` operationId).
@@ -44422,6 +45696,8 @@ func (c *ClientWithResponses) DeleteTcontWithResponse(ctx context.Context, omada
 }
 
 // EditTcontWithBodyWithResponse Modify an existing t-cont
+//
+// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44436,6 +45712,8 @@ func (c *ClientWithResponses) EditTcontWithBodyWithResponse(ctx context.Context,
 
 // EditTcontWithResponse Modify an existing t-cont
 //
+// Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/edit (the `EditTcont` operationId).
@@ -44448,6 +45726,8 @@ func (c *ClientWithResponses) EditTcontWithResponse(ctx context.Context, omadacI
 }
 
 // GetTcontListWithResponse Get t-cont list
+//
+// Get t-cont list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44462,6 +45742,8 @@ func (c *ClientWithResponses) GetTcontListWithResponse(ctx context.Context, omad
 
 // GetTcontPageWithResponse Get t-cont page
 //
+// Get t-cont page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/page (the `GetTcontPage` operationId).
@@ -44474,6 +45756,8 @@ func (c *ClientWithResponses) GetTcontPageWithResponse(ctx context.Context, omad
 }
 
 // AddServicePortProfileWithBodyWithResponse Create new service port profile
+//
+// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44488,6 +45772,8 @@ func (c *ClientWithResponses) AddServicePortProfileWithBodyWithResponse(ctx cont
 
 // AddServicePortProfileWithResponse Create new service port profile
 //
+// Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/add (the `AddServicePortProfile` operationId).
@@ -44500,6 +45786,8 @@ func (c *ClientWithResponses) AddServicePortProfileWithResponse(ctx context.Cont
 }
 
 // DeleteServicePortProfileWithBodyWithResponse Delete an existing service port profile
+//
+// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44514,6 +45802,8 @@ func (c *ClientWithResponses) DeleteServicePortProfileWithBodyWithResponse(ctx c
 
 // DeleteServicePortProfileWithResponse Delete an existing service port profile
 //
+// Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/delete (the `DeleteServicePortProfile` operationId).
@@ -44526,6 +45816,8 @@ func (c *ClientWithResponses) DeleteServicePortProfileWithResponse(ctx context.C
 }
 
 // AddServicePortProfileDetailWithBodyWithResponse Create new service port profile detail
+//
+// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44540,6 +45832,8 @@ func (c *ClientWithResponses) AddServicePortProfileDetailWithBodyWithResponse(ct
 
 // AddServicePortProfileDetailWithResponse Create new service port profile detail
 //
+// Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/add (the `AddServicePortProfileDetail` operationId).
@@ -44552,6 +45846,8 @@ func (c *ClientWithResponses) AddServicePortProfileDetailWithResponse(ctx contex
 }
 
 // DeleteServicePortProfileDetailWithBodyWithResponse Delete an existing service port profile detail
+//
+// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44566,6 +45862,8 @@ func (c *ClientWithResponses) DeleteServicePortProfileDetailWithBodyWithResponse
 
 // DeleteServicePortProfileDetailWithResponse Delete an existing service port profile detail
 //
+// Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/delete (the `DeleteServicePortProfileDetail` operationId).
@@ -44578,6 +45876,8 @@ func (c *ClientWithResponses) DeleteServicePortProfileDetailWithResponse(ctx con
 }
 
 // EditServicePortProfileDetailWithBodyWithResponse Modify an existing service port profile detail
+//
+// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44592,6 +45892,8 @@ func (c *ClientWithResponses) EditServicePortProfileDetailWithBodyWithResponse(c
 
 // EditServicePortProfileDetailWithResponse Modify an existing service port profile detail
 //
+// Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/edit (the `EditServicePortProfileDetail` operationId).
@@ -44604,6 +45906,8 @@ func (c *ClientWithResponses) EditServicePortProfileDetailWithResponse(ctx conte
 }
 
 // GetServicePortProfileListDetailWithResponse Get service port profile list detail
+//
+// Get service port profile list detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44618,6 +45922,8 @@ func (c *ClientWithResponses) GetServicePortProfileListDetailWithResponse(ctx co
 
 // GetServicePortProfilePageDetailWithResponse Get service port profile page detail
 //
+// Get service port profile page detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/detail/page (the `GetServicePortProfilePageDetail` operationId).
@@ -44630,6 +45936,8 @@ func (c *ClientWithResponses) GetServicePortProfilePageDetailWithResponse(ctx co
 }
 
 // EditServicePortProfileWithBodyWithResponse Modify an existing service port profile
+//
+// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44644,6 +45952,8 @@ func (c *ClientWithResponses) EditServicePortProfileWithBodyWithResponse(ctx con
 
 // EditServicePortProfileWithResponse Modify an existing service port profile
 //
+// Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/edit (the `EditServicePortProfile` operationId).
@@ -44656,6 +45966,8 @@ func (c *ClientWithResponses) EditServicePortProfileWithResponse(ctx context.Con
 }
 
 // GetServicePortProfileListWithResponse Get service port profile list
+//
+// Get service port profile list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44670,6 +45982,8 @@ func (c *ClientWithResponses) GetServicePortProfileListWithResponse(ctx context.
 
 // GetServicePortProfilePageWithResponse Get service port profile page
 //
+// Get service port profile page<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/page (the `GetServicePortProfilePage` operationId).
@@ -44682,6 +45996,8 @@ func (c *ClientWithResponses) GetServicePortProfilePageWithResponse(ctx context.
 }
 
 // AddServiceProfileWithBodyWithResponse Create new service profile
+//
+// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44696,6 +46012,8 @@ func (c *ClientWithResponses) AddServiceProfileWithBodyWithResponse(ctx context.
 
 // AddServiceProfileWithResponse Create new service profile
 //
+// Create new service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/add (the `AddServiceProfile` operationId).
@@ -44708,6 +46026,8 @@ func (c *ClientWithResponses) AddServiceProfileWithResponse(ctx context.Context,
 }
 
 // DeleteServiceProfileWithBodyWithResponse Delete an existing service profile
+//
+// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44722,6 +46042,8 @@ func (c *ClientWithResponses) DeleteServiceProfileWithBodyWithResponse(ctx conte
 
 // DeleteServiceProfileWithResponse Delete an existing service profile
 //
+// Delete an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/delete (the `DeleteServiceProfile` operationId).
@@ -44734,6 +46056,8 @@ func (c *ClientWithResponses) DeleteServiceProfileWithResponse(ctx context.Conte
 }
 
 // EditServiceProfileWithBodyWithResponse Modify an existing service profile
+//
+// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44748,6 +46072,8 @@ func (c *ClientWithResponses) EditServiceProfileWithBodyWithResponse(ctx context
 
 // EditServiceProfileWithResponse Modify an existing service profile
 //
+// Modify an existing service profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/edit (the `EditServiceProfile` operationId).
@@ -44760,6 +46086,8 @@ func (c *ClientWithResponses) EditServiceProfileWithResponse(ctx context.Context
 }
 
 // GetServiceProfileListWithResponse Get service profile list
+//
+// Get service profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44774,6 +46102,8 @@ func (c *ClientWithResponses) GetServiceProfileListWithResponse(ctx context.Cont
 
 // GetServiceProfilePageWithResponse Get service profile page
 //
+// Get service profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/page (the `GetServiceProfilePage` operationId).
@@ -44786,6 +46116,8 @@ func (c *ClientWithResponses) GetServiceProfilePageWithResponse(ctx context.Cont
 }
 
 // EditOntEthPortWithBodyWithResponse Modify an existing ont eth port
+//
+// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44800,6 +46132,8 @@ func (c *ClientWithResponses) EditOntEthPortWithBodyWithResponse(ctx context.Con
 
 // EditOntEthPortWithResponse Modify an existing ont eth port
 //
+// Modify an existing ont eth port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/edit (the `EditOntEthPort` operationId).
@@ -44812,6 +46146,8 @@ func (c *ClientWithResponses) EditOntEthPortWithResponse(ctx context.Context, om
 }
 
 // GetOntEthPortListWithResponse Get ont eth port list
+//
+// Get ont eth port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44826,6 +46162,8 @@ func (c *ClientWithResponses) GetOntEthPortListWithResponse(ctx context.Context,
 
 // EditOntPotsPortWithBodyWithResponse Modify an existing ont pots port
 //
+// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/edit (the `EditOntPotsPort` operationId).
@@ -44838,6 +46176,8 @@ func (c *ClientWithResponses) EditOntPotsPortWithBodyWithResponse(ctx context.Co
 }
 
 // EditOntPotsPortWithResponse Modify an existing ont pots port
+//
+// Modify an existing ont pots port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44852,6 +46192,8 @@ func (c *ClientWithResponses) EditOntPotsPortWithResponse(ctx context.Context, o
 
 // GetOntPotsPortListWithResponse Get ont pots port list
 //
+// Get ont pots port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/list (the `GetOntPotsPortList` operationId).
@@ -44864,6 +46206,8 @@ func (c *ClientWithResponses) GetOntPotsPortListWithResponse(ctx context.Context
 }
 
 // AddTrafficProfileWithBodyWithResponse Create new traffic profile
+//
+// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44878,6 +46222,8 @@ func (c *ClientWithResponses) AddTrafficProfileWithBodyWithResponse(ctx context.
 
 // AddTrafficProfileWithResponse Create new traffic profile
 //
+// Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/add (the `AddTrafficProfile` operationId).
@@ -44890,6 +46236,8 @@ func (c *ClientWithResponses) AddTrafficProfileWithResponse(ctx context.Context,
 }
 
 // DeleteTrafficProfileWithBodyWithResponse Delete an existing traffic profile
+//
+// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44904,6 +46252,8 @@ func (c *ClientWithResponses) DeleteTrafficProfileWithBodyWithResponse(ctx conte
 
 // DeleteTrafficProfileWithResponse Delete an existing traffic profile
 //
+// Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/delete (the `DeleteTrafficProfile` operationId).
@@ -44916,6 +46266,8 @@ func (c *ClientWithResponses) DeleteTrafficProfileWithResponse(ctx context.Conte
 }
 
 // EditTrafficProfileWithBodyWithResponse Modify an existing traffic profile
+//
+// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44930,6 +46282,8 @@ func (c *ClientWithResponses) EditTrafficProfileWithBodyWithResponse(ctx context
 
 // EditTrafficProfileWithResponse Modify an existing traffic profile
 //
+// Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/edit (the `EditTrafficProfile` operationId).
@@ -44942,6 +46296,8 @@ func (c *ClientWithResponses) EditTrafficProfileWithResponse(ctx context.Context
 }
 
 // GetTrafficProfileListWithResponse Get traffic profile list
+//
+// Get traffic profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44956,6 +46312,8 @@ func (c *ClientWithResponses) GetTrafficProfileListWithResponse(ctx context.Cont
 
 // GetTrafficProfilePageWithResponse Get traffic profile page
 //
+// Get traffic profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/page (the `GetTrafficProfilePage` operationId).
@@ -44968,6 +46326,8 @@ func (c *ClientWithResponses) GetTrafficProfilePageWithResponse(ctx context.Cont
 }
 
 // GetAutoRefreshConfigWithResponse Get auto refresh config
+//
+// Get auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44982,6 +46342,8 @@ func (c *ClientWithResponses) GetAutoRefreshConfigWithResponse(ctx context.Conte
 
 // EditAutoRefreshConfigWithBodyWithResponse Modify an existing auto refresh config
 //
+// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs/edit (the `EditAutoRefreshConfig` operationId).
@@ -44994,6 +46356,8 @@ func (c *ClientWithResponses) EditAutoRefreshConfigWithBodyWithResponse(ctx cont
 }
 
 // EditAutoRefreshConfigWithResponse Modify an existing auto refresh config
+//
+// Modify an existing auto refresh config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45008,6 +46372,8 @@ func (c *ClientWithResponses) EditAutoRefreshConfigWithResponse(ctx context.Cont
 
 // ClearStatisticInfoWithBodyWithResponse Batch delete existing statistic info
 //
+// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/clear (the `ClearStatisticInfo` operationId).
@@ -45020,6 +46386,8 @@ func (c *ClientWithResponses) ClearStatisticInfoWithBodyWithResponse(ctx context
 }
 
 // ClearStatisticInfoWithResponse Batch delete existing statistic info
+//
+// Batch delete existing statistic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45034,6 +46402,8 @@ func (c *ClientWithResponses) ClearStatisticInfoWithResponse(ctx context.Context
 
 // GetStatisticInfoDetailWithResponse Get statistic info detail
 //
+// Get statistic info detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/detail (the `GetStatisticInfoDetail` operationId).
@@ -45046,6 +46416,8 @@ func (c *ClientWithResponses) GetStatisticInfoDetailWithResponse(ctx context.Con
 }
 
 // GetStatisticInfoListWithResponse Get statistic info list
+//
+// Get statistic info list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45060,6 +46432,8 @@ func (c *ClientWithResponses) GetStatisticInfoListWithResponse(ctx context.Conte
 
 // GetStatisticInfoPageWithResponse Get statistic info page
 //
+// Get statistic info page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/page (the `GetStatisticInfoPage` operationId).
@@ -45072,6 +46446,8 @@ func (c *ClientWithResponses) GetStatisticInfoPageWithResponse(ctx context.Conte
 }
 
 // AddServicePortWithBodyWithResponse Create new service port
+//
+// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45086,6 +46462,8 @@ func (c *ClientWithResponses) AddServicePortWithBodyWithResponse(ctx context.Con
 
 // AddServicePortWithResponse Create new service port
 //
+// Create new service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/add (the `AddServicePort` operationId).
@@ -45098,6 +46476,8 @@ func (c *ClientWithResponses) AddServicePortWithResponse(ctx context.Context, om
 }
 
 // DeleteServicePortWithBodyWithResponse Batch delete existing service port
+//
+// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45112,6 +46492,8 @@ func (c *ClientWithResponses) DeleteServicePortWithBodyWithResponse(ctx context.
 
 // DeleteServicePortWithResponse Batch delete existing service port
 //
+// Batch delete existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/delete (the `DeleteServicePort` operationId).
@@ -45124,6 +46506,8 @@ func (c *ClientWithResponses) DeleteServicePortWithResponse(ctx context.Context,
 }
 
 // EditServicePortWithBodyWithResponse Modify an existing service port
+//
+// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45138,6 +46522,8 @@ func (c *ClientWithResponses) EditServicePortWithBodyWithResponse(ctx context.Co
 
 // EditServicePortWithResponse Modify an existing service port
 //
+// Modify an existing service port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/edit (the `EditServicePort` operationId).
@@ -45150,6 +46536,8 @@ func (c *ClientWithResponses) EditServicePortWithResponse(ctx context.Context, o
 }
 
 // GetServicePortListWithResponse Get service port list
+//
+// Get service port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45164,6 +46552,8 @@ func (c *ClientWithResponses) GetServicePortListWithResponse(ctx context.Context
 
 // GetServicePortPageWithResponse Get service port page
 //
+// Get service port page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/page (the `GetServicePortPage` operationId).
@@ -45177,7 +46567,7 @@ func (c *ClientWithResponses) GetServicePortPageWithResponse(ctx context.Context
 
 // EditManagementSystemInterfacesWithBodyWithResponse Modify OLT Management System Interface
 //
-// Modify OLT Management System Interface.
+// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45192,7 +46582,7 @@ func (c *ClientWithResponses) EditManagementSystemInterfacesWithBodyWithResponse
 
 // EditManagementSystemInterfacesWithResponse Modify OLT Management System Interface
 //
-// Modify OLT Management System Interface.
+// Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45207,7 +46597,7 @@ func (c *ClientWithResponses) EditManagementSystemInterfacesWithResponse(ctx con
 
 // GetManagementSystemInterfacesWithResponse Get OLT Management System Interface list
 //
-// Get OLT Management System Interface list.
+// Get OLT Management System Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45222,6 +46612,8 @@ func (c *ClientWithResponses) GetManagementSystemInterfacesWithResponse(ctx cont
 
 // GetConfigWithResponse Get OLT description info
 //
+// Get OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs (the `GetConfig` operationId).
@@ -45234,6 +46626,8 @@ func (c *ClientWithResponses) GetConfigWithResponse(ctx context.Context, omadacI
 }
 
 // EditConfigWithBodyWithResponse Modify OLT description info
+//
+// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45248,6 +46642,8 @@ func (c *ClientWithResponses) EditConfigWithBodyWithResponse(ctx context.Context
 
 // EditConfigWithResponse Modify OLT description info
 //
+// Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit (the `EditConfig` operationId).
@@ -45260,6 +46656,8 @@ func (c *ClientWithResponses) EditConfigWithResponse(ctx context.Context, omadac
 }
 
 // RebootNowWithResponse Reboot OLT
+//
+// Reboot OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45274,6 +46672,8 @@ func (c *ClientWithResponses) RebootNowWithResponse(ctx context.Context, omadacI
 
 // GetOswStackDDMInfoWithResponse Get stack ddm info.
 //
+// Get stack ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ddm/info (the `GetOswStackDDMInfo` operationId).
@@ -45287,7 +46687,7 @@ func (c *ClientWithResponses) GetOswStackDDMInfoWithResponse(ctx context.Context
 
 // GetGridStackDhcpUserListWithResponse Get stack dhcp user list
 //
-// Get stack dhcp user list.
+// Get stack dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45302,6 +46702,8 @@ func (c *ClientWithResponses) GetGridStackDhcpUserListWithResponse(ctx context.C
 
 // DownloadStackDeviceInfoWithResponse Download stack device info.
 //
+// Download stack device info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/downloadDeviceInfo (the `DownloadStackDeviceInfo` operationId).
@@ -45315,7 +46717,7 @@ func (c *ClientWithResponses) DownloadStackDeviceInfoWithResponse(ctx context.Co
 
 // ListStackInterfacesWithResponse List Stack Interfaces
 //
-// List Stack Interfaces, include VLAN Interface and Loopback Interface.
+// List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45330,7 +46732,7 @@ func (c *ClientWithResponses) ListStackInterfacesWithResponse(ctx context.Contex
 
 // ListStackBriefInterfacesWithResponse List Stack Brief Interfaces
 //
-// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+// List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45345,7 +46747,7 @@ func (c *ClientWithResponses) ListStackBriefInterfacesWithResponse(ctx context.C
 
 // ModifyPmtudStatus2WithBodyWithResponse Modify Stack Path MTU Discovery
 //
-// modify Stack Path MTU Discovery.
+// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45360,7 +46762,7 @@ func (c *ClientWithResponses) ModifyPmtudStatus2WithBodyWithResponse(ctx context
 
 // ModifyPmtudStatus2WithResponse Modify Stack Path MTU Discovery
 //
-// modify Stack Path MTU Discovery.
+// modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45375,7 +46777,7 @@ func (c *ClientWithResponses) ModifyPmtudStatus2WithResponse(ctx context.Context
 
 // GetGridStackLldpNeighborTableWithResponse Get stack lldp neighbor table
 //
-// Get stack lldp neighbor table.
+// Get stack lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45390,7 +46792,7 @@ func (c *ClientWithResponses) GetGridStackLldpNeighborTableWithResponse(ctx cont
 
 // CreateLoopbackInterface1WithBodyWithResponse Create Stack Loopback Interface
 //
-// Create Stack Loopback Interface.
+// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45405,7 +46807,7 @@ func (c *ClientWithResponses) CreateLoopbackInterface1WithBodyWithResponse(ctx c
 
 // CreateLoopbackInterface1WithResponse Create Stack Loopback Interface
 //
-// Create Stack Loopback Interface.
+// Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45420,7 +46822,7 @@ func (c *ClientWithResponses) CreateLoopbackInterface1WithResponse(ctx context.C
 
 // DeleteLoopbackInterface1WithResponse Delete Stack Loopback Interface
 //
-// Delete Stack Loopback Interface.
+// Delete Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45435,7 +46837,7 @@ func (c *ClientWithResponses) DeleteLoopbackInterface1WithResponse(ctx context.C
 
 // ModfiyLoopbackInterface1WithBodyWithResponse Modify Stack Loopback Interface
 //
-// Modify Stack Loopback Interface.
+// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45450,7 +46852,7 @@ func (c *ClientWithResponses) ModfiyLoopbackInterface1WithBodyWithResponse(ctx c
 
 // ModfiyLoopbackInterface1WithResponse Modify Stack Loopback Interface
 //
-// Modify Stack Loopback Interface.
+// Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45465,7 +46867,7 @@ func (c *ClientWithResponses) ModfiyLoopbackInterface1WithResponse(ctx context.C
 
 // GetGridStackOspfNeighborTableWithResponse Get stack ospf neighbor table
 //
-// Get stack ospf neighbor table.
+// Get stack ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45480,7 +46882,7 @@ func (c *ClientWithResponses) GetGridStackOspfNeighborTableWithResponse(ctx cont
 
 // GetStackRpvstInstancesWithResponse Get Stack Rpvst Instances
 //
-// Get Stack Rpvst Instances.
+// Get Stack Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45495,7 +46897,7 @@ func (c *ClientWithResponses) GetStackRpvstInstancesWithResponse(ctx context.Con
 
 // GetStackUsedSdmNumWithResponse Get the used sdm template num on the stack
 //
-// Get the used template num on the stack.
+// Get the used template num on the stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45510,7 +46912,7 @@ func (c *ClientWithResponses) GetStackUsedSdmNumWithResponse(ctx context.Context
 
 // GetRpvstInstancesDetailWithBodyWithResponse Get Stack StpInstanceDetail
 //
-// Get Stack StpInstanceDetail.
+// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45525,7 +46927,7 @@ func (c *ClientWithResponses) GetRpvstInstancesDetailWithBodyWithResponse(ctx co
 
 // GetRpvstInstancesDetailWithResponse Get Stack StpInstanceDetail
 //
-// Get Stack StpInstanceDetail.
+// Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45540,7 +46942,7 @@ func (c *ClientWithResponses) GetRpvstInstancesDetailWithResponse(ctx context.Co
 
 // GetGridOswStackListWithResponse Get stack list
 //
-// Get stack list.
+// Get stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45555,7 +46957,7 @@ func (c *ClientWithResponses) GetGridOswStackListWithResponse(ctx context.Contex
 
 // CreateOswStackWithBodyWithResponse Create Switch Stack
 //
-// Create Switch Stack.
+// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45570,7 +46972,7 @@ func (c *ClientWithResponses) CreateOswStackWithBodyWithResponse(ctx context.Con
 
 // CreateOswStackWithResponse Create Switch Stack
 //
-// Create Switch Stack.
+// Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45585,7 +46987,7 @@ func (c *ClientWithResponses) CreateOswStackWithResponse(ctx context.Context, om
 
 // DetectSwitchStackMembersForAllStacksWithResponse Detect switch stacks members for all stacks
 //
-// Detect switch stacks members for all stacks.
+// Detect switch stacks members for all stacks.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45600,7 +47002,7 @@ func (c *ClientWithResponses) DetectSwitchStackMembersForAllStacksWithResponse(c
 
 // DetectSwitchStackMembersWithResponse Detect switch stack members
 //
-// Detect switch stack members.
+// Detect switch stack members.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45615,7 +47017,7 @@ func (c *ClientWithResponses) DetectSwitchStackMembersWithResponse(ctx context.C
 
 // GetGridDiscoveryStackListWithResponse Get discovery stack list
 //
-// Get discovery stack list.
+// Get discovery stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45630,7 +47032,7 @@ func (c *ClientWithResponses) GetGridDiscoveryStackListWithResponse(ctx context.
 
 // GetStackableSwitchesWithResponse Get stackable switches
 //
-// Get stackable switches.
+// Get stackable switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45645,7 +47047,7 @@ func (c *ClientWithResponses) GetStackableSwitchesWithResponse(ctx context.Conte
 
 // DeleteOswStackWithResponse Delete Switch Stack
 //
-// Delete Switch Stack.
+// Delete Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45660,7 +47062,7 @@ func (c *ClientWithResponses) DeleteOswStackWithResponse(ctx context.Context, om
 
 // GetOswStackDetailWithResponse Get stack detail
 //
-// Get stack detail.
+// Get stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45675,7 +47077,7 @@ func (c *ClientWithResponses) GetOswStackDetailWithResponse(ctx context.Context,
 
 // ModifyOswStackWithBodyWithResponse Modify Switch Stack
 //
-// Modify Switch Stack.
+// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45690,7 +47092,7 @@ func (c *ClientWithResponses) ModifyOswStackWithBodyWithResponse(ctx context.Con
 
 // ModifyOswStackWithResponse Modify Switch Stack
 //
-// Modify Switch Stack.
+// Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45705,7 +47107,7 @@ func (c *ClientWithResponses) ModifyOswStackWithResponse(ctx context.Context, om
 
 // ModifyOswStackDetailWithBodyWithResponse Modify stack detail
 //
-// Modify stack detail.
+// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45720,7 +47122,7 @@ func (c *ClientWithResponses) ModifyOswStackDetailWithBodyWithResponse(ctx conte
 
 // ModifyOswStackDetailWithResponse Modify stack detail
 //
-// Modify stack detail.
+// Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45735,7 +47137,7 @@ func (c *ClientWithResponses) ModifyOswStackDetailWithResponse(ctx context.Conte
 
 // ModifyStackLoopbackControlWithBodyWithResponse Modify stack loopback control
 //
-// Modify stack loopback control.
+// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45750,7 +47152,7 @@ func (c *ClientWithResponses) ModifyStackLoopbackControlWithBodyWithResponse(ctx
 
 // ModifyStackLoopbackControlWithResponse Modify stack loopback control
 //
-// Modify stack loopback control.
+// Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45765,7 +47167,7 @@ func (c *ClientWithResponses) ModifyStackLoopbackControlWithResponse(ctx context
 
 // GetOswStackLagListWithResponse Get stack lag List
 //
-// Get stack lag List.
+// Get stack lag List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45780,7 +47182,7 @@ func (c *ClientWithResponses) GetOswStackLagListWithResponse(ctx context.Context
 
 // DeleteOswStackLagWithResponse Delete stack lag
 //
-// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2
+// Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45797,7 +47199,7 @@ func (c *ClientWithResponses) DeleteOswStackLagWithResponse(ctx context.Context,
 
 // GetOswStackLagWithResponse Get stack lag
 //
-// Get stack lag.
+// Get stack lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45812,7 +47214,7 @@ func (c *ClientWithResponses) GetOswStackLagWithResponse(ctx context.Context, om
 
 // ModifyOswStackLagWithBodyWithResponse Modify stack lag
 //
-// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45829,7 +47231,7 @@ func (c *ClientWithResponses) ModifyOswStackLagWithBodyWithResponse(ctx context.
 
 // ModifyOswStackLagWithResponse Modify stack lag
 //
-// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2
+// Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45845,7 +47247,7 @@ func (c *ClientWithResponses) ModifyOswStackLagWithResponse(ctx context.Context,
 
 // GetStackNetworkListWithResponse Get stack vlan interface List
 //
-// Get stack vlan interface List.
+// Get stack vlan interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45860,7 +47262,7 @@ func (c *ClientWithResponses) GetStackNetworkListWithResponse(ctx context.Contex
 
 // BatchApplyStackNetworksWithBodyWithResponse Batch modify stack vlan interface status
 //
-// Batch modify stack vlan interface status.
+// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45875,7 +47277,7 @@ func (c *ClientWithResponses) BatchApplyStackNetworksWithBodyWithResponse(ctx co
 
 // BatchApplyStackNetworksWithResponse Batch modify stack vlan interface status
 //
-// Batch modify stack vlan interface status.
+// Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45890,7 +47292,7 @@ func (c *ClientWithResponses) BatchApplyStackNetworksWithResponse(ctx context.Co
 
 // GetGridStackPortAndLagNetworksDetailWithResponse Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
 //
-// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.
+// Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45905,7 +47307,7 @@ func (c *ClientWithResponses) GetGridStackPortAndLagNetworksDetailWithResponse(c
 
 // ModifyStackNetworkWithBodyWithResponse Modify stack vlan interface
 //
-// Modify stack vlan interface.
+// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45920,7 +47322,7 @@ func (c *ClientWithResponses) ModifyStackNetworkWithBodyWithResponse(ctx context
 
 // ModifyStackNetworkWithResponse Modify stack vlan interface
 //
-// Modify stack vlan interface.
+// Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45935,7 +47337,7 @@ func (c *ClientWithResponses) ModifyStackNetworkWithResponse(ctx context.Context
 
 // GetGridStackPortAndLagNetworksWithResponse Get the networks used on stack's ports and LAGs
 //
-// Get the networks used on stack's ports and LAGs.
+// Get the networks used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45950,7 +47352,7 @@ func (c *ClientWithResponses) GetGridStackPortAndLagNetworksWithResponse(ctx con
 
 // GetStackPortAndLagNetworkWithResponse Get the stack's ports and LAGs that the network affects
 //
-// Get the stack's ports and LAGs that the network affects.
+// Get the stack's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45965,7 +47367,7 @@ func (c *ClientWithResponses) GetStackPortAndLagNetworkWithResponse(ctx context.
 
 // GetOswStackPortListWithResponse Get stack port List
 //
-// Get stack port List.
+// Get stack port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45980,7 +47382,7 @@ func (c *ClientWithResponses) GetOswStackPortListWithResponse(ctx context.Contex
 
 // BatchModifyOswStackPortsWithBodyWithResponse Batch modify stack port
 //
-// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45997,7 +47399,7 @@ func (c *ClientWithResponses) BatchModifyOswStackPortsWithBodyWithResponse(ctx c
 
 // BatchModifyOswStackPortsWithResponse Batch modify stack port
 //
-// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2
+// Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46013,7 +47415,7 @@ func (c *ClientWithResponses) BatchModifyOswStackPortsWithResponse(ctx context.C
 
 // ModifyOswStackPortWithBodyWithResponse Modify stack port
 //
-// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46030,7 +47432,7 @@ func (c *ClientWithResponses) ModifyOswStackPortWithBodyWithResponse(ctx context
 
 // ModifyOswStackPortWithResponse Modify stack port
 //
-// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2
+// Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46046,7 +47448,7 @@ func (c *ClientWithResponses) ModifyOswStackPortWithResponse(ctx context.Context
 
 // GetStackRememberMeWithResponse Get stack remember Config
 //
-// Get stack remember Config.
+// Get stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -46061,7 +47463,7 @@ func (c *ClientWithResponses) GetStackRememberMeWithResponse(ctx context.Context
 
 // ModifyStackRememberMeWithBodyWithResponse Modify stack remember Config
 //
-// Modify stack remember Config.
+// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46076,7 +47478,7 @@ func (c *ClientWithResponses) ModifyStackRememberMeWithBodyWithResponse(ctx cont
 
 // ModifyStackRememberMeWithResponse Modify stack remember Config
 //
-// Modify stack remember Config.
+// Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46091,7 +47493,7 @@ func (c *ClientWithResponses) ModifyStackRememberMeWithResponse(ctx context.Cont
 
 // GetGridStackStaticRoutingWithResponse Get grid stack staticRouting
 //
-// Get grid stack staticRouting.
+// Get grid stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -46106,7 +47508,7 @@ func (c *ClientWithResponses) GetGridStackStaticRoutingWithResponse(ctx context.
 
 // CreateStackStaticRoutingWithBodyWithResponse Create stack staticRouting
 //
-// Create stack staticRouting.
+// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46121,7 +47523,7 @@ func (c *ClientWithResponses) CreateStackStaticRoutingWithBodyWithResponse(ctx c
 
 // CreateStackStaticRoutingWithResponse Create stack staticRouting
 //
-// Create stack staticRouting.
+// Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46136,7 +47538,7 @@ func (c *ClientWithResponses) CreateStackStaticRoutingWithResponse(ctx context.C
 
 // DeleteStackStaticRoutingWithResponse Delete stack staticRouting
 //
-// Delete stack staticRouting.
+// Delete stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -46151,7 +47553,7 @@ func (c *ClientWithResponses) DeleteStackStaticRoutingWithResponse(ctx context.C
 
 // ModifyStackStaticRoutingWithBodyWithResponse Modify stack staticRouting
 //
-// Modify stack staticRouting.
+// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46166,7 +47568,7 @@ func (c *ClientWithResponses) ModifyStackStaticRoutingWithBodyWithResponse(ctx c
 
 // ModifyStackStaticRoutingWithResponse Modify stack staticRouting
 //
-// Modify stack staticRouting.
+// Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46181,6 +47583,8 @@ func (c *ClientWithResponses) ModifyStackStaticRoutingWithResponse(ctx context.C
 
 // GetStackGridVrfWithResponse Get stack vrf page
 //
+// Get stack vrf page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `GetStackGridVrf` operationId).
@@ -46193,6 +47597,8 @@ func (c *ClientWithResponses) GetStackGridVrfWithResponse(ctx context.Context, o
 }
 
 // CreateStackVrfWithBodyWithResponse Create new stack vrf
+//
+// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46207,6 +47613,8 @@ func (c *ClientWithResponses) CreateStackVrfWithBodyWithResponse(ctx context.Con
 
 // CreateStackVrfWithResponse Create new stack vrf
 //
+// Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs (the `CreateStackVrf` operationId).
@@ -46219,6 +47627,8 @@ func (c *ClientWithResponses) CreateStackVrfWithResponse(ctx context.Context, om
 }
 
 // DeleteStackVrfWithResponse Delete an existing stack vrf
+//
+// Delete an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -46233,6 +47643,8 @@ func (c *ClientWithResponses) DeleteStackVrfWithResponse(ctx context.Context, om
 
 // ModifyStackVrfWithBodyWithResponse Modify an existing stack vrf
 //
+// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} (the `ModifyStackVrf` operationId).
@@ -46245,6 +47657,8 @@ func (c *ClientWithResponses) ModifyStackVrfWithBodyWithResponse(ctx context.Con
 }
 
 // ModifyStackVrfWithResponse Modify an existing stack vrf
+//
+// Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46259,6 +47673,8 @@ func (c *ClientWithResponses) ModifyStackVrfWithResponse(ctx context.Context, om
 
 // GetOltPortsDDMStatusWithBodyWithResponse Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
 //
+// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/stat/olt/{deviceMac}/ddm/info (the `GetOltPortsDDMStatus` operationId).
@@ -46271,6 +47687,8 @@ func (c *ClientWithResponses) GetOltPortsDDMStatusWithBodyWithResponse(ctx conte
 }
 
 // GetOltPortsDDMStatusWithResponse Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
+//
+// Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46285,7 +47703,7 @@ func (c *ClientWithResponses) GetOltPortsDDMStatusWithResponse(ctx context.Conte
 
 // DeleteSwitchStackLagSettingWithResponse Delete stack lag V2
 //
-// Delete stack lag V2.
+// Delete stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -46300,7 +47718,7 @@ func (c *ClientWithResponses) DeleteSwitchStackLagSettingWithResponse(ctx contex
 
 // ModifySwitchStackLagSettingWithBodyWithResponse Modify stack lag V2
 //
-// Modify stack lag V2.
+// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46315,7 +47733,7 @@ func (c *ClientWithResponses) ModifySwitchStackLagSettingWithBodyWithResponse(ct
 
 // ModifySwitchStackLagSettingWithResponse Modify stack lag V2
 //
-// Modify stack lag V2.
+// Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46330,7 +47748,7 @@ func (c *ClientWithResponses) ModifySwitchStackLagSettingWithResponse(ctx contex
 
 // BatchModifySwitchStackPortSettingWithBodyWithResponse Batch modify stack port V2
 //
-// Batch modify stack port V2.
+// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46345,7 +47763,7 @@ func (c *ClientWithResponses) BatchModifySwitchStackPortSettingWithBodyWithRespo
 
 // BatchModifySwitchStackPortSettingWithResponse Batch modify stack port V2
 //
-// Batch modify stack port V2.
+// Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46360,7 +47778,7 @@ func (c *ClientWithResponses) BatchModifySwitchStackPortSettingWithResponse(ctx 
 
 // ModifySwitchStackPortSettingWithBodyWithResponse Modify stack port V2
 //
-// Modify stack port V2.
+// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46375,7 +47793,7 @@ func (c *ClientWithResponses) ModifySwitchStackPortSettingWithBodyWithResponse(c
 
 // ModifySwitchStackPortSettingWithResponse Modify stack port V2
 //
-// Modify stack port V2.
+// Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

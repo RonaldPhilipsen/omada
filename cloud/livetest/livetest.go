@@ -71,6 +71,32 @@ const (
 	ResultFail Result = "FAIL"
 )
 
+// knownUpstreamFailures lists endpoints that fail on TP-Link's side, keyed by
+// operation name, with the reason. The run reports them as BIZ, not FAIL, so
+// one broken upstream endpoint does not fail the whole job. Remove an entry
+// when the run reports that the endpoint passes again.
+var knownUpstreamFailures = map[string]string{
+	// Returns HTTP 500 on every run since 2026-12-02.
+	"security.GetGridEapRule": "HTTP 500 from upstream",
+}
+
+// applyKnownFailure turns a FAIL on a known broken endpoint into a BIZ line.
+// When a known broken endpoint passes, it adds a BIZ line that asks for the
+// entry to be removed.
+func applyKnownFailure(name string, res Result, detail string) (Result, string) {
+	reason, known := knownUpstreamFailures[name]
+	if !known {
+		return res, detail
+	}
+	switch res {
+	case ResultFail:
+		return ResultBiz, fmt.Sprintf("known upstream failure (%s): %s", reason, detail)
+	case ResultPass:
+		return ResultBiz, "known upstream failure now passes: remove it from knownUpstreamFailures"
+	}
+	return res, detail
+}
+
 // Report summarizes a live run. Every string in it is log-safe: operation
 // names, status codes and envelope codes/messages only.
 type Report struct {
@@ -297,6 +323,7 @@ func Run(ctx context.Context, cfg Config) (*Report, error) {
 		// (larger) response bodies with "context canceled".
 		res, detail := classifyResponse(resp)
 		cancel()
+		res, detail = applyKnownFailure(op.name, res, detail)
 		switch res {
 		case ResultPass:
 			rep.Pass++

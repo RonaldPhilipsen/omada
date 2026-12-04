@@ -104,44 +104,43 @@ func TestExportMspAddFailDevicesGET(t *testing.T) {
 	}
 }
 
-// TestAddDevicesForMspPOST covers AddDevicesForMsp: a POST with a JSON request body.
-func TestAddDevicesForMspPOST(t *testing.T) {
+// TestRetryAddDeviceByMspPOST covers RetryAddDeviceByMsp: a POST with a JSON request body.
+func TestRetryAddDeviceByMspPOST(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			t.Errorf("method = %q, want %q", r.Method, http.MethodPost)
 		}
-		if r.URL.Path != "/openapi/v1/msp/msp-1/customers/cust-1/sites/site-1/devices/multi-add" {
-			t.Errorf("path = %q, want %q", r.URL.Path, "/openapi/v1/msp/msp-1/customers/cust-1/sites/site-1/devices/multi-add")
+		want := "/openapi/v1/msp/msp-1/customers/cust-1/sites/site-1/devices/AA-BB-CC-DD-EE-FF/add/retry"
+		if r.URL.Path != want {
+			t.Errorf("path = %q, want %q", r.URL.Path, want)
 		}
 		var body struct {
-			Devices []struct {
-				Sn string `json:"sn"`
-			} `json:"devices"`
+			Username string `json:"username"`
+			Password string `json:"password"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("decoding request body: %v", err)
-		} else if len(body.Devices) != 1 || body.Devices[0].Sn != "SN12345678901" {
-			t.Errorf("devices = %+v, want one device with sn SN12345678901", body.Devices)
+		} else if body.Username != "admin" || body.Password != "secret" {
+			t.Errorf("body = %+v, want username admin and password secret", body)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"errorCode":0,"msg":"OK","result":{"operateId":"op-1"}}`)
+		_, _ = io.WriteString(w, `{"errorCode":0,"msg":"OK","result":{"preConfigRetryType":1}}`)
 	}))
 	t.Cleanup(srv.Close)
 
-	sn := "SN12345678901"
+	user, pass := "admin", "secret"
 	c, err := NewClient(srv.URL)
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}
-	resp, err := c.AddDevicesForMsp(context.Background(), "msp-1", "cust-1", "site-1", MspAddDeviceListOpenApiVO{Devices: []AddDeviceVO{{Sn: &sn}}})
+	resp, err := c.RetryAddDeviceByMsp(context.Background(), "msp-1", "cust-1", "site-1", "AA-BB-CC-DD-EE-FF", RetryAddDeviceOpenApiVO{Username: &user, Password: &pass})
 	if err != nil {
-		t.Fatalf("AddDevicesForMsp: %v", err)
+		t.Fatalf("RetryAddDeviceByMsp: %v", err)
 	}
-	var env OperationResponseDeviceAddRespOpenApiVO
+	var env OperationResponseRetryAddDeviceRespOpenApiVO
 	decodeBody(t, resp, &env)
 	checkEnvelope(t, env.ErrorCode, env.Msg)
-	if env.Result == nil {
-		t.Fatal("result = nil, want non-nil")
+	if env.Result == nil || env.Result.PreConfigRetryType == nil || *env.Result.PreConfigRetryType != 1 {
+		t.Fatalf("result = %+v, want preConfigRetryType 1", env.Result)
 	}
-	checkString(t, "result.operateId", env.Result.OperateId, "op-1")
 }

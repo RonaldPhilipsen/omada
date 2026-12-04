@@ -1899,7 +1899,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -2208,45 +2208,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -3239,69 +3200,6 @@ type SslVpnUserOpenApiGridVOSslVpnUserEntity struct {
 
 	// TotalRows Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyFilterClientCountDTO Each Connection Type Client Count
@@ -6047,21 +5945,21 @@ type ClientInterface interface {
 
 	// DownloadVpnCertificate Download Open VPN or SSL VPN certificate
 	//
-	// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.
+	// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/vpn/{vpnId}/certificate (the `DownloadVpnCertificate` operationId).
 	DownloadVpnCertificate(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListRemoteSite List Remote Site
 	//
-	// List Remote Site.
+	// List Remote Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteSites (the `ListRemoteSite` operationId).
 	ListRemoteSite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchDeleteVpnWithBody Batch delete VPN
 	//
-	// Batch delete VPN.
+	// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6070,7 +5968,7 @@ type ClientInterface interface {
 
 	// BatchDeleteVpn Batch delete VPN
 	//
-	// Batch delete VPN.
+	// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6079,7 +5977,7 @@ type ClientInterface interface {
 
 	// GetAllVpnList Get All VPN list
 	//
-	// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn (the `GetAllVpnList` operationId).
 	//
@@ -6088,14 +5986,14 @@ type ClientInterface interface {
 
 	// GetSslVpnUserGroupBriefList Get SSL VPN user Group list V2
 	//
-	// Get SSL VPN user Group brief information list.
+	// Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/briefusergroups (the `GetSslVpnUserGroupBriefList` operationId).
 	GetSslVpnUserGroupBriefList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadVpnCertificateFileWithBody Upload VPN certificate file
 	//
-	// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.
+	// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6106,7 +6004,7 @@ type ClientInterface interface {
 
 	// CheckUsedInVpnsWithBody Check used function for multiple VPN items
 	//
-	// Check used function for multiple VPN items.
+	// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6115,7 +6013,7 @@ type ClientInterface interface {
 
 	// CheckUsedInVpns Check used function for multiple VPN items
 	//
-	// Check used function for multiple VPN items.
+	// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6124,7 +6022,7 @@ type ClientInterface interface {
 
 	// CheckValueAvailableWithBody Check whether vpn value is available
 	//
-	// Check whether vpn value is available.
+	// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6133,7 +6031,7 @@ type ClientInterface interface {
 
 	// CheckValueAvailable Check whether vpn value is available
 	//
-	// Check whether vpn value is available.
+	// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6142,7 +6040,7 @@ type ClientInterface interface {
 
 	// GetClientToSiteVpnClientList Get client-to-site VPN client list
 	//
-	// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+	// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients (the `GetClientToSiteVpnClientList` operationId).
 	//
@@ -6151,7 +6049,7 @@ type ClientInterface interface {
 
 	// CreateClientToSiteVpnClientWithBody Create client-to-site VPN client
 	//
-	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6162,7 +6060,7 @@ type ClientInterface interface {
 
 	// CreateClientToSiteVpnClient Create client-to-site VPN client
 	//
-	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6173,7 +6071,7 @@ type ClientInterface interface {
 
 	// DeleteClientToSiteVpnClient Delete client-to-site VPN client
 	//
-	// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} (the `DeleteClientToSiteVpnClient` operationId).
 	//
@@ -6182,7 +6080,7 @@ type ClientInterface interface {
 
 	// GetVpnClientToSiteClientInfo Get client-to-site VPN client info
 	//
-	// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+	// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} (the `GetVpnClientToSiteClientInfo` operationId).
 	//
@@ -6191,7 +6089,7 @@ type ClientInterface interface {
 
 	// ModifyClientToSiteVpnClientWithBody Modify client-to-site VPN client
 	//
-	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6202,7 +6100,7 @@ type ClientInterface interface {
 
 	// ModifyClientToSiteVpnClient Modify client-to-site VPN client
 	//
-	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6213,7 +6111,7 @@ type ClientInterface interface {
 
 	// GetClientToSiteVpnServerList Get client-to-site VPN server list
 	//
-	// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+	// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers (the `GetClientToSiteVpnServerList` operationId).
 	//
@@ -6222,7 +6120,7 @@ type ClientInterface interface {
 
 	// CreateClientToSiteVpnServerWithBody Create client-to-site VPN server
 	//
-	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6233,7 +6131,7 @@ type ClientInterface interface {
 
 	// CreateClientToSiteVpnServer Create client-to-site VPN server
 	//
-	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6244,7 +6142,7 @@ type ClientInterface interface {
 
 	// DeleteClientToSiteVpnServer Delete client-to-site VPN server
 	//
-	// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} (the `DeleteClientToSiteVpnServer` operationId).
 	//
@@ -6253,7 +6151,7 @@ type ClientInterface interface {
 
 	// GetClientToSiteVpnServerInfo Get client-to-site VPN server info
 	//
-	// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+	// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} (the `GetClientToSiteVpnServerInfo` operationId).
 	//
@@ -6262,7 +6160,7 @@ type ClientInterface interface {
 
 	// ModifyClientToSiteVpnServerWithBody Modify client-to-site VPN server
 	//
-	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6273,7 +6171,7 @@ type ClientInterface interface {
 
 	// ModifyClientToSiteVpnServer Modify client-to-site VPN server
 	//
-	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6284,14 +6182,14 @@ type ClientInterface interface {
 
 	// GetClientToSiteVpnServerUserList Get user list for client-to-site VPN server
 	//
-	// Get user list for client-to-site VPN server.
+	// Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}/users (the `GetClientToSiteVpnServerUserList` operationId).
 	GetClientToSiteVpnServerUserList(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVpnDefaultValueWithBody Get default value for VPN
 	//
-	// Get default value for VPN.
+	// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6300,7 +6198,7 @@ type ClientInterface interface {
 
 	// GetVpnDefaultValue Get default value for VPN
 	//
-	// Get default value for VPN.
+	// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6309,14 +6207,14 @@ type ClientInterface interface {
 
 	// GetVpnAvailableIpPool Get available IP pools for VPN
 	//
-	// Get available IP pools for VPN.
+	// Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ippool (the `GetVpnAvailableIpPool` operationId).
 	GetVpnAvailableIpPool(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridIpsecFailover Get IPsec failover list
 	//
-	// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers (the `GetGridIpsecFailover` operationId).
 	//
@@ -6325,7 +6223,7 @@ type ClientInterface interface {
 
 	// CreateIpsecFailoverWithBody Create IPsec failover
 	//
-	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6336,7 +6234,7 @@ type ClientInterface interface {
 
 	// CreateIpsecFailover Create IPsec failover
 	//
-	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6347,7 +6245,7 @@ type ClientInterface interface {
 
 	// DeleteIpsecFailover Delete IPsec failover
 	//
-	// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers/{failoverId} (the `DeleteIpsecFailover` operationId).
 	//
@@ -6356,7 +6254,7 @@ type ClientInterface interface {
 
 	// ModifyIpsecFailoverWithBody Modify IPsec failover
 	//
-	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6367,7 +6265,7 @@ type ClientInterface interface {
 
 	// ModifyIpsecFailover Modify IPsec failover
 	//
-	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6378,14 +6276,14 @@ type ClientInterface interface {
 
 	// GetVpnPreSharedKey Generate a random pre-shared key for IPSec
 	//
-	// Generate a random pre-shared key for IPSec.
+	// Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/psk (the `GetVpnPreSharedKey` operationId).
 	GetVpnPreSharedKey(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteToSiteVpnList Get site-to-site VPN list
 	//
-	// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns (the `GetSiteToSiteVpnList` operationId).
 	//
@@ -6394,7 +6292,7 @@ type ClientInterface interface {
 
 	// CreateSiteToSiteVpnWithBody Create site-to-site VPN
 	//
-	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6405,7 +6303,7 @@ type ClientInterface interface {
 
 	// CreateSiteToSiteVpn Create site-to-site VPN
 	//
-	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6416,7 +6314,7 @@ type ClientInterface interface {
 
 	// DeleteSiteToSiteVpn Delete site-to-site VPN
 	//
-	// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} (the `DeleteSiteToSiteVpn` operationId).
 	//
@@ -6425,7 +6323,7 @@ type ClientInterface interface {
 
 	// GetSiteToSiteVpnInfo Get site-to-site VPN info
 	//
-	// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} (the `GetSiteToSiteVpnInfo` operationId).
 	//
@@ -6434,7 +6332,7 @@ type ClientInterface interface {
 
 	// ModifySiteToSiteVpnWithBody Modify site-to-site VPN
 	//
-	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6445,7 +6343,7 @@ type ClientInterface interface {
 
 	// ModifySiteToSiteVpn Modify site-to-site VPN
 	//
-	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6456,26 +6354,28 @@ type ClientInterface interface {
 
 	// GetSslVpnResourceGroupList Get SSL VPN resource group list.
 	//
+	// Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups (the `GetSslVpnResourceGroupList` operationId).
 	GetSslVpnResourceGroupList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSslVpnResourceList Get SSL VPN resource list
 	//
-	// Get SSL VPN resource list.
+	// Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresources (the `GetSslVpnResourceList` operationId).
 	GetSslVpnResourceList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSslVpnUserGroupList Get SSL VPN user Group list.
 	//
-	// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.
+	// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefusergroups (the `GetSslVpnUserGroupList` operationId).
 	GetSslVpnUserGroupList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DownloadSslVpnCertificate Download SSL VPN certificate.
 	//
-	// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.
+	// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/certificate (the `DownloadSslVpnCertificate` operationId).
 	//
@@ -6484,7 +6384,7 @@ type ClientInterface interface {
 
 	// BatchDeleteLockedSslVpnTunnelWithBody Batch delete SSL VPN locked tunnel
 	//
-	// Batch delete SSL VPN locked tunnel.
+	// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6493,7 +6393,7 @@ type ClientInterface interface {
 
 	// BatchDeleteLockedSslVpnTunnel Batch delete SSL VPN locked tunnel
 	//
-	// Batch delete SSL VPN locked tunnel.
+	// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6502,12 +6402,14 @@ type ClientInterface interface {
 
 	// GetLockedSslVpnTunnuels Get locked SSL VPN tunnel.
 	//
+	// Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels (the `GetLockedSslVpnTunnuels` operationId).
 	GetLockedSslVpnTunnuels(ctx context.Context, omadacId string, siteId string, params *GetLockedSslVpnTunnuelsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateLockedSslVpnTunnuelWithBody Create locked SSL VPN tunnel
 	//
-	// Create locked SSL VPN tunnel.
+	// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6516,7 +6418,7 @@ type ClientInterface interface {
 
 	// CreateLockedSslVpnTunnuel Create locked SSL VPN tunnel
 	//
-	// Create locked SSL VPN tunnel.
+	// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6525,14 +6427,14 @@ type ClientInterface interface {
 
 	// DeleteLockedSslVpnTunnel Delete SSL VPN locked tunnel
 	//
-	// Delete SSL VPN locked tunnel.
+	// Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/{lockTunnelId} (the `DeleteLockedSslVpnTunnel` operationId).
 	DeleteLockedSslVpnTunnel(ctx context.Context, omadacId string, siteId string, lockTunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLockedSslVpnTunnuelWithBody Modify locked SSL VPN tunnel
 	//
-	// Modify locked SSL VPN tunnel.
+	// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6541,7 +6443,7 @@ type ClientInterface interface {
 
 	// ModifyLockedSslVpnTunnuel Modify locked SSL VPN tunnel
 	//
-	// Modify locked SSL VPN tunnel.
+	// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6550,14 +6452,14 @@ type ClientInterface interface {
 
 	// GetGridLockedSslVpnServerUser Get locked user list for SSL VPN server
 	//
-	// Get locked user list for SSL VPN server.
+	// Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users (the `GetGridLockedSslVpnServerUser` operationId).
 	GetGridLockedSslVpnServerUser(ctx context.Context, omadacId string, siteId string, params *GetGridLockedSslVpnServerUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateLockedSslVpnUserWithBody Create SSL VPN locked user
 	//
-	// Create SSL VPN locked user.
+	// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6566,7 +6468,7 @@ type ClientInterface interface {
 
 	// CreateLockedSslVpnUser Create SSL VPN locked user
 	//
-	// Create SSL VPN locked user.
+	// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6575,14 +6477,14 @@ type ClientInterface interface {
 
 	// DeleteLockedSslVpnUser Delete SSL VPN locked user
 	//
-	// Delete SSL VPN locked user.
+	// Delete SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id} (the `DeleteLockedSslVpnUser` operationId).
 	DeleteLockedSslVpnUser(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLockedSslVpnUserWithBody Modify SSL VPN locked user
 	//
-	// Modify SSL VPN locked user.
+	// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6591,7 +6493,7 @@ type ClientInterface interface {
 
 	// ModifyLockedSslVpnUser Modify SSL VPN locked user
 	//
-	// Modify SSL VPN locked user.
+	// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6600,21 +6502,21 @@ type ClientInterface interface {
 
 	// GetRadiusServerInfo Get radius server for SSL VPN server
 	//
-	// Get radius server for SSL VPN server.
+	// Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Global Other Setting View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/radius (the `GetRadiusServerInfo` operationId).
 	GetRadiusServerInfo(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSslVpnServerResourceGroup Get resource group list for SSL VPN server
 	//
-	// Get resource group list for SSL VPN server.
+	// Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups (the `GetGridSslVpnServerResourceGroup` operationId).
 	GetGridSslVpnServerResourceGroup(ctx context.Context, omadacId string, siteId string, params *GetGridSslVpnServerResourceGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSslVpnResourceGroupWithBody Create SSL VPN resource group
 	//
-	// Create SSL VPN tunnel resource group.
+	// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6623,7 +6525,7 @@ type ClientInterface interface {
 
 	// CreateSslVpnResourceGroup Create SSL VPN resource group
 	//
-	// Create SSL VPN tunnel resource group.
+	// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6632,14 +6534,14 @@ type ClientInterface interface {
 
 	// DeleteSslVpnResourceGroup Delete SSL VPN resource group
 	//
-	// Delete SSL VPN tunnel resource group.
+	// Delete SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id} (the `DeleteSslVpnResourceGroup` operationId).
 	DeleteSslVpnResourceGroup(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySslVpnResourceGroupWithBody Modify SSL VPN resource group
 	//
-	// Modify SSL VPN tunnel resource group.
+	// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6648,7 +6550,7 @@ type ClientInterface interface {
 
 	// ModifySslVpnResourceGroup Modify SSL VPN resource group
 	//
-	// Modify SSL VPN tunnel resource group.
+	// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6657,14 +6559,14 @@ type ClientInterface interface {
 
 	// GetGridSslVpnServerResource Get resource list for SSL VPN server
 	//
-	// Get resource list for SSL VPN server.
+	// Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources (the `GetGridSslVpnServerResource` operationId).
 	GetGridSslVpnServerResource(ctx context.Context, omadacId string, siteId string, params *GetGridSslVpnServerResourceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSslVpnResourceWithBody Create SSL VPN resource
 	//
-	// Create SSL VPN tunnel resource.
+	// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6673,7 +6575,7 @@ type ClientInterface interface {
 
 	// CreateSslVpnResource Create SSL VPN resource
 	//
-	// Create SSL VPN tunnel resource.
+	// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6682,14 +6584,14 @@ type ClientInterface interface {
 
 	// DeleteSslVpnResource Delete SSL VPN resource
 	//
-	// Delete SSL VPN tunnel resource.
+	// Delete SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{id} (the `DeleteSslVpnResource` operationId).
 	DeleteSslVpnResource(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySslVpnResourceWithBody Modify SSL VPN resource
 	//
-	// Modify SSL VPN tunnel resource.
+	// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6698,7 +6600,7 @@ type ClientInterface interface {
 
 	// ModifySslVpnResource Modify SSL VPN resource
 	//
-	// Modify SSL VPN tunnel resource.
+	// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6707,7 +6609,7 @@ type ClientInterface interface {
 
 	// GetSslVpnServerSetting Get SSL VPN server setting
 	//
-	// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.
+	// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/setting (the `GetSslVpnServerSetting` operationId).
 	//
@@ -6716,7 +6618,7 @@ type ClientInterface interface {
 
 	// ModifySslVpnServerSettingWithBody Modify SSL VPN server setting
 	//
-	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6727,7 +6629,7 @@ type ClientInterface interface {
 
 	// ModifySslVpnServerSetting Modify SSL VPN server setting
 	//
-	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6738,7 +6640,7 @@ type ClientInterface interface {
 
 	// BatchDeleteSslVpnUserGroupWithBody Batch delete SSL VPN user group
 	//
-	// Batch delete SSL VPN user group.
+	// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6747,7 +6649,7 @@ type ClientInterface interface {
 
 	// BatchDeleteSslVpnUserGroup Batch delete SSL VPN user group
 	//
-	// Batch delete SSL VPN user group.
+	// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6756,14 +6658,14 @@ type ClientInterface interface {
 
 	// GetGridSslVpnServerUserGroup Get user group list for SSL VPN server
 	//
-	// Get user group list for SSL VPN server.
+	// Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups (the `GetGridSslVpnServerUserGroup` operationId).
 	GetGridSslVpnServerUserGroup(ctx context.Context, omadacId string, siteId string, params *GetGridSslVpnServerUserGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSslVpnUserGroupWithBody Create SSL VPN user group
 	//
-	// Create SSL VPN user group.
+	// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6772,7 +6674,7 @@ type ClientInterface interface {
 
 	// CreateSslVpnUserGroup Create SSL VPN user group
 	//
-	// Create SSL VPN user group.
+	// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6781,14 +6683,14 @@ type ClientInterface interface {
 
 	// DeleteSslVpnUserGroup Delete SSL VPN user group
 	//
-	// Delete SSL VPN user group.
+	// Delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id} (the `DeleteSslVpnUserGroup` operationId).
 	DeleteSslVpnUserGroup(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySslVpnUserGroupWithBody Modify SSL VPN user group
 	//
-	// Modify SSL VPN user group.
+	// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6797,7 +6699,7 @@ type ClientInterface interface {
 
 	// ModifySslVpnUserGroup Modify SSL VPN user group
 	//
-	// Modify SSL VPN user group.
+	// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6806,7 +6708,7 @@ type ClientInterface interface {
 
 	// GetGridSslVpnUserInGroup Get SSL VPN user list in group.
 	//
-	// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.
+	// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/usergroups/{userGroupId}/users (the `GetGridSslVpnUserInGroup` operationId).
 	//
@@ -6815,7 +6717,7 @@ type ClientInterface interface {
 
 	// GetGridSslVpnServerUser Get user list for SSL VPN server
 	//
-	// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.
+	// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users (the `GetGridSslVpnServerUser` operationId).
 	//
@@ -6824,7 +6726,7 @@ type ClientInterface interface {
 
 	// CreateSslVpnUserWithBody Create SSL VPN user
 	//
-	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6833,7 +6735,7 @@ type ClientInterface interface {
 
 	// CreateSslVpnUser Create SSL VPN user
 	//
-	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6842,14 +6744,14 @@ type ClientInterface interface {
 
 	// DeleteSslVpnUser Delete SSL VPN user
 	//
-	// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.
+	// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{id} (the `DeleteSslVpnUser` operationId).
 	DeleteSslVpnUser(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySslVpnUserWithBody Modify SSL VPN user
 	//
-	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6858,7 +6760,7 @@ type ClientInterface interface {
 
 	// ModifySslVpnUser Modify SSL VPN user
 	//
-	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6867,42 +6769,42 @@ type ClientInterface interface {
 
 	// DisconnectSslVpnTunnel Disconnect SSL VPN tunnel
 	//
-	// Disconnect SSL VPN tunnel by VPN ID.
+	// Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/disconnect (the `DisconnectSslVpnTunnel` operationId).
 	DisconnectSslVpnTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LockSslVpnTunnel Lock SSL VPN tunnel
 	//
-	// Lock SSL VPN tunnel by VPN ID.
+	// Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/lock (the `LockSslVpnTunnel` operationId).
 	LockSslVpnTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVpnUserServerList Get VPN server list for user
 	//
-	// Get VPN server list for user.
+	// Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/userServers (the `GetVpnUserServerList` operationId).
 	GetVpnUserServerList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBriefVpnUserByServerIdList Get brief VPN user list by VPN server ID without page
 	//
-	// Get brief VPN user list by VPN server ID without page.
+	// Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/server/{serverId} (the `GetBriefVpnUserByServerIdList` operationId).
 	GetBriefVpnUserByServerIdList(ctx context.Context, omadacId string, siteId string, serverId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVpnUserList Get VPN user list without page
 	//
-	// Get VPN user list without page.
+	// Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/{protocol} (the `GetVpnUserList` operationId).
 	GetVpnUserList(ctx context.Context, omadacId string, siteId string, protocol string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchDeleteVpnUserWithBody Batch delete VPN user
 	//
-	// Batch delete VPN user.
+	// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6911,7 +6813,7 @@ type ClientInterface interface {
 
 	// BatchDeleteVpnUser Batch delete VPN user
 	//
-	// Batch delete VPN user.
+	// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6920,7 +6822,7 @@ type ClientInterface interface {
 
 	// GetGridVpnUser Get VPN user list
 	//
-	// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.
+	// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/users (the `GetGridVpnUser` operationId).
 	//
@@ -6929,7 +6831,7 @@ type ClientInterface interface {
 
 	// CreateVpnUserWithBody Create VPN user
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6940,7 +6842,7 @@ type ClientInterface interface {
 
 	// CreateVpnUser Create VPN user
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6951,14 +6853,14 @@ type ClientInterface interface {
 
 	// DeleteVpnUser Delete VPN user
 	//
-	// Delete VPN user.
+	// Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId} (the `DeleteVpnUser` operationId).
 	DeleteVpnUser(ctx context.Context, omadacId string, siteId string, userId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVpnUserWithBody Modify VPN user
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6969,7 +6871,7 @@ type ClientInterface interface {
 
 	// ModifyVpnUser Modify VPN user
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6980,14 +6882,14 @@ type ClientInterface interface {
 
 	// GetWireguardKey Get new private key and public key
 	//
-	// Get new private key and public key.
+	// Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-key (the `GetWireguardKey` operationId).
 	GetWireguardKey(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPeer Get wireguard peer list
 	//
-	// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.
+	// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers (the `ListPeer` operationId).
 	//
@@ -6996,7 +6898,7 @@ type ClientInterface interface {
 
 	// CreatePeerWithBody Create new wireguard peer
 	//
-	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7007,7 +6909,7 @@ type ClientInterface interface {
 
 	// CreatePeer Create new wireguard peer
 	//
-	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7018,7 +6920,7 @@ type ClientInterface interface {
 
 	// DeletePeer Delete an existing wireguard peer
 	//
-	// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{id} (the `DeletePeer` operationId).
 	//
@@ -7027,7 +6929,7 @@ type ClientInterface interface {
 
 	// ModifyPeerWithBody Modify an existing wireguard peer
 	//
-	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7038,7 +6940,7 @@ type ClientInterface interface {
 
 	// ModifyPeer Modify an existing wireguard peer
 	//
-	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7049,7 +6951,7 @@ type ClientInterface interface {
 
 	// GetWireguardSummary Get all wireguard's id and name info
 	//
-	// Get all wireguard's id and name info.
+	// Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-summarys (the `GetWireguardSummary` operationId).
 	//
@@ -7058,7 +6960,7 @@ type ClientInterface interface {
 
 	// ListWireguard Get wireguard list
 	//
-	// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.
+	// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards (the `ListWireguard` operationId).
 	//
@@ -7067,7 +6969,7 @@ type ClientInterface interface {
 
 	// CreateWireguardWithBody Create new wireguard
 	//
-	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7078,7 +6980,7 @@ type ClientInterface interface {
 
 	// CreateWireguard Create new wireguard
 	//
-	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7089,7 +6991,7 @@ type ClientInterface interface {
 
 	// DeleteWireguard Delete an existing wireguard
 	//
-	// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.
+	// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{id} (the `DeleteWireguard` operationId).
 	//
@@ -7098,7 +7000,7 @@ type ClientInterface interface {
 
 	// ModifyWireguardWithBody Modify an existing wireguard
 	//
-	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7109,7 +7011,7 @@ type ClientInterface interface {
 
 	// ModifyWireguard Modify an existing wireguard
 	//
-	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7120,7 +7022,7 @@ type ClientInterface interface {
 
 	// DeleteVpn Delete VPN
 	//
-	// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId} (the `DeleteVpn` operationId).
 	//
@@ -7129,14 +7031,14 @@ type ClientInterface interface {
 
 	// CheckUsedVpn Check used function for single VPN item
 	//
-	// Check used function for single VPN item.
+	// Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/checkUsed (the `CheckUsedVpn` operationId).
 	CheckUsedVpn(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyClientStatusWithBody Modify VPN status
 	//
-	// Modify VPN status.
+	// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7145,7 +7047,7 @@ type ClientInterface interface {
 
 	// ModifyClientStatus Modify VPN status
 	//
-	// Modify VPN status.
+	// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7154,7 +7056,7 @@ type ClientInterface interface {
 
 	// UploadVpnCertificateFileV2WithBody Upload VPN certificate file V2
 	//
-	// Upload VPN certificate file.
+	// Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7163,14 +7065,14 @@ type ClientInterface interface {
 
 	// GetGridVpnClientV2 Get VPN Client summary list
 	//
-	// Get VPN Client summary list.
+	// Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients (the `GetGridVpnClientV2` operationId).
 	GetGridVpnClientV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnClientV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVpnClientWithBody Create client-to-site VPN client V2
 	//
-	// Create client-to-site VPN client.
+	// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7179,7 +7081,7 @@ type ClientInterface interface {
 
 	// CreateVpnClient Create client-to-site VPN client V2
 	//
-	// Create client-to-site VPN client.
+	// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7188,14 +7090,14 @@ type ClientInterface interface {
 
 	// GetVpnClientDetailInfo Get client-to-site VPN client detail info
 	//
-	// Get client-to-site VPN client detail information by VPN ID.
+	// Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} (the `GetVpnClientDetailInfo` operationId).
 	GetVpnClientDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVpnClientWithBody Modify client-to-site VPN client V2
 	//
-	// Modify client-to-site VPN client.
+	// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7204,7 +7106,7 @@ type ClientInterface interface {
 
 	// ModifyVpnClient Modify client-to-site VPN client V2
 	//
-	// Modify client-to-site VPN client.
+	// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7213,14 +7115,14 @@ type ClientInterface interface {
 
 	// GetGridVpnServerV2 Get VPN Server summary list
 	//
-	// Get VPN Server summary list.
+	// Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers (the `GetGridVpnServerV2` operationId).
 	GetGridVpnServerV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnServerV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVpnServerWithBody Create client-to-site VPN server V2
 	//
-	// Create client-to-site VPN server V2.
+	// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7229,7 +7131,7 @@ type ClientInterface interface {
 
 	// CreateVpnServer Create client-to-site VPN server V2
 	//
-	// Create client-to-site VPN server V2.
+	// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7238,14 +7140,14 @@ type ClientInterface interface {
 
 	// GetVpnServerDetailInfo Get client-to-site VPN server detail info
 	//
-	// Get client-to-site VPN server detail information by VPN ID.
+	// Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} (the `GetVpnServerDetailInfo` operationId).
 	GetVpnServerDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVpnServerWithBody Modify client-to-site VPN server V2
 	//
-	// Modify client-to-site VPN server V2.
+	// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7254,7 +7156,7 @@ type ClientInterface interface {
 
 	// ModifyVpnServer Modify client-to-site VPN server V2
 	//
-	// Modify client-to-site VPN server V2.
+	// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7263,14 +7165,14 @@ type ClientInterface interface {
 
 	// GetGridVpnS2SV2 Get VPN Site to Site summary list
 	//
-	// Get VPN Site to Site summary list.
+	// Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns (the `GetGridVpnS2SV2` operationId).
 	GetGridVpnS2SV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnS2SV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateS2SManualVpnWithBody Create site-to-site VPN by manual
 	//
-	// Create site-to-site VPN by manual.
+	// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7279,7 +7181,7 @@ type ClientInterface interface {
 
 	// CreateS2SManualVpn Create site-to-site VPN by manual
 	//
-	// Create site-to-site VPN by manual.
+	// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7288,7 +7190,7 @@ type ClientInterface interface {
 
 	// CreateS2SAutoVpnWithBody Create site-to-site VPN by auto
 	//
-	// Create site-to-site VPN by auto.
+	// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7297,7 +7199,7 @@ type ClientInterface interface {
 
 	// CreateS2SAutoVpn Create site-to-site VPN by auto
 	//
-	// Create site-to-site VPN by auto.
+	// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7306,7 +7208,7 @@ type ClientInterface interface {
 
 	// ModifyS2SAutoVpnWithBody Modify site-to-site VPN by auto
 	//
-	// Modify site-to-site VPN by auto.
+	// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7315,7 +7217,7 @@ type ClientInterface interface {
 
 	// ModifyS2SAutoVpn Modify site-to-site VPN by auto
 	//
-	// Modify site-to-site VPN by auto.
+	// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7324,14 +7226,14 @@ type ClientInterface interface {
 
 	// GetVpnS2SDetailInfo Get site-to-site VPN detail info
 	//
-	// Get site-to-site VPN detail information by VPN ID.
+	// Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} (the `GetVpnS2SDetailInfo` operationId).
 	GetVpnS2SDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyS2SManualVpnWithBody Modify site-to-site VPN by manual
 	//
-	// Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7340,7 +7242,7 @@ type ClientInterface interface {
 
 	// ModifyS2SManualVpn Modify site-to-site VPN by manual
 	//
-	// Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7349,19 +7251,21 @@ type ClientInterface interface {
 
 	// GetGridSslVpnUserInGroupV2 Get SSL VPN user list in group V2.
 	//
+	// Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users (the `GetGridSslVpnUserInGroupV2` operationId).
 	GetGridSslVpnUserInGroupV2(ctx context.Context, omadacId string, siteId string, userGroupId string, params *GetGridSslVpnUserInGroupV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVpnUserV2 Get VPN user list V2
 	//
-	// Get VPN user list V2.
+	// Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/users (the `GetGridVpnUserV2` operationId).
 	GetGridVpnUserV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnUserV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVpnUserV2WithBody Create VPN user V2
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7372,7 +7276,7 @@ type ClientInterface interface {
 
 	// CreateVpnUserV2 Create VPN user V2
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7383,7 +7287,7 @@ type ClientInterface interface {
 
 	// ModifyVpnUserV2WithBody Modify VPN user V2
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7394,7 +7298,7 @@ type ClientInterface interface {
 
 	// ModifyVpnUserV2 Modify VPN user V2
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7405,14 +7309,14 @@ type ClientInterface interface {
 
 	// DeleteVpnV2 Delete VPN V2
 	//
-	// Delete VPN V2.
+	// Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v2/{omadacId}/sites/{siteId}/vpn/{vpnId} (the `DeleteVpnV2` operationId).
 	DeleteVpnV2(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVpnUserV3WithBody Create VPN user V3
 	//
-	// Create VPN user.
+	// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7421,7 +7325,7 @@ type ClientInterface interface {
 
 	// CreateVpnUserV3 Create VPN user V3
 	//
-	// Create VPN user.
+	// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7430,7 +7334,7 @@ type ClientInterface interface {
 
 	// ModifyVpnUserV3WithBody Modify VPN user V3
 	//
-	// Modify VPN user.
+	// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7439,7 +7343,7 @@ type ClientInterface interface {
 
 	// ModifyVpnUserV3 Modify VPN user V3
 	//
-	// Modify VPN user.
+	// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7448,7 +7352,7 @@ type ClientInterface interface {
 
 	// GetVpnServerUserListV3 Get user list by VPN server ID
 	//
-	// Get user list by VPN server ID.
+	// Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/vpn/{vpnId}/users (the `GetVpnServerUserListV3` operationId).
 	GetVpnServerUserListV3(ctx context.Context, omadacId string, siteId string, vpnId string, params *GetVpnServerUserListV3Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7456,7 +7360,7 @@ type ClientInterface interface {
 
 // DownloadVpnCertificate Download Open VPN or SSL VPN certificate
 //
-// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.
+// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/vpn/{vpnId}/certificate (the `DownloadVpnCertificate` operationId).
 func (c *Client) DownloadVpnCertificate(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7473,7 +7377,7 @@ func (c *Client) DownloadVpnCertificate(ctx context.Context, omadacId string, si
 
 // ListRemoteSite List Remote Site
 //
-// List Remote Site.
+// List Remote Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteSites (the `ListRemoteSite` operationId).
 func (c *Client) ListRemoteSite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7490,7 +7394,7 @@ func (c *Client) ListRemoteSite(ctx context.Context, omadacId string, siteId str
 
 // BatchDeleteVpnWithBody Batch delete VPN
 //
-// Batch delete VPN.
+// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7509,7 +7413,7 @@ func (c *Client) BatchDeleteVpnWithBody(ctx context.Context, omadacId string, si
 
 // BatchDeleteVpn Batch delete VPN
 //
-// Batch delete VPN.
+// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7528,7 +7432,7 @@ func (c *Client) BatchDeleteVpn(ctx context.Context, omadacId string, siteId str
 
 // GetAllVpnList Get All VPN list
 //
-// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn (the `GetAllVpnList` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7546,7 +7450,7 @@ func (c *Client) GetAllVpnList(ctx context.Context, omadacId string, siteId stri
 
 // GetSslVpnUserGroupBriefList Get SSL VPN user Group list V2
 //
-// Get SSL VPN user Group brief information list.
+// Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/briefusergroups (the `GetSslVpnUserGroupBriefList` operationId).
 func (c *Client) GetSslVpnUserGroupBriefList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7563,7 +7467,7 @@ func (c *Client) GetSslVpnUserGroupBriefList(ctx context.Context, omadacId strin
 
 // UploadVpnCertificateFileWithBody Upload VPN certificate file
 //
-// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.
+// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7583,7 +7487,7 @@ func (c *Client) UploadVpnCertificateFileWithBody(ctx context.Context, omadacId 
 
 // CheckUsedInVpnsWithBody Check used function for multiple VPN items
 //
-// Check used function for multiple VPN items.
+// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -7602,7 +7506,7 @@ func (c *Client) CheckUsedInVpnsWithBody(ctx context.Context, omadacId string, s
 
 // CheckUsedInVpns Check used function for multiple VPN items
 //
-// Check used function for multiple VPN items.
+// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7621,7 +7525,7 @@ func (c *Client) CheckUsedInVpns(ctx context.Context, omadacId string, siteId st
 
 // CheckValueAvailableWithBody Check whether vpn value is available
 //
-// Check whether vpn value is available.
+// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -7640,7 +7544,7 @@ func (c *Client) CheckValueAvailableWithBody(ctx context.Context, omadacId strin
 
 // CheckValueAvailable Check whether vpn value is available
 //
-// Check whether vpn value is available.
+// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7659,7 +7563,7 @@ func (c *Client) CheckValueAvailable(ctx context.Context, omadacId string, siteI
 
 // GetClientToSiteVpnClientList Get client-to-site VPN client list
 //
-// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients (the `GetClientToSiteVpnClientList` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7677,7 +7581,7 @@ func (c *Client) GetClientToSiteVpnClientList(ctx context.Context, omadacId stri
 
 // CreateClientToSiteVpnClientWithBody Create client-to-site VPN client
 //
-// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7697,7 +7601,7 @@ func (c *Client) CreateClientToSiteVpnClientWithBody(ctx context.Context, omadac
 
 // CreateClientToSiteVpnClient Create client-to-site VPN client
 //
-// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7717,7 +7621,7 @@ func (c *Client) CreateClientToSiteVpnClient(ctx context.Context, omadacId strin
 
 // DeleteClientToSiteVpnClient Delete client-to-site VPN client
 //
-// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} (the `DeleteClientToSiteVpnClient` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7735,7 +7639,7 @@ func (c *Client) DeleteClientToSiteVpnClient(ctx context.Context, omadacId strin
 
 // GetVpnClientToSiteClientInfo Get client-to-site VPN client info
 //
-// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} (the `GetVpnClientToSiteClientInfo` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7753,7 +7657,7 @@ func (c *Client) GetVpnClientToSiteClientInfo(ctx context.Context, omadacId stri
 
 // ModifyClientToSiteVpnClientWithBody Modify client-to-site VPN client
 //
-// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7773,7 +7677,7 @@ func (c *Client) ModifyClientToSiteVpnClientWithBody(ctx context.Context, omadac
 
 // ModifyClientToSiteVpnClient Modify client-to-site VPN client
 //
-// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7793,7 +7697,7 @@ func (c *Client) ModifyClientToSiteVpnClient(ctx context.Context, omadacId strin
 
 // GetClientToSiteVpnServerList Get client-to-site VPN server list
 //
-// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers (the `GetClientToSiteVpnServerList` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7811,7 +7715,7 @@ func (c *Client) GetClientToSiteVpnServerList(ctx context.Context, omadacId stri
 
 // CreateClientToSiteVpnServerWithBody Create client-to-site VPN server
 //
-// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7831,7 +7735,7 @@ func (c *Client) CreateClientToSiteVpnServerWithBody(ctx context.Context, omadac
 
 // CreateClientToSiteVpnServer Create client-to-site VPN server
 //
-// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7851,7 +7755,7 @@ func (c *Client) CreateClientToSiteVpnServer(ctx context.Context, omadacId strin
 
 // DeleteClientToSiteVpnServer Delete client-to-site VPN server
 //
-// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} (the `DeleteClientToSiteVpnServer` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7869,7 +7773,7 @@ func (c *Client) DeleteClientToSiteVpnServer(ctx context.Context, omadacId strin
 
 // GetClientToSiteVpnServerInfo Get client-to-site VPN server info
 //
-// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} (the `GetClientToSiteVpnServerInfo` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7887,7 +7791,7 @@ func (c *Client) GetClientToSiteVpnServerInfo(ctx context.Context, omadacId stri
 
 // ModifyClientToSiteVpnServerWithBody Modify client-to-site VPN server
 //
-// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7907,7 +7811,7 @@ func (c *Client) ModifyClientToSiteVpnServerWithBody(ctx context.Context, omadac
 
 // ModifyClientToSiteVpnServer Modify client-to-site VPN server
 //
-// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7927,7 +7831,7 @@ func (c *Client) ModifyClientToSiteVpnServer(ctx context.Context, omadacId strin
 
 // GetClientToSiteVpnServerUserList Get user list for client-to-site VPN server
 //
-// Get user list for client-to-site VPN server.
+// Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}/users (the `GetClientToSiteVpnServerUserList` operationId).
 func (c *Client) GetClientToSiteVpnServerUserList(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7944,7 +7848,7 @@ func (c *Client) GetClientToSiteVpnServerUserList(ctx context.Context, omadacId 
 
 // GetVpnDefaultValueWithBody Get default value for VPN
 //
-// Get default value for VPN.
+// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -7963,7 +7867,7 @@ func (c *Client) GetVpnDefaultValueWithBody(ctx context.Context, omadacId string
 
 // GetVpnDefaultValue Get default value for VPN
 //
-// Get default value for VPN.
+// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7982,7 +7886,7 @@ func (c *Client) GetVpnDefaultValue(ctx context.Context, omadacId string, siteId
 
 // GetVpnAvailableIpPool Get available IP pools for VPN
 //
-// Get available IP pools for VPN.
+// Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ippool (the `GetVpnAvailableIpPool` operationId).
 func (c *Client) GetVpnAvailableIpPool(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7999,7 +7903,7 @@ func (c *Client) GetVpnAvailableIpPool(ctx context.Context, omadacId string, sit
 
 // GetGridIpsecFailover Get IPsec failover list
 //
-// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers (the `GetGridIpsecFailover` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8017,7 +7921,7 @@ func (c *Client) GetGridIpsecFailover(ctx context.Context, omadacId string, site
 
 // CreateIpsecFailoverWithBody Create IPsec failover
 //
-// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8037,7 +7941,7 @@ func (c *Client) CreateIpsecFailoverWithBody(ctx context.Context, omadacId strin
 
 // CreateIpsecFailover Create IPsec failover
 //
-// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8057,7 +7961,7 @@ func (c *Client) CreateIpsecFailover(ctx context.Context, omadacId string, siteI
 
 // DeleteIpsecFailover Delete IPsec failover
 //
-// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers/{failoverId} (the `DeleteIpsecFailover` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8075,7 +7979,7 @@ func (c *Client) DeleteIpsecFailover(ctx context.Context, omadacId string, siteI
 
 // ModifyIpsecFailoverWithBody Modify IPsec failover
 //
-// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8095,7 +7999,7 @@ func (c *Client) ModifyIpsecFailoverWithBody(ctx context.Context, omadacId strin
 
 // ModifyIpsecFailover Modify IPsec failover
 //
-// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8115,7 +8019,7 @@ func (c *Client) ModifyIpsecFailover(ctx context.Context, omadacId string, siteI
 
 // GetVpnPreSharedKey Generate a random pre-shared key for IPSec
 //
-// Generate a random pre-shared key for IPSec.
+// Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/psk (the `GetVpnPreSharedKey` operationId).
 func (c *Client) GetVpnPreSharedKey(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8132,7 +8036,7 @@ func (c *Client) GetVpnPreSharedKey(ctx context.Context, omadacId string, siteId
 
 // GetSiteToSiteVpnList Get site-to-site VPN list
 //
-// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns (the `GetSiteToSiteVpnList` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8150,7 +8054,7 @@ func (c *Client) GetSiteToSiteVpnList(ctx context.Context, omadacId string, site
 
 // CreateSiteToSiteVpnWithBody Create site-to-site VPN
 //
-// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8170,7 +8074,7 @@ func (c *Client) CreateSiteToSiteVpnWithBody(ctx context.Context, omadacId strin
 
 // CreateSiteToSiteVpn Create site-to-site VPN
 //
-// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8190,7 +8094,7 @@ func (c *Client) CreateSiteToSiteVpn(ctx context.Context, omadacId string, siteI
 
 // DeleteSiteToSiteVpn Delete site-to-site VPN
 //
-// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} (the `DeleteSiteToSiteVpn` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8208,7 +8112,7 @@ func (c *Client) DeleteSiteToSiteVpn(ctx context.Context, omadacId string, siteI
 
 // GetSiteToSiteVpnInfo Get site-to-site VPN info
 //
-// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} (the `GetSiteToSiteVpnInfo` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8226,7 +8130,7 @@ func (c *Client) GetSiteToSiteVpnInfo(ctx context.Context, omadacId string, site
 
 // ModifySiteToSiteVpnWithBody Modify site-to-site VPN
 //
-// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8246,7 +8150,7 @@ func (c *Client) ModifySiteToSiteVpnWithBody(ctx context.Context, omadacId strin
 
 // ModifySiteToSiteVpn Modify site-to-site VPN
 //
-// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8266,6 +8170,8 @@ func (c *Client) ModifySiteToSiteVpn(ctx context.Context, omadacId string, siteI
 
 // GetSslVpnResourceGroupList Get SSL VPN resource group list.
 //
+// Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups (the `GetSslVpnResourceGroupList` operationId).
 func (c *Client) GetSslVpnResourceGroupList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSslVpnResourceGroupListRequest(c.Server, omadacId, siteId)
@@ -8281,7 +8187,7 @@ func (c *Client) GetSslVpnResourceGroupList(ctx context.Context, omadacId string
 
 // GetSslVpnResourceList Get SSL VPN resource list
 //
-// Get SSL VPN resource list.
+// Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresources (the `GetSslVpnResourceList` operationId).
 func (c *Client) GetSslVpnResourceList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8298,7 +8204,7 @@ func (c *Client) GetSslVpnResourceList(ctx context.Context, omadacId string, sit
 
 // GetSslVpnUserGroupList Get SSL VPN user Group list.
 //
-// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.
+// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefusergroups (the `GetSslVpnUserGroupList` operationId).
 func (c *Client) GetSslVpnUserGroupList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8315,7 +8221,7 @@ func (c *Client) GetSslVpnUserGroupList(ctx context.Context, omadacId string, si
 
 // DownloadSslVpnCertificate Download SSL VPN certificate.
 //
-// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.
+// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/certificate (the `DownloadSslVpnCertificate` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8333,7 +8239,7 @@ func (c *Client) DownloadSslVpnCertificate(ctx context.Context, omadacId string,
 
 // BatchDeleteLockedSslVpnTunnelWithBody Batch delete SSL VPN locked tunnel
 //
-// Batch delete SSL VPN locked tunnel.
+// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8352,7 +8258,7 @@ func (c *Client) BatchDeleteLockedSslVpnTunnelWithBody(ctx context.Context, omad
 
 // BatchDeleteLockedSslVpnTunnel Batch delete SSL VPN locked tunnel
 //
-// Batch delete SSL VPN locked tunnel.
+// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8371,6 +8277,8 @@ func (c *Client) BatchDeleteLockedSslVpnTunnel(ctx context.Context, omadacId str
 
 // GetLockedSslVpnTunnuels Get locked SSL VPN tunnel.
 //
+// Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels (the `GetLockedSslVpnTunnuels` operationId).
 func (c *Client) GetLockedSslVpnTunnuels(ctx context.Context, omadacId string, siteId string, params *GetLockedSslVpnTunnuelsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLockedSslVpnTunnuelsRequest(c.Server, omadacId, siteId, params)
@@ -8386,7 +8294,7 @@ func (c *Client) GetLockedSslVpnTunnuels(ctx context.Context, omadacId string, s
 
 // CreateLockedSslVpnTunnuelWithBody Create locked SSL VPN tunnel
 //
-// Create locked SSL VPN tunnel.
+// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8405,7 +8313,7 @@ func (c *Client) CreateLockedSslVpnTunnuelWithBody(ctx context.Context, omadacId
 
 // CreateLockedSslVpnTunnuel Create locked SSL VPN tunnel
 //
-// Create locked SSL VPN tunnel.
+// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8424,7 +8332,7 @@ func (c *Client) CreateLockedSslVpnTunnuel(ctx context.Context, omadacId string,
 
 // DeleteLockedSslVpnTunnel Delete SSL VPN locked tunnel
 //
-// Delete SSL VPN locked tunnel.
+// Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/{lockTunnelId} (the `DeleteLockedSslVpnTunnel` operationId).
 func (c *Client) DeleteLockedSslVpnTunnel(ctx context.Context, omadacId string, siteId string, lockTunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8441,7 +8349,7 @@ func (c *Client) DeleteLockedSslVpnTunnel(ctx context.Context, omadacId string, 
 
 // ModifyLockedSslVpnTunnuelWithBody Modify locked SSL VPN tunnel
 //
-// Modify locked SSL VPN tunnel.
+// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8460,7 +8368,7 @@ func (c *Client) ModifyLockedSslVpnTunnuelWithBody(ctx context.Context, omadacId
 
 // ModifyLockedSslVpnTunnuel Modify locked SSL VPN tunnel
 //
-// Modify locked SSL VPN tunnel.
+// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8479,7 +8387,7 @@ func (c *Client) ModifyLockedSslVpnTunnuel(ctx context.Context, omadacId string,
 
 // GetGridLockedSslVpnServerUser Get locked user list for SSL VPN server
 //
-// Get locked user list for SSL VPN server.
+// Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users (the `GetGridLockedSslVpnServerUser` operationId).
 func (c *Client) GetGridLockedSslVpnServerUser(ctx context.Context, omadacId string, siteId string, params *GetGridLockedSslVpnServerUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8496,7 +8404,7 @@ func (c *Client) GetGridLockedSslVpnServerUser(ctx context.Context, omadacId str
 
 // CreateLockedSslVpnUserWithBody Create SSL VPN locked user
 //
-// Create SSL VPN locked user.
+// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8515,7 +8423,7 @@ func (c *Client) CreateLockedSslVpnUserWithBody(ctx context.Context, omadacId st
 
 // CreateLockedSslVpnUser Create SSL VPN locked user
 //
-// Create SSL VPN locked user.
+// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8534,7 +8442,7 @@ func (c *Client) CreateLockedSslVpnUser(ctx context.Context, omadacId string, si
 
 // DeleteLockedSslVpnUser Delete SSL VPN locked user
 //
-// Delete SSL VPN locked user.
+// Delete SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id} (the `DeleteLockedSslVpnUser` operationId).
 func (c *Client) DeleteLockedSslVpnUser(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8551,7 +8459,7 @@ func (c *Client) DeleteLockedSslVpnUser(ctx context.Context, omadacId string, si
 
 // ModifyLockedSslVpnUserWithBody Modify SSL VPN locked user
 //
-// Modify SSL VPN locked user.
+// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8570,7 +8478,7 @@ func (c *Client) ModifyLockedSslVpnUserWithBody(ctx context.Context, omadacId st
 
 // ModifyLockedSslVpnUser Modify SSL VPN locked user
 //
-// Modify SSL VPN locked user.
+// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8589,7 +8497,7 @@ func (c *Client) ModifyLockedSslVpnUser(ctx context.Context, omadacId string, si
 
 // GetRadiusServerInfo Get radius server for SSL VPN server
 //
-// Get radius server for SSL VPN server.
+// Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Global Other Setting View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/radius (the `GetRadiusServerInfo` operationId).
 func (c *Client) GetRadiusServerInfo(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8606,7 +8514,7 @@ func (c *Client) GetRadiusServerInfo(ctx context.Context, omadacId string, siteI
 
 // GetGridSslVpnServerResourceGroup Get resource group list for SSL VPN server
 //
-// Get resource group list for SSL VPN server.
+// Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups (the `GetGridSslVpnServerResourceGroup` operationId).
 func (c *Client) GetGridSslVpnServerResourceGroup(ctx context.Context, omadacId string, siteId string, params *GetGridSslVpnServerResourceGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8623,7 +8531,7 @@ func (c *Client) GetGridSslVpnServerResourceGroup(ctx context.Context, omadacId 
 
 // CreateSslVpnResourceGroupWithBody Create SSL VPN resource group
 //
-// Create SSL VPN tunnel resource group.
+// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8642,7 +8550,7 @@ func (c *Client) CreateSslVpnResourceGroupWithBody(ctx context.Context, omadacId
 
 // CreateSslVpnResourceGroup Create SSL VPN resource group
 //
-// Create SSL VPN tunnel resource group.
+// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8661,7 +8569,7 @@ func (c *Client) CreateSslVpnResourceGroup(ctx context.Context, omadacId string,
 
 // DeleteSslVpnResourceGroup Delete SSL VPN resource group
 //
-// Delete SSL VPN tunnel resource group.
+// Delete SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id} (the `DeleteSslVpnResourceGroup` operationId).
 func (c *Client) DeleteSslVpnResourceGroup(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8678,7 +8586,7 @@ func (c *Client) DeleteSslVpnResourceGroup(ctx context.Context, omadacId string,
 
 // ModifySslVpnResourceGroupWithBody Modify SSL VPN resource group
 //
-// Modify SSL VPN tunnel resource group.
+// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8697,7 +8605,7 @@ func (c *Client) ModifySslVpnResourceGroupWithBody(ctx context.Context, omadacId
 
 // ModifySslVpnResourceGroup Modify SSL VPN resource group
 //
-// Modify SSL VPN tunnel resource group.
+// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8716,7 +8624,7 @@ func (c *Client) ModifySslVpnResourceGroup(ctx context.Context, omadacId string,
 
 // GetGridSslVpnServerResource Get resource list for SSL VPN server
 //
-// Get resource list for SSL VPN server.
+// Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources (the `GetGridSslVpnServerResource` operationId).
 func (c *Client) GetGridSslVpnServerResource(ctx context.Context, omadacId string, siteId string, params *GetGridSslVpnServerResourceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8733,7 +8641,7 @@ func (c *Client) GetGridSslVpnServerResource(ctx context.Context, omadacId strin
 
 // CreateSslVpnResourceWithBody Create SSL VPN resource
 //
-// Create SSL VPN tunnel resource.
+// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8752,7 +8660,7 @@ func (c *Client) CreateSslVpnResourceWithBody(ctx context.Context, omadacId stri
 
 // CreateSslVpnResource Create SSL VPN resource
 //
-// Create SSL VPN tunnel resource.
+// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8771,7 +8679,7 @@ func (c *Client) CreateSslVpnResource(ctx context.Context, omadacId string, site
 
 // DeleteSslVpnResource Delete SSL VPN resource
 //
-// Delete SSL VPN tunnel resource.
+// Delete SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{id} (the `DeleteSslVpnResource` operationId).
 func (c *Client) DeleteSslVpnResource(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8788,7 +8696,7 @@ func (c *Client) DeleteSslVpnResource(ctx context.Context, omadacId string, site
 
 // ModifySslVpnResourceWithBody Modify SSL VPN resource
 //
-// Modify SSL VPN tunnel resource.
+// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8807,7 +8715,7 @@ func (c *Client) ModifySslVpnResourceWithBody(ctx context.Context, omadacId stri
 
 // ModifySslVpnResource Modify SSL VPN resource
 //
-// Modify SSL VPN tunnel resource.
+// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8826,7 +8734,7 @@ func (c *Client) ModifySslVpnResource(ctx context.Context, omadacId string, site
 
 // GetSslVpnServerSetting Get SSL VPN server setting
 //
-// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.
+// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/setting (the `GetSslVpnServerSetting` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8844,7 +8752,7 @@ func (c *Client) GetSslVpnServerSetting(ctx context.Context, omadacId string, si
 
 // ModifySslVpnServerSettingWithBody Modify SSL VPN server setting
 //
-// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8864,7 +8772,7 @@ func (c *Client) ModifySslVpnServerSettingWithBody(ctx context.Context, omadacId
 
 // ModifySslVpnServerSetting Modify SSL VPN server setting
 //
-// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8884,7 +8792,7 @@ func (c *Client) ModifySslVpnServerSetting(ctx context.Context, omadacId string,
 
 // BatchDeleteSslVpnUserGroupWithBody Batch delete SSL VPN user group
 //
-// Batch delete SSL VPN user group.
+// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8903,7 +8811,7 @@ func (c *Client) BatchDeleteSslVpnUserGroupWithBody(ctx context.Context, omadacI
 
 // BatchDeleteSslVpnUserGroup Batch delete SSL VPN user group
 //
-// Batch delete SSL VPN user group.
+// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8922,7 +8830,7 @@ func (c *Client) BatchDeleteSslVpnUserGroup(ctx context.Context, omadacId string
 
 // GetGridSslVpnServerUserGroup Get user group list for SSL VPN server
 //
-// Get user group list for SSL VPN server.
+// Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups (the `GetGridSslVpnServerUserGroup` operationId).
 func (c *Client) GetGridSslVpnServerUserGroup(ctx context.Context, omadacId string, siteId string, params *GetGridSslVpnServerUserGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8939,7 +8847,7 @@ func (c *Client) GetGridSslVpnServerUserGroup(ctx context.Context, omadacId stri
 
 // CreateSslVpnUserGroupWithBody Create SSL VPN user group
 //
-// Create SSL VPN user group.
+// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8958,7 +8866,7 @@ func (c *Client) CreateSslVpnUserGroupWithBody(ctx context.Context, omadacId str
 
 // CreateSslVpnUserGroup Create SSL VPN user group
 //
-// Create SSL VPN user group.
+// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8977,7 +8885,7 @@ func (c *Client) CreateSslVpnUserGroup(ctx context.Context, omadacId string, sit
 
 // DeleteSslVpnUserGroup Delete SSL VPN user group
 //
-// Delete SSL VPN user group.
+// Delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id} (the `DeleteSslVpnUserGroup` operationId).
 func (c *Client) DeleteSslVpnUserGroup(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8994,7 +8902,7 @@ func (c *Client) DeleteSslVpnUserGroup(ctx context.Context, omadacId string, sit
 
 // ModifySslVpnUserGroupWithBody Modify SSL VPN user group
 //
-// Modify SSL VPN user group.
+// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9013,7 +8921,7 @@ func (c *Client) ModifySslVpnUserGroupWithBody(ctx context.Context, omadacId str
 
 // ModifySslVpnUserGroup Modify SSL VPN user group
 //
-// Modify SSL VPN user group.
+// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9032,7 +8940,7 @@ func (c *Client) ModifySslVpnUserGroup(ctx context.Context, omadacId string, sit
 
 // GetGridSslVpnUserInGroup Get SSL VPN user list in group.
 //
-// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.
+// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/usergroups/{userGroupId}/users (the `GetGridSslVpnUserInGroup` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9050,7 +8958,7 @@ func (c *Client) GetGridSslVpnUserInGroup(ctx context.Context, omadacId string, 
 
 // GetGridSslVpnServerUser Get user list for SSL VPN server
 //
-// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.
+// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users (the `GetGridSslVpnServerUser` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9068,7 +8976,7 @@ func (c *Client) GetGridSslVpnServerUser(ctx context.Context, omadacId string, s
 
 // CreateSslVpnUserWithBody Create SSL VPN user
 //
-// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9087,7 +8995,7 @@ func (c *Client) CreateSslVpnUserWithBody(ctx context.Context, omadacId string, 
 
 // CreateSslVpnUser Create SSL VPN user
 //
-// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9106,7 +9014,7 @@ func (c *Client) CreateSslVpnUser(ctx context.Context, omadacId string, siteId s
 
 // DeleteSslVpnUser Delete SSL VPN user
 //
-// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.
+// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{id} (the `DeleteSslVpnUser` operationId).
 func (c *Client) DeleteSslVpnUser(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9123,7 +9031,7 @@ func (c *Client) DeleteSslVpnUser(ctx context.Context, omadacId string, siteId s
 
 // ModifySslVpnUserWithBody Modify SSL VPN user
 //
-// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9142,7 +9050,7 @@ func (c *Client) ModifySslVpnUserWithBody(ctx context.Context, omadacId string, 
 
 // ModifySslVpnUser Modify SSL VPN user
 //
-// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9161,7 +9069,7 @@ func (c *Client) ModifySslVpnUser(ctx context.Context, omadacId string, siteId s
 
 // DisconnectSslVpnTunnel Disconnect SSL VPN tunnel
 //
-// Disconnect SSL VPN tunnel by VPN ID.
+// Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/disconnect (the `DisconnectSslVpnTunnel` operationId).
 func (c *Client) DisconnectSslVpnTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9178,7 +9086,7 @@ func (c *Client) DisconnectSslVpnTunnel(ctx context.Context, omadacId string, si
 
 // LockSslVpnTunnel Lock SSL VPN tunnel
 //
-// Lock SSL VPN tunnel by VPN ID.
+// Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/lock (the `LockSslVpnTunnel` operationId).
 func (c *Client) LockSslVpnTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9195,7 +9103,7 @@ func (c *Client) LockSslVpnTunnel(ctx context.Context, omadacId string, siteId s
 
 // GetVpnUserServerList Get VPN server list for user
 //
-// Get VPN server list for user.
+// Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/userServers (the `GetVpnUserServerList` operationId).
 func (c *Client) GetVpnUserServerList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9212,7 +9120,7 @@ func (c *Client) GetVpnUserServerList(ctx context.Context, omadacId string, site
 
 // GetBriefVpnUserByServerIdList Get brief VPN user list by VPN server ID without page
 //
-// Get brief VPN user list by VPN server ID without page.
+// Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/server/{serverId} (the `GetBriefVpnUserByServerIdList` operationId).
 func (c *Client) GetBriefVpnUserByServerIdList(ctx context.Context, omadacId string, siteId string, serverId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9229,7 +9137,7 @@ func (c *Client) GetBriefVpnUserByServerIdList(ctx context.Context, omadacId str
 
 // GetVpnUserList Get VPN user list without page
 //
-// Get VPN user list without page.
+// Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/{protocol} (the `GetVpnUserList` operationId).
 func (c *Client) GetVpnUserList(ctx context.Context, omadacId string, siteId string, protocol string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9246,7 +9154,7 @@ func (c *Client) GetVpnUserList(ctx context.Context, omadacId string, siteId str
 
 // BatchDeleteVpnUserWithBody Batch delete VPN user
 //
-// Batch delete VPN user.
+// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9265,7 +9173,7 @@ func (c *Client) BatchDeleteVpnUserWithBody(ctx context.Context, omadacId string
 
 // BatchDeleteVpnUser Batch delete VPN user
 //
-// Batch delete VPN user.
+// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9284,7 +9192,7 @@ func (c *Client) BatchDeleteVpnUser(ctx context.Context, omadacId string, siteId
 
 // GetGridVpnUser Get VPN user list
 //
-// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.
+// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/users (the `GetGridVpnUser` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9302,7 +9210,7 @@ func (c *Client) GetGridVpnUser(ctx context.Context, omadacId string, siteId str
 
 // CreateVpnUserWithBody Create VPN user
 //
-// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9322,7 +9230,7 @@ func (c *Client) CreateVpnUserWithBody(ctx context.Context, omadacId string, sit
 
 // CreateVpnUser Create VPN user
 //
-// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9342,7 +9250,7 @@ func (c *Client) CreateVpnUser(ctx context.Context, omadacId string, siteId stri
 
 // DeleteVpnUser Delete VPN user
 //
-// Delete VPN user.
+// Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId} (the `DeleteVpnUser` operationId).
 func (c *Client) DeleteVpnUser(ctx context.Context, omadacId string, siteId string, userId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9359,7 +9267,7 @@ func (c *Client) DeleteVpnUser(ctx context.Context, omadacId string, siteId stri
 
 // ModifyVpnUserWithBody Modify VPN user
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9379,7 +9287,7 @@ func (c *Client) ModifyVpnUserWithBody(ctx context.Context, omadacId string, sit
 
 // ModifyVpnUser Modify VPN user
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9399,7 +9307,7 @@ func (c *Client) ModifyVpnUser(ctx context.Context, omadacId string, siteId stri
 
 // GetWireguardKey Get new private key and public key
 //
-// Get new private key and public key.
+// Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-key (the `GetWireguardKey` operationId).
 func (c *Client) GetWireguardKey(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9416,7 +9324,7 @@ func (c *Client) GetWireguardKey(ctx context.Context, omadacId string, siteId st
 
 // ListPeer Get wireguard peer list
 //
-// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.
+// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers (the `ListPeer` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9434,7 +9342,7 @@ func (c *Client) ListPeer(ctx context.Context, omadacId string, siteId string, p
 
 // CreatePeerWithBody Create new wireguard peer
 //
-// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9454,7 +9362,7 @@ func (c *Client) CreatePeerWithBody(ctx context.Context, omadacId string, siteId
 
 // CreatePeer Create new wireguard peer
 //
-// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9474,7 +9382,7 @@ func (c *Client) CreatePeer(ctx context.Context, omadacId string, siteId string,
 
 // DeletePeer Delete an existing wireguard peer
 //
-// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{id} (the `DeletePeer` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9492,7 +9400,7 @@ func (c *Client) DeletePeer(ctx context.Context, omadacId string, siteId string,
 
 // ModifyPeerWithBody Modify an existing wireguard peer
 //
-// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9512,7 +9420,7 @@ func (c *Client) ModifyPeerWithBody(ctx context.Context, omadacId string, siteId
 
 // ModifyPeer Modify an existing wireguard peer
 //
-// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9532,7 +9440,7 @@ func (c *Client) ModifyPeer(ctx context.Context, omadacId string, siteId string,
 
 // GetWireguardSummary Get all wireguard's id and name info
 //
-// Get all wireguard's id and name info.
+// Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-summarys (the `GetWireguardSummary` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9550,7 +9458,7 @@ func (c *Client) GetWireguardSummary(ctx context.Context, omadacId string, siteI
 
 // ListWireguard Get wireguard list
 //
-// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.
+// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards (the `ListWireguard` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9568,7 +9476,7 @@ func (c *Client) ListWireguard(ctx context.Context, omadacId string, siteId stri
 
 // CreateWireguardWithBody Create new wireguard
 //
-// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9588,7 +9496,7 @@ func (c *Client) CreateWireguardWithBody(ctx context.Context, omadacId string, s
 
 // CreateWireguard Create new wireguard
 //
-// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9608,7 +9516,7 @@ func (c *Client) CreateWireguard(ctx context.Context, omadacId string, siteId st
 
 // DeleteWireguard Delete an existing wireguard
 //
-// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.
+// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{id} (the `DeleteWireguard` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9626,7 +9534,7 @@ func (c *Client) DeleteWireguard(ctx context.Context, omadacId string, siteId st
 
 // ModifyWireguardWithBody Modify an existing wireguard
 //
-// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9646,7 +9554,7 @@ func (c *Client) ModifyWireguardWithBody(ctx context.Context, omadacId string, s
 
 // ModifyWireguard Modify an existing wireguard
 //
-// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9666,7 +9574,7 @@ func (c *Client) ModifyWireguard(ctx context.Context, omadacId string, siteId st
 
 // DeleteVpn Delete VPN
 //
-// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId} (the `DeleteVpn` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9684,7 +9592,7 @@ func (c *Client) DeleteVpn(ctx context.Context, omadacId string, siteId string, 
 
 // CheckUsedVpn Check used function for single VPN item
 //
-// Check used function for single VPN item.
+// Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/checkUsed (the `CheckUsedVpn` operationId).
 func (c *Client) CheckUsedVpn(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9701,7 +9609,7 @@ func (c *Client) CheckUsedVpn(ctx context.Context, omadacId string, siteId strin
 
 // ModifyClientStatusWithBody Modify VPN status
 //
-// Modify VPN status.
+// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9720,7 +9628,7 @@ func (c *Client) ModifyClientStatusWithBody(ctx context.Context, omadacId string
 
 // ModifyClientStatus Modify VPN status
 //
-// Modify VPN status.
+// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9739,7 +9647,7 @@ func (c *Client) ModifyClientStatus(ctx context.Context, omadacId string, siteId
 
 // UploadVpnCertificateFileV2WithBody Upload VPN certificate file V2
 //
-// Upload VPN certificate file.
+// Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9758,7 +9666,7 @@ func (c *Client) UploadVpnCertificateFileV2WithBody(ctx context.Context, omadacI
 
 // GetGridVpnClientV2 Get VPN Client summary list
 //
-// Get VPN Client summary list.
+// Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients (the `GetGridVpnClientV2` operationId).
 func (c *Client) GetGridVpnClientV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnClientV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9775,7 +9683,7 @@ func (c *Client) GetGridVpnClientV2(ctx context.Context, omadacId string, siteId
 
 // CreateVpnClientWithBody Create client-to-site VPN client V2
 //
-// Create client-to-site VPN client.
+// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9794,7 +9702,7 @@ func (c *Client) CreateVpnClientWithBody(ctx context.Context, omadacId string, s
 
 // CreateVpnClient Create client-to-site VPN client V2
 //
-// Create client-to-site VPN client.
+// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9813,7 +9721,7 @@ func (c *Client) CreateVpnClient(ctx context.Context, omadacId string, siteId st
 
 // GetVpnClientDetailInfo Get client-to-site VPN client detail info
 //
-// Get client-to-site VPN client detail information by VPN ID.
+// Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} (the `GetVpnClientDetailInfo` operationId).
 func (c *Client) GetVpnClientDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9830,7 +9738,7 @@ func (c *Client) GetVpnClientDetailInfo(ctx context.Context, omadacId string, si
 
 // ModifyVpnClientWithBody Modify client-to-site VPN client V2
 //
-// Modify client-to-site VPN client.
+// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9849,7 +9757,7 @@ func (c *Client) ModifyVpnClientWithBody(ctx context.Context, omadacId string, s
 
 // ModifyVpnClient Modify client-to-site VPN client V2
 //
-// Modify client-to-site VPN client.
+// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9868,7 +9776,7 @@ func (c *Client) ModifyVpnClient(ctx context.Context, omadacId string, siteId st
 
 // GetGridVpnServerV2 Get VPN Server summary list
 //
-// Get VPN Server summary list.
+// Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers (the `GetGridVpnServerV2` operationId).
 func (c *Client) GetGridVpnServerV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnServerV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9885,7 +9793,7 @@ func (c *Client) GetGridVpnServerV2(ctx context.Context, omadacId string, siteId
 
 // CreateVpnServerWithBody Create client-to-site VPN server V2
 //
-// Create client-to-site VPN server V2.
+// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9904,7 +9812,7 @@ func (c *Client) CreateVpnServerWithBody(ctx context.Context, omadacId string, s
 
 // CreateVpnServer Create client-to-site VPN server V2
 //
-// Create client-to-site VPN server V2.
+// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9923,7 +9831,7 @@ func (c *Client) CreateVpnServer(ctx context.Context, omadacId string, siteId st
 
 // GetVpnServerDetailInfo Get client-to-site VPN server detail info
 //
-// Get client-to-site VPN server detail information by VPN ID.
+// Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} (the `GetVpnServerDetailInfo` operationId).
 func (c *Client) GetVpnServerDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9940,7 +9848,7 @@ func (c *Client) GetVpnServerDetailInfo(ctx context.Context, omadacId string, si
 
 // ModifyVpnServerWithBody Modify client-to-site VPN server V2
 //
-// Modify client-to-site VPN server V2.
+// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9959,7 +9867,7 @@ func (c *Client) ModifyVpnServerWithBody(ctx context.Context, omadacId string, s
 
 // ModifyVpnServer Modify client-to-site VPN server V2
 //
-// Modify client-to-site VPN server V2.
+// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9978,7 +9886,7 @@ func (c *Client) ModifyVpnServer(ctx context.Context, omadacId string, siteId st
 
 // GetGridVpnS2SV2 Get VPN Site to Site summary list
 //
-// Get VPN Site to Site summary list.
+// Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns (the `GetGridVpnS2SV2` operationId).
 func (c *Client) GetGridVpnS2SV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnS2SV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9995,7 +9903,7 @@ func (c *Client) GetGridVpnS2SV2(ctx context.Context, omadacId string, siteId st
 
 // CreateS2SManualVpnWithBody Create site-to-site VPN by manual
 //
-// Create site-to-site VPN by manual.
+// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10014,7 +9922,7 @@ func (c *Client) CreateS2SManualVpnWithBody(ctx context.Context, omadacId string
 
 // CreateS2SManualVpn Create site-to-site VPN by manual
 //
-// Create site-to-site VPN by manual.
+// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10033,7 +9941,7 @@ func (c *Client) CreateS2SManualVpn(ctx context.Context, omadacId string, siteId
 
 // CreateS2SAutoVpnWithBody Create site-to-site VPN by auto
 //
-// Create site-to-site VPN by auto.
+// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10052,7 +9960,7 @@ func (c *Client) CreateS2SAutoVpnWithBody(ctx context.Context, omadacId string, 
 
 // CreateS2SAutoVpn Create site-to-site VPN by auto
 //
-// Create site-to-site VPN by auto.
+// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10071,7 +9979,7 @@ func (c *Client) CreateS2SAutoVpn(ctx context.Context, omadacId string, siteId s
 
 // ModifyS2SAutoVpnWithBody Modify site-to-site VPN by auto
 //
-// Modify site-to-site VPN by auto.
+// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10090,7 +9998,7 @@ func (c *Client) ModifyS2SAutoVpnWithBody(ctx context.Context, omadacId string, 
 
 // ModifyS2SAutoVpn Modify site-to-site VPN by auto
 //
-// Modify site-to-site VPN by auto.
+// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10109,7 +10017,7 @@ func (c *Client) ModifyS2SAutoVpn(ctx context.Context, omadacId string, siteId s
 
 // GetVpnS2SDetailInfo Get site-to-site VPN detail info
 //
-// Get site-to-site VPN detail information by VPN ID.
+// Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} (the `GetVpnS2SDetailInfo` operationId).
 func (c *Client) GetVpnS2SDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10126,7 +10034,7 @@ func (c *Client) GetVpnS2SDetailInfo(ctx context.Context, omadacId string, siteI
 
 // ModifyS2SManualVpnWithBody Modify site-to-site VPN by manual
 //
-// Modify site-to-site VPN by manual.
+// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10145,7 +10053,7 @@ func (c *Client) ModifyS2SManualVpnWithBody(ctx context.Context, omadacId string
 
 // ModifyS2SManualVpn Modify site-to-site VPN by manual
 //
-// Modify site-to-site VPN by manual.
+// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10164,6 +10072,8 @@ func (c *Client) ModifyS2SManualVpn(ctx context.Context, omadacId string, siteId
 
 // GetGridSslVpnUserInGroupV2 Get SSL VPN user list in group V2.
 //
+// Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users (the `GetGridSslVpnUserInGroupV2` operationId).
 func (c *Client) GetGridSslVpnUserInGroupV2(ctx context.Context, omadacId string, siteId string, userGroupId string, params *GetGridSslVpnUserInGroupV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridSslVpnUserInGroupV2Request(c.Server, omadacId, siteId, userGroupId, params)
@@ -10179,7 +10089,7 @@ func (c *Client) GetGridSslVpnUserInGroupV2(ctx context.Context, omadacId string
 
 // GetGridVpnUserV2 Get VPN user list V2
 //
-// Get VPN user list V2.
+// Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/users (the `GetGridVpnUserV2` operationId).
 func (c *Client) GetGridVpnUserV2(ctx context.Context, omadacId string, siteId string, params *GetGridVpnUserV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10196,7 +10106,7 @@ func (c *Client) GetGridVpnUserV2(ctx context.Context, omadacId string, siteId s
 
 // CreateVpnUserV2WithBody Create VPN user V2
 //
-// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10216,7 +10126,7 @@ func (c *Client) CreateVpnUserV2WithBody(ctx context.Context, omadacId string, s
 
 // CreateVpnUserV2 Create VPN user V2
 //
-// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10236,7 +10146,7 @@ func (c *Client) CreateVpnUserV2(ctx context.Context, omadacId string, siteId st
 
 // ModifyVpnUserV2WithBody Modify VPN user V2
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10256,7 +10166,7 @@ func (c *Client) ModifyVpnUserV2WithBody(ctx context.Context, omadacId string, s
 
 // ModifyVpnUserV2 Modify VPN user V2
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10276,7 +10186,7 @@ func (c *Client) ModifyVpnUserV2(ctx context.Context, omadacId string, siteId st
 
 // DeleteVpnV2 Delete VPN V2
 //
-// Delete VPN V2.
+// Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v2/{omadacId}/sites/{siteId}/vpn/{vpnId} (the `DeleteVpnV2` operationId).
 func (c *Client) DeleteVpnV2(ctx context.Context, omadacId string, siteId string, vpnId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10293,7 +10203,7 @@ func (c *Client) DeleteVpnV2(ctx context.Context, omadacId string, siteId string
 
 // CreateVpnUserV3WithBody Create VPN user V3
 //
-// Create VPN user.
+// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10312,7 +10222,7 @@ func (c *Client) CreateVpnUserV3WithBody(ctx context.Context, omadacId string, s
 
 // CreateVpnUserV3 Create VPN user V3
 //
-// Create VPN user.
+// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10331,7 +10241,7 @@ func (c *Client) CreateVpnUserV3(ctx context.Context, omadacId string, siteId st
 
 // ModifyVpnUserV3WithBody Modify VPN user V3
 //
-// Modify VPN user.
+// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10350,7 +10260,7 @@ func (c *Client) ModifyVpnUserV3WithBody(ctx context.Context, omadacId string, s
 
 // ModifyVpnUserV3 Modify VPN user V3
 //
-// Modify VPN user.
+// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10369,7 +10279,7 @@ func (c *Client) ModifyVpnUserV3(ctx context.Context, omadacId string, siteId st
 
 // GetVpnServerUserListV3 Get user list by VPN server ID
 //
-// Get user list by VPN server ID.
+// Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/vpn/{vpnId}/users (the `GetVpnServerUserListV3` operationId).
 func (c *Client) GetVpnServerUserListV3(ctx context.Context, omadacId string, siteId string, vpnId string, params *GetVpnServerUserListV3Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16827,7 +16737,7 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadVpnCertificateWithResponse Download Open VPN or SSL VPN certificate
 	//
-	// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.
+	// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16836,7 +16746,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListRemoteSiteWithResponse List Remote Site
 	//
-	// List Remote Site.
+	// List Remote Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16845,7 +16755,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVpnWithBodyWithResponse Batch delete VPN
 	//
-	// Batch delete VPN.
+	// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16854,7 +16764,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVpnWithResponse Batch delete VPN
 	//
-	// Batch delete VPN.
+	// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16863,7 +16773,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllVpnListWithResponse Get All VPN list
 	//
-	// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16874,7 +16784,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSslVpnUserGroupBriefListWithResponse Get SSL VPN user Group list V2
 	//
-	// Get SSL VPN user Group brief information list.
+	// Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16883,7 +16793,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadVpnCertificateFileWithBodyWithResponse Upload VPN certificate file
 	//
-	// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.
+	// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16894,7 +16804,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckUsedInVpnsWithBodyWithResponse Check used function for multiple VPN items
 	//
-	// Check used function for multiple VPN items.
+	// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16903,7 +16813,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckUsedInVpnsWithResponse Check used function for multiple VPN items
 	//
-	// Check used function for multiple VPN items.
+	// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16912,7 +16822,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckValueAvailableWithBodyWithResponse Check whether vpn value is available
 	//
-	// Check whether vpn value is available.
+	// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16921,7 +16831,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckValueAvailableWithResponse Check whether vpn value is available
 	//
-	// Check whether vpn value is available.
+	// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16930,7 +16840,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientToSiteVpnClientListWithResponse Get client-to-site VPN client list
 	//
-	// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+	// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16941,7 +16851,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClientToSiteVpnClientWithBodyWithResponse Create client-to-site VPN client
 	//
-	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16952,7 +16862,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClientToSiteVpnClientWithResponse Create client-to-site VPN client
 	//
-	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+	// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16963,7 +16873,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteClientToSiteVpnClientWithResponse Delete client-to-site VPN client
 	//
-	// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16974,7 +16884,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnClientToSiteClientInfoWithResponse Get client-to-site VPN client info
 	//
-	// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+	// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16985,7 +16895,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientToSiteVpnClientWithBodyWithResponse Modify client-to-site VPN client
 	//
-	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16996,7 +16906,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientToSiteVpnClientWithResponse Modify client-to-site VPN client
 	//
-	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+	// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17007,7 +16917,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientToSiteVpnServerListWithResponse Get client-to-site VPN server list
 	//
-	// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+	// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17018,7 +16928,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClientToSiteVpnServerWithBodyWithResponse Create client-to-site VPN server
 	//
-	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17029,7 +16939,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateClientToSiteVpnServerWithResponse Create client-to-site VPN server
 	//
-	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+	// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17040,7 +16950,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteClientToSiteVpnServerWithResponse Delete client-to-site VPN server
 	//
-	// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17051,7 +16961,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientToSiteVpnServerInfoWithResponse Get client-to-site VPN server info
 	//
-	// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+	// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17062,7 +16972,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientToSiteVpnServerWithBodyWithResponse Modify client-to-site VPN server
 	//
-	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17073,7 +16983,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientToSiteVpnServerWithResponse Modify client-to-site VPN server
 	//
-	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+	// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17084,7 +16994,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientToSiteVpnServerUserListWithResponse Get user list for client-to-site VPN server
 	//
-	// Get user list for client-to-site VPN server.
+	// Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17093,7 +17003,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnDefaultValueWithBodyWithResponse Get default value for VPN
 	//
-	// Get default value for VPN.
+	// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17102,7 +17012,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnDefaultValueWithResponse Get default value for VPN
 	//
-	// Get default value for VPN.
+	// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17111,7 +17021,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnAvailableIpPoolWithResponse Get available IP pools for VPN
 	//
-	// Get available IP pools for VPN.
+	// Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17120,7 +17030,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridIpsecFailoverWithResponse Get IPsec failover list
 	//
-	// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17131,7 +17041,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIpsecFailoverWithBodyWithResponse Create IPsec failover
 	//
-	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17142,7 +17052,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIpsecFailoverWithResponse Create IPsec failover
 	//
-	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17153,7 +17063,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIpsecFailoverWithResponse Delete IPsec failover
 	//
-	// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17164,7 +17074,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpsecFailoverWithBodyWithResponse Modify IPsec failover
 	//
-	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17175,7 +17085,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpsecFailoverWithResponse Modify IPsec failover
 	//
-	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+	// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17186,7 +17096,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnPreSharedKeyWithResponse Generate a random pre-shared key for IPSec
 	//
-	// Generate a random pre-shared key for IPSec.
+	// Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17195,7 +17105,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteToSiteVpnListWithResponse Get site-to-site VPN list
 	//
-	// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17206,7 +17116,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSiteToSiteVpnWithBodyWithResponse Create site-to-site VPN
 	//
-	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17217,7 +17127,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSiteToSiteVpnWithResponse Create site-to-site VPN
 	//
-	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+	// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17228,7 +17138,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSiteToSiteVpnWithResponse Delete site-to-site VPN
 	//
-	// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17239,7 +17149,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteToSiteVpnInfoWithResponse Get site-to-site VPN info
 	//
-	// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+	// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17250,7 +17160,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteToSiteVpnWithBodyWithResponse Modify site-to-site VPN
 	//
-	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17261,7 +17171,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteToSiteVpnWithResponse Modify site-to-site VPN
 	//
-	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17272,6 +17182,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSslVpnResourceGroupListWithResponse Get SSL VPN resource group list.
 	//
+	// Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups (the `GetSslVpnResourceGroupList` operationId).
@@ -17279,7 +17191,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSslVpnResourceListWithResponse Get SSL VPN resource list
 	//
-	// Get SSL VPN resource list.
+	// Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17288,7 +17200,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSslVpnUserGroupListWithResponse Get SSL VPN user Group list.
 	//
-	// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.
+	// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17297,7 +17209,7 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadSslVpnCertificateWithResponse Download SSL VPN certificate.
 	//
-	// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.
+	// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17308,7 +17220,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteLockedSslVpnTunnelWithBodyWithResponse Batch delete SSL VPN locked tunnel
 	//
-	// Batch delete SSL VPN locked tunnel.
+	// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17317,7 +17229,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteLockedSslVpnTunnelWithResponse Batch delete SSL VPN locked tunnel
 	//
-	// Batch delete SSL VPN locked tunnel.
+	// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17326,6 +17238,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetLockedSslVpnTunnuelsWithResponse Get locked SSL VPN tunnel.
 	//
+	// Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels (the `GetLockedSslVpnTunnuels` operationId).
@@ -17333,7 +17247,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLockedSslVpnTunnuelWithBodyWithResponse Create locked SSL VPN tunnel
 	//
-	// Create locked SSL VPN tunnel.
+	// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17342,7 +17256,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLockedSslVpnTunnuelWithResponse Create locked SSL VPN tunnel
 	//
-	// Create locked SSL VPN tunnel.
+	// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17351,7 +17265,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteLockedSslVpnTunnelWithResponse Delete SSL VPN locked tunnel
 	//
-	// Delete SSL VPN locked tunnel.
+	// Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17360,7 +17274,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLockedSslVpnTunnuelWithBodyWithResponse Modify locked SSL VPN tunnel
 	//
-	// Modify locked SSL VPN tunnel.
+	// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17369,7 +17283,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLockedSslVpnTunnuelWithResponse Modify locked SSL VPN tunnel
 	//
-	// Modify locked SSL VPN tunnel.
+	// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17378,7 +17292,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridLockedSslVpnServerUserWithResponse Get locked user list for SSL VPN server
 	//
-	// Get locked user list for SSL VPN server.
+	// Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17387,7 +17301,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLockedSslVpnUserWithBodyWithResponse Create SSL VPN locked user
 	//
-	// Create SSL VPN locked user.
+	// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17396,7 +17310,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLockedSslVpnUserWithResponse Create SSL VPN locked user
 	//
-	// Create SSL VPN locked user.
+	// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17405,7 +17319,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteLockedSslVpnUserWithResponse Delete SSL VPN locked user
 	//
-	// Delete SSL VPN locked user.
+	// Delete SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17414,7 +17328,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLockedSslVpnUserWithBodyWithResponse Modify SSL VPN locked user
 	//
-	// Modify SSL VPN locked user.
+	// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17423,7 +17337,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLockedSslVpnUserWithResponse Modify SSL VPN locked user
 	//
-	// Modify SSL VPN locked user.
+	// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17432,7 +17346,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRadiusServerInfoWithResponse Get radius server for SSL VPN server
 	//
-	// Get radius server for SSL VPN server.
+	// Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Global Other Setting View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17441,7 +17355,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSslVpnServerResourceGroupWithResponse Get resource group list for SSL VPN server
 	//
-	// Get resource group list for SSL VPN server.
+	// Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17450,7 +17364,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnResourceGroupWithBodyWithResponse Create SSL VPN resource group
 	//
-	// Create SSL VPN tunnel resource group.
+	// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17459,7 +17373,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnResourceGroupWithResponse Create SSL VPN resource group
 	//
-	// Create SSL VPN tunnel resource group.
+	// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17468,7 +17382,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSslVpnResourceGroupWithResponse Delete SSL VPN resource group
 	//
-	// Delete SSL VPN tunnel resource group.
+	// Delete SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17477,7 +17391,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnResourceGroupWithBodyWithResponse Modify SSL VPN resource group
 	//
-	// Modify SSL VPN tunnel resource group.
+	// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17486,7 +17400,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnResourceGroupWithResponse Modify SSL VPN resource group
 	//
-	// Modify SSL VPN tunnel resource group.
+	// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17495,7 +17409,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSslVpnServerResourceWithResponse Get resource list for SSL VPN server
 	//
-	// Get resource list for SSL VPN server.
+	// Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17504,7 +17418,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnResourceWithBodyWithResponse Create SSL VPN resource
 	//
-	// Create SSL VPN tunnel resource.
+	// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17513,7 +17427,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnResourceWithResponse Create SSL VPN resource
 	//
-	// Create SSL VPN tunnel resource.
+	// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17522,7 +17436,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSslVpnResourceWithResponse Delete SSL VPN resource
 	//
-	// Delete SSL VPN tunnel resource.
+	// Delete SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17531,7 +17445,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnResourceWithBodyWithResponse Modify SSL VPN resource
 	//
-	// Modify SSL VPN tunnel resource.
+	// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17540,7 +17454,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnResourceWithResponse Modify SSL VPN resource
 	//
-	// Modify SSL VPN tunnel resource.
+	// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17549,7 +17463,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSslVpnServerSettingWithResponse Get SSL VPN server setting
 	//
-	// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.
+	// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17560,7 +17474,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnServerSettingWithBodyWithResponse Modify SSL VPN server setting
 	//
-	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17571,7 +17485,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnServerSettingWithResponse Modify SSL VPN server setting
 	//
-	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+	// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17582,7 +17496,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteSslVpnUserGroupWithBodyWithResponse Batch delete SSL VPN user group
 	//
-	// Batch delete SSL VPN user group.
+	// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17591,7 +17505,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteSslVpnUserGroupWithResponse Batch delete SSL VPN user group
 	//
-	// Batch delete SSL VPN user group.
+	// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17600,7 +17514,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSslVpnServerUserGroupWithResponse Get user group list for SSL VPN server
 	//
-	// Get user group list for SSL VPN server.
+	// Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17609,7 +17523,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnUserGroupWithBodyWithResponse Create SSL VPN user group
 	//
-	// Create SSL VPN user group.
+	// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17618,7 +17532,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnUserGroupWithResponse Create SSL VPN user group
 	//
-	// Create SSL VPN user group.
+	// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17627,7 +17541,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSslVpnUserGroupWithResponse Delete SSL VPN user group
 	//
-	// Delete SSL VPN user group.
+	// Delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17636,7 +17550,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnUserGroupWithBodyWithResponse Modify SSL VPN user group
 	//
-	// Modify SSL VPN user group.
+	// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17645,7 +17559,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnUserGroupWithResponse Modify SSL VPN user group
 	//
-	// Modify SSL VPN user group.
+	// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17654,7 +17568,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSslVpnUserInGroupWithResponse Get SSL VPN user list in group.
 	//
-	// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.
+	// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17665,7 +17579,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSslVpnServerUserWithResponse Get user list for SSL VPN server
 	//
-	// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.
+	// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17676,7 +17590,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnUserWithBodyWithResponse Create SSL VPN user
 	//
-	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17685,7 +17599,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSslVpnUserWithResponse Create SSL VPN user
 	//
-	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+	// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17694,7 +17608,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSslVpnUserWithResponse Delete SSL VPN user
 	//
-	// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.
+	// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17703,7 +17617,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnUserWithBodyWithResponse Modify SSL VPN user
 	//
-	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17712,7 +17626,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySslVpnUserWithResponse Modify SSL VPN user
 	//
-	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+	// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17721,7 +17635,7 @@ type ClientWithResponsesInterface interface {
 
 	// DisconnectSslVpnTunnelWithResponse Disconnect SSL VPN tunnel
 	//
-	// Disconnect SSL VPN tunnel by VPN ID.
+	// Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17730,7 +17644,7 @@ type ClientWithResponsesInterface interface {
 
 	// LockSslVpnTunnelWithResponse Lock SSL VPN tunnel
 	//
-	// Lock SSL VPN tunnel by VPN ID.
+	// Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17739,7 +17653,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnUserServerListWithResponse Get VPN server list for user
 	//
-	// Get VPN server list for user.
+	// Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17748,7 +17662,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBriefVpnUserByServerIdListWithResponse Get brief VPN user list by VPN server ID without page
 	//
-	// Get brief VPN user list by VPN server ID without page.
+	// Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17757,7 +17671,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnUserListWithResponse Get VPN user list without page
 	//
-	// Get VPN user list without page.
+	// Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17766,7 +17680,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVpnUserWithBodyWithResponse Batch delete VPN user
 	//
-	// Batch delete VPN user.
+	// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17775,7 +17689,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVpnUserWithResponse Batch delete VPN user
 	//
-	// Batch delete VPN user.
+	// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17784,7 +17698,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnUserWithResponse Get VPN user list
 	//
-	// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.
+	// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17795,7 +17709,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnUserWithBodyWithResponse Create VPN user
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17806,7 +17720,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnUserWithResponse Create VPN user
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17817,7 +17731,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVpnUserWithResponse Delete VPN user
 	//
-	// Delete VPN user.
+	// Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17826,7 +17740,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnUserWithBodyWithResponse Modify VPN user
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17837,7 +17751,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnUserWithResponse Modify VPN user
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17848,7 +17762,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWireguardKeyWithResponse Get new private key and public key
 	//
-	// Get new private key and public key.
+	// Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17857,7 +17771,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListPeerWithResponse Get wireguard peer list
 	//
-	// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.
+	// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17868,7 +17782,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreatePeerWithBodyWithResponse Create new wireguard peer
 	//
-	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17879,7 +17793,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreatePeerWithResponse Create new wireguard peer
 	//
-	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+	// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17890,7 +17804,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePeerWithResponse Delete an existing wireguard peer
 	//
-	// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17901,7 +17815,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPeerWithBodyWithResponse Modify an existing wireguard peer
 	//
-	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17912,7 +17826,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPeerWithResponse Modify an existing wireguard peer
 	//
-	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17923,7 +17837,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWireguardSummaryWithResponse Get all wireguard's id and name info
 	//
-	// Get all wireguard's id and name info.
+	// Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17934,7 +17848,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListWireguardWithResponse Get wireguard list
 	//
-	// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.
+	// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17945,7 +17859,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWireguardWithBodyWithResponse Create new wireguard
 	//
-	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17956,7 +17870,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWireguardWithResponse Create new wireguard
 	//
-	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+	// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17967,7 +17881,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteWireguardWithResponse Delete an existing wireguard
 	//
-	// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.
+	// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17978,7 +17892,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWireguardWithBodyWithResponse Modify an existing wireguard
 	//
-	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17989,7 +17903,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWireguardWithResponse Modify an existing wireguard
 	//
-	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+	// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18000,7 +17914,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVpnWithResponse Delete VPN
 	//
-	// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+	// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18011,7 +17925,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckUsedVpnWithResponse Check used function for single VPN item
 	//
-	// Check used function for single VPN item.
+	// Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18020,7 +17934,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientStatusWithBodyWithResponse Modify VPN status
 	//
-	// Modify VPN status.
+	// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18029,7 +17943,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientStatusWithResponse Modify VPN status
 	//
-	// Modify VPN status.
+	// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18038,7 +17952,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadVpnCertificateFileV2WithBodyWithResponse Upload VPN certificate file V2
 	//
-	// Upload VPN certificate file.
+	// Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18047,7 +17961,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnClientV2WithResponse Get VPN Client summary list
 	//
-	// Get VPN Client summary list.
+	// Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18056,7 +17970,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnClientWithBodyWithResponse Create client-to-site VPN client V2
 	//
-	// Create client-to-site VPN client.
+	// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18065,7 +17979,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnClientWithResponse Create client-to-site VPN client V2
 	//
-	// Create client-to-site VPN client.
+	// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18074,7 +17988,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnClientDetailInfoWithResponse Get client-to-site VPN client detail info
 	//
-	// Get client-to-site VPN client detail information by VPN ID.
+	// Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18083,7 +17997,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnClientWithBodyWithResponse Modify client-to-site VPN client V2
 	//
-	// Modify client-to-site VPN client.
+	// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18092,7 +18006,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnClientWithResponse Modify client-to-site VPN client V2
 	//
-	// Modify client-to-site VPN client.
+	// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18101,7 +18015,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnServerV2WithResponse Get VPN Server summary list
 	//
-	// Get VPN Server summary list.
+	// Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18110,7 +18024,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnServerWithBodyWithResponse Create client-to-site VPN server V2
 	//
-	// Create client-to-site VPN server V2.
+	// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18119,7 +18033,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnServerWithResponse Create client-to-site VPN server V2
 	//
-	// Create client-to-site VPN server V2.
+	// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18128,7 +18042,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnServerDetailInfoWithResponse Get client-to-site VPN server detail info
 	//
-	// Get client-to-site VPN server detail information by VPN ID.
+	// Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18137,7 +18051,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnServerWithBodyWithResponse Modify client-to-site VPN server V2
 	//
-	// Modify client-to-site VPN server V2.
+	// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18146,7 +18060,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnServerWithResponse Modify client-to-site VPN server V2
 	//
-	// Modify client-to-site VPN server V2.
+	// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18155,7 +18069,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnS2SV2WithResponse Get VPN Site to Site summary list
 	//
-	// Get VPN Site to Site summary list.
+	// Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18164,7 +18078,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateS2SManualVpnWithBodyWithResponse Create site-to-site VPN by manual
 	//
-	// Create site-to-site VPN by manual.
+	// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18173,7 +18087,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateS2SManualVpnWithResponse Create site-to-site VPN by manual
 	//
-	// Create site-to-site VPN by manual.
+	// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18182,7 +18096,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateS2SAutoVpnWithBodyWithResponse Create site-to-site VPN by auto
 	//
-	// Create site-to-site VPN by auto.
+	// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18191,7 +18105,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateS2SAutoVpnWithResponse Create site-to-site VPN by auto
 	//
-	// Create site-to-site VPN by auto.
+	// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18200,7 +18114,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyS2SAutoVpnWithBodyWithResponse Modify site-to-site VPN by auto
 	//
-	// Modify site-to-site VPN by auto.
+	// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18209,7 +18123,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyS2SAutoVpnWithResponse Modify site-to-site VPN by auto
 	//
-	// Modify site-to-site VPN by auto.
+	// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18218,7 +18132,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnS2SDetailInfoWithResponse Get site-to-site VPN detail info
 	//
-	// Get site-to-site VPN detail information by VPN ID.
+	// Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18227,7 +18141,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyS2SManualVpnWithBodyWithResponse Modify site-to-site VPN by manual
 	//
-	// Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18236,7 +18150,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyS2SManualVpnWithResponse Modify site-to-site VPN by manual
 	//
-	// Modify site-to-site VPN by manual.
+	// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18245,6 +18159,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSslVpnUserInGroupV2WithResponse Get SSL VPN user list in group V2.
 	//
+	// Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users (the `GetGridSslVpnUserInGroupV2` operationId).
@@ -18252,7 +18168,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVpnUserV2WithResponse Get VPN user list V2
 	//
-	// Get VPN user list V2.
+	// Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18261,7 +18177,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnUserV2WithBodyWithResponse Create VPN user V2
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18272,7 +18188,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnUserV2WithResponse Create VPN user V2
 	//
-	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+	// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18283,7 +18199,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnUserV2WithBodyWithResponse Modify VPN user V2
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18294,7 +18210,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnUserV2WithResponse Modify VPN user V2
 	//
-	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+	// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18305,7 +18221,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVpnV2WithResponse Delete VPN V2
 	//
-	// Delete VPN V2.
+	// Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18314,7 +18230,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnUserV3WithBodyWithResponse Create VPN user V3
 	//
-	// Create VPN user.
+	// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18323,7 +18239,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVpnUserV3WithResponse Create VPN user V3
 	//
-	// Create VPN user.
+	// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18332,7 +18248,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnUserV3WithBodyWithResponse Modify VPN user V3
 	//
-	// Modify VPN user.
+	// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18341,7 +18257,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVpnUserV3WithResponse Modify VPN user V3
 	//
-	// Modify VPN user.
+	// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18350,7 +18266,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVpnServerUserListV3WithResponse Get user list by VPN server ID
 	//
-	// Get user list by VPN server ID.
+	// Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22134,7 +22050,7 @@ func (r GetVpnServerUserListV3Response) ContentType() string {
 
 // DownloadVpnCertificateWithResponse Download Open VPN or SSL VPN certificate
 //
-// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.
+// Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22149,7 +22065,7 @@ func (c *ClientWithResponses) DownloadVpnCertificateWithResponse(ctx context.Con
 
 // ListRemoteSiteWithResponse List Remote Site
 //
-// List Remote Site.
+// List Remote Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22164,7 +22080,7 @@ func (c *ClientWithResponses) ListRemoteSiteWithResponse(ctx context.Context, om
 
 // BatchDeleteVpnWithBodyWithResponse Batch delete VPN
 //
-// Batch delete VPN.
+// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22179,7 +22095,7 @@ func (c *ClientWithResponses) BatchDeleteVpnWithBodyWithResponse(ctx context.Con
 
 // BatchDeleteVpnWithResponse Batch delete VPN
 //
-// Batch delete VPN.
+// Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22194,7 +22110,7 @@ func (c *ClientWithResponses) BatchDeleteVpnWithResponse(ctx context.Context, om
 
 // GetAllVpnListWithResponse Get All VPN list
 //
-// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22211,7 +22127,7 @@ func (c *ClientWithResponses) GetAllVpnListWithResponse(ctx context.Context, oma
 
 // GetSslVpnUserGroupBriefListWithResponse Get SSL VPN user Group list V2
 //
-// Get SSL VPN user Group brief information list.
+// Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22226,7 +22142,7 @@ func (c *ClientWithResponses) GetSslVpnUserGroupBriefListWithResponse(ctx contex
 
 // UploadVpnCertificateFileWithBodyWithResponse Upload VPN certificate file
 //
-// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.
+// Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22243,7 +22159,7 @@ func (c *ClientWithResponses) UploadVpnCertificateFileWithBodyWithResponse(ctx c
 
 // CheckUsedInVpnsWithBodyWithResponse Check used function for multiple VPN items
 //
-// Check used function for multiple VPN items.
+// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22258,7 +22174,7 @@ func (c *ClientWithResponses) CheckUsedInVpnsWithBodyWithResponse(ctx context.Co
 
 // CheckUsedInVpnsWithResponse Check used function for multiple VPN items
 //
-// Check used function for multiple VPN items.
+// Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22273,7 +22189,7 @@ func (c *ClientWithResponses) CheckUsedInVpnsWithResponse(ctx context.Context, o
 
 // CheckValueAvailableWithBodyWithResponse Check whether vpn value is available
 //
-// Check whether vpn value is available.
+// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22288,7 +22204,7 @@ func (c *ClientWithResponses) CheckValueAvailableWithBodyWithResponse(ctx contex
 
 // CheckValueAvailableWithResponse Check whether vpn value is available
 //
-// Check whether vpn value is available.
+// Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22303,7 +22219,7 @@ func (c *ClientWithResponses) CheckValueAvailableWithResponse(ctx context.Contex
 
 // GetClientToSiteVpnClientListWithResponse Get client-to-site VPN client list
 //
-// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+// Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22320,7 +22236,7 @@ func (c *ClientWithResponses) GetClientToSiteVpnClientListWithResponse(ctx conte
 
 // CreateClientToSiteVpnClientWithBodyWithResponse Create client-to-site VPN client
 //
-// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22337,7 +22253,7 @@ func (c *ClientWithResponses) CreateClientToSiteVpnClientWithBodyWithResponse(ct
 
 // CreateClientToSiteVpnClientWithResponse Create client-to-site VPN client
 //
-// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.
+// Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22353,7 +22269,7 @@ func (c *ClientWithResponses) CreateClientToSiteVpnClientWithResponse(ctx contex
 
 // DeleteClientToSiteVpnClientWithResponse Delete client-to-site VPN client
 //
-// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22370,7 +22286,7 @@ func (c *ClientWithResponses) DeleteClientToSiteVpnClientWithResponse(ctx contex
 
 // GetVpnClientToSiteClientInfoWithResponse Get client-to-site VPN client info
 //
-// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.
+// Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22387,7 +22303,7 @@ func (c *ClientWithResponses) GetVpnClientToSiteClientInfoWithResponse(ctx conte
 
 // ModifyClientToSiteVpnClientWithBodyWithResponse Modify client-to-site VPN client
 //
-// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22404,7 +22320,7 @@ func (c *ClientWithResponses) ModifyClientToSiteVpnClientWithBodyWithResponse(ct
 
 // ModifyClientToSiteVpnClientWithResponse Modify client-to-site VPN client
 //
-// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.
+// Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22420,7 +22336,7 @@ func (c *ClientWithResponses) ModifyClientToSiteVpnClientWithResponse(ctx contex
 
 // GetClientToSiteVpnServerListWithResponse Get client-to-site VPN server list
 //
-// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+// Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22437,7 +22353,7 @@ func (c *ClientWithResponses) GetClientToSiteVpnServerListWithResponse(ctx conte
 
 // CreateClientToSiteVpnServerWithBodyWithResponse Create client-to-site VPN server
 //
-// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22454,7 +22370,7 @@ func (c *ClientWithResponses) CreateClientToSiteVpnServerWithBodyWithResponse(ct
 
 // CreateClientToSiteVpnServerWithResponse Create client-to-site VPN server
 //
-// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.
+// Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22470,7 +22386,7 @@ func (c *ClientWithResponses) CreateClientToSiteVpnServerWithResponse(ctx contex
 
 // DeleteClientToSiteVpnServerWithResponse Delete client-to-site VPN server
 //
-// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22487,7 +22403,7 @@ func (c *ClientWithResponses) DeleteClientToSiteVpnServerWithResponse(ctx contex
 
 // GetClientToSiteVpnServerInfoWithResponse Get client-to-site VPN server info
 //
-// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.
+// Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22504,7 +22420,7 @@ func (c *ClientWithResponses) GetClientToSiteVpnServerInfoWithResponse(ctx conte
 
 // ModifyClientToSiteVpnServerWithBodyWithResponse Modify client-to-site VPN server
 //
-// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22521,7 +22437,7 @@ func (c *ClientWithResponses) ModifyClientToSiteVpnServerWithBodyWithResponse(ct
 
 // ModifyClientToSiteVpnServerWithResponse Modify client-to-site VPN server
 //
-// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.
+// Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22537,7 +22453,7 @@ func (c *ClientWithResponses) ModifyClientToSiteVpnServerWithResponse(ctx contex
 
 // GetClientToSiteVpnServerUserListWithResponse Get user list for client-to-site VPN server
 //
-// Get user list for client-to-site VPN server.
+// Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22552,7 +22468,7 @@ func (c *ClientWithResponses) GetClientToSiteVpnServerUserListWithResponse(ctx c
 
 // GetVpnDefaultValueWithBodyWithResponse Get default value for VPN
 //
-// Get default value for VPN.
+// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22567,7 +22483,7 @@ func (c *ClientWithResponses) GetVpnDefaultValueWithBodyWithResponse(ctx context
 
 // GetVpnDefaultValueWithResponse Get default value for VPN
 //
-// Get default value for VPN.
+// Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22582,7 +22498,7 @@ func (c *ClientWithResponses) GetVpnDefaultValueWithResponse(ctx context.Context
 
 // GetVpnAvailableIpPoolWithResponse Get available IP pools for VPN
 //
-// Get available IP pools for VPN.
+// Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22597,7 +22513,7 @@ func (c *ClientWithResponses) GetVpnAvailableIpPoolWithResponse(ctx context.Cont
 
 // GetGridIpsecFailoverWithResponse Get IPsec failover list
 //
-// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22614,7 +22530,7 @@ func (c *ClientWithResponses) GetGridIpsecFailoverWithResponse(ctx context.Conte
 
 // CreateIpsecFailoverWithBodyWithResponse Create IPsec failover
 //
-// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22631,7 +22547,7 @@ func (c *ClientWithResponses) CreateIpsecFailoverWithBodyWithResponse(ctx contex
 
 // CreateIpsecFailoverWithResponse Create IPsec failover
 //
-// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.
+// Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22647,7 +22563,7 @@ func (c *ClientWithResponses) CreateIpsecFailoverWithResponse(ctx context.Contex
 
 // DeleteIpsecFailoverWithResponse Delete IPsec failover
 //
-// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+// Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22664,7 +22580,7 @@ func (c *ClientWithResponses) DeleteIpsecFailoverWithResponse(ctx context.Contex
 
 // ModifyIpsecFailoverWithBodyWithResponse Modify IPsec failover
 //
-// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22681,7 +22597,7 @@ func (c *ClientWithResponses) ModifyIpsecFailoverWithBodyWithResponse(ctx contex
 
 // ModifyIpsecFailoverWithResponse Modify IPsec failover
 //
-// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.
+// Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22697,7 +22613,7 @@ func (c *ClientWithResponses) ModifyIpsecFailoverWithResponse(ctx context.Contex
 
 // GetVpnPreSharedKeyWithResponse Generate a random pre-shared key for IPSec
 //
-// Generate a random pre-shared key for IPSec.
+// Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22712,7 +22628,7 @@ func (c *ClientWithResponses) GetVpnPreSharedKeyWithResponse(ctx context.Context
 
 // GetSiteToSiteVpnListWithResponse Get site-to-site VPN list
 //
-// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22729,7 +22645,7 @@ func (c *ClientWithResponses) GetSiteToSiteVpnListWithResponse(ctx context.Conte
 
 // CreateSiteToSiteVpnWithBodyWithResponse Create site-to-site VPN
 //
-// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22746,7 +22662,7 @@ func (c *ClientWithResponses) CreateSiteToSiteVpnWithBodyWithResponse(ctx contex
 
 // CreateSiteToSiteVpnWithResponse Create site-to-site VPN
 //
-// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.
+// Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22762,7 +22678,7 @@ func (c *ClientWithResponses) CreateSiteToSiteVpnWithResponse(ctx context.Contex
 
 // DeleteSiteToSiteVpnWithResponse Delete site-to-site VPN
 //
-// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22779,7 +22695,7 @@ func (c *ClientWithResponses) DeleteSiteToSiteVpnWithResponse(ctx context.Contex
 
 // GetSiteToSiteVpnInfoWithResponse Get site-to-site VPN info
 //
-// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.
+// Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22796,7 +22712,7 @@ func (c *ClientWithResponses) GetSiteToSiteVpnInfoWithResponse(ctx context.Conte
 
 // ModifySiteToSiteVpnWithBodyWithResponse Modify site-to-site VPN
 //
-// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22813,7 +22729,7 @@ func (c *ClientWithResponses) ModifySiteToSiteVpnWithBodyWithResponse(ctx contex
 
 // ModifySiteToSiteVpnWithResponse Modify site-to-site VPN
 //
-// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.
+// Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22829,6 +22745,8 @@ func (c *ClientWithResponses) ModifySiteToSiteVpnWithResponse(ctx context.Contex
 
 // GetSslVpnResourceGroupListWithResponse Get SSL VPN resource group list.
 //
+// Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups (the `GetSslVpnResourceGroupList` operationId).
@@ -22842,7 +22760,7 @@ func (c *ClientWithResponses) GetSslVpnResourceGroupListWithResponse(ctx context
 
 // GetSslVpnResourceListWithResponse Get SSL VPN resource list
 //
-// Get SSL VPN resource list.
+// Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22857,7 +22775,7 @@ func (c *ClientWithResponses) GetSslVpnResourceListWithResponse(ctx context.Cont
 
 // GetSslVpnUserGroupListWithResponse Get SSL VPN user Group list.
 //
-// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.
+// Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22872,7 +22790,7 @@ func (c *ClientWithResponses) GetSslVpnUserGroupListWithResponse(ctx context.Con
 
 // DownloadSslVpnCertificateWithResponse Download SSL VPN certificate.
 //
-// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.
+// Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22889,7 +22807,7 @@ func (c *ClientWithResponses) DownloadSslVpnCertificateWithResponse(ctx context.
 
 // BatchDeleteLockedSslVpnTunnelWithBodyWithResponse Batch delete SSL VPN locked tunnel
 //
-// Batch delete SSL VPN locked tunnel.
+// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22904,7 +22822,7 @@ func (c *ClientWithResponses) BatchDeleteLockedSslVpnTunnelWithBodyWithResponse(
 
 // BatchDeleteLockedSslVpnTunnelWithResponse Batch delete SSL VPN locked tunnel
 //
-// Batch delete SSL VPN locked tunnel.
+// Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22919,6 +22837,8 @@ func (c *ClientWithResponses) BatchDeleteLockedSslVpnTunnelWithResponse(ctx cont
 
 // GetLockedSslVpnTunnuelsWithResponse Get locked SSL VPN tunnel.
 //
+// Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels (the `GetLockedSslVpnTunnuels` operationId).
@@ -22932,7 +22852,7 @@ func (c *ClientWithResponses) GetLockedSslVpnTunnuelsWithResponse(ctx context.Co
 
 // CreateLockedSslVpnTunnuelWithBodyWithResponse Create locked SSL VPN tunnel
 //
-// Create locked SSL VPN tunnel.
+// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22947,7 +22867,7 @@ func (c *ClientWithResponses) CreateLockedSslVpnTunnuelWithBodyWithResponse(ctx 
 
 // CreateLockedSslVpnTunnuelWithResponse Create locked SSL VPN tunnel
 //
-// Create locked SSL VPN tunnel.
+// Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22962,7 +22882,7 @@ func (c *ClientWithResponses) CreateLockedSslVpnTunnuelWithResponse(ctx context.
 
 // DeleteLockedSslVpnTunnelWithResponse Delete SSL VPN locked tunnel
 //
-// Delete SSL VPN locked tunnel.
+// Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22977,7 +22897,7 @@ func (c *ClientWithResponses) DeleteLockedSslVpnTunnelWithResponse(ctx context.C
 
 // ModifyLockedSslVpnTunnuelWithBodyWithResponse Modify locked SSL VPN tunnel
 //
-// Modify locked SSL VPN tunnel.
+// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22992,7 +22912,7 @@ func (c *ClientWithResponses) ModifyLockedSslVpnTunnuelWithBodyWithResponse(ctx 
 
 // ModifyLockedSslVpnTunnuelWithResponse Modify locked SSL VPN tunnel
 //
-// Modify locked SSL VPN tunnel.
+// Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23007,7 +22927,7 @@ func (c *ClientWithResponses) ModifyLockedSslVpnTunnuelWithResponse(ctx context.
 
 // GetGridLockedSslVpnServerUserWithResponse Get locked user list for SSL VPN server
 //
-// Get locked user list for SSL VPN server.
+// Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23022,7 +22942,7 @@ func (c *ClientWithResponses) GetGridLockedSslVpnServerUserWithResponse(ctx cont
 
 // CreateLockedSslVpnUserWithBodyWithResponse Create SSL VPN locked user
 //
-// Create SSL VPN locked user.
+// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23037,7 +22957,7 @@ func (c *ClientWithResponses) CreateLockedSslVpnUserWithBodyWithResponse(ctx con
 
 // CreateLockedSslVpnUserWithResponse Create SSL VPN locked user
 //
-// Create SSL VPN locked user.
+// Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23052,7 +22972,7 @@ func (c *ClientWithResponses) CreateLockedSslVpnUserWithResponse(ctx context.Con
 
 // DeleteLockedSslVpnUserWithResponse Delete SSL VPN locked user
 //
-// Delete SSL VPN locked user.
+// Delete SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23067,7 +22987,7 @@ func (c *ClientWithResponses) DeleteLockedSslVpnUserWithResponse(ctx context.Con
 
 // ModifyLockedSslVpnUserWithBodyWithResponse Modify SSL VPN locked user
 //
-// Modify SSL VPN locked user.
+// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23082,7 +23002,7 @@ func (c *ClientWithResponses) ModifyLockedSslVpnUserWithBodyWithResponse(ctx con
 
 // ModifyLockedSslVpnUserWithResponse Modify SSL VPN locked user
 //
-// Modify SSL VPN locked user.
+// Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23097,7 +23017,7 @@ func (c *ClientWithResponses) ModifyLockedSslVpnUserWithResponse(ctx context.Con
 
 // GetRadiusServerInfoWithResponse Get radius server for SSL VPN server
 //
-// Get radius server for SSL VPN server.
+// Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Global Other Setting View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23112,7 +23032,7 @@ func (c *ClientWithResponses) GetRadiusServerInfoWithResponse(ctx context.Contex
 
 // GetGridSslVpnServerResourceGroupWithResponse Get resource group list for SSL VPN server
 //
-// Get resource group list for SSL VPN server.
+// Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23127,7 +23047,7 @@ func (c *ClientWithResponses) GetGridSslVpnServerResourceGroupWithResponse(ctx c
 
 // CreateSslVpnResourceGroupWithBodyWithResponse Create SSL VPN resource group
 //
-// Create SSL VPN tunnel resource group.
+// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23142,7 +23062,7 @@ func (c *ClientWithResponses) CreateSslVpnResourceGroupWithBodyWithResponse(ctx 
 
 // CreateSslVpnResourceGroupWithResponse Create SSL VPN resource group
 //
-// Create SSL VPN tunnel resource group.
+// Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23157,7 +23077,7 @@ func (c *ClientWithResponses) CreateSslVpnResourceGroupWithResponse(ctx context.
 
 // DeleteSslVpnResourceGroupWithResponse Delete SSL VPN resource group
 //
-// Delete SSL VPN tunnel resource group.
+// Delete SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23172,7 +23092,7 @@ func (c *ClientWithResponses) DeleteSslVpnResourceGroupWithResponse(ctx context.
 
 // ModifySslVpnResourceGroupWithBodyWithResponse Modify SSL VPN resource group
 //
-// Modify SSL VPN tunnel resource group.
+// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23187,7 +23107,7 @@ func (c *ClientWithResponses) ModifySslVpnResourceGroupWithBodyWithResponse(ctx 
 
 // ModifySslVpnResourceGroupWithResponse Modify SSL VPN resource group
 //
-// Modify SSL VPN tunnel resource group.
+// Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23202,7 +23122,7 @@ func (c *ClientWithResponses) ModifySslVpnResourceGroupWithResponse(ctx context.
 
 // GetGridSslVpnServerResourceWithResponse Get resource list for SSL VPN server
 //
-// Get resource list for SSL VPN server.
+// Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23217,7 +23137,7 @@ func (c *ClientWithResponses) GetGridSslVpnServerResourceWithResponse(ctx contex
 
 // CreateSslVpnResourceWithBodyWithResponse Create SSL VPN resource
 //
-// Create SSL VPN tunnel resource.
+// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23232,7 +23152,7 @@ func (c *ClientWithResponses) CreateSslVpnResourceWithBodyWithResponse(ctx conte
 
 // CreateSslVpnResourceWithResponse Create SSL VPN resource
 //
-// Create SSL VPN tunnel resource.
+// Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23247,7 +23167,7 @@ func (c *ClientWithResponses) CreateSslVpnResourceWithResponse(ctx context.Conte
 
 // DeleteSslVpnResourceWithResponse Delete SSL VPN resource
 //
-// Delete SSL VPN tunnel resource.
+// Delete SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23262,7 +23182,7 @@ func (c *ClientWithResponses) DeleteSslVpnResourceWithResponse(ctx context.Conte
 
 // ModifySslVpnResourceWithBodyWithResponse Modify SSL VPN resource
 //
-// Modify SSL VPN tunnel resource.
+// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23277,7 +23197,7 @@ func (c *ClientWithResponses) ModifySslVpnResourceWithBodyWithResponse(ctx conte
 
 // ModifySslVpnResourceWithResponse Modify SSL VPN resource
 //
-// Modify SSL VPN tunnel resource.
+// Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23292,7 +23212,7 @@ func (c *ClientWithResponses) ModifySslVpnResourceWithResponse(ctx context.Conte
 
 // GetSslVpnServerSettingWithResponse Get SSL VPN server setting
 //
-// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.
+// Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23309,7 +23229,7 @@ func (c *ClientWithResponses) GetSslVpnServerSettingWithResponse(ctx context.Con
 
 // ModifySslVpnServerSettingWithBodyWithResponse Modify SSL VPN server setting
 //
-// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23326,7 +23246,7 @@ func (c *ClientWithResponses) ModifySslVpnServerSettingWithBodyWithResponse(ctx 
 
 // ModifySslVpnServerSettingWithResponse Modify SSL VPN server setting
 //
-// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.
+// Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23342,7 +23262,7 @@ func (c *ClientWithResponses) ModifySslVpnServerSettingWithResponse(ctx context.
 
 // BatchDeleteSslVpnUserGroupWithBodyWithResponse Batch delete SSL VPN user group
 //
-// Batch delete SSL VPN user group.
+// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23357,7 +23277,7 @@ func (c *ClientWithResponses) BatchDeleteSslVpnUserGroupWithBodyWithResponse(ctx
 
 // BatchDeleteSslVpnUserGroupWithResponse Batch delete SSL VPN user group
 //
-// Batch delete SSL VPN user group.
+// Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23372,7 +23292,7 @@ func (c *ClientWithResponses) BatchDeleteSslVpnUserGroupWithResponse(ctx context
 
 // GetGridSslVpnServerUserGroupWithResponse Get user group list for SSL VPN server
 //
-// Get user group list for SSL VPN server.
+// Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23387,7 +23307,7 @@ func (c *ClientWithResponses) GetGridSslVpnServerUserGroupWithResponse(ctx conte
 
 // CreateSslVpnUserGroupWithBodyWithResponse Create SSL VPN user group
 //
-// Create SSL VPN user group.
+// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23402,7 +23322,7 @@ func (c *ClientWithResponses) CreateSslVpnUserGroupWithBodyWithResponse(ctx cont
 
 // CreateSslVpnUserGroupWithResponse Create SSL VPN user group
 //
-// Create SSL VPN user group.
+// Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23417,7 +23337,7 @@ func (c *ClientWithResponses) CreateSslVpnUserGroupWithResponse(ctx context.Cont
 
 // DeleteSslVpnUserGroupWithResponse Delete SSL VPN user group
 //
-// Delete SSL VPN user group.
+// Delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23432,7 +23352,7 @@ func (c *ClientWithResponses) DeleteSslVpnUserGroupWithResponse(ctx context.Cont
 
 // ModifySslVpnUserGroupWithBodyWithResponse Modify SSL VPN user group
 //
-// Modify SSL VPN user group.
+// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23447,7 +23367,7 @@ func (c *ClientWithResponses) ModifySslVpnUserGroupWithBodyWithResponse(ctx cont
 
 // ModifySslVpnUserGroupWithResponse Modify SSL VPN user group
 //
-// Modify SSL VPN user group.
+// Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23462,7 +23382,7 @@ func (c *ClientWithResponses) ModifySslVpnUserGroupWithResponse(ctx context.Cont
 
 // GetGridSslVpnUserInGroupWithResponse Get SSL VPN user list in group.
 //
-// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.
+// Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23479,7 +23399,7 @@ func (c *ClientWithResponses) GetGridSslVpnUserInGroupWithResponse(ctx context.C
 
 // GetGridSslVpnServerUserWithResponse Get user list for SSL VPN server
 //
-// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.
+// Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23496,7 +23416,7 @@ func (c *ClientWithResponses) GetGridSslVpnServerUserWithResponse(ctx context.Co
 
 // CreateSslVpnUserWithBodyWithResponse Create SSL VPN user
 //
-// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23511,7 +23431,7 @@ func (c *ClientWithResponses) CreateSslVpnUserWithBodyWithResponse(ctx context.C
 
 // CreateSslVpnUserWithResponse Create SSL VPN user
 //
-// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.
+// Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23526,7 +23446,7 @@ func (c *ClientWithResponses) CreateSslVpnUserWithResponse(ctx context.Context, 
 
 // DeleteSslVpnUserWithResponse Delete SSL VPN user
 //
-// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.
+// Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23541,7 +23461,7 @@ func (c *ClientWithResponses) DeleteSslVpnUserWithResponse(ctx context.Context, 
 
 // ModifySslVpnUserWithBodyWithResponse Modify SSL VPN user
 //
-// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23556,7 +23476,7 @@ func (c *ClientWithResponses) ModifySslVpnUserWithBodyWithResponse(ctx context.C
 
 // ModifySslVpnUserWithResponse Modify SSL VPN user
 //
-// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.
+// Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23571,7 +23491,7 @@ func (c *ClientWithResponses) ModifySslVpnUserWithResponse(ctx context.Context, 
 
 // DisconnectSslVpnTunnelWithResponse Disconnect SSL VPN tunnel
 //
-// Disconnect SSL VPN tunnel by VPN ID.
+// Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23586,7 +23506,7 @@ func (c *ClientWithResponses) DisconnectSslVpnTunnelWithResponse(ctx context.Con
 
 // LockSslVpnTunnelWithResponse Lock SSL VPN tunnel
 //
-// Lock SSL VPN tunnel by VPN ID.
+// Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23601,7 +23521,7 @@ func (c *ClientWithResponses) LockSslVpnTunnelWithResponse(ctx context.Context, 
 
 // GetVpnUserServerListWithResponse Get VPN server list for user
 //
-// Get VPN server list for user.
+// Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23616,7 +23536,7 @@ func (c *ClientWithResponses) GetVpnUserServerListWithResponse(ctx context.Conte
 
 // GetBriefVpnUserByServerIdListWithResponse Get brief VPN user list by VPN server ID without page
 //
-// Get brief VPN user list by VPN server ID without page.
+// Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23631,7 +23551,7 @@ func (c *ClientWithResponses) GetBriefVpnUserByServerIdListWithResponse(ctx cont
 
 // GetVpnUserListWithResponse Get VPN user list without page
 //
-// Get VPN user list without page.
+// Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23646,7 +23566,7 @@ func (c *ClientWithResponses) GetVpnUserListWithResponse(ctx context.Context, om
 
 // BatchDeleteVpnUserWithBodyWithResponse Batch delete VPN user
 //
-// Batch delete VPN user.
+// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23661,7 +23581,7 @@ func (c *ClientWithResponses) BatchDeleteVpnUserWithBodyWithResponse(ctx context
 
 // BatchDeleteVpnUserWithResponse Batch delete VPN user
 //
-// Batch delete VPN user.
+// Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23676,7 +23596,7 @@ func (c *ClientWithResponses) BatchDeleteVpnUserWithResponse(ctx context.Context
 
 // GetGridVpnUserWithResponse Get VPN user list
 //
-// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.
+// Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23693,7 +23613,7 @@ func (c *ClientWithResponses) GetGridVpnUserWithResponse(ctx context.Context, om
 
 // CreateVpnUserWithBodyWithResponse Create VPN user
 //
-// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23710,7 +23630,7 @@ func (c *ClientWithResponses) CreateVpnUserWithBodyWithResponse(ctx context.Cont
 
 // CreateVpnUserWithResponse Create VPN user
 //
-// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23726,7 +23646,7 @@ func (c *ClientWithResponses) CreateVpnUserWithResponse(ctx context.Context, oma
 
 // DeleteVpnUserWithResponse Delete VPN user
 //
-// Delete VPN user.
+// Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23741,7 +23661,7 @@ func (c *ClientWithResponses) DeleteVpnUserWithResponse(ctx context.Context, oma
 
 // ModifyVpnUserWithBodyWithResponse Modify VPN user
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23758,7 +23678,7 @@ func (c *ClientWithResponses) ModifyVpnUserWithBodyWithResponse(ctx context.Cont
 
 // ModifyVpnUserWithResponse Modify VPN user
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23774,7 +23694,7 @@ func (c *ClientWithResponses) ModifyVpnUserWithResponse(ctx context.Context, oma
 
 // GetWireguardKeyWithResponse Get new private key and public key
 //
-// Get new private key and public key.
+// Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23789,7 +23709,7 @@ func (c *ClientWithResponses) GetWireguardKeyWithResponse(ctx context.Context, o
 
 // ListPeerWithResponse Get wireguard peer list
 //
-// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.
+// Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23806,7 +23726,7 @@ func (c *ClientWithResponses) ListPeerWithResponse(ctx context.Context, omadacId
 
 // CreatePeerWithBodyWithResponse Create new wireguard peer
 //
-// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23823,7 +23743,7 @@ func (c *ClientWithResponses) CreatePeerWithBodyWithResponse(ctx context.Context
 
 // CreatePeerWithResponse Create new wireguard peer
 //
-// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.
+// Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23839,7 +23759,7 @@ func (c *ClientWithResponses) CreatePeerWithResponse(ctx context.Context, omadac
 
 // DeletePeerWithResponse Delete an existing wireguard peer
 //
-// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23856,7 +23776,7 @@ func (c *ClientWithResponses) DeletePeerWithResponse(ctx context.Context, omadac
 
 // ModifyPeerWithBodyWithResponse Modify an existing wireguard peer
 //
-// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23873,7 +23793,7 @@ func (c *ClientWithResponses) ModifyPeerWithBodyWithResponse(ctx context.Context
 
 // ModifyPeerWithResponse Modify an existing wireguard peer
 //
-// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23889,7 +23809,7 @@ func (c *ClientWithResponses) ModifyPeerWithResponse(ctx context.Context, omadac
 
 // GetWireguardSummaryWithResponse Get all wireguard's id and name info
 //
-// Get all wireguard's id and name info.
+// Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23906,7 +23826,7 @@ func (c *ClientWithResponses) GetWireguardSummaryWithResponse(ctx context.Contex
 
 // ListWireguardWithResponse Get wireguard list
 //
-// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.
+// Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23923,7 +23843,7 @@ func (c *ClientWithResponses) ListWireguardWithResponse(ctx context.Context, oma
 
 // CreateWireguardWithBodyWithResponse Create new wireguard
 //
-// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23940,7 +23860,7 @@ func (c *ClientWithResponses) CreateWireguardWithBodyWithResponse(ctx context.Co
 
 // CreateWireguardWithResponse Create new wireguard
 //
-// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.
+// Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23956,7 +23876,7 @@ func (c *ClientWithResponses) CreateWireguardWithResponse(ctx context.Context, o
 
 // DeleteWireguardWithResponse Delete an existing wireguard
 //
-// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.
+// Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23973,7 +23893,7 @@ func (c *ClientWithResponses) DeleteWireguardWithResponse(ctx context.Context, o
 
 // ModifyWireguardWithBodyWithResponse Modify an existing wireguard
 //
-// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23990,7 +23910,7 @@ func (c *ClientWithResponses) ModifyWireguardWithBodyWithResponse(ctx context.Co
 
 // ModifyWireguardWithResponse Modify an existing wireguard
 //
-// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.
+// Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24006,7 +23926,7 @@ func (c *ClientWithResponses) ModifyWireguardWithResponse(ctx context.Context, o
 
 // DeleteVpnWithResponse Delete VPN
 //
-// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.
+// Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24023,7 +23943,7 @@ func (c *ClientWithResponses) DeleteVpnWithResponse(ctx context.Context, omadacI
 
 // CheckUsedVpnWithResponse Check used function for single VPN item
 //
-// Check used function for single VPN item.
+// Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24038,7 +23958,7 @@ func (c *ClientWithResponses) CheckUsedVpnWithResponse(ctx context.Context, omad
 
 // ModifyClientStatusWithBodyWithResponse Modify VPN status
 //
-// Modify VPN status.
+// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24053,7 +23973,7 @@ func (c *ClientWithResponses) ModifyClientStatusWithBodyWithResponse(ctx context
 
 // ModifyClientStatusWithResponse Modify VPN status
 //
-// Modify VPN status.
+// Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24068,7 +23988,7 @@ func (c *ClientWithResponses) ModifyClientStatusWithResponse(ctx context.Context
 
 // UploadVpnCertificateFileV2WithBodyWithResponse Upload VPN certificate file V2
 //
-// Upload VPN certificate file.
+// Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24083,7 +24003,7 @@ func (c *ClientWithResponses) UploadVpnCertificateFileV2WithBodyWithResponse(ctx
 
 // GetGridVpnClientV2WithResponse Get VPN Client summary list
 //
-// Get VPN Client summary list.
+// Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24098,7 +24018,7 @@ func (c *ClientWithResponses) GetGridVpnClientV2WithResponse(ctx context.Context
 
 // CreateVpnClientWithBodyWithResponse Create client-to-site VPN client V2
 //
-// Create client-to-site VPN client.
+// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24113,7 +24033,7 @@ func (c *ClientWithResponses) CreateVpnClientWithBodyWithResponse(ctx context.Co
 
 // CreateVpnClientWithResponse Create client-to-site VPN client V2
 //
-// Create client-to-site VPN client.
+// Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24128,7 +24048,7 @@ func (c *ClientWithResponses) CreateVpnClientWithResponse(ctx context.Context, o
 
 // GetVpnClientDetailInfoWithResponse Get client-to-site VPN client detail info
 //
-// Get client-to-site VPN client detail information by VPN ID.
+// Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24143,7 +24063,7 @@ func (c *ClientWithResponses) GetVpnClientDetailInfoWithResponse(ctx context.Con
 
 // ModifyVpnClientWithBodyWithResponse Modify client-to-site VPN client V2
 //
-// Modify client-to-site VPN client.
+// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24158,7 +24078,7 @@ func (c *ClientWithResponses) ModifyVpnClientWithBodyWithResponse(ctx context.Co
 
 // ModifyVpnClientWithResponse Modify client-to-site VPN client V2
 //
-// Modify client-to-site VPN client.
+// Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24173,7 +24093,7 @@ func (c *ClientWithResponses) ModifyVpnClientWithResponse(ctx context.Context, o
 
 // GetGridVpnServerV2WithResponse Get VPN Server summary list
 //
-// Get VPN Server summary list.
+// Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24188,7 +24108,7 @@ func (c *ClientWithResponses) GetGridVpnServerV2WithResponse(ctx context.Context
 
 // CreateVpnServerWithBodyWithResponse Create client-to-site VPN server V2
 //
-// Create client-to-site VPN server V2.
+// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24203,7 +24123,7 @@ func (c *ClientWithResponses) CreateVpnServerWithBodyWithResponse(ctx context.Co
 
 // CreateVpnServerWithResponse Create client-to-site VPN server V2
 //
-// Create client-to-site VPN server V2.
+// Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24218,7 +24138,7 @@ func (c *ClientWithResponses) CreateVpnServerWithResponse(ctx context.Context, o
 
 // GetVpnServerDetailInfoWithResponse Get client-to-site VPN server detail info
 //
-// Get client-to-site VPN server detail information by VPN ID.
+// Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24233,7 +24153,7 @@ func (c *ClientWithResponses) GetVpnServerDetailInfoWithResponse(ctx context.Con
 
 // ModifyVpnServerWithBodyWithResponse Modify client-to-site VPN server V2
 //
-// Modify client-to-site VPN server V2.
+// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24248,7 +24168,7 @@ func (c *ClientWithResponses) ModifyVpnServerWithBodyWithResponse(ctx context.Co
 
 // ModifyVpnServerWithResponse Modify client-to-site VPN server V2
 //
-// Modify client-to-site VPN server V2.
+// Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24263,7 +24183,7 @@ func (c *ClientWithResponses) ModifyVpnServerWithResponse(ctx context.Context, o
 
 // GetGridVpnS2SV2WithResponse Get VPN Site to Site summary list
 //
-// Get VPN Site to Site summary list.
+// Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24278,7 +24198,7 @@ func (c *ClientWithResponses) GetGridVpnS2SV2WithResponse(ctx context.Context, o
 
 // CreateS2SManualVpnWithBodyWithResponse Create site-to-site VPN by manual
 //
-// Create site-to-site VPN by manual.
+// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24293,7 +24213,7 @@ func (c *ClientWithResponses) CreateS2SManualVpnWithBodyWithResponse(ctx context
 
 // CreateS2SManualVpnWithResponse Create site-to-site VPN by manual
 //
-// Create site-to-site VPN by manual.
+// Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24308,7 +24228,7 @@ func (c *ClientWithResponses) CreateS2SManualVpnWithResponse(ctx context.Context
 
 // CreateS2SAutoVpnWithBodyWithResponse Create site-to-site VPN by auto
 //
-// Create site-to-site VPN by auto.
+// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24323,7 +24243,7 @@ func (c *ClientWithResponses) CreateS2SAutoVpnWithBodyWithResponse(ctx context.C
 
 // CreateS2SAutoVpnWithResponse Create site-to-site VPN by auto
 //
-// Create site-to-site VPN by auto.
+// Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24338,7 +24258,7 @@ func (c *ClientWithResponses) CreateS2SAutoVpnWithResponse(ctx context.Context, 
 
 // ModifyS2SAutoVpnWithBodyWithResponse Modify site-to-site VPN by auto
 //
-// Modify site-to-site VPN by auto.
+// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24353,7 +24273,7 @@ func (c *ClientWithResponses) ModifyS2SAutoVpnWithBodyWithResponse(ctx context.C
 
 // ModifyS2SAutoVpnWithResponse Modify site-to-site VPN by auto
 //
-// Modify site-to-site VPN by auto.
+// Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24368,7 +24288,7 @@ func (c *ClientWithResponses) ModifyS2SAutoVpnWithResponse(ctx context.Context, 
 
 // GetVpnS2SDetailInfoWithResponse Get site-to-site VPN detail info
 //
-// Get site-to-site VPN detail information by VPN ID.
+// Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24383,7 +24303,7 @@ func (c *ClientWithResponses) GetVpnS2SDetailInfoWithResponse(ctx context.Contex
 
 // ModifyS2SManualVpnWithBodyWithResponse Modify site-to-site VPN by manual
 //
-// Modify site-to-site VPN by manual.
+// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24398,7 +24318,7 @@ func (c *ClientWithResponses) ModifyS2SManualVpnWithBodyWithResponse(ctx context
 
 // ModifyS2SManualVpnWithResponse Modify site-to-site VPN by manual
 //
-// Modify site-to-site VPN by manual.
+// Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24413,6 +24333,8 @@ func (c *ClientWithResponses) ModifyS2SManualVpnWithResponse(ctx context.Context
 
 // GetGridSslVpnUserInGroupV2WithResponse Get SSL VPN user list in group V2.
 //
+// Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users (the `GetGridSslVpnUserInGroupV2` operationId).
@@ -24426,7 +24348,7 @@ func (c *ClientWithResponses) GetGridSslVpnUserInGroupV2WithResponse(ctx context
 
 // GetGridVpnUserV2WithResponse Get VPN user list V2
 //
-// Get VPN user list V2.
+// Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24441,7 +24363,7 @@ func (c *ClientWithResponses) GetGridVpnUserV2WithResponse(ctx context.Context, 
 
 // CreateVpnUserV2WithBodyWithResponse Create VPN user V2
 //
-// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24458,7 +24380,7 @@ func (c *ClientWithResponses) CreateVpnUserV2WithBodyWithResponse(ctx context.Co
 
 // CreateVpnUserV2WithResponse Create VPN user V2
 //
-// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.
+// Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24474,7 +24396,7 @@ func (c *ClientWithResponses) CreateVpnUserV2WithResponse(ctx context.Context, o
 
 // ModifyVpnUserV2WithBodyWithResponse Modify VPN user V2
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24491,7 +24413,7 @@ func (c *ClientWithResponses) ModifyVpnUserV2WithBodyWithResponse(ctx context.Co
 
 // ModifyVpnUserV2WithResponse Modify VPN user V2
 //
-// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.
+// Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24507,7 +24429,7 @@ func (c *ClientWithResponses) ModifyVpnUserV2WithResponse(ctx context.Context, o
 
 // DeleteVpnV2WithResponse Delete VPN V2
 //
-// Delete VPN V2.
+// Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24522,7 +24444,7 @@ func (c *ClientWithResponses) DeleteVpnV2WithResponse(ctx context.Context, omada
 
 // CreateVpnUserV3WithBodyWithResponse Create VPN user V3
 //
-// Create VPN user.
+// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24537,7 +24459,7 @@ func (c *ClientWithResponses) CreateVpnUserV3WithBodyWithResponse(ctx context.Co
 
 // CreateVpnUserV3WithResponse Create VPN user V3
 //
-// Create VPN user.
+// Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24552,7 +24474,7 @@ func (c *ClientWithResponses) CreateVpnUserV3WithResponse(ctx context.Context, o
 
 // ModifyVpnUserV3WithBodyWithResponse Modify VPN user V3
 //
-// Modify VPN user.
+// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24567,7 +24489,7 @@ func (c *ClientWithResponses) ModifyVpnUserV3WithBodyWithResponse(ctx context.Co
 
 // ModifyVpnUserV3WithResponse Modify VPN user V3
 //
-// Modify VPN user.
+// Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24582,7 +24504,7 @@ func (c *ClientWithResponses) ModifyVpnUserV3WithResponse(ctx context.Context, o
 
 // GetVpnServerUserListV3WithResponse Get user list by VPN server ID
 //
-// Get user list by VPN server ID.
+// Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //

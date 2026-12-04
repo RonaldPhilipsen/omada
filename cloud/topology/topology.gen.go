@@ -355,13 +355,6 @@ type OperationResponseGridVOTopologyDeviceClient struct {
 	Result    *GridVOTopologyDeviceClient `json:"result,omitempty"`
 }
 
-// OperationResponseListOperationResponseTopologyOpenApiVO defines model for OperationResponseListOperationResponseTopologyOpenApiVO.
-type OperationResponseListOperationResponseTopologyOpenApiVO struct {
-	ErrorCode *int32                                `json:"errorCode,omitempty"`
-	Msg       *string                               `json:"msg,omitempty"`
-	Result    *[]OperationResponseTopologyOpenApiVO `json:"result,omitempty"`
-}
-
 // OperationResponseListString defines model for OperationResponseListString.
 type OperationResponseListString struct {
 	ErrorCode *int32    `json:"errorCode,omitempty"`
@@ -1304,7 +1297,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -1637,45 +1630,6 @@ type OswStackDataVOOswDataVO struct {
 	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
 }
 
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
 // OswStandPortVO Stack port aggregation group member port
 type OswStandPortVO struct {
 	// Port Port
@@ -1928,69 +1882,6 @@ type SpanningTreeSettingVO struct {
 
 	// TcGuard Indicates whether tcGuard is enabled
 	TcGuard *bool `json:"tcGuard,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyAvailableNetworkAndSSID Available Network split by vlan and ssids.
@@ -2391,12 +2282,6 @@ type TopologyIsolatedAndPreConfigDevice struct {
 
 	// Total Total number of devices.
 	Total *int32 `json:"total,omitempty"`
-}
-
-// TopologyMultiSiteQueryOpenApiVO defines model for TopologyMultiSiteQueryOpenApiVO.
-type TopologyMultiSiteQueryOpenApiVO struct {
-	// SiteIds List of siteId to query.
-	SiteIds []string `json:"siteIds"`
 }
 
 // TopologyOpenApiEdgeVO Topology Edges
@@ -3229,9 +3114,6 @@ type GetTopologyClientsByDevicesJSONRequestBody = TopologyClientsQuery
 // SetTopologyNodeJSONRequestBody defines body for SetTopologyNode for application/json ContentType.
 type SetTopologyNodeJSONRequestBody = TopologyRootNode
 
-// GetMultiSiteTopologyJSONRequestBody defines body for GetMultiSiteTopology for application/json ContentType.
-type GetMultiSiteTopologyJSONRequestBody = TopologyMultiSiteQueryOpenApiVO
-
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -3308,56 +3190,56 @@ type ClientInterface interface {
 
 	// GetMspDeviceLinkTopology Get Msp Device Link Topology
 	//
-	// Get msp link topology of the device with the given mspId, siteId and deviceMac.
+	// Get msp link topology of the device with the given mspId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/device-link-topology (the `GetMspDeviceLinkTopology` operationId).
 	GetMspDeviceLinkTopology(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDeviceLinkTopology Get Device Link Topology
 	//
-	// Get link topology of the device with the given omadacId, siteId and deviceMac.
+	// Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/devices/{deviceMac}/device-link-topology (the `GetDeviceLinkTopology` operationId).
 	GetDeviceLinkTopology(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopology Get site topology
 	//
-	// Get topology of the site with the given omadacId and siteId.
+	// Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology (the `GetTopology` operationId).
 	GetTopology(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RefreshTopology Refresh site topology
 	//
-	// Refresh topology of the site with the given omadacId and siteId.
+	// Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/topology (the `RefreshTopology` operationId).
 	RefreshTopology(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAvailableNetworks Get available network
 	//
-	// Get available wired and wireless network with the given omadacId and siteId.
+	// Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/available-network (the `GetAvailableNetworks` operationId).
 	GetAvailableNetworks(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridAvailableSsids Get available ssids
 	//
-	// Get available wireless network with the given omadacId and siteId.
+	// Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/available-ssids (the `GetGridAvailableSsids` operationId).
 	GetGridAvailableSsids(ctx context.Context, omadacId string, siteId string, params *GetGridAvailableSsidsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAvailableVlans Get available vlans
 	//
-	// Get available wired network with the given omadacId and siteId.
+	// Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/available-vlans (the `GetAvailableVlans` operationId).
 	GetAvailableVlans(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopologyClientsByDevicesWithBody Get the clients by devices.
 	//
-	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3366,7 +3248,7 @@ type ClientInterface interface {
 
 	// GetTopologyClientsByDevices Get the clients by devices.
 	//
-	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3375,42 +3257,42 @@ type ClientInterface interface {
 
 	// GetTopologyClientsByDevice Get the clients by device
 	//
-	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/devices/{mac}/all-clients (the `GetTopologyClientsByDevice` operationId).
 	GetTopologyClientsByDevice(ctx context.Context, omadacId string, siteId string, mac string, params *GetTopologyClientsByDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopologyClients Get the clients
 	//
-	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/devices/{mac}/clients (the `GetTopologyClients` operationId).
 	GetTopologyClients(ctx context.Context, omadacId string, siteId string, mac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopologyDiscoveryStatus Get topology discovery status
 	//
-	// Get the status of whether the topology is calculating or not with the given omadacId and siteId.
+	// Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/discovery/status (the `GetTopologyDiscoveryStatus` operationId).
 	GetTopologyDiscoveryStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIsolatedAndPreConfigDevices Get isolated and preconfigured devices
 	//
-	// Get devices whose status is isolated or pre config with the given omadacId and siteId.
+	// Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/isolated-and-pre-config (the `GetIsolatedAndPreConfigDevices` operationId).
 	GetIsolatedAndPreConfigDevices(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTopologyNodes Get topology nodes
 	//
-	// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list
+	// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/nodes (the `GetTopologyNodes` operationId).
 	GetTopologyNodes(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetTopologyNodeWithBody Set site topology top node
 	//
-	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3419,7 +3301,7 @@ type ClientInterface interface {
 
 	// SetTopologyNode Set site topology top node
 	//
-	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3428,60 +3310,42 @@ type ClientInterface interface {
 
 	// GetGridDeviceClient Search Device or Client in Topology
 	//
-	// Search for devices or clients in topology with given omadacId and siteId by mac and name.
+	// Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/search-device-client (the `GetGridDeviceClient` operationId).
 	GetGridDeviceClient(ctx context.Context, omadacId string, siteId string, params *GetGridDeviceClientParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDevicesOfSsid Search Devices of Ssid in Topology
 	//
-	// Search for devices of ssid in topology with given omadacId and siteId by ssidId.
+	// Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/ssids/{ssidId}/devices (the `GetDevicesOfSsid` operationId).
 	GetDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDevicesOfVlan Search Devices of Vlan in Topology
 	//
-	// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+	// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/{networkId}/vlan/{vlan}/devices (the `GetDevicesOfVlan` operationId).
 	GetDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMultiSiteTopologyWithBody Get multiple site topology
-	//
-	// Get topology of multiple site with the given omadacId and siteIds.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-	GetMultiSiteTopologyWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetMultiSiteTopology Get multiple site topology
-	//
-	// Get topology of multiple site with the given omadacId and siteIds.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-	GetMultiSiteTopology(ctx context.Context, omadacId string, body GetMultiSiteTopologyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetV3Topology Get site topology, version 3
 	//
-	// Get topology of the site with the given omadacId, siteId and deviceStatus.
+	// Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/topology (the `GetV3Topology` operationId).
 	GetV3Topology(ctx context.Context, omadacId string, siteId string, params *GetV3TopologyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFilterDevicesOfSsid Filter Devices of Ssid in Topology
 	//
-	// Filter devices of ssid in topology with given omadacId and siteId by ssidId.
+	// Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/topology/ssids/{ssidId}/devices (the `GetFilterDevicesOfSsid` operationId).
 	GetFilterDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFilterDevicesOfVlan Filter Devices of Vlan in Topology
 	//
-	// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+	// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/topology/{networkId}/vlan/{vlan}/devices (the `GetFilterDevicesOfVlan` operationId).
 	GetFilterDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3489,7 +3353,7 @@ type ClientInterface interface {
 
 // GetMspDeviceLinkTopology Get Msp Device Link Topology
 //
-// Get msp link topology of the device with the given mspId, siteId and deviceMac.
+// Get msp link topology of the device with the given mspId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/device-link-topology (the `GetMspDeviceLinkTopology` operationId).
 func (c *Client) GetMspDeviceLinkTopology(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3506,7 +3370,7 @@ func (c *Client) GetMspDeviceLinkTopology(ctx context.Context, mspId string, cus
 
 // GetDeviceLinkTopology Get Device Link Topology
 //
-// Get link topology of the device with the given omadacId, siteId and deviceMac.
+// Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/devices/{deviceMac}/device-link-topology (the `GetDeviceLinkTopology` operationId).
 func (c *Client) GetDeviceLinkTopology(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3523,7 +3387,7 @@ func (c *Client) GetDeviceLinkTopology(ctx context.Context, omadacId string, sit
 
 // GetTopology Get site topology
 //
-// Get topology of the site with the given omadacId and siteId.
+// Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology (the `GetTopology` operationId).
 func (c *Client) GetTopology(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3540,7 +3404,7 @@ func (c *Client) GetTopology(ctx context.Context, omadacId string, siteId string
 
 // RefreshTopology Refresh site topology
 //
-// Refresh topology of the site with the given omadacId and siteId.
+// Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with POST /openapi/v2/{omadacId}/sites/{siteId}/topology (the `RefreshTopology` operationId).
 func (c *Client) RefreshTopology(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3557,7 +3421,7 @@ func (c *Client) RefreshTopology(ctx context.Context, omadacId string, siteId st
 
 // GetAvailableNetworks Get available network
 //
-// Get available wired and wireless network with the given omadacId and siteId.
+// Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/available-network (the `GetAvailableNetworks` operationId).
 func (c *Client) GetAvailableNetworks(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3574,7 +3438,7 @@ func (c *Client) GetAvailableNetworks(ctx context.Context, omadacId string, site
 
 // GetGridAvailableSsids Get available ssids
 //
-// Get available wireless network with the given omadacId and siteId.
+// Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/available-ssids (the `GetGridAvailableSsids` operationId).
 func (c *Client) GetGridAvailableSsids(ctx context.Context, omadacId string, siteId string, params *GetGridAvailableSsidsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3591,7 +3455,7 @@ func (c *Client) GetGridAvailableSsids(ctx context.Context, omadacId string, sit
 
 // GetAvailableVlans Get available vlans
 //
-// Get available wired network with the given omadacId and siteId.
+// Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/available-vlans (the `GetAvailableVlans` operationId).
 func (c *Client) GetAvailableVlans(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3608,7 +3472,7 @@ func (c *Client) GetAvailableVlans(ctx context.Context, omadacId string, siteId 
 
 // GetTopologyClientsByDevicesWithBody Get the clients by devices.
 //
-// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3627,7 +3491,7 @@ func (c *Client) GetTopologyClientsByDevicesWithBody(ctx context.Context, omadac
 
 // GetTopologyClientsByDevices Get the clients by devices.
 //
-// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3646,7 +3510,7 @@ func (c *Client) GetTopologyClientsByDevices(ctx context.Context, omadacId strin
 
 // GetTopologyClientsByDevice Get the clients by device
 //
-// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/devices/{mac}/all-clients (the `GetTopologyClientsByDevice` operationId).
 func (c *Client) GetTopologyClientsByDevice(ctx context.Context, omadacId string, siteId string, mac string, params *GetTopologyClientsByDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3663,7 +3527,7 @@ func (c *Client) GetTopologyClientsByDevice(ctx context.Context, omadacId string
 
 // GetTopologyClients Get the clients
 //
-// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/devices/{mac}/clients (the `GetTopologyClients` operationId).
 func (c *Client) GetTopologyClients(ctx context.Context, omadacId string, siteId string, mac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3680,7 +3544,7 @@ func (c *Client) GetTopologyClients(ctx context.Context, omadacId string, siteId
 
 // GetTopologyDiscoveryStatus Get topology discovery status
 //
-// Get the status of whether the topology is calculating or not with the given omadacId and siteId.
+// Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/discovery/status (the `GetTopologyDiscoveryStatus` operationId).
 func (c *Client) GetTopologyDiscoveryStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3697,7 +3561,7 @@ func (c *Client) GetTopologyDiscoveryStatus(ctx context.Context, omadacId string
 
 // GetIsolatedAndPreConfigDevices Get isolated and preconfigured devices
 //
-// Get devices whose status is isolated or pre config with the given omadacId and siteId.
+// Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/isolated-and-pre-config (the `GetIsolatedAndPreConfigDevices` operationId).
 func (c *Client) GetIsolatedAndPreConfigDevices(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3714,7 +3578,7 @@ func (c *Client) GetIsolatedAndPreConfigDevices(ctx context.Context, omadacId st
 
 // GetTopologyNodes Get topology nodes
 //
-// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list
+// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/nodes (the `GetTopologyNodes` operationId).
 func (c *Client) GetTopologyNodes(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3731,7 +3595,7 @@ func (c *Client) GetTopologyNodes(ctx context.Context, omadacId string, siteId s
 
 // SetTopologyNodeWithBody Set site topology top node
 //
-// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3750,7 +3614,7 @@ func (c *Client) SetTopologyNodeWithBody(ctx context.Context, omadacId string, s
 
 // SetTopologyNode Set site topology top node
 //
-// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3769,7 +3633,7 @@ func (c *Client) SetTopologyNode(ctx context.Context, omadacId string, siteId st
 
 // GetGridDeviceClient Search Device or Client in Topology
 //
-// Search for devices or clients in topology with given omadacId and siteId by mac and name.
+// Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/search-device-client (the `GetGridDeviceClient` operationId).
 func (c *Client) GetGridDeviceClient(ctx context.Context, omadacId string, siteId string, params *GetGridDeviceClientParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3786,7 +3650,7 @@ func (c *Client) GetGridDeviceClient(ctx context.Context, omadacId string, siteI
 
 // GetDevicesOfSsid Search Devices of Ssid in Topology
 //
-// Search for devices of ssid in topology with given omadacId and siteId by ssidId.
+// Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/ssids/{ssidId}/devices (the `GetDevicesOfSsid` operationId).
 func (c *Client) GetDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3803,7 +3667,7 @@ func (c *Client) GetDevicesOfSsid(ctx context.Context, omadacId string, siteId s
 
 // GetDevicesOfVlan Search Devices of Vlan in Topology
 //
-// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/{networkId}/vlan/{vlan}/devices (the `GetDevicesOfVlan` operationId).
 func (c *Client) GetDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3818,47 +3682,9 @@ func (c *Client) GetDevicesOfVlan(ctx context.Context, omadacId string, siteId s
 	return c.Client.Do(req)
 }
 
-// GetMultiSiteTopologyWithBody Get multiple site topology
-//
-// Get topology of multiple site with the given omadacId and siteIds.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-func (c *Client) GetMultiSiteTopologyWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMultiSiteTopologyRequestWithBody(c.Server, omadacId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetMultiSiteTopology Get multiple site topology
-//
-// Get topology of multiple site with the given omadacId and siteIds.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-func (c *Client) GetMultiSiteTopology(ctx context.Context, omadacId string, body GetMultiSiteTopologyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMultiSiteTopologyRequest(c.Server, omadacId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetV3Topology Get site topology, version 3
 //
-// Get topology of the site with the given omadacId, siteId and deviceStatus.
+// Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/topology (the `GetV3Topology` operationId).
 func (c *Client) GetV3Topology(ctx context.Context, omadacId string, siteId string, params *GetV3TopologyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3875,7 +3701,7 @@ func (c *Client) GetV3Topology(ctx context.Context, omadacId string, siteId stri
 
 // GetFilterDevicesOfSsid Filter Devices of Ssid in Topology
 //
-// Filter devices of ssid in topology with given omadacId and siteId by ssidId.
+// Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/topology/ssids/{ssidId}/devices (the `GetFilterDevicesOfSsid` operationId).
 func (c *Client) GetFilterDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3892,7 +3718,7 @@ func (c *Client) GetFilterDevicesOfSsid(ctx context.Context, omadacId string, si
 
 // GetFilterDevicesOfVlan Filter Devices of Vlan in Topology
 //
-// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v3/{omadacId}/sites/{siteId}/topology/{networkId}/vlan/{vlan}/devices (the `GetFilterDevicesOfVlan` operationId).
 func (c *Client) GetFilterDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4787,53 +4613,6 @@ func NewGetDevicesOfVlanRequest(server string, omadacId string, siteId string, n
 	return req, nil
 }
 
-// NewGetMultiSiteTopologyRequest calls the generic GetMultiSiteTopology builder with application/json body
-func NewGetMultiSiteTopologyRequest(server string, omadacId string, body GetMultiSiteTopologyJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetMultiSiteTopologyRequestWithBody(server, omadacId, "application/json", bodyReader)
-}
-
-// NewGetMultiSiteTopologyRequestWithBody constructs an http.Request for the GetMultiSiteTopology method, with any body, and a specified content type
-func NewGetMultiSiteTopologyRequestWithBody(server string, omadacId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v2/%s/topology/batch", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewGetV3TopologyRequest constructs an http.Request for the GetV3Topology method
 func NewGetV3TopologyRequest(server string, omadacId string, siteId string, params *GetV3TopologyParams) (*http.Request, error) {
 	var err error
@@ -5047,7 +4826,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspDeviceLinkTopologyWithResponse Get Msp Device Link Topology
 	//
-	// Get msp link topology of the device with the given mspId, siteId and deviceMac.
+	// Get msp link topology of the device with the given mspId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5056,7 +4835,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceLinkTopologyWithResponse Get Device Link Topology
 	//
-	// Get link topology of the device with the given omadacId, siteId and deviceMac.
+	// Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5065,7 +4844,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyWithResponse Get site topology
 	//
-	// Get topology of the site with the given omadacId and siteId.
+	// Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5074,7 +4853,7 @@ type ClientWithResponsesInterface interface {
 
 	// RefreshTopologyWithResponse Refresh site topology
 	//
-	// Refresh topology of the site with the given omadacId and siteId.
+	// Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5083,7 +4862,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAvailableNetworksWithResponse Get available network
 	//
-	// Get available wired and wireless network with the given omadacId and siteId.
+	// Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5092,7 +4871,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAvailableSsidsWithResponse Get available ssids
 	//
-	// Get available wireless network with the given omadacId and siteId.
+	// Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5101,7 +4880,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAvailableVlansWithResponse Get available vlans
 	//
-	// Get available wired network with the given omadacId and siteId.
+	// Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5110,7 +4889,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyClientsByDevicesWithBodyWithResponse Get the clients by devices.
 	//
-	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5119,7 +4898,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyClientsByDevicesWithResponse Get the clients by devices.
 	//
-	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+	// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5128,7 +4907,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyClientsByDeviceWithResponse Get the clients by device
 	//
-	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5137,7 +4916,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyClientsWithResponse Get the clients
 	//
-	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+	// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5146,7 +4925,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyDiscoveryStatusWithResponse Get topology discovery status
 	//
-	// Get the status of whether the topology is calculating or not with the given omadacId and siteId.
+	// Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5155,7 +4934,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIsolatedAndPreConfigDevicesWithResponse Get isolated and preconfigured devices
 	//
-	// Get devices whose status is isolated or pre config with the given omadacId and siteId.
+	// Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5164,7 +4943,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTopologyNodesWithResponse Get topology nodes
 	//
-	// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list
+	// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5173,7 +4952,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetTopologyNodeWithBodyWithResponse Set site topology top node
 	//
-	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5182,7 +4961,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetTopologyNodeWithResponse Set site topology top node
 	//
-	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+	// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5191,7 +4970,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDeviceClientWithResponse Search Device or Client in Topology
 	//
-	// Search for devices or clients in topology with given omadacId and siteId by mac and name.
+	// Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5200,7 +4979,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDevicesOfSsidWithResponse Search Devices of Ssid in Topology
 	//
-	// Search for devices of ssid in topology with given omadacId and siteId by ssidId.
+	// Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5209,34 +4988,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDevicesOfVlanWithResponse Search Devices of Vlan in Topology
 	//
-	// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+	// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/topology/{networkId}/vlan/{vlan}/devices (the `GetDevicesOfVlan` operationId).
 	GetDevicesOfVlanWithResponse(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*GetDevicesOfVlanResponse, error)
 
-	// GetMultiSiteTopologyWithBodyWithResponse Get multiple site topology
-	//
-	// Get topology of multiple site with the given omadacId and siteIds.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-	GetMultiSiteTopologyWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetMultiSiteTopologyResponse, error)
-
-	// GetMultiSiteTopologyWithResponse Get multiple site topology
-	//
-	// Get topology of multiple site with the given omadacId and siteIds.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-	GetMultiSiteTopologyWithResponse(ctx context.Context, omadacId string, body GetMultiSiteTopologyJSONRequestBody, reqEditors ...RequestEditorFn) (*GetMultiSiteTopologyResponse, error)
-
 	// GetV3TopologyWithResponse Get site topology, version 3
 	//
-	// Get topology of the site with the given omadacId, siteId and deviceStatus.
+	// Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5245,7 +5006,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFilterDevicesOfSsidWithResponse Filter Devices of Ssid in Topology
 	//
-	// Filter devices of ssid in topology with given omadacId and siteId by ssidId.
+	// Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5254,7 +5015,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFilterDevicesOfVlanWithResponse Filter Devices of Vlan in Topology
 	//
-	// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+	// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5840,40 +5601,6 @@ func (r GetDevicesOfVlanResponse) ContentType() string {
 	return ""
 }
 
-type GetMultiSiteTopologyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMultiSiteTopologyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMultiSiteTopologyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMultiSiteTopologyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMultiSiteTopologyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetV3TopologyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -5978,7 +5705,7 @@ func (r GetFilterDevicesOfVlanResponse) ContentType() string {
 
 // GetMspDeviceLinkTopologyWithResponse Get Msp Device Link Topology
 //
-// Get msp link topology of the device with the given mspId, siteId and deviceMac.
+// Get msp link topology of the device with the given mspId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5993,7 +5720,7 @@ func (c *ClientWithResponses) GetMspDeviceLinkTopologyWithResponse(ctx context.C
 
 // GetDeviceLinkTopologyWithResponse Get Device Link Topology
 //
-// Get link topology of the device with the given omadacId, siteId and deviceMac.
+// Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6008,7 +5735,7 @@ func (c *ClientWithResponses) GetDeviceLinkTopologyWithResponse(ctx context.Cont
 
 // GetTopologyWithResponse Get site topology
 //
-// Get topology of the site with the given omadacId and siteId.
+// Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6023,7 +5750,7 @@ func (c *ClientWithResponses) GetTopologyWithResponse(ctx context.Context, omada
 
 // RefreshTopologyWithResponse Refresh site topology
 //
-// Refresh topology of the site with the given omadacId and siteId.
+// Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6038,7 +5765,7 @@ func (c *ClientWithResponses) RefreshTopologyWithResponse(ctx context.Context, o
 
 // GetAvailableNetworksWithResponse Get available network
 //
-// Get available wired and wireless network with the given omadacId and siteId.
+// Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6053,7 +5780,7 @@ func (c *ClientWithResponses) GetAvailableNetworksWithResponse(ctx context.Conte
 
 // GetGridAvailableSsidsWithResponse Get available ssids
 //
-// Get available wireless network with the given omadacId and siteId.
+// Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6068,7 +5795,7 @@ func (c *ClientWithResponses) GetGridAvailableSsidsWithResponse(ctx context.Cont
 
 // GetAvailableVlansWithResponse Get available vlans
 //
-// Get available wired network with the given omadacId and siteId.
+// Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6083,7 +5810,7 @@ func (c *ClientWithResponses) GetAvailableVlansWithResponse(ctx context.Context,
 
 // GetTopologyClientsByDevicesWithBodyWithResponse Get the clients by devices.
 //
-// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -6098,7 +5825,7 @@ func (c *ClientWithResponses) GetTopologyClientsByDevicesWithBodyWithResponse(ct
 
 // GetTopologyClientsByDevicesWithResponse Get the clients by devices.
 //
-// Get the clients in topology of the devices with the given omadacId , siteId and device macs.
+// Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -6113,7 +5840,7 @@ func (c *ClientWithResponses) GetTopologyClientsByDevicesWithResponse(ctx contex
 
 // GetTopologyClientsByDeviceWithResponse Get the clients by device
 //
-// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6128,7 +5855,7 @@ func (c *ClientWithResponses) GetTopologyClientsByDeviceWithResponse(ctx context
 
 // GetTopologyClientsWithResponse Get the clients
 //
-// Get the clients in topology of the device with the given omadacId , siteId and device Mac.
+// Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6143,7 +5870,7 @@ func (c *ClientWithResponses) GetTopologyClientsWithResponse(ctx context.Context
 
 // GetTopologyDiscoveryStatusWithResponse Get topology discovery status
 //
-// Get the status of whether the topology is calculating or not with the given omadacId and siteId.
+// Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6158,7 +5885,7 @@ func (c *ClientWithResponses) GetTopologyDiscoveryStatusWithResponse(ctx context
 
 // GetIsolatedAndPreConfigDevicesWithResponse Get isolated and preconfigured devices
 //
-// Get devices whose status is isolated or pre config with the given omadacId and siteId.
+// Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6173,7 +5900,7 @@ func (c *ClientWithResponses) GetIsolatedAndPreConfigDevicesWithResponse(ctx con
 
 // GetTopologyNodesWithResponse Get topology nodes
 //
-// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list
+// Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6188,7 +5915,7 @@ func (c *ClientWithResponses) GetTopologyNodesWithResponse(ctx context.Context, 
 
 // SetTopologyNodeWithBodyWithResponse Set site topology top node
 //
-// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -6203,7 +5930,7 @@ func (c *ClientWithResponses) SetTopologyNodeWithBodyWithResponse(ctx context.Co
 
 // SetTopologyNodeWithResponse Set site topology top node
 //
-// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid
+// Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -6218,7 +5945,7 @@ func (c *ClientWithResponses) SetTopologyNodeWithResponse(ctx context.Context, o
 
 // GetGridDeviceClientWithResponse Search Device or Client in Topology
 //
-// Search for devices or clients in topology with given omadacId and siteId by mac and name.
+// Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6233,7 +5960,7 @@ func (c *ClientWithResponses) GetGridDeviceClientWithResponse(ctx context.Contex
 
 // GetDevicesOfSsidWithResponse Search Devices of Ssid in Topology
 //
-// Search for devices of ssid in topology with given omadacId and siteId by ssidId.
+// Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6248,7 +5975,7 @@ func (c *ClientWithResponses) GetDevicesOfSsidWithResponse(ctx context.Context, 
 
 // GetDevicesOfVlanWithResponse Search Devices of Vlan in Topology
 //
-// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+// Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6261,39 +5988,9 @@ func (c *ClientWithResponses) GetDevicesOfVlanWithResponse(ctx context.Context, 
 	return ParseGetDevicesOfVlanResponse(rsp)
 }
 
-// GetMultiSiteTopologyWithBodyWithResponse Get multiple site topology
-//
-// Get topology of multiple site with the given omadacId and siteIds.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-func (c *ClientWithResponses) GetMultiSiteTopologyWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetMultiSiteTopologyResponse, error) {
-	rsp, err := c.GetMultiSiteTopologyWithBody(ctx, omadacId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMultiSiteTopologyResponse(rsp)
-}
-
-// GetMultiSiteTopologyWithResponse Get multiple site topology
-//
-// Get topology of multiple site with the given omadacId and siteIds.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v2/{omadacId}/topology/batch (the `GetMultiSiteTopology` operationId).
-func (c *ClientWithResponses) GetMultiSiteTopologyWithResponse(ctx context.Context, omadacId string, body GetMultiSiteTopologyJSONRequestBody, reqEditors ...RequestEditorFn) (*GetMultiSiteTopologyResponse, error) {
-	rsp, err := c.GetMultiSiteTopology(ctx, omadacId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMultiSiteTopologyResponse(rsp)
-}
-
 // GetV3TopologyWithResponse Get site topology, version 3
 //
-// Get topology of the site with the given omadacId, siteId and deviceStatus.
+// Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6308,7 +6005,7 @@ func (c *ClientWithResponses) GetV3TopologyWithResponse(ctx context.Context, oma
 
 // GetFilterDevicesOfSsidWithResponse Filter Devices of Ssid in Topology
 //
-// Filter devices of ssid in topology with given omadacId and siteId by ssidId.
+// Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6323,7 +6020,7 @@ func (c *ClientWithResponses) GetFilterDevicesOfSsidWithResponse(ctx context.Con
 
 // GetFilterDevicesOfVlanWithResponse Filter Devices of Vlan in Topology
 //
-// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.
+// Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6601,22 +6298,6 @@ func ParseGetDevicesOfVlanResponse(rsp *http.Response) (*GetDevicesOfVlanRespons
 	}
 
 	response := &GetDevicesOfVlanResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetMultiSiteTopologyResponse parses an HTTP response from a GetMultiSiteTopologyWithResponse call
-func ParseGetMultiSiteTopologyResponse(rsp *http.Response) (*GetMultiSiteTopologyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMultiSiteTopologyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
