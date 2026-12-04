@@ -1446,7 +1446,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -1755,45 +1755,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -2269,69 +2230,6 @@ type SupportSmsOpenApiVO struct {
 
 	// SupportSms Whether the using SIM card supports SMS.
 	SupportSms *bool `json:"supportSms,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyFilterClientCountDTO Each Connection Type Client Count
@@ -3032,14 +2930,14 @@ type ClientInterface interface {
 
 	// GetMailServerByMac Get mail server by mac
 	//
-	// Get mail server by mac.
+	// Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/mails (the `GetMailServerByMac` operationId).
 	GetMailServerByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateMailServerByMacWithBody Create mail server by mac
 	//
-	// Create mail server by mac.
+	// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3048,7 +2946,7 @@ type ClientInterface interface {
 
 	// CreateMailServerByMac Create mail server by mac
 	//
-	// Create mail server by mac.
+	// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3057,7 +2955,7 @@ type ClientInterface interface {
 
 	// CorrectSimQuotaByMacWithBody Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3066,7 +2964,7 @@ type ClientInterface interface {
 
 	// CorrectSimQuotaByMac Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3075,14 +2973,14 @@ type ClientInterface interface {
 
 	// QuerySimQuotaSettingByMac Get SIM data setting by mac
 	//
-	// Get SIM data setting by mac.
+	// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota (the `QuerySimQuotaSettingByMac` operationId).
 	QuerySimQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySimQuotaSettingByMacWithBody Modify SIM data setting by mac
 	//
-	// Modify SIM data setting by mac.
+	// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3091,7 +2989,7 @@ type ClientInterface interface {
 
 	// ModifySimQuotaSettingByMac Modify SIM data setting by mac
 	//
-	// Modify SIM data setting by mac.
+	// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3100,14 +2998,14 @@ type ClientInterface interface {
 
 	// QuerySimCardQuotaSettingByMac Get one of Dual-SIM card's SIM data setting by mac
 	//
-	// Get SIM data setting by mac.
+	// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota/{simCard} (the `QuerySimCardQuotaSettingByMac` operationId).
 	QuerySimCardQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, simCard string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportSmsMessageBymacWithBody Export SMS message by mac
 	//
-	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3118,7 +3016,7 @@ type ClientInterface interface {
 
 	// ExportSmsMessageBymac Export SMS message by mac
 	//
-	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3129,21 +3027,21 @@ type ClientInterface interface {
 
 	// GetGridSmsInboxMessageByMac Get SMS inbox message by mac
 	//
-	// Get SMS inbox message by mac.
+	// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox (the `GetGridSmsInboxMessageByMac` operationId).
 	GetGridSmsInboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetGridSmsInboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSimCardSmsInboxMessageByMac Get one of Dual-SIM card's SMS inbox message by mac
 	//
-	// Get SMS inbox message by mac.
+	// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox/{simCard} (the `GetGridSimCardSmsInboxMessageByMac` operationId).
 	GetGridSimCardSmsInboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, simCard string, params *GetGridSimCardSmsInboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OperateSmsMessageByMacWithBody Operate SMS message by mac
 	//
-	// Operate SMS message by mac.
+	// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3152,7 +3050,7 @@ type ClientInterface interface {
 
 	// OperateSmsMessageByMac Operate SMS message by mac
 	//
-	// Operate SMS message by mac.
+	// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3161,28 +3059,28 @@ type ClientInterface interface {
 
 	// GetGridSmsOutboxMessageByMac Get SMS outbox message by mac
 	//
-	// Get SMS outbox message by mac.
+	// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox (the `GetGridSmsOutboxMessageByMac` operationId).
 	GetGridSmsOutboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetGridSmsOutboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSimCardSmsOutboxMessageByMac Get one of Dual-SIM card's SMS outbox message by mac
 	//
-	// Get SMS outbox message by mac.
+	// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox/{simCard} (the `GetGridSimCardSmsOutboxMessageByMac` operationId).
 	GetGridSimCardSmsOutboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, simCard string, params *GetGridSimCardSmsOutboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QuerySmsPolicySettingByMac Query SMS policy setting by mac
 	//
-	// Query SMS policy setting by mac.
+	// Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/policy (the `QuerySmsPolicySettingByMac` operationId).
 	QuerySmsPolicySettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySmsPolicySettingByMacWithBody Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3191,7 +3089,7 @@ type ClientInterface interface {
 
 	// ModifySmsPolicySettingByMac Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3200,14 +3098,14 @@ type ClientInterface interface {
 
 	// QuerySmsRouterCommandByMac Query SMS router command by mac
 	//
-	// Query SMS router command by mac.
+	// Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/router-command (the `QuerySmsRouterCommandByMac` operationId).
 	QuerySmsRouterCommandByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySmsRouterCommandByMacWithBody Modify SMS router command by mac
 	//
-	// Modify SMS router command by mac.
+	// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3216,7 +3114,7 @@ type ClientInterface interface {
 
 	// ModifySmsRouterCommandByMac Modify SMS router command by mac
 	//
-	// Modify SMS router command by mac.
+	// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3225,7 +3123,7 @@ type ClientInterface interface {
 
 	// SendSmsMessageByMacWithBody Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3234,7 +3132,7 @@ type ClientInterface interface {
 
 	// SendSmsMessageByMac Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3243,21 +3141,21 @@ type ClientInterface interface {
 
 	// GetSupportSmsByMac Get support SMS
 	//
-	// Get SIM card whether supports SMS.
+	// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/support (the `GetSupportSmsByMac` operationId).
 	GetSupportSmsByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMailServer Get mail server
 	//
-	// Get mail server.
+	// Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/mails (the `GetMailServer` operationId).
 	GetMailServer(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateMailServerWithBody Create mail server
 	//
-	// Create mail server.
+	// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3266,7 +3164,7 @@ type ClientInterface interface {
 
 	// CreateMailServer Create mail server
 	//
-	// Create mail server.
+	// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3275,7 +3173,7 @@ type ClientInterface interface {
 
 	// ModifyMailServerWithBody Modify mail server
 	//
-	// Modify mail server.
+	// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3284,7 +3182,7 @@ type ClientInterface interface {
 
 	// ModifyMailServer Modify mail server
 	//
-	// Modify mail server.
+	// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3293,7 +3191,7 @@ type ClientInterface interface {
 
 	// CorrectSimQuotaWithBody Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3302,7 +3200,7 @@ type ClientInterface interface {
 
 	// CorrectSimQuota Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3311,14 +3209,14 @@ type ClientInterface interface {
 
 	// QuerySimQuotaSetting Get SIM data setting
 	//
-	// Get SIM data setting.
+	// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/quota (the `QuerySimQuotaSetting` operationId).
 	QuerySimQuotaSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySimQuotaSettingWithBody Modify SIM data setting
 	//
-	// Modify SIM data setting.
+	// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3327,7 +3225,7 @@ type ClientInterface interface {
 
 	// ModifySimQuotaSetting Modify SIM data setting
 	//
-	// Modify SIM data setting.
+	// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3336,14 +3234,14 @@ type ClientInterface interface {
 
 	// QuerySimCardQuotaSetting Get one of Dual-SIM card's SIM data setting
 	//
-	// Get SIM data setting.
+	// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/quota/{simCard} (the `QuerySimCardQuotaSetting` operationId).
 	QuerySimCardQuotaSetting(ctx context.Context, omadacId string, siteId string, simCard string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportSmsMessageWithBody Export SMS message
 	//
-	// Export SMS message.
+	// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3352,7 +3250,7 @@ type ClientInterface interface {
 
 	// ExportSmsMessage Export SMS message
 	//
-	// Export SMS message.
+	// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3361,21 +3259,21 @@ type ClientInterface interface {
 
 	// GetGridSmsInboxMessage Get SMS inbox message
 	//
-	// Get SMS inbox message.
+	// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/inbox (the `GetGridSmsInboxMessage` operationId).
 	GetGridSmsInboxMessage(ctx context.Context, omadacId string, siteId string, params *GetGridSmsInboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSimCardSmsInboxMessage Get one of Dual-SIM card's SMS inbox message
 	//
-	// Get SMS inbox message.
+	// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/inbox/{simCard} (the `GetGridSimCardSmsInboxMessage` operationId).
 	GetGridSimCardSmsInboxMessage(ctx context.Context, omadacId string, siteId string, simCard string, params *GetGridSimCardSmsInboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OperateSmsMessageWithBody Operate SMS message
 	//
-	// Operate SMS message.
+	// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3384,7 +3282,7 @@ type ClientInterface interface {
 
 	// OperateSmsMessage Operate SMS message
 	//
-	// Operate SMS message.
+	// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3393,28 +3291,28 @@ type ClientInterface interface {
 
 	// GetGridSmsOutboxMessage Get SMS outbox message
 	//
-	// Get SMS outbox message.
+	// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/outbox (the `GetGridSmsOutboxMessage` operationId).
 	GetGridSmsOutboxMessage(ctx context.Context, omadacId string, siteId string, params *GetGridSmsOutboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSimCardSmsOutboxMessage Get one of Dual-SIM card's SMS outbox message
 	//
-	// Get SMS outbox message.
+	// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/outbox/{simCard} (the `GetGridSimCardSmsOutboxMessage` operationId).
 	GetGridSimCardSmsOutboxMessage(ctx context.Context, omadacId string, siteId string, simCard string, params *GetGridSimCardSmsOutboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QuerySmsPolicySetting Query SMS policy setting
 	//
-	// Query SMS policy setting.
+	// Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/policy (the `QuerySmsPolicySetting` operationId).
 	QuerySmsPolicySetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySmsPolicySettingWithBody Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3423,7 +3321,7 @@ type ClientInterface interface {
 
 	// ModifySmsPolicySetting Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3432,14 +3330,14 @@ type ClientInterface interface {
 
 	// QuerySmsRouterCommand Query SMS router command
 	//
-	// Query SMS router command.
+	// Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/router-command (the `QuerySmsRouterCommand` operationId).
 	QuerySmsRouterCommand(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySmsRouterCommandWithBody Modify SMS router command
 	//
-	// Modify SMS router command.
+	// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3448,7 +3346,7 @@ type ClientInterface interface {
 
 	// ModifySmsRouterCommand Modify SMS router command
 	//
-	// Modify SMS router command.
+	// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3457,7 +3355,7 @@ type ClientInterface interface {
 
 	// SendSmsMessageWithBody Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3466,7 +3364,7 @@ type ClientInterface interface {
 
 	// SendSmsMessage Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3475,21 +3373,21 @@ type ClientInterface interface {
 
 	// GetSupportSms Get support SMS
 	//
-	// Get SIM card whether supports SMS.
+	// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/support (the `GetSupportSms` operationId).
 	GetSupportSms(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMailServerTemplate get mail server
 	//
-	// get mail server.
+	// get mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/mails (the `GetMailServerTemplate` operationId).
 	GetMailServerTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMailServerTemplateWithBody modify mail server
 	//
-	// modify mail server.
+	// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3498,7 +3396,7 @@ type ClientInterface interface {
 
 	// ModifyMailServerTemplate modify mail server
 	//
-	// modify mail server.
+	// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3507,21 +3405,21 @@ type ClientInterface interface {
 
 	// QuerySimCardQuotaSettingTemplate Get one of Dual-SIM card's SIM data setting template
 	//
-	// Get SIM data setting template.
+	// Get SIM data setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/sim/quota/{simCard} (the `QuerySimCardQuotaSettingTemplate` operationId).
 	QuerySimCardQuotaSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, simCard string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QuerySmsPolicySettingTemplate Query SMS policy setting template
 	//
-	// Query SMS policy setting template.
+	// Query SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/sim/sms/policy (the `QuerySmsPolicySettingTemplate` operationId).
 	QuerySmsPolicySettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySmsPolicySettingTemplateWithBody Modify SMS policy setting template
 	//
-	// Modify SMS policy setting template.
+	// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3530,7 +3428,7 @@ type ClientInterface interface {
 
 	// ModifySmsPolicySettingTemplate Modify SMS policy setting template
 	//
-	// Modify SMS policy setting template.
+	// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3539,14 +3437,14 @@ type ClientInterface interface {
 
 	// QuerySmsRouterCommandTemplate Query SMS router command template
 	//
-	// Query SMS router command template.
+	// Query SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/sim/sms/router-command (the `QuerySmsRouterCommandTemplate` operationId).
 	QuerySmsRouterCommandTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySmsRouterCommandTemplateWithBody Modify SMS router command template
 	//
-	// Modify SMS router command template.
+	// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3555,7 +3453,7 @@ type ClientInterface interface {
 
 	// ModifySmsRouterCommandTemplate Modify SMS router command template
 	//
-	// Modify SMS router command template.
+	// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3564,7 +3462,7 @@ type ClientInterface interface {
 
 	// ExportSmsMessageBymacV2WithBody Export SMS message by mac V2
 	//
-	// Export SMS message by mac.
+	// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3573,7 +3471,7 @@ type ClientInterface interface {
 
 	// ExportSmsMessageBymacV2 Export SMS message by mac V2
 	//
-	// Export SMS message by mac.
+	// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3583,7 +3481,7 @@ type ClientInterface interface {
 
 // GetMailServerByMac Get mail server by mac
 //
-// Get mail server by mac.
+// Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/mails (the `GetMailServerByMac` operationId).
 func (c *Client) GetMailServerByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3600,7 +3498,7 @@ func (c *Client) GetMailServerByMac(ctx context.Context, omadacId string, siteId
 
 // CreateMailServerByMacWithBody Create mail server by mac
 //
-// Create mail server by mac.
+// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3619,7 +3517,7 @@ func (c *Client) CreateMailServerByMacWithBody(ctx context.Context, omadacId str
 
 // CreateMailServerByMac Create mail server by mac
 //
-// Create mail server by mac.
+// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3638,7 +3536,7 @@ func (c *Client) CreateMailServerByMac(ctx context.Context, omadacId string, sit
 
 // CorrectSimQuotaByMacWithBody Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3657,7 +3555,7 @@ func (c *Client) CorrectSimQuotaByMacWithBody(ctx context.Context, omadacId stri
 
 // CorrectSimQuotaByMac Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3676,7 +3574,7 @@ func (c *Client) CorrectSimQuotaByMac(ctx context.Context, omadacId string, site
 
 // QuerySimQuotaSettingByMac Get SIM data setting by mac
 //
-// Get SIM data setting by mac.
+// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota (the `QuerySimQuotaSettingByMac` operationId).
 func (c *Client) QuerySimQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3693,7 +3591,7 @@ func (c *Client) QuerySimQuotaSettingByMac(ctx context.Context, omadacId string,
 
 // ModifySimQuotaSettingByMacWithBody Modify SIM data setting by mac
 //
-// Modify SIM data setting by mac.
+// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3712,7 +3610,7 @@ func (c *Client) ModifySimQuotaSettingByMacWithBody(ctx context.Context, omadacI
 
 // ModifySimQuotaSettingByMac Modify SIM data setting by mac
 //
-// Modify SIM data setting by mac.
+// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3731,7 +3629,7 @@ func (c *Client) ModifySimQuotaSettingByMac(ctx context.Context, omadacId string
 
 // QuerySimCardQuotaSettingByMac Get one of Dual-SIM card's SIM data setting by mac
 //
-// Get SIM data setting by mac.
+// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota/{simCard} (the `QuerySimCardQuotaSettingByMac` operationId).
 func (c *Client) QuerySimCardQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, simCard string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3748,7 +3646,7 @@ func (c *Client) QuerySimCardQuotaSettingByMac(ctx context.Context, omadacId str
 
 // ExportSmsMessageBymacWithBody Export SMS message by mac
 //
-// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3768,7 +3666,7 @@ func (c *Client) ExportSmsMessageBymacWithBody(ctx context.Context, omadacId str
 
 // ExportSmsMessageBymac Export SMS message by mac
 //
-// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3788,7 +3686,7 @@ func (c *Client) ExportSmsMessageBymac(ctx context.Context, omadacId string, sit
 
 // GetGridSmsInboxMessageByMac Get SMS inbox message by mac
 //
-// Get SMS inbox message by mac.
+// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox (the `GetGridSmsInboxMessageByMac` operationId).
 func (c *Client) GetGridSmsInboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetGridSmsInboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3805,7 +3703,7 @@ func (c *Client) GetGridSmsInboxMessageByMac(ctx context.Context, omadacId strin
 
 // GetGridSimCardSmsInboxMessageByMac Get one of Dual-SIM card's SMS inbox message by mac
 //
-// Get SMS inbox message by mac.
+// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox/{simCard} (the `GetGridSimCardSmsInboxMessageByMac` operationId).
 func (c *Client) GetGridSimCardSmsInboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, simCard string, params *GetGridSimCardSmsInboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3822,7 +3720,7 @@ func (c *Client) GetGridSimCardSmsInboxMessageByMac(ctx context.Context, omadacI
 
 // OperateSmsMessageByMacWithBody Operate SMS message by mac
 //
-// Operate SMS message by mac.
+// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3841,7 +3739,7 @@ func (c *Client) OperateSmsMessageByMacWithBody(ctx context.Context, omadacId st
 
 // OperateSmsMessageByMac Operate SMS message by mac
 //
-// Operate SMS message by mac.
+// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3860,7 +3758,7 @@ func (c *Client) OperateSmsMessageByMac(ctx context.Context, omadacId string, si
 
 // GetGridSmsOutboxMessageByMac Get SMS outbox message by mac
 //
-// Get SMS outbox message by mac.
+// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox (the `GetGridSmsOutboxMessageByMac` operationId).
 func (c *Client) GetGridSmsOutboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, params *GetGridSmsOutboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3877,7 +3775,7 @@ func (c *Client) GetGridSmsOutboxMessageByMac(ctx context.Context, omadacId stri
 
 // GetGridSimCardSmsOutboxMessageByMac Get one of Dual-SIM card's SMS outbox message by mac
 //
-// Get SMS outbox message by mac.
+// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox/{simCard} (the `GetGridSimCardSmsOutboxMessageByMac` operationId).
 func (c *Client) GetGridSimCardSmsOutboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, simCard string, params *GetGridSimCardSmsOutboxMessageByMacParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3894,7 +3792,7 @@ func (c *Client) GetGridSimCardSmsOutboxMessageByMac(ctx context.Context, omadac
 
 // QuerySmsPolicySettingByMac Query SMS policy setting by mac
 //
-// Query SMS policy setting by mac.
+// Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/policy (the `QuerySmsPolicySettingByMac` operationId).
 func (c *Client) QuerySmsPolicySettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3911,7 +3809,7 @@ func (c *Client) QuerySmsPolicySettingByMac(ctx context.Context, omadacId string
 
 // ModifySmsPolicySettingByMacWithBody Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3930,7 +3828,7 @@ func (c *Client) ModifySmsPolicySettingByMacWithBody(ctx context.Context, omadac
 
 // ModifySmsPolicySettingByMac Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3949,7 +3847,7 @@ func (c *Client) ModifySmsPolicySettingByMac(ctx context.Context, omadacId strin
 
 // QuerySmsRouterCommandByMac Query SMS router command by mac
 //
-// Query SMS router command by mac.
+// Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/router-command (the `QuerySmsRouterCommandByMac` operationId).
 func (c *Client) QuerySmsRouterCommandByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3966,7 +3864,7 @@ func (c *Client) QuerySmsRouterCommandByMac(ctx context.Context, omadacId string
 
 // ModifySmsRouterCommandByMacWithBody Modify SMS router command by mac
 //
-// Modify SMS router command by mac.
+// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3985,7 +3883,7 @@ func (c *Client) ModifySmsRouterCommandByMacWithBody(ctx context.Context, omadac
 
 // ModifySmsRouterCommandByMac Modify SMS router command by mac
 //
-// Modify SMS router command by mac.
+// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4004,7 +3902,7 @@ func (c *Client) ModifySmsRouterCommandByMac(ctx context.Context, omadacId strin
 
 // SendSmsMessageByMacWithBody Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4023,7 +3921,7 @@ func (c *Client) SendSmsMessageByMacWithBody(ctx context.Context, omadacId strin
 
 // SendSmsMessageByMac Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4042,7 +3940,7 @@ func (c *Client) SendSmsMessageByMac(ctx context.Context, omadacId string, siteI
 
 // GetSupportSmsByMac Get support SMS
 //
-// Get SIM card whether supports SMS.
+// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/support (the `GetSupportSmsByMac` operationId).
 func (c *Client) GetSupportSmsByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4059,7 +3957,7 @@ func (c *Client) GetSupportSmsByMac(ctx context.Context, omadacId string, siteId
 
 // GetMailServer Get mail server
 //
-// Get mail server.
+// Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/mails (the `GetMailServer` operationId).
 func (c *Client) GetMailServer(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4076,7 +3974,7 @@ func (c *Client) GetMailServer(ctx context.Context, omadacId string, siteId stri
 
 // CreateMailServerWithBody Create mail server
 //
-// Create mail server.
+// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4095,7 +3993,7 @@ func (c *Client) CreateMailServerWithBody(ctx context.Context, omadacId string, 
 
 // CreateMailServer Create mail server
 //
-// Create mail server.
+// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4114,7 +4012,7 @@ func (c *Client) CreateMailServer(ctx context.Context, omadacId string, siteId s
 
 // ModifyMailServerWithBody Modify mail server
 //
-// Modify mail server.
+// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4133,7 +4031,7 @@ func (c *Client) ModifyMailServerWithBody(ctx context.Context, omadacId string, 
 
 // ModifyMailServer Modify mail server
 //
-// Modify mail server.
+// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4152,7 +4050,7 @@ func (c *Client) ModifyMailServer(ctx context.Context, omadacId string, siteId s
 
 // CorrectSimQuotaWithBody Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4171,7 +4069,7 @@ func (c *Client) CorrectSimQuotaWithBody(ctx context.Context, omadacId string, s
 
 // CorrectSimQuota Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4190,7 +4088,7 @@ func (c *Client) CorrectSimQuota(ctx context.Context, omadacId string, siteId st
 
 // QuerySimQuotaSetting Get SIM data setting
 //
-// Get SIM data setting.
+// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/quota (the `QuerySimQuotaSetting` operationId).
 func (c *Client) QuerySimQuotaSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4207,7 +4105,7 @@ func (c *Client) QuerySimQuotaSetting(ctx context.Context, omadacId string, site
 
 // ModifySimQuotaSettingWithBody Modify SIM data setting
 //
-// Modify SIM data setting.
+// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4226,7 +4124,7 @@ func (c *Client) ModifySimQuotaSettingWithBody(ctx context.Context, omadacId str
 
 // ModifySimQuotaSetting Modify SIM data setting
 //
-// Modify SIM data setting.
+// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4245,7 +4143,7 @@ func (c *Client) ModifySimQuotaSetting(ctx context.Context, omadacId string, sit
 
 // QuerySimCardQuotaSetting Get one of Dual-SIM card's SIM data setting
 //
-// Get SIM data setting.
+// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/quota/{simCard} (the `QuerySimCardQuotaSetting` operationId).
 func (c *Client) QuerySimCardQuotaSetting(ctx context.Context, omadacId string, siteId string, simCard string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4262,7 +4160,7 @@ func (c *Client) QuerySimCardQuotaSetting(ctx context.Context, omadacId string, 
 
 // ExportSmsMessageWithBody Export SMS message
 //
-// Export SMS message.
+// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4281,7 +4179,7 @@ func (c *Client) ExportSmsMessageWithBody(ctx context.Context, omadacId string, 
 
 // ExportSmsMessage Export SMS message
 //
-// Export SMS message.
+// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4300,7 +4198,7 @@ func (c *Client) ExportSmsMessage(ctx context.Context, omadacId string, siteId s
 
 // GetGridSmsInboxMessage Get SMS inbox message
 //
-// Get SMS inbox message.
+// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/inbox (the `GetGridSmsInboxMessage` operationId).
 func (c *Client) GetGridSmsInboxMessage(ctx context.Context, omadacId string, siteId string, params *GetGridSmsInboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4317,7 +4215,7 @@ func (c *Client) GetGridSmsInboxMessage(ctx context.Context, omadacId string, si
 
 // GetGridSimCardSmsInboxMessage Get one of Dual-SIM card's SMS inbox message
 //
-// Get SMS inbox message.
+// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/inbox/{simCard} (the `GetGridSimCardSmsInboxMessage` operationId).
 func (c *Client) GetGridSimCardSmsInboxMessage(ctx context.Context, omadacId string, siteId string, simCard string, params *GetGridSimCardSmsInboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4334,7 +4232,7 @@ func (c *Client) GetGridSimCardSmsInboxMessage(ctx context.Context, omadacId str
 
 // OperateSmsMessageWithBody Operate SMS message
 //
-// Operate SMS message.
+// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4353,7 +4251,7 @@ func (c *Client) OperateSmsMessageWithBody(ctx context.Context, omadacId string,
 
 // OperateSmsMessage Operate SMS message
 //
-// Operate SMS message.
+// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4372,7 +4270,7 @@ func (c *Client) OperateSmsMessage(ctx context.Context, omadacId string, siteId 
 
 // GetGridSmsOutboxMessage Get SMS outbox message
 //
-// Get SMS outbox message.
+// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/outbox (the `GetGridSmsOutboxMessage` operationId).
 func (c *Client) GetGridSmsOutboxMessage(ctx context.Context, omadacId string, siteId string, params *GetGridSmsOutboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4389,7 +4287,7 @@ func (c *Client) GetGridSmsOutboxMessage(ctx context.Context, omadacId string, s
 
 // GetGridSimCardSmsOutboxMessage Get one of Dual-SIM card's SMS outbox message
 //
-// Get SMS outbox message.
+// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/outbox/{simCard} (the `GetGridSimCardSmsOutboxMessage` operationId).
 func (c *Client) GetGridSimCardSmsOutboxMessage(ctx context.Context, omadacId string, siteId string, simCard string, params *GetGridSimCardSmsOutboxMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4406,7 +4304,7 @@ func (c *Client) GetGridSimCardSmsOutboxMessage(ctx context.Context, omadacId st
 
 // QuerySmsPolicySetting Query SMS policy setting
 //
-// Query SMS policy setting.
+// Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/policy (the `QuerySmsPolicySetting` operationId).
 func (c *Client) QuerySmsPolicySetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4423,7 +4321,7 @@ func (c *Client) QuerySmsPolicySetting(ctx context.Context, omadacId string, sit
 
 // ModifySmsPolicySettingWithBody Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4442,7 +4340,7 @@ func (c *Client) ModifySmsPolicySettingWithBody(ctx context.Context, omadacId st
 
 // ModifySmsPolicySetting Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4461,7 +4359,7 @@ func (c *Client) ModifySmsPolicySetting(ctx context.Context, omadacId string, si
 
 // QuerySmsRouterCommand Query SMS router command
 //
-// Query SMS router command.
+// Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/router-command (the `QuerySmsRouterCommand` operationId).
 func (c *Client) QuerySmsRouterCommand(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4478,7 +4376,7 @@ func (c *Client) QuerySmsRouterCommand(ctx context.Context, omadacId string, sit
 
 // ModifySmsRouterCommandWithBody Modify SMS router command
 //
-// Modify SMS router command.
+// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4497,7 +4395,7 @@ func (c *Client) ModifySmsRouterCommandWithBody(ctx context.Context, omadacId st
 
 // ModifySmsRouterCommand Modify SMS router command
 //
-// Modify SMS router command.
+// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4516,7 +4414,7 @@ func (c *Client) ModifySmsRouterCommand(ctx context.Context, omadacId string, si
 
 // SendSmsMessageWithBody Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4535,7 +4433,7 @@ func (c *Client) SendSmsMessageWithBody(ctx context.Context, omadacId string, si
 
 // SendSmsMessage Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4554,7 +4452,7 @@ func (c *Client) SendSmsMessage(ctx context.Context, omadacId string, siteId str
 
 // GetSupportSms Get support SMS
 //
-// Get SIM card whether supports SMS.
+// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/support (the `GetSupportSms` operationId).
 func (c *Client) GetSupportSms(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4571,7 +4469,7 @@ func (c *Client) GetSupportSms(ctx context.Context, omadacId string, siteId stri
 
 // GetMailServerTemplate get mail server
 //
-// get mail server.
+// get mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/mails (the `GetMailServerTemplate` operationId).
 func (c *Client) GetMailServerTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4588,7 +4486,7 @@ func (c *Client) GetMailServerTemplate(ctx context.Context, omadacId string, sit
 
 // ModifyMailServerTemplateWithBody modify mail server
 //
-// modify mail server.
+// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4607,7 +4505,7 @@ func (c *Client) ModifyMailServerTemplateWithBody(ctx context.Context, omadacId 
 
 // ModifyMailServerTemplate modify mail server
 //
-// modify mail server.
+// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4626,7 +4524,7 @@ func (c *Client) ModifyMailServerTemplate(ctx context.Context, omadacId string, 
 
 // QuerySimCardQuotaSettingTemplate Get one of Dual-SIM card's SIM data setting template
 //
-// Get SIM data setting template.
+// Get SIM data setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/sim/quota/{simCard} (the `QuerySimCardQuotaSettingTemplate` operationId).
 func (c *Client) QuerySimCardQuotaSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, simCard string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4643,7 +4541,7 @@ func (c *Client) QuerySimCardQuotaSettingTemplate(ctx context.Context, omadacId 
 
 // QuerySmsPolicySettingTemplate Query SMS policy setting template
 //
-// Query SMS policy setting template.
+// Query SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/sim/sms/policy (the `QuerySmsPolicySettingTemplate` operationId).
 func (c *Client) QuerySmsPolicySettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4660,7 +4558,7 @@ func (c *Client) QuerySmsPolicySettingTemplate(ctx context.Context, omadacId str
 
 // ModifySmsPolicySettingTemplateWithBody Modify SMS policy setting template
 //
-// Modify SMS policy setting template.
+// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4679,7 +4577,7 @@ func (c *Client) ModifySmsPolicySettingTemplateWithBody(ctx context.Context, oma
 
 // ModifySmsPolicySettingTemplate Modify SMS policy setting template
 //
-// Modify SMS policy setting template.
+// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4698,7 +4596,7 @@ func (c *Client) ModifySmsPolicySettingTemplate(ctx context.Context, omadacId st
 
 // QuerySmsRouterCommandTemplate Query SMS router command template
 //
-// Query SMS router command template.
+// Query SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/sim/sms/router-command (the `QuerySmsRouterCommandTemplate` operationId).
 func (c *Client) QuerySmsRouterCommandTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4715,7 +4613,7 @@ func (c *Client) QuerySmsRouterCommandTemplate(ctx context.Context, omadacId str
 
 // ModifySmsRouterCommandTemplateWithBody Modify SMS router command template
 //
-// Modify SMS router command template.
+// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4734,7 +4632,7 @@ func (c *Client) ModifySmsRouterCommandTemplateWithBody(ctx context.Context, oma
 
 // ModifySmsRouterCommandTemplate Modify SMS router command template
 //
-// Modify SMS router command template.
+// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4753,7 +4651,7 @@ func (c *Client) ModifySmsRouterCommandTemplate(ctx context.Context, omadacId st
 
 // ExportSmsMessageBymacV2WithBody Export SMS message by mac V2
 //
-// Export SMS message by mac.
+// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4772,7 +4670,7 @@ func (c *Client) ExportSmsMessageBymacV2WithBody(ctx context.Context, omadacId s
 
 // ExportSmsMessageBymacV2 Export SMS message by mac V2
 //
-// Export SMS message by mac.
+// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7397,7 +7295,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMailServerByMacWithResponse Get mail server by mac
 	//
-	// Get mail server by mac.
+	// Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7406,7 +7304,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMailServerByMacWithBodyWithResponse Create mail server by mac
 	//
-	// Create mail server by mac.
+	// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7415,7 +7313,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMailServerByMacWithResponse Create mail server by mac
 	//
-	// Create mail server by mac.
+	// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7424,7 +7322,7 @@ type ClientWithResponsesInterface interface {
 
 	// CorrectSimQuotaByMacWithBodyWithResponse Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7433,7 +7331,7 @@ type ClientWithResponsesInterface interface {
 
 	// CorrectSimQuotaByMacWithResponse Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7442,7 +7340,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySimQuotaSettingByMacWithResponse Get SIM data setting by mac
 	//
-	// Get SIM data setting by mac.
+	// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7451,7 +7349,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySimQuotaSettingByMacWithBodyWithResponse Modify SIM data setting by mac
 	//
-	// Modify SIM data setting by mac.
+	// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7460,7 +7358,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySimQuotaSettingByMacWithResponse Modify SIM data setting by mac
 	//
-	// Modify SIM data setting by mac.
+	// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7469,7 +7367,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySimCardQuotaSettingByMacWithResponse Get one of Dual-SIM card's SIM data setting by mac
 	//
-	// Get SIM data setting by mac.
+	// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7478,7 +7376,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSmsMessageBymacWithBodyWithResponse Export SMS message by mac
 	//
-	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7489,7 +7387,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSmsMessageBymacWithResponse Export SMS message by mac
 	//
-	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+	// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7500,7 +7398,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSmsInboxMessageByMacWithResponse Get SMS inbox message by mac
 	//
-	// Get SMS inbox message by mac.
+	// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7509,7 +7407,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSimCardSmsInboxMessageByMacWithResponse Get one of Dual-SIM card's SMS inbox message by mac
 	//
-	// Get SMS inbox message by mac.
+	// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7518,7 +7416,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateSmsMessageByMacWithBodyWithResponse Operate SMS message by mac
 	//
-	// Operate SMS message by mac.
+	// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7527,7 +7425,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateSmsMessageByMacWithResponse Operate SMS message by mac
 	//
-	// Operate SMS message by mac.
+	// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7536,7 +7434,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSmsOutboxMessageByMacWithResponse Get SMS outbox message by mac
 	//
-	// Get SMS outbox message by mac.
+	// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7545,7 +7443,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSimCardSmsOutboxMessageByMacWithResponse Get one of Dual-SIM card's SMS outbox message by mac
 	//
-	// Get SMS outbox message by mac.
+	// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7554,7 +7452,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySmsPolicySettingByMacWithResponse Query SMS policy setting by mac
 	//
-	// Query SMS policy setting by mac.
+	// Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7563,7 +7461,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsPolicySettingByMacWithBodyWithResponse Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7572,7 +7470,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsPolicySettingByMacWithResponse Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7581,7 +7479,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySmsRouterCommandByMacWithResponse Query SMS router command by mac
 	//
-	// Query SMS router command by mac.
+	// Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7590,7 +7488,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsRouterCommandByMacWithBodyWithResponse Modify SMS router command by mac
 	//
-	// Modify SMS router command by mac.
+	// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7599,7 +7497,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsRouterCommandByMacWithResponse Modify SMS router command by mac
 	//
-	// Modify SMS router command by mac.
+	// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7608,7 +7506,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendSmsMessageByMacWithBodyWithResponse Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7617,7 +7515,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendSmsMessageByMacWithResponse Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7626,7 +7524,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSupportSmsByMacWithResponse Get support SMS
 	//
-	// Get SIM card whether supports SMS.
+	// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7635,7 +7533,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMailServerWithResponse Get mail server
 	//
-	// Get mail server.
+	// Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7644,7 +7542,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMailServerWithBodyWithResponse Create mail server
 	//
-	// Create mail server.
+	// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7653,7 +7551,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMailServerWithResponse Create mail server
 	//
-	// Create mail server.
+	// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7662,7 +7560,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMailServerWithBodyWithResponse Modify mail server
 	//
-	// Modify mail server.
+	// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7671,7 +7569,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMailServerWithResponse Modify mail server
 	//
-	// Modify mail server.
+	// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7680,7 +7578,7 @@ type ClientWithResponsesInterface interface {
 
 	// CorrectSimQuotaWithBodyWithResponse Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7689,7 +7587,7 @@ type ClientWithResponsesInterface interface {
 
 	// CorrectSimQuotaWithResponse Correct SIM data
 	//
-	// Correct SIM data.
+	// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7698,7 +7596,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySimQuotaSettingWithResponse Get SIM data setting
 	//
-	// Get SIM data setting.
+	// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7707,7 +7605,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySimQuotaSettingWithBodyWithResponse Modify SIM data setting
 	//
-	// Modify SIM data setting.
+	// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7716,7 +7614,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySimQuotaSettingWithResponse Modify SIM data setting
 	//
-	// Modify SIM data setting.
+	// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7725,7 +7623,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySimCardQuotaSettingWithResponse Get one of Dual-SIM card's SIM data setting
 	//
-	// Get SIM data setting.
+	// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7734,7 +7632,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSmsMessageWithBodyWithResponse Export SMS message
 	//
-	// Export SMS message.
+	// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7743,7 +7641,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSmsMessageWithResponse Export SMS message
 	//
-	// Export SMS message.
+	// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7752,7 +7650,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSmsInboxMessageWithResponse Get SMS inbox message
 	//
-	// Get SMS inbox message.
+	// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7761,7 +7659,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSimCardSmsInboxMessageWithResponse Get one of Dual-SIM card's SMS inbox message
 	//
-	// Get SMS inbox message.
+	// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7770,7 +7668,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateSmsMessageWithBodyWithResponse Operate SMS message
 	//
-	// Operate SMS message.
+	// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7779,7 +7677,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateSmsMessageWithResponse Operate SMS message
 	//
-	// Operate SMS message.
+	// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7788,7 +7686,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSmsOutboxMessageWithResponse Get SMS outbox message
 	//
-	// Get SMS outbox message.
+	// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7797,7 +7695,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSimCardSmsOutboxMessageWithResponse Get one of Dual-SIM card's SMS outbox message
 	//
-	// Get SMS outbox message.
+	// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7806,7 +7704,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySmsPolicySettingWithResponse Query SMS policy setting
 	//
-	// Query SMS policy setting.
+	// Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7815,7 +7713,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsPolicySettingWithBodyWithResponse Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7824,7 +7722,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsPolicySettingWithResponse Modify SMS policy setting
 	//
-	// Modify SMS policy setting.
+	// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7833,7 +7731,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySmsRouterCommandWithResponse Query SMS router command
 	//
-	// Query SMS router command.
+	// Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7842,7 +7740,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsRouterCommandWithBodyWithResponse Modify SMS router command
 	//
-	// Modify SMS router command.
+	// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7851,7 +7749,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsRouterCommandWithResponse Modify SMS router command
 	//
-	// Modify SMS router command.
+	// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7860,7 +7758,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendSmsMessageWithBodyWithResponse Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7869,7 +7767,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendSmsMessageWithResponse Send SMS message
 	//
-	// Send SMS message.
+	// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7878,7 +7776,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSupportSmsWithResponse Get support SMS
 	//
-	// Get SIM card whether supports SMS.
+	// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7887,7 +7785,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMailServerTemplateWithResponse get mail server
 	//
-	// get mail server.
+	// get mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7896,7 +7794,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMailServerTemplateWithBodyWithResponse modify mail server
 	//
-	// modify mail server.
+	// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7905,7 +7803,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMailServerTemplateWithResponse modify mail server
 	//
-	// modify mail server.
+	// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7914,7 +7812,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySimCardQuotaSettingTemplateWithResponse Get one of Dual-SIM card's SIM data setting template
 	//
-	// Get SIM data setting template.
+	// Get SIM data setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7923,7 +7821,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySmsPolicySettingTemplateWithResponse Query SMS policy setting template
 	//
-	// Query SMS policy setting template.
+	// Query SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7932,7 +7830,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsPolicySettingTemplateWithBodyWithResponse Modify SMS policy setting template
 	//
-	// Modify SMS policy setting template.
+	// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7941,7 +7839,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsPolicySettingTemplateWithResponse Modify SMS policy setting template
 	//
-	// Modify SMS policy setting template.
+	// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7950,7 +7848,7 @@ type ClientWithResponsesInterface interface {
 
 	// QuerySmsRouterCommandTemplateWithResponse Query SMS router command template
 	//
-	// Query SMS router command template.
+	// Query SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -7959,7 +7857,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsRouterCommandTemplateWithBodyWithResponse Modify SMS router command template
 	//
-	// Modify SMS router command template.
+	// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7968,7 +7866,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySmsRouterCommandTemplateWithResponse Modify SMS router command template
 	//
-	// Modify SMS router command template.
+	// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7977,7 +7875,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSmsMessageBymacV2WithBodyWithResponse Export SMS message by mac V2
 	//
-	// Export SMS message by mac.
+	// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -7986,7 +7884,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSmsMessageBymacV2WithResponse Export SMS message by mac V2
 	//
-	// Export SMS message by mac.
+	// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9526,7 +9424,7 @@ func (r ExportSmsMessageBymacV2Response) ContentType() string {
 
 // GetMailServerByMacWithResponse Get mail server by mac
 //
-// Get mail server by mac.
+// Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9541,7 +9439,7 @@ func (c *ClientWithResponses) GetMailServerByMacWithResponse(ctx context.Context
 
 // CreateMailServerByMacWithBodyWithResponse Create mail server by mac
 //
-// Create mail server by mac.
+// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9556,7 +9454,7 @@ func (c *ClientWithResponses) CreateMailServerByMacWithBodyWithResponse(ctx cont
 
 // CreateMailServerByMacWithResponse Create mail server by mac
 //
-// Create mail server by mac.
+// Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9571,7 +9469,7 @@ func (c *ClientWithResponses) CreateMailServerByMacWithResponse(ctx context.Cont
 
 // CorrectSimQuotaByMacWithBodyWithResponse Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9586,7 +9484,7 @@ func (c *ClientWithResponses) CorrectSimQuotaByMacWithBodyWithResponse(ctx conte
 
 // CorrectSimQuotaByMacWithResponse Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9601,7 +9499,7 @@ func (c *ClientWithResponses) CorrectSimQuotaByMacWithResponse(ctx context.Conte
 
 // QuerySimQuotaSettingByMacWithResponse Get SIM data setting by mac
 //
-// Get SIM data setting by mac.
+// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9616,7 +9514,7 @@ func (c *ClientWithResponses) QuerySimQuotaSettingByMacWithResponse(ctx context.
 
 // ModifySimQuotaSettingByMacWithBodyWithResponse Modify SIM data setting by mac
 //
-// Modify SIM data setting by mac.
+// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9631,7 +9529,7 @@ func (c *ClientWithResponses) ModifySimQuotaSettingByMacWithBodyWithResponse(ctx
 
 // ModifySimQuotaSettingByMacWithResponse Modify SIM data setting by mac
 //
-// Modify SIM data setting by mac.
+// Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9646,7 +9544,7 @@ func (c *ClientWithResponses) ModifySimQuotaSettingByMacWithResponse(ctx context
 
 // QuerySimCardQuotaSettingByMacWithResponse Get one of Dual-SIM card's SIM data setting by mac
 //
-// Get SIM data setting by mac.
+// Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9661,7 +9559,7 @@ func (c *ClientWithResponses) QuerySimCardQuotaSettingByMacWithResponse(ctx cont
 
 // ExportSmsMessageBymacWithBodyWithResponse Export SMS message by mac
 //
-// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9678,7 +9576,7 @@ func (c *ClientWithResponses) ExportSmsMessageBymacWithBodyWithResponse(ctx cont
 
 // ExportSmsMessageBymacWithResponse Export SMS message by mac
 //
-// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.
+// Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9694,7 +9592,7 @@ func (c *ClientWithResponses) ExportSmsMessageBymacWithResponse(ctx context.Cont
 
 // GetGridSmsInboxMessageByMacWithResponse Get SMS inbox message by mac
 //
-// Get SMS inbox message by mac.
+// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9709,7 +9607,7 @@ func (c *ClientWithResponses) GetGridSmsInboxMessageByMacWithResponse(ctx contex
 
 // GetGridSimCardSmsInboxMessageByMacWithResponse Get one of Dual-SIM card's SMS inbox message by mac
 //
-// Get SMS inbox message by mac.
+// Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9724,7 +9622,7 @@ func (c *ClientWithResponses) GetGridSimCardSmsInboxMessageByMacWithResponse(ctx
 
 // OperateSmsMessageByMacWithBodyWithResponse Operate SMS message by mac
 //
-// Operate SMS message by mac.
+// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9739,7 +9637,7 @@ func (c *ClientWithResponses) OperateSmsMessageByMacWithBodyWithResponse(ctx con
 
 // OperateSmsMessageByMacWithResponse Operate SMS message by mac
 //
-// Operate SMS message by mac.
+// Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9754,7 +9652,7 @@ func (c *ClientWithResponses) OperateSmsMessageByMacWithResponse(ctx context.Con
 
 // GetGridSmsOutboxMessageByMacWithResponse Get SMS outbox message by mac
 //
-// Get SMS outbox message by mac.
+// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9769,7 +9667,7 @@ func (c *ClientWithResponses) GetGridSmsOutboxMessageByMacWithResponse(ctx conte
 
 // GetGridSimCardSmsOutboxMessageByMacWithResponse Get one of Dual-SIM card's SMS outbox message by mac
 //
-// Get SMS outbox message by mac.
+// Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9784,7 +9682,7 @@ func (c *ClientWithResponses) GetGridSimCardSmsOutboxMessageByMacWithResponse(ct
 
 // QuerySmsPolicySettingByMacWithResponse Query SMS policy setting by mac
 //
-// Query SMS policy setting by mac.
+// Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9799,7 +9697,7 @@ func (c *ClientWithResponses) QuerySmsPolicySettingByMacWithResponse(ctx context
 
 // ModifySmsPolicySettingByMacWithBodyWithResponse Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9814,7 +9712,7 @@ func (c *ClientWithResponses) ModifySmsPolicySettingByMacWithBodyWithResponse(ct
 
 // ModifySmsPolicySettingByMacWithResponse Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9829,7 +9727,7 @@ func (c *ClientWithResponses) ModifySmsPolicySettingByMacWithResponse(ctx contex
 
 // QuerySmsRouterCommandByMacWithResponse Query SMS router command by mac
 //
-// Query SMS router command by mac.
+// Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9844,7 +9742,7 @@ func (c *ClientWithResponses) QuerySmsRouterCommandByMacWithResponse(ctx context
 
 // ModifySmsRouterCommandByMacWithBodyWithResponse Modify SMS router command by mac
 //
-// Modify SMS router command by mac.
+// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9859,7 +9757,7 @@ func (c *ClientWithResponses) ModifySmsRouterCommandByMacWithBodyWithResponse(ct
 
 // ModifySmsRouterCommandByMacWithResponse Modify SMS router command by mac
 //
-// Modify SMS router command by mac.
+// Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9874,7 +9772,7 @@ func (c *ClientWithResponses) ModifySmsRouterCommandByMacWithResponse(ctx contex
 
 // SendSmsMessageByMacWithBodyWithResponse Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9889,7 +9787,7 @@ func (c *ClientWithResponses) SendSmsMessageByMacWithBodyWithResponse(ctx contex
 
 // SendSmsMessageByMacWithResponse Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9904,7 +9802,7 @@ func (c *ClientWithResponses) SendSmsMessageByMacWithResponse(ctx context.Contex
 
 // GetSupportSmsByMacWithResponse Get support SMS
 //
-// Get SIM card whether supports SMS.
+// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9919,7 +9817,7 @@ func (c *ClientWithResponses) GetSupportSmsByMacWithResponse(ctx context.Context
 
 // GetMailServerWithResponse Get mail server
 //
-// Get mail server.
+// Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -9934,7 +9832,7 @@ func (c *ClientWithResponses) GetMailServerWithResponse(ctx context.Context, oma
 
 // CreateMailServerWithBodyWithResponse Create mail server
 //
-// Create mail server.
+// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9949,7 +9847,7 @@ func (c *ClientWithResponses) CreateMailServerWithBodyWithResponse(ctx context.C
 
 // CreateMailServerWithResponse Create mail server
 //
-// Create mail server.
+// Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9964,7 +9862,7 @@ func (c *ClientWithResponses) CreateMailServerWithResponse(ctx context.Context, 
 
 // ModifyMailServerWithBodyWithResponse Modify mail server
 //
-// Modify mail server.
+// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9979,7 +9877,7 @@ func (c *ClientWithResponses) ModifyMailServerWithBodyWithResponse(ctx context.C
 
 // ModifyMailServerWithResponse Modify mail server
 //
-// Modify mail server.
+// Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9994,7 +9892,7 @@ func (c *ClientWithResponses) ModifyMailServerWithResponse(ctx context.Context, 
 
 // CorrectSimQuotaWithBodyWithResponse Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10009,7 +9907,7 @@ func (c *ClientWithResponses) CorrectSimQuotaWithBodyWithResponse(ctx context.Co
 
 // CorrectSimQuotaWithResponse Correct SIM data
 //
-// Correct SIM data.
+// Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10024,7 +9922,7 @@ func (c *ClientWithResponses) CorrectSimQuotaWithResponse(ctx context.Context, o
 
 // QuerySimQuotaSettingWithResponse Get SIM data setting
 //
-// Get SIM data setting.
+// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10039,7 +9937,7 @@ func (c *ClientWithResponses) QuerySimQuotaSettingWithResponse(ctx context.Conte
 
 // ModifySimQuotaSettingWithBodyWithResponse Modify SIM data setting
 //
-// Modify SIM data setting.
+// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10054,7 +9952,7 @@ func (c *ClientWithResponses) ModifySimQuotaSettingWithBodyWithResponse(ctx cont
 
 // ModifySimQuotaSettingWithResponse Modify SIM data setting
 //
-// Modify SIM data setting.
+// Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10069,7 +9967,7 @@ func (c *ClientWithResponses) ModifySimQuotaSettingWithResponse(ctx context.Cont
 
 // QuerySimCardQuotaSettingWithResponse Get one of Dual-SIM card's SIM data setting
 //
-// Get SIM data setting.
+// Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10084,7 +9982,7 @@ func (c *ClientWithResponses) QuerySimCardQuotaSettingWithResponse(ctx context.C
 
 // ExportSmsMessageWithBodyWithResponse Export SMS message
 //
-// Export SMS message.
+// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10099,7 +9997,7 @@ func (c *ClientWithResponses) ExportSmsMessageWithBodyWithResponse(ctx context.C
 
 // ExportSmsMessageWithResponse Export SMS message
 //
-// Export SMS message.
+// Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10114,7 +10012,7 @@ func (c *ClientWithResponses) ExportSmsMessageWithResponse(ctx context.Context, 
 
 // GetGridSmsInboxMessageWithResponse Get SMS inbox message
 //
-// Get SMS inbox message.
+// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10129,7 +10027,7 @@ func (c *ClientWithResponses) GetGridSmsInboxMessageWithResponse(ctx context.Con
 
 // GetGridSimCardSmsInboxMessageWithResponse Get one of Dual-SIM card's SMS inbox message
 //
-// Get SMS inbox message.
+// Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10144,7 +10042,7 @@ func (c *ClientWithResponses) GetGridSimCardSmsInboxMessageWithResponse(ctx cont
 
 // OperateSmsMessageWithBodyWithResponse Operate SMS message
 //
-// Operate SMS message.
+// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10159,7 +10057,7 @@ func (c *ClientWithResponses) OperateSmsMessageWithBodyWithResponse(ctx context.
 
 // OperateSmsMessageWithResponse Operate SMS message
 //
-// Operate SMS message.
+// Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10174,7 +10072,7 @@ func (c *ClientWithResponses) OperateSmsMessageWithResponse(ctx context.Context,
 
 // GetGridSmsOutboxMessageWithResponse Get SMS outbox message
 //
-// Get SMS outbox message.
+// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10189,7 +10087,7 @@ func (c *ClientWithResponses) GetGridSmsOutboxMessageWithResponse(ctx context.Co
 
 // GetGridSimCardSmsOutboxMessageWithResponse Get one of Dual-SIM card's SMS outbox message
 //
-// Get SMS outbox message.
+// Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10204,7 +10102,7 @@ func (c *ClientWithResponses) GetGridSimCardSmsOutboxMessageWithResponse(ctx con
 
 // QuerySmsPolicySettingWithResponse Query SMS policy setting
 //
-// Query SMS policy setting.
+// Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10219,7 +10117,7 @@ func (c *ClientWithResponses) QuerySmsPolicySettingWithResponse(ctx context.Cont
 
 // ModifySmsPolicySettingWithBodyWithResponse Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10234,7 +10132,7 @@ func (c *ClientWithResponses) ModifySmsPolicySettingWithBodyWithResponse(ctx con
 
 // ModifySmsPolicySettingWithResponse Modify SMS policy setting
 //
-// Modify SMS policy setting.
+// Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10249,7 +10147,7 @@ func (c *ClientWithResponses) ModifySmsPolicySettingWithResponse(ctx context.Con
 
 // QuerySmsRouterCommandWithResponse Query SMS router command
 //
-// Query SMS router command.
+// Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10264,7 +10162,7 @@ func (c *ClientWithResponses) QuerySmsRouterCommandWithResponse(ctx context.Cont
 
 // ModifySmsRouterCommandWithBodyWithResponse Modify SMS router command
 //
-// Modify SMS router command.
+// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10279,7 +10177,7 @@ func (c *ClientWithResponses) ModifySmsRouterCommandWithBodyWithResponse(ctx con
 
 // ModifySmsRouterCommandWithResponse Modify SMS router command
 //
-// Modify SMS router command.
+// Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10294,7 +10192,7 @@ func (c *ClientWithResponses) ModifySmsRouterCommandWithResponse(ctx context.Con
 
 // SendSmsMessageWithBodyWithResponse Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10309,7 +10207,7 @@ func (c *ClientWithResponses) SendSmsMessageWithBodyWithResponse(ctx context.Con
 
 // SendSmsMessageWithResponse Send SMS message
 //
-// Send SMS message.
+// Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10324,7 +10222,7 @@ func (c *ClientWithResponses) SendSmsMessageWithResponse(ctx context.Context, om
 
 // GetSupportSmsWithResponse Get support SMS
 //
-// Get SIM card whether supports SMS.
+// Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10339,7 +10237,7 @@ func (c *ClientWithResponses) GetSupportSmsWithResponse(ctx context.Context, oma
 
 // GetMailServerTemplateWithResponse get mail server
 //
-// get mail server.
+// get mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10354,7 +10252,7 @@ func (c *ClientWithResponses) GetMailServerTemplateWithResponse(ctx context.Cont
 
 // ModifyMailServerTemplateWithBodyWithResponse modify mail server
 //
-// modify mail server.
+// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10369,7 +10267,7 @@ func (c *ClientWithResponses) ModifyMailServerTemplateWithBodyWithResponse(ctx c
 
 // ModifyMailServerTemplateWithResponse modify mail server
 //
-// modify mail server.
+// modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10384,7 +10282,7 @@ func (c *ClientWithResponses) ModifyMailServerTemplateWithResponse(ctx context.C
 
 // QuerySimCardQuotaSettingTemplateWithResponse Get one of Dual-SIM card's SIM data setting template
 //
-// Get SIM data setting template.
+// Get SIM data setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10399,7 +10297,7 @@ func (c *ClientWithResponses) QuerySimCardQuotaSettingTemplateWithResponse(ctx c
 
 // QuerySmsPolicySettingTemplateWithResponse Query SMS policy setting template
 //
-// Query SMS policy setting template.
+// Query SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10414,7 +10312,7 @@ func (c *ClientWithResponses) QuerySmsPolicySettingTemplateWithResponse(ctx cont
 
 // ModifySmsPolicySettingTemplateWithBodyWithResponse Modify SMS policy setting template
 //
-// Modify SMS policy setting template.
+// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10429,7 +10327,7 @@ func (c *ClientWithResponses) ModifySmsPolicySettingTemplateWithBodyWithResponse
 
 // ModifySmsPolicySettingTemplateWithResponse Modify SMS policy setting template
 //
-// Modify SMS policy setting template.
+// Modify SMS policy setting template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10444,7 +10342,7 @@ func (c *ClientWithResponses) ModifySmsPolicySettingTemplateWithResponse(ctx con
 
 // QuerySmsRouterCommandTemplateWithResponse Query SMS router command template
 //
-// Query SMS router command template.
+// Query SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10459,7 +10357,7 @@ func (c *ClientWithResponses) QuerySmsRouterCommandTemplateWithResponse(ctx cont
 
 // ModifySmsRouterCommandTemplateWithBodyWithResponse Modify SMS router command template
 //
-// Modify SMS router command template.
+// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10474,7 +10372,7 @@ func (c *ClientWithResponses) ModifySmsRouterCommandTemplateWithBodyWithResponse
 
 // ModifySmsRouterCommandTemplateWithResponse Modify SMS router command template
 //
-// Modify SMS router command template.
+// Modify SMS router command template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10489,7 +10387,7 @@ func (c *ClientWithResponses) ModifySmsRouterCommandTemplateWithResponse(ctx con
 
 // ExportSmsMessageBymacV2WithBodyWithResponse Export SMS message by mac V2
 //
-// Export SMS message by mac.
+// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10504,7 +10402,7 @@ func (c *ClientWithResponses) ExportSmsMessageBymacV2WithBodyWithResponse(ctx co
 
 // ExportSmsMessageBymacV2WithResponse Export SMS message by mac V2
 //
-// Export SMS message by mac.
+// Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

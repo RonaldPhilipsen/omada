@@ -149,22 +149,6 @@ type ActiveDeviceRespVO struct {
 	Status *int32 `json:"status,omitempty"`
 }
 
-// ActiveDeviceSnOpenApiVO defines model for ActiveDeviceSnOpenApiVO.
-type ActiveDeviceSnOpenApiVO struct {
-	ActivePairList []ActivePairSnOpenApiDTO `json:"activePairList"`
-
-	// Category It should be a value as follows: basic; ap; l2Switch; l3Switch; gateway
-	Category string `json:"category"`
-}
-
-// ActiveDeviceSnRespVO defines model for ActiveDeviceSnRespVO.
-type ActiveDeviceSnRespVO struct {
-	Sn *string `json:"sn,omitempty"`
-
-	// Status Active device status should be a value as follows: 0: success; -1: failed; -2002: device already active; -2003: license not enough; -2011: license category not match device;)
-	Status *int32 `json:"status,omitempty"`
-}
-
 // ActivePairMultiSiteOpenApiDTO defines model for ActivePairMultiSiteOpenApiDTO.
 type ActivePairMultiSiteOpenApiDTO struct {
 	// DeviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
@@ -192,18 +176,6 @@ type ActivePairOpenApiDTO struct {
 	LicenseType string `json:"licenseType"`
 }
 
-// ActivePairSnOpenApiDTO defines model for ActivePairSnOpenApiDTO.
-type ActivePairSnOpenApiDTO struct {
-	// LicenseId License ID
-	LicenseId *string `json:"licenseId,omitempty"`
-
-	// LicenseType License type should be a value as follows: 1year; 2years; 3years; 4years; 5years; others; trial
-	LicenseType string `json:"licenseType"`
-
-	// Sn Device serial number. It should contains 13 characters.
-	Sn string `json:"sn"`
-}
-
 // AddDeviceByDevicekeyOpenApiVO add devices list
 type AddDeviceByDevicekeyOpenApiVO struct {
 	// DeviceKey device key(QR code)
@@ -216,56 +188,6 @@ type AddDeviceByDevicekeyOpenApiVO struct {
 	Password *string `json:"password,omitempty"`
 
 	// Username device username
-	Username *string `json:"username,omitempty"`
-}
-
-// AddDeviceBySnOpenApiVO Add devices list
-type AddDeviceBySnOpenApiVO struct {
-	// Name Device name should contain 1 to 128 characters.
-	Name *string `json:"name,omitempty"`
-
-	// Password Device password. It should contain 1 to 128 characters.
-	Password *string `json:"password,omitempty"`
-
-	// Sn Device serial number. It should contains 13 characters.
-	Sn *string `json:"sn,omitempty"`
-
-	// Username Device username. It should contain 1 to 128 characters.
-	Username *string `json:"username,omitempty"`
-}
-
-// AddDeviceVO Add devices list
-type AddDeviceVO struct {
-	DeviceKey *string `json:"deviceKey,omitempty"`
-
-	// Name Device name should contain 1 to 128 characters.
-	Name *string `json:"name,omitempty"`
-
-	// Password Device password. It should contain 1 to 64 characters.
-	Password *string `json:"password,omitempty"`
-
-	// Sn Device serial number. It should contains 13 characters.
-	Sn *string `json:"sn,omitempty"`
-
-	// Username Device username. It should contain 1 to 64 characters.
-	Username *string `json:"username,omitempty"`
-}
-
-// AddDeviceWithSiteBySnOpenApiVO Add devices list
-type AddDeviceWithSiteBySnOpenApiVO struct {
-	// Name Device name should contain 1 to 128 characters.
-	Name *string `json:"name,omitempty"`
-
-	// Password Device password. It should contain 1 to 128 characters.
-	Password *string `json:"password,omitempty"`
-
-	// SiteId Site ID
-	SiteId *string `json:"siteId,omitempty"`
-
-	// Sn Device serial number. It should contains 13 characters.
-	Sn *string `json:"sn,omitempty"`
-
-	// Username Device username. It should contain 1 to 128 characters.
 	Username *string `json:"username,omitempty"`
 }
 
@@ -865,24 +787,6 @@ type DeviceInfo struct {
 type DeviceListAddByDevicekeyOpenApiVO struct {
 	// Devices add devices list
 	Devices []AddDeviceByDevicekeyOpenApiVO `json:"devices"`
-}
-
-// DeviceListAddBySnOpenApiVO defines model for DeviceListAddBySnOpenApiVO.
-type DeviceListAddBySnOpenApiVO struct {
-	// Devices Add devices list
-	Devices []AddDeviceBySnOpenApiVO `json:"devices"`
-}
-
-// DeviceListAddMultiSiteBySnOpenApiVO defines model for DeviceListAddMultiSiteBySnOpenApiVO.
-type DeviceListAddMultiSiteBySnOpenApiVO struct {
-	// Devices Add devices list
-	Devices []AddDeviceWithSiteBySnOpenApiVO `json:"devices"`
-}
-
-// DeviceListAddOpenApiVO defines model for DeviceListAddOpenApiVO.
-type DeviceListAddOpenApiVO struct {
-	// Devices Add devices list
-	Devices []AddDeviceVO `json:"devices"`
 }
 
 // DeviceMoveSiteOpenApiVO defines model for DeviceMoveSiteOpenApiVO.
@@ -1751,26 +1655,6 @@ type MonitorDevice struct {
 type MoveSiteIdOpenApiVO struct {
 	// MoveSiteId For batch move site operations, use the "Get batch move site" interface to query the result of this operation.
 	MoveSiteId *string `json:"moveSiteId,omitempty"`
-}
-
-// MspAddDeviceListOpenApiVO defines model for MspAddDeviceListOpenApiVO.
-type MspAddDeviceListOpenApiVO struct {
-	// AddType 0/null indicates SN, and 1 indicates deviceKey
-	AddType *int32 `json:"addType,omitempty"`
-
-	// AllowOffline Whether to allow offline addition. The default value is False
-	AllowOffline *bool `json:"allowOffline,omitempty"`
-
-	// Devices Add devices list
-	Devices []AddDeviceVO `json:"devices"`
-
-	// KeepResult Save the last result
-	KeepResult *bool `json:"keepResult,omitempty"`
-
-	// MspId MSP ID
-	MspId *string `json:"mspId,omitempty"`
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	VerifyCode *string `json:"verifyCode,omitempty"`
 }
 
 // MultiLinkEntryDTO Vigi MultiLink In MLO Mode
@@ -3238,7 +3122,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -3586,45 +3470,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -4346,18 +4191,6 @@ type RollingUpgradeRes struct {
 	UnfinishedCount *int32 `json:"unfinishedCount,omitempty"`
 }
 
-// SelfGlobalBackupVO defines model for SelfGlobalBackupVO.
-type SelfGlobalBackupVO struct {
-	// RetainUser Whether saving user info.
-	RetainUser bool `json:"retainUser"`
-}
-
-// SelfGlobalRestoreVO defines model for SelfGlobalRestoreVO.
-type SelfGlobalRestoreVO struct {
-	// FileName Site backup file name. Parameter [fileName] should be 1 - 128 ASCII characters.
-	FileName string `json:"fileName"`
-}
-
 // SelfSiteRestoreVO Site restore info list to restore. Up to 300 entries are allowed for the site restore info list.
 type SelfSiteRestoreVO struct {
 	// FileName Site backup file name. Parameter [fileName] should be 1 - 128 ASCII characters.
@@ -4466,69 +4299,6 @@ type SpanningTreeSettingVO struct {
 
 	// TcGuard Indicates whether tcGuard is enabled
 	TcGuard *bool `json:"tcGuard,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TagOpenApiVO defines model for TagOpenApiVO.
@@ -4843,15 +4613,6 @@ type UnSupportRadSecOpenApiVO struct {
 	Exist *bool `json:"exist,omitempty"`
 }
 
-// UnbindActiveDeviceSnOpenApiVO defines model for UnbindActiveDeviceSnOpenApiVO.
-type UnbindActiveDeviceSnOpenApiVO struct {
-	// NewSn New serial number. It should contains 13 characters
-	NewSn string `json:"newSn"`
-
-	// OldSn Old serial number. It should contains 13 characters
-	OldSn string `json:"oldSn"`
-}
-
 // UnbindDeviceOpenApiVO defines model for UnbindDeviceOpenApiVO.
 type UnbindDeviceOpenApiVO struct {
 	// DeviceMacs Unbind device mac list, like AA-BB-CC-DD-EE-FF
@@ -4871,28 +4632,6 @@ type UnbindDeviceRespVO struct {
 	Mac         *string `json:"mac,omitempty"`
 
 	// Status Unbind device status should be a value as follows: 0: success;-1: failed
-	Status *int32 `json:"status,omitempty"`
-}
-
-// UnbindDeviceSnOpenApiVO defines model for UnbindDeviceSnOpenApiVO.
-type UnbindDeviceSnOpenApiVO struct {
-	// Sns Unbind device serial number list, serial number should contains 13 characters.
-	Sns []string `json:"sns"`
-}
-
-// UnbindDeviceSnRespVO defines model for UnbindDeviceSnRespVO.
-type UnbindDeviceSnRespVO struct {
-	// Category ap, l2Switch, l3Switch, gateway
-	Category *string `json:"category,omitempty"`
-
-	// LicenseId License ID
-	LicenseId *string `json:"licenseId,omitempty"`
-
-	// LicenseType 1year, 2years, 3years, 4years, 5years, others, trial
-	LicenseType *string `json:"licenseType,omitempty"`
-	Sn          *string `json:"sn,omitempty"`
-
-	// Status unbind device status(0: success;-1: failed;)
 	Status *int32 `json:"status,omitempty"`
 }
 
@@ -5779,9 +5518,6 @@ type GetGridPlanUpgradeModelListParams struct {
 	SearchKey *string `form:"searchKey,omitempty" json:"searchKey,omitempty"`
 }
 
-// AddDevicesForMspJSONRequestBody defines body for AddDevicesForMsp for application/json ContentType.
-type AddDevicesForMspJSONRequestBody = MspAddDeviceListOpenApiVO
-
 // RetryAddDeviceByMspJSONRequestBody defines body for RetryAddDeviceByMsp for application/json ContentType.
 type RetryAddDeviceByMspJSONRequestBody = RetryAddDeviceOpenApiVO
 
@@ -5815,20 +5551,11 @@ type CreateRollbackJSONRequestBody = RollbackCreateInfo
 // BackupFileServerJSONRequestBody defines body for BackupFileServer for application/json ContentType.
 type BackupFileServerJSONRequestBody = FileServerGlobalBackupVO
 
-// BackupSelfServerJSONRequestBody defines body for BackupSelfServer for application/json ContentType.
-type BackupSelfServerJSONRequestBody = SelfGlobalBackupVO
-
 // RestoreFileServerJSONRequestBody defines body for RestoreFileServer for application/json ContentType.
 type RestoreFileServerJSONRequestBody = FileServerGlobalRestoreVO
 
-// RestoreSelfServerJSONRequestBody defines body for RestoreSelfServer for application/json ContentType.
-type RestoreSelfServerJSONRequestBody = SelfGlobalRestoreVO
-
 // ActiveDeviceWithMultiSiteJSONRequestBody defines body for ActiveDeviceWithMultiSite for application/json ContentType.
 type ActiveDeviceWithMultiSiteJSONRequestBody = ActiveDeviceMultiSiteOpenApiVO
-
-// AddDevicesBySnWithMultiSiteJSONRequestBody defines body for AddDevicesBySnWithMultiSite for application/json ContentType.
-type AddDevicesBySnWithMultiSiteJSONRequestBody = DeviceListAddMultiSiteBySnOpenApiVO
 
 // EditUpgradePlanJSONRequestBody defines body for EditUpgradePlan for application/json ContentType.
 type EditUpgradePlanJSONRequestBody = PlanUpgradeEditInfo
@@ -5865,14 +5592,6 @@ type GetDeviceIncidentCountsJSONRequestBody = DeviceIncidentCountRequestOpenApiV
 
 // LocatePortsJSONRequestBody defines body for LocatePorts for application/json ContentType.
 type LocatePortsJSONRequestBody = LocateOswPortsOpenApiVO
-
-// AddDevicesJSONRequestBody defines body for AddDevices for application/json ContentType.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-type AddDevicesJSONRequestBody = DeviceListAddOpenApiVO
-
-// UnbindActiveDeviceBySnJSONRequestBody defines body for UnbindActiveDeviceBySn for application/json ContentType.
-type UnbindActiveDeviceBySnJSONRequestBody = UnbindActiveDeviceSnOpenApiVO
 
 // DeleteTagJSONRequestBody defines body for DeleteTag for application/json ContentType.
 type DeleteTagJSONRequestBody = DeleteTagOpenApiVO
@@ -5933,15 +5652,6 @@ type ActiveDeviceJSONRequestBody = ActiveDeviceOpenApiVO
 
 // AddDevicesByDeviceKeyJSONRequestBody defines body for AddDevicesByDeviceKey for application/json ContentType.
 type AddDevicesByDeviceKeyJSONRequestBody = DeviceListAddByDevicekeyOpenApiVO
-
-// ActiveDeviceBySnJSONRequestBody defines body for ActiveDeviceBySn for application/json ContentType.
-type ActiveDeviceBySnJSONRequestBody = ActiveDeviceSnOpenApiVO
-
-// AddDevicesBySnJSONRequestBody defines body for AddDevicesBySn for application/json ContentType.
-type AddDevicesBySnJSONRequestBody = DeviceListAddBySnOpenApiVO
-
-// UnbindDeviceBySnJSONRequestBody defines body for UnbindDeviceBySn for application/json ContentType.
-type UnbindDeviceBySnJSONRequestBody = UnbindDeviceSnOpenApiVO
 
 // ManuallyUpgradeJSONRequestBody defines body for ManuallyUpgrade for application/json ContentType.
 type ManuallyUpgradeJSONRequestBody = UpgradeRequest
@@ -6100,35 +5810,21 @@ type ClientInterface interface {
 
 	// GetMspAdoptTip MSP get adopt tip
 	//
+	// MSP get adopt tip<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/adopt-tip (the `GetMspAdoptTip` operationId).
 	GetMspAdoptTip(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportMspAddFailDevices Export the device file that failed to add in MSP view.
 	//
-	// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.
+	// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/devices/add/{operateId}/export (the `ExportMspAddFailDevices` operationId).
 	ExportMspAddFailDevices(ctx context.Context, mspId string, customerId string, operateId string, params *ExportMspAddFailDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddDevicesForMspWithBody Batch add devices in MSP view
-	//
-	// Batch add devices in MSP view.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-	AddDevicesForMspWithBody(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddDevicesForMsp Batch add devices in MSP view
-	//
-	// Batch add devices in MSP view.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-	AddDevicesForMsp(ctx context.Context, mspId string, customerId string, siteId string, body AddDevicesForMspJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// RetryAddDeviceByMspWithBody retry add device in msp view
+	//
+	// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6137,6 +5833,8 @@ type ClientInterface interface {
 
 	// RetryAddDeviceByMsp retry add device in msp view
 	//
+	// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDeviceByMsp` operationId).
@@ -6144,25 +5842,35 @@ type ClientInterface interface {
 
 	// ForgetDeviceForMsp Forget one device in MSP view.
 	//
+	// Forget one device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify
+	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/forget (the `ForgetDeviceForMsp` operationId).
 	ForgetDeviceForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAdoptAbleDevicesForMspBatchAdopt Batch get info of adopted device in MSP view.
+	//
+	// Batch get info of adopted device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/batch/info (the `GetAdoptAbleDevicesForMspBatchAdopt` operationId).
 	GetAdoptAbleDevicesForMspBatchAdopt(ctx context.Context, mspId string, params *GetAdoptAbleDevicesForMspBatchAdoptParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAdoptTip Get adopt tip
 	//
+	// Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/adopt-tip (the `GetAdoptTip` operationId).
 	GetAdoptTip(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAutoCheckUpgrade Delete autoCheck upgrade plan
 	//
+	// Delete autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `DeleteAutoCheckUpgrade` operationId).
 	DeleteAutoCheckUpgrade(ctx context.Context, omadacId string, autoCheckId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditAutoCheckUpgradeWithBody Edit autoCheck upgrade plan
+	//
+	// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6171,6 +5879,8 @@ type ClientInterface interface {
 
 	// EditAutoCheckUpgrade Edit autoCheck upgrade plan
 	//
+	// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `EditAutoCheckUpgrade` operationId).
@@ -6178,14 +5888,14 @@ type ClientInterface interface {
 
 	// GetBackupScheduleTask Get backup schedule task
 	//
-	// Get backup schedule task.
+	// Get backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/backupschedule/task (the `GetBackupScheduleTask` operationId).
 	GetBackupScheduleTask(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBackupScheduleTaskWithBody Modify backup schedule task
 	//
-	// Modify backup schedule task.
+	// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6194,7 +5904,7 @@ type ClientInterface interface {
 
 	// ModifyBackupScheduleTask Modify backup schedule task
 	//
-	// Modify backup schedule task.
+	// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6203,14 +5913,14 @@ type ClientInterface interface {
 
 	// GetDeviceAccessMgmtSetting Get device access management setting
 	//
-	// Get device access management setting.
+	// Get device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/device-mgmt (the `GetDeviceAccessMgmtSetting` operationId).
 	GetDeviceAccessMgmtSetting(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDeviceAccessMgmtSettingWithBody Modify device access management setting
 	//
-	// Modify device access management setting.
+	// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6219,7 +5929,7 @@ type ClientInterface interface {
 
 	// ModifyDeviceAccessMgmtSetting Modify device access management setting
 	//
-	// Modify device access management setting.
+	// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6228,24 +5938,28 @@ type ClientInterface interface {
 
 	// SearchGlobalDevice Global search for devices returns the devices under the sites that have permissions.
 	//
+	// Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices (the `SearchGlobalDevice` operationId).
 	SearchGlobalDevice(ctx context.Context, omadacId string, params *SearchGlobalDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportAddFailDevices Export the device file that failed to add in GLOBAL view.
 	//
-	// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.
+	// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/add/{operateId}/export (the `ExportAddFailDevices` operationId).
 	ExportAddFailDevices(ctx context.Context, omadacId string, operateId string, params *ExportAddFailDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAdoptAbleDevicesForGlobalBatchAdopt Batch get info of adopted device in global view.
 	//
+	// Batch get info of adopted device in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/batch/info (the `GetAdoptAbleDevicesForGlobalBatchAdopt` operationId).
 	GetAdoptAbleDevicesForGlobalBatchAdopt(ctx context.Context, omadacId string, params *GetAdoptAbleDevicesForGlobalBatchAdoptParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportGlobalDeviceListWithBody Export device list in GLOBAL view
 	//
-	// Export device list in GLOBAL view.
+	// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6254,7 +5968,7 @@ type ClientInterface interface {
 
 	// ExportGlobalDeviceList Export device list in GLOBAL view
 	//
-	// Export device list in GLOBAL view.
+	// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6263,7 +5977,7 @@ type ClientInterface interface {
 
 	// GetGlobalDeviceIncidentCountsWithBody Get global device incident counts
 	//
-	// Get incident counts for the specified devices globally.
+	// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6272,7 +5986,7 @@ type ClientInterface interface {
 
 	// GetGlobalDeviceIncidentCounts Get global device incident counts
 	//
-	// Get incident counts for the specified devices globally.
+	// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6281,24 +5995,28 @@ type ClientInterface interface {
 
 	// GetGlobalKnownDeviceList Get global known device list
 	//
-	// Get global known device list.
+	// Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/known-devices (the `GetGlobalKnownDeviceList` operationId).
 	GetGlobalKnownDeviceList(ctx context.Context, omadacId string, params *GetGlobalKnownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridAdoptedDevicesStatByGlobal Query the statistics for the list of global adopted devices.
 	//
+	// Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/stat (the `GetGridAdoptedDevicesStatByGlobal` operationId).
 	GetGridAdoptedDevicesStatByGlobal(ctx context.Context, omadacId string, params *GetGridAdoptedDevicesStatByGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGlobalUnknownDeviceList Get global unknown device list
 	//
-	// Get global unknown device list.
+	// Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/unknown-devices (the `GetGlobalUnknownDeviceList` operationId).
 	GetGlobalUnknownDeviceList(ctx context.Context, omadacId string, params *GetGlobalUnknownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadUpgradeFirmwareWithBody Upload upgrade firmware
+	//
+	// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6307,6 +6025,8 @@ type ClientInterface interface {
 
 	// UploadUpgradeFirmware Upload upgrade firmware
 	//
+	// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/upgrade/firmware (the `UploadUpgradeFirmware` operationId).
@@ -6314,14 +6034,14 @@ type ClientInterface interface {
 
 	// DeleteUpgradeFirmware Delete upgrade firmware
 	//
-	// Delete the manually uploaded firmware.
+	// Delete the manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/firmwares/{firmwareId}/upgrade (the `DeleteUpgradeFirmware` operationId).
 	DeleteUpgradeFirmware(ctx context.Context, omadacId string, firmwareId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateFirmwareUpgradePlanWithBody Create firmware upgrade plan based on manually uploaded firmware
 	//
-	// Create an upgrade plan based on manually uploaded firmware.
+	// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6330,7 +6050,7 @@ type ClientInterface interface {
 
 	// CreateFirmwareUpgradePlan Create firmware upgrade plan based on manually uploaded firmware
 	//
-	// Create an upgrade plan based on manually uploaded firmware.
+	// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6339,17 +6059,21 @@ type ClientInterface interface {
 
 	// GetUpgradeFailedDeviceInfos Get the list of devices which upgrade failed
 	//
-	// Get the list of devices which upgrade failed through upgrade logs.
+	// Get the list of devices which upgrade failed through upgrade logs<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-devices (the `GetUpgradeFailedDeviceInfos` operationId).
 	GetUpgradeFailedDeviceInfos(ctx context.Context, omadacId string, upgradeLogId string, params *GetUpgradeFailedDeviceInfosParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUpgradeFailedDeviceFirmwareInfo Get firmware information about the failed device to be upgraded
 	//
+	// Get firmware information about the failed device to be upgraded<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-34558  -  This model in the selected site has already specified a firmware version.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-firmware (the `GetUpgradeFailedDeviceFirmwareInfo` operationId).
 	GetUpgradeFailedDeviceFirmwareInfo(ctx context.Context, omadacId string, upgradeLogId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateFailedDeviceModelPlanWithBody Create Upgrade Plan for Failed Device
+	//
+	// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6358,6 +6082,8 @@ type ClientInterface interface {
 
 	// CreateFailedDeviceModelPlan Create Upgrade Plan for Failed Device
 	//
+	// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-plan (the `CreateFailedDeviceModelPlan` operationId).
@@ -6365,7 +6091,7 @@ type ClientInterface interface {
 
 	// CreateRollbackWithBody Create rollback plan
 	//
-	// You can choose a specific time to create a rollback plan.
+	// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6374,7 +6100,7 @@ type ClientInterface interface {
 
 	// CreateRollback Create rollback plan
 	//
-	// You can choose a specific time to create a rollback plan.
+	// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6383,7 +6109,7 @@ type ClientInterface interface {
 
 	// BackupFileServerWithBody Backup controller config to file server
 	//
-	// Backup controller config to file server.
+	// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6392,7 +6118,7 @@ type ClientInterface interface {
 
 	// BackupFileServer Backup controller config to file server
 	//
-	// Backup controller config to file server.
+	// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6401,39 +6127,21 @@ type ClientInterface interface {
 
 	// GetSelfServerFileList Get controller backup file list in self server
 	//
-	// Get controller backup file list in self server.
+	// Get controller backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/maintenance/backup/files (the `GetSelfServerFileList` operationId).
 	GetSelfServerFileList(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBackupResult Get controller backup result
 	//
-	// Get controller backup result.
+	// Get controller backup result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/maintenance/backup/result (the `GetBackupResult` operationId).
 	GetBackupResult(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// BackupSelfServerWithBody Backup controller config to cloud server
-	//
-	// Backup controller config to cloud server.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-	BackupSelfServerWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// BackupSelfServer Backup controller config to cloud server
-	//
-	// Backup controller config to cloud server.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-	BackupSelfServer(ctx context.Context, omadacId string, body BackupSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// RestoreFileServerWithBody Restore controller config from file server
 	//
-	// Restore controller config from file server.
+	// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6442,7 +6150,7 @@ type ClientInterface interface {
 
 	// RestoreFileServer Restore controller config from file server
 	//
-	// Restore controller config from file server.
+	// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6451,37 +6159,21 @@ type ClientInterface interface {
 
 	// GetRestoreResult Get controller restore result
 	//
-	// Get controller restore result.
+	// Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated gateway model.<br/>-30317  -  Cannot restore a site-level backup file into the controller. Please go to global Dashboard > Site List to import<br/>-30318  -  Invalid file. To restore controller data, please go to Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/maintenance/restore/result (the `GetRestoreResult` operationId).
 	GetRestoreResult(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RestoreSelfServerWithBody Restore controller config from cloud server
-	//
-	// Restore controller config from cloud server.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-	RestoreSelfServerWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RestoreSelfServer Restore controller config from cloud server
-	//
-	// Restore controller config from cloud server.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-	RestoreSelfServer(ctx context.Context, omadacId string, body RestoreSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ExportPreConfigDevicesGlobal Export preconfigured devices in GLOBAL view.
+	//
+	// Export preconfigured devices in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/migrate/exportPreDevice (the `ExportPreConfigDevicesGlobal` operationId).
 	ExportPreConfigDevicesGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ActiveDeviceWithMultiSiteWithBody Batch active devices with multi site
 	//
-	// Batch active devices with multi site.
+	// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6490,7 +6182,7 @@ type ClientInterface interface {
 
 	// ActiveDeviceWithMultiSite Batch active devices with multi site
 	//
-	// Batch active devices with multi site.
+	// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6499,39 +6191,21 @@ type ClientInterface interface {
 
 	// GetAddDevicesStatusMultiSite Batch get added device status with multi site
 	//
-	// Batch get added device status with multi site.
+	// Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/multi-devices/add/{operateId}/status (the `GetAddDevicesStatusMultiSite` operationId).
 	GetAddDevicesStatusMultiSite(ctx context.Context, omadacId string, operateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddDevicesBySnWithMultiSiteWithBody Batch add devices by SN with multi site
-	//
-	// Batch add devices by SN with multi site.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-	AddDevicesBySnWithMultiSiteWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddDevicesBySnWithMultiSite Batch add devices by SN with multi site
-	//
-	// Batch add devices by SN with multi site.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-	AddDevicesBySnWithMultiSite(ctx context.Context, omadacId string, body AddDevicesBySnWithMultiSiteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// DeleteUpgradePlan Delete firmware upgrade plan
 	//
-	// Delete firmware upgrade plan.
+	// Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/plans/{planId}/upgrade/overview (the `DeleteUpgradePlan` operationId).
 	DeleteUpgradePlan(ctx context.Context, omadacId string, planId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditUpgradePlanWithBody Edit firmware upgrade plan
 	//
-	// Edit firmware upgrade plan.
+	// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6540,7 +6214,7 @@ type ClientInterface interface {
 
 	// EditUpgradePlan Edit firmware upgrade plan
 	//
-	// Edit firmware upgrade plan.
+	// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6549,7 +6223,7 @@ type ClientInterface interface {
 
 	// BackupSitesFileServerWithBody Backup multi sites config to file server
 	//
-	// Backup multi sites config to file server. At most 300 sites can backup.
+	// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6558,7 +6232,7 @@ type ClientInterface interface {
 
 	// BackupSitesFileServer Backup multi sites config to file server
 	//
-	// Backup multi sites config to file server. At most 300 sites can backup.
+	// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6567,7 +6241,7 @@ type ClientInterface interface {
 
 	// BackupSitesSelfServerWithBody Backup multi sites config to self server
 	//
-	// Backup multi sites config to self server. At most 300 sites can backup.
+	// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6576,7 +6250,7 @@ type ClientInterface interface {
 
 	// BackupSitesSelfServer Backup multi sites config to self server
 	//
-	// Backup multi sites config to self server. At most 300 sites can backup.
+	// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6585,7 +6259,7 @@ type ClientInterface interface {
 
 	// RestoreSitesFileServerWithBody Restore multi sites config from file server
 	//
-	// Restore multi sites config from file server. At most 300 sites can be restored.
+	// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6594,7 +6268,7 @@ type ClientInterface interface {
 
 	// RestoreSitesFileServer Restore multi sites config from file server
 	//
-	// Restore multi sites config from file server. At most 300 sites can be restored.
+	// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6603,7 +6277,7 @@ type ClientInterface interface {
 
 	// RestoreSitesSelfServerWithBody Restore multi sites config from self server
 	//
-	// Restore multi sites config from self server. At most 300 sites can be restored.
+	// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6612,7 +6286,7 @@ type ClientInterface interface {
 
 	// RestoreSitesSelfServer Restore multi sites config from self server
 	//
-	// Restore multi sites config from self server. At most 300 sites can be restored.
+	// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6621,21 +6295,21 @@ type ClientInterface interface {
 
 	// GetCheckFirmwareTaskResult Get the result of the given check latest firmware task
 	//
-	// Get the result of the firmware update task, containing a list of devices with firmware updates
+	// Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/all-devices/check-latest-firmware-tasks/{taskId} (the `GetCheckFirmwareTaskResult` operationId).
 	GetCheckFirmwareTaskResult(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OnlineCheckUpgrade Start check latest firmware for all devices
 	//
-	// Start a task to query the latest firmware of all devices in the cloud.
+	// Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/all-devices/start-check-latest-firmware (the `OnlineCheckUpgrade` operationId).
 	OnlineCheckUpgrade(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MoveSiteForApsWithBody Move aps to another site
 	//
-	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6644,7 +6318,7 @@ type ClientInterface interface {
 
 	// MoveSiteForAps Move aps to another site
 	//
-	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6653,14 +6327,14 @@ type ClientInterface interface {
 
 	// GetSiteBackupResult Get site backup result
 	//
-	// Get site backup result.
+	// Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/backup/result (the `GetSiteBackupResult` operationId).
 	GetSiteBackupResult(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchAdoptWithBody batch adopt device
 	//
-	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6669,7 +6343,7 @@ type ClientInterface interface {
 
 	// BatchAdopt batch adopt device
 	//
-	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6678,7 +6352,7 @@ type ClientInterface interface {
 
 	// OnlineRollingUpgradeByQueryWithBody Start batch rolling upgrade By Query
 	//
-	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6687,7 +6361,7 @@ type ClientInterface interface {
 
 	// OnlineRollingUpgradeByQuery Start batch rolling upgrade By Query
 	//
-	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6696,29 +6370,35 @@ type ClientInterface interface {
 
 	// DownloadDeviceInfo Download device information.
 	//
+	// Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/{deviceMac}/downloadDeviceInfo/{type} (the `DownloadDeviceInfo` operationId).
 	DownloadDeviceInfo(ctx context.Context, omadacId string, siteId string, deviceMac string, pType string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDeviceWhiteList Get the whitelist list of devices.
+	//
+	// Get the whitelist list of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/device-white-list (the `GetDeviceWhiteList` operationId).
 	GetDeviceWhiteList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDeviceList Get site device list
 	//
-	// Get site device list.
+	// Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices (the `GetDeviceList` operationId).
 	GetDeviceList(ctx context.Context, omadacId string, siteId string, params *GetDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllDeviceBySite Get device list info.
 	//
+	// Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/all (the `GetAllDeviceBySite` operationId).
 	GetAllDeviceBySite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CopyDeviceConfigurationWithBody Copy configuration
 	//
-	// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+	// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6727,7 +6407,7 @@ type ClientInterface interface {
 
 	// CopyDeviceConfiguration Copy configuration
 	//
-	// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+	// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6736,7 +6416,7 @@ type ClientInterface interface {
 
 	// ExportSiteDeviceListWithBody Export device list of site
 	//
-	// Export device list of site.
+	// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6745,7 +6425,7 @@ type ClientInterface interface {
 
 	// ExportSiteDeviceList Export device list of site
 	//
-	// Export device list of site.
+	// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6754,14 +6434,14 @@ type ClientInterface interface {
 
 	// GetForgetProcess Get batch forget process
 	//
-	// Get process of the batch forget operation. The expire time of result is 300 seconds.
+	// Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/forget/{forgetId}/status (the `GetForgetProcess` operationId).
 	GetForgetProcess(ctx context.Context, omadacId string, siteId string, forgetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDeviceIncidentCountsWithBody Get site device incident counts
 	//
-	// Get incident counts for the specified devices in a site.
+	// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6770,7 +6450,7 @@ type ClientInterface interface {
 
 	// GetDeviceIncidentCounts Get site device incident counts
 	//
-	// Get incident counts for the specified devices in a site.
+	// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6779,12 +6459,16 @@ type ClientInterface interface {
 
 	// LocatePortsWithBody Locate multiple ports of multiple switches
 	//
+	// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/locate/switch-ports (the `LocatePorts` operationId).
 	LocatePortsWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LocatePorts Locate multiple ports of multiple switches
+	//
+	// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6793,54 +6477,14 @@ type ClientInterface interface {
 
 	// GetMoveSiteProcess Get batch move site process
 	//
-	// Get process of the batch move site operation. The expire time of result is 300 seconds.
+	// Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/move/{moveSiteId}/status (the `GetMoveSiteProcess` operationId).
 	GetMoveSiteProcess(ctx context.Context, omadacId string, siteId string, moveSiteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddDevicesWithBody Batch add devices
-	//
-	// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	AddDevicesWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddDevices Batch add devices
-	//
-	// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	AddDevices(ctx context.Context, omadacId string, siteId string, body AddDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UnbindActiveDeviceBySnWithBody Change the license from the old device to the new device
-	//
-	// Change the license from the old device to the new device (using the same license).
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-	UnbindActiveDeviceBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UnbindActiveDeviceBySn Change the license from the old device to the new device
-	//
-	// Change the license from the old device to the new device (using the same license).
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-	UnbindActiveDeviceBySn(ctx context.Context, omadacId string, siteId string, body UnbindActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// DeleteTagWithBody Delete an existing tag
 	//
-	// Delete an existing tag.
+	// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6849,7 +6493,7 @@ type ClientInterface interface {
 
 	// DeleteTag Delete an existing tag
 	//
-	// Delete an existing tag.
+	// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6858,14 +6502,14 @@ type ClientInterface interface {
 
 	// GetTags Get tag list
 	//
-	// Get tag list.
+	// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Map Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/tag (the `GetTags` operationId).
 	GetTags(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTagWithBody Modify an existing tag
 	//
-	// Modify an existing tag.
+	// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6874,7 +6518,7 @@ type ClientInterface interface {
 
 	// ModifyTag Modify an existing tag
 	//
-	// Modify an existing tag.
+	// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6883,7 +6527,7 @@ type ClientInterface interface {
 
 	// AddTagWithBody Create new tag
 	//
-	// Create new tag.
+	// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6892,7 +6536,7 @@ type ClientInterface interface {
 
 	// AddTag Create new tag
 	//
-	// Create new tag.
+	// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6901,14 +6545,14 @@ type ClientInterface interface {
 
 	// ExistUnSupportRadSecDevice Check for unsupported RadSec devices.
 	//
-	// Get the result of detecting devices that do not support the RadSec feature.
+	// Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/un-support-radsec (the `ExistUnSupportRadSecDevice` operationId).
 	ExistUnSupportRadSecDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadUpgradeFileWithBody Upload device firmware
 	//
-	// Upload device firmware for manually upgrade.
+	// Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for upgrading.<br/>-39022  -  This file size is too large.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6917,12 +6561,16 @@ type ClientInterface interface {
 
 	// GetUplinkDeviceInfoWithBody Query uplink information for specified device MAC addresses under the site.
 	//
+	// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/uplink-info (the `GetUplinkDeviceInfo` operationId).
 	GetUplinkDeviceInfoWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUplinkDeviceInfo Query uplink information for specified device MAC addresses under the site.
+	//
+	// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6931,12 +6579,16 @@ type ClientInterface interface {
 
 	// RetryAddDeviceWithBody Retry add device
 	//
+	// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDevice` operationId).
 	RetryAddDeviceWithBody(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RetryAddDevice Retry add device
+	//
+	// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6945,47 +6597,49 @@ type ClientInterface interface {
 
 	// GetDeviceAdoptResult Get device adopt result
 	//
-	// Get device adopt result.
+	// Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/adopt-result (the `GetDeviceAdoptResult` operationId).
 	GetDeviceAdoptResult(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CheckMacType Check the device type by mac.
 	//
+	// Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/check-mac-type (the `CheckMacType` operationId).
 	CheckMacType(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ForceProvisionDevice Force provision device
 	//
-	// Force provision device.
+	// Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/force-provision (the `ForceProvisionDevice` operationId).
 	ForceProvisionDevice(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ForgetDevice Forget device
 	//
-	// Forget device.
+	// Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during upgrading.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/forget (the `ForgetDevice` operationId).
 	ForgetDevice(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSingleForgetProcess Get forget process of device
 	//
-	// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.
+	// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/forget/{forgetId}/status (the `GetSingleForgetProcess` operationId).
 	GetSingleForgetProcess(ctx context.Context, omadacId string, siteId string, deviceMac string, forgetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFirmwareInfo Get the latest firmware info of the device
 	//
-	// Get latest firmware info of the device, including the latest firmware version and release logs.
+	// Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/latest-firmware-info (the `GetFirmwareInfo` operationId).
 	GetFirmwareInfo(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LocateDeviceWithBody Locate device
 	//
-	// Locate device.
+	// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6994,7 +6648,7 @@ type ClientInterface interface {
 
 	// LocateDevice Locate device
 	//
-	// Locate device.
+	// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7003,31 +6657,35 @@ type ClientInterface interface {
 
 	// GetSingleMoveSiteProcess Get move site process of device
 	//
-	// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds
+	// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/move/{moveSiteId}/status (the `GetSingleMoveSiteProcess` operationId).
 	GetSingleMoveSiteProcess(ctx context.Context, omadacId string, siteId string, deviceMac string, moveSiteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOnlineUpgradeRes Get online upgrade result
 	//
-	// Get the result of the online upgrade.
+	// Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/online-upgrade-result (the `GetOnlineUpgradeRes` operationId).
 	GetOnlineUpgradeRes(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RebootDevice Reboot device
 	//
-	// Reboot device.
+	// Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during upgrading.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/reboot (the `RebootDevice` operationId).
 	RebootDevice(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDeviceRememberMe Get device remember Config
 	//
+	// Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `GetDeviceRememberMe` operationId).
 	GetDeviceRememberMe(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDeviceRememberMeWithBody Modify device remember Config
+	//
+	// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7036,6 +6694,8 @@ type ClientInterface interface {
 
 	// ModifyDeviceRememberMe Modify device remember Config
 	//
+	// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `ModifyDeviceRememberMe` operationId).
@@ -7043,14 +6703,14 @@ type ClientInterface interface {
 
 	// DeleteReplaceRecord Delete replace record
 	//
-	// Delete replace record.
+	// Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/replace-device (the `DeleteReplaceRecord` operationId).
 	DeleteReplaceRecord(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateReplaceRecordWithBody Create replace record
 	//
-	// Create replace record.
+	// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7059,7 +6719,7 @@ type ClientInterface interface {
 
 	// CreateReplaceRecord Create replace record
 	//
-	// Create replace record.
+	// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7068,7 +6728,7 @@ type ClientInterface interface {
 
 	// ModifyReplaceRecordWithBody Modify replace record
 	//
-	// Modify replace record.
+	// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7077,7 +6737,7 @@ type ClientInterface interface {
 
 	// ModifyReplaceRecord Modify replace record
 	//
-	// Modify replace record.
+	// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7086,7 +6746,7 @@ type ClientInterface interface {
 
 	// CheckReplaceRecordWithBody Check replace record
 	//
-	// Check replace record.
+	// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7095,7 +6755,7 @@ type ClientInterface interface {
 
 	// CheckReplaceRecord Check replace record
 	//
-	// Check replace record.
+	// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7104,7 +6764,7 @@ type ClientInterface interface {
 
 	// MoveSiteWithBody Move site
 	//
-	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7113,7 +6773,7 @@ type ClientInterface interface {
 
 	// MoveSite Move site
 	//
-	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7122,7 +6782,7 @@ type ClientInterface interface {
 
 	// AdoptDeviceWithBody Start adopt device
 	//
-	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7131,7 +6791,7 @@ type ClientInterface interface {
 
 	// AdoptDevice Start adopt device
 	//
-	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7140,43 +6800,49 @@ type ClientInterface interface {
 
 	// OnlineUpgrade Start online upgrade
 	//
-	// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+	// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39026  -  The upgrade file is the same with the current version.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/start-online-upgrade (the `OnlineUpgrade` operationId).
 	OnlineUpgrade(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOnlineTimeline Get device online timeline
 	//
+	// Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/timeline (the `GetOnlineTimeline` operationId).
 	GetOnlineTimeline(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnlineTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridAdoptedBridgeDevicesBySite Get Bridge group grouped devices
 	//
-	// Get Bridge group grouped devices.
+	// Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/bridge-devices/adopted (the `GetGridAdoptedBridgeDevicesBySite` operationId).
 	GetGridAdoptedBridgeDevicesBySite(ctx context.Context, omadacId string, siteId string, params *GetGridAdoptedBridgeDevicesBySiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridPendingBridgeDevicesBySite Get Bridge group ungrouped devices
 	//
-	// Get Bridge group ungrouped devices.
+	// Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/bridge-devices/pending (the `GetGridPendingBridgeDevicesBySite` operationId).
 	GetGridPendingBridgeDevicesBySite(ctx context.Context, omadacId string, siteId string, params *GetGridPendingBridgeDevicesBySiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridPendingDevicesBySite Get adoptable device list of target site
 	//
-	// Get adoptable device list of target site.
+	// Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/devices/pending (the `GetGridPendingDevicesBySite` operationId).
 	GetGridPendingDevicesBySite(ctx context.Context, omadacId string, siteId string, params *GetGridPendingDevicesBySiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIntelliRecoverSetting Get intelli recover setting
 	//
+	// Get intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/config (the `GetIntelliRecoverSetting` operationId).
 	GetIntelliRecoverSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIntelliRecoverSettingWithBody Modify intelli recover setting
+	//
+	// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7185,6 +6851,8 @@ type ClientInterface interface {
 
 	// ModifyIntelliRecoverSetting Modify intelli recover setting
 	//
+	// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/modify (the `ModifyIntelliRecoverSetting` operationId).
@@ -7192,17 +6860,21 @@ type ClientInterface interface {
 
 	// GetSelfServerSiteFileList Get site backup file list in self server
 	//
-	// Get site backup file list in self server.
+	// Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/maintenance/backup/files (the `GetSelfServerSiteFileList` operationId).
 	GetSelfServerSiteFileList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportPreConfigDevices Export preconfigured devices of site.
 	//
+	// Export preconfigured devices of site.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/migrate/exportPreDevice (the `ExportPreConfigDevices` operationId).
 	ExportPreConfigDevices(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddMonitorDevicesWithBody Add device into intelli recover device list
+	//
+	// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7211,12 +6883,16 @@ type ClientInterface interface {
 
 	// AddMonitorDevices Add device into intelli recover device list
 	//
+	// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/add (the `AddMonitorDevices` operationId).
 	AddMonitorDevices(ctx context.Context, omadacId string, siteId string, body AddMonitorDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMonitorDevicesWithBody Delete the intelli recover device
+	//
+	// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7225,6 +6901,8 @@ type ClientInterface interface {
 
 	// DeleteMonitorDevices Delete the intelli recover device
 	//
+	// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/delete (the `DeleteMonitorDevices` operationId).
@@ -7232,15 +6910,21 @@ type ClientInterface interface {
 
 	// GetEligibleDeviceList Obtain the list of devices that can be monitored
 	//
+	// Obtain the list of devices that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/eligible-device-grids (the `GetEligibleDeviceList` operationId).
 	GetEligibleDeviceList(ctx context.Context, omadacId string, siteId string, params *GetEligibleDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridMonitorDevice Get the intelli recover device list
 	//
+	// Get the intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/grids (the `GetGridMonitorDevice` operationId).
 	GetGridMonitorDevice(ctx context.Context, omadacId string, siteId string, params *GetGridMonitorDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RebootDeviceUplinkPoeWithBody Reboot the device uplinkDevice poe
+	//
+	// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7249,12 +6933,16 @@ type ClientInterface interface {
 
 	// RebootDeviceUplinkPoe Reboot the device uplinkDevice poe
 	//
+	// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/reboot-uplink-poe (the `RebootDeviceUplinkPoe` operationId).
 	RebootDeviceUplinkPoe(ctx context.Context, omadacId string, siteId string, body RebootDeviceUplinkPoeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VerifyMonitorDeviceWithBody Verify if the device is allowed to be monitored
+	//
+	// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7263,6 +6951,8 @@ type ClientInterface interface {
 
 	// VerifyMonitorDevice Verify if the device is allowed to be monitored
 	//
+	// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/verify (the `VerifyMonitorDevice` operationId).
@@ -7270,7 +6960,7 @@ type ClientInterface interface {
 
 	// ActiveDeviceWithBody Batch active devices
 	//
-	// Batch active devices.
+	// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7279,7 +6969,7 @@ type ClientInterface interface {
 
 	// ActiveDevice Batch active devices
 	//
-	// Batch active devices.
+	// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7288,12 +6978,14 @@ type ClientInterface interface {
 
 	// GetAddDevicesStatus Batch get added device status
 	//
-	// Batch get added device status.
+	// Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/add/{operateId}/status (the `GetAddDevicesStatus` operationId).
 	GetAddDevicesStatus(ctx context.Context, omadacId string, siteId string, operateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddDevicesByDeviceKeyWithBody Batch add devices by DEVICE KEY.
+	//
+	// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7302,6 +6994,8 @@ type ClientInterface interface {
 
 	// AddDevicesByDeviceKey Batch add devices by DEVICE KEY.
 	//
+	// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/devicekey-add (the `AddDevicesByDeviceKey` operationId).
@@ -7309,82 +7003,28 @@ type ClientInterface interface {
 
 	// GetManuallyUpgradeRes Get the result of the given manually upgrade task
 	//
-	// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+	// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/manually-upgrade-tasks/{taskId} (the `GetManuallyUpgradeRes` operationId).
 	GetManuallyUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CancelRollingUpgrade End the rolling upgrade task
 	//
-	// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version
+	// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/rolling-upgrade-tasks/{taskId} (the `CancelRollingUpgrade` operationId).
 	CancelRollingUpgrade(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRollingUpgradeRes Get the result of the given rolling upgrade task
 	//
-	// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+	// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/rolling-upgrade-tasks/{taskId} (the `GetRollingUpgradeRes` operationId).
 	GetRollingUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ActiveDeviceBySnWithBody Batch active devices by SN
-	//
-	// Batch active devices by SN.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-	ActiveDeviceBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ActiveDeviceBySn Batch active devices by SN
-	//
-	// Batch active devices by SN.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-	ActiveDeviceBySn(ctx context.Context, omadacId string, siteId string, body ActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddDevicesBySnWithBody Batch add devices by SN
-	//
-	// Batch add devices by SN.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-	AddDevicesBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddDevicesBySn Batch add devices by SN
-	//
-	// Batch add devices by SN.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-	AddDevicesBySn(ctx context.Context, omadacId string, siteId string, body AddDevicesBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UnbindDeviceBySnWithBody Batch unbind devices by SN
-	//
-	// Batch unbind devices by SN.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-	UnbindDeviceBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UnbindDeviceBySn Batch unbind devices by SN
-	//
-	// Batch unbind devices by SN.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-	UnbindDeviceBySn(ctx context.Context, omadacId string, siteId string, body UnbindDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ManuallyUpgradeWithBody Start manually upgrade
 	//
-	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7393,7 +7033,7 @@ type ClientInterface interface {
 
 	// ManuallyUpgrade Start manually upgrade
 	//
-	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7402,7 +7042,7 @@ type ClientInterface interface {
 
 	// OnlineRollingUpgradeWithBody Start batch rolling upgrade
 	//
-	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7411,7 +7051,7 @@ type ClientInterface interface {
 
 	// OnlineRollingUpgrade Start batch rolling upgrade
 	//
-	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7420,7 +7060,7 @@ type ClientInterface interface {
 
 	// UpdateDeviceTagWithBody Set device tag for given devices
 	//
-	// Set device tag for given devices.
+	// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7429,7 +7069,7 @@ type ClientInterface interface {
 
 	// UpdateDeviceTag Set device tag for given devices
 	//
-	// Set device tag for given devices.
+	// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7438,7 +7078,7 @@ type ClientInterface interface {
 
 	// UnbindDeviceWithBody Batch unbind devices
 	//
-	// Batch unbind devices.
+	// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7447,7 +7087,7 @@ type ClientInterface interface {
 
 	// UnbindDevice Batch unbind devices
 	//
-	// Batch unbind devices.
+	// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7456,19 +7096,21 @@ type ClientInterface interface {
 
 	// GetPoePortsList Get PoE ports list
 	//
+	// Get PoE ports list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/poe-ports (the `GetPoePortsList` operationId).
 	GetPoePortsList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPoeScheduleList Get PoE schedule list
 	//
-	// Get poe schedule list.(Pagination)
+	// Get poe schedule list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/poe-schedules (the `GetPoeScheduleList` operationId).
 	GetPoeScheduleList(ctx context.Context, omadacId string, siteId string, params *GetPoeScheduleListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoeScheduleWithBody Create new PoE Schedule
 	//
-	// Create new Poe Schedule.
+	// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7477,7 +7119,7 @@ type ClientInterface interface {
 
 	// CreatePoeSchedule Create new PoE Schedule
 	//
-	// Create new Poe Schedule.
+	// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7486,14 +7128,14 @@ type ClientInterface interface {
 
 	// DeletePoeSchedule Delete PoE Schedule
 	//
-	// Delete Poe Schedule.
+	// Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/poe-schedules/{poeScheduleId} (the `DeletePoeSchedule` operationId).
 	DeletePoeSchedule(ctx context.Context, omadacId string, siteId string, poeScheduleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPoeScheduleWithBody Modify PoE Schedule
 	//
-	// Modify Poe Schedule.
+	// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7502,7 +7144,7 @@ type ClientInterface interface {
 
 	// ModifyPoeSchedule Modify PoE Schedule
 	//
-	// Modify Poe Schedule.
+	// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7511,12 +7153,14 @@ type ClientInterface interface {
 
 	// GetPortScheduleList Get port schedule list
 	//
+	// Get port schedule list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/port-schedules (the `GetPortScheduleList` operationId).
 	GetPortScheduleList(ctx context.Context, omadacId string, siteId string, params *GetPortScheduleListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePortScheduleWithBody Create new Port Schedule
 	//
-	// Create new Port Schedule.
+	// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7525,7 +7169,7 @@ type ClientInterface interface {
 
 	// CreatePortSchedule Create new Port Schedule
 	//
-	// Create new Port Schedule.
+	// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7534,10 +7178,14 @@ type ClientInterface interface {
 
 	// DeletePortSchedule Delete Port Schedule
 	//
+	// Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `DeletePortSchedule` operationId).
 	DeletePortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPortScheduleWithBody Modify Port Schedule
+	//
+	// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7546,6 +7194,8 @@ type ClientInterface interface {
 
 	// ModifyPortSchedule Modify Port Schedule
 	//
+	// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `ModifyPortSchedule` operationId).
@@ -7553,10 +7203,14 @@ type ClientInterface interface {
 
 	// GetPortSchedulePorts Get device ports list supporting port schedule
 	//
+	// Get device ports list supporting port schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/port-status-ports (the `GetPortSchedulePorts` operationId).
 	GetPortSchedulePorts(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAutoSelectDevicesWithBody Get auto select devices in quick-config page.
+	//
+	// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7565,6 +7219,8 @@ type ClientInterface interface {
 
 	// GetAutoSelectDevices Get auto select devices in quick-config page.
 	//
+	// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/auto-select-devices (the `GetAutoSelectDevices` operationId).
@@ -7572,12 +7228,14 @@ type ClientInterface interface {
 
 	// GetRebootScheduleList1 Get reboot schedule list
 	//
-	// Get reboot schedule list.
+	// Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules (the `GetRebootScheduleList1` operationId).
 	GetRebootScheduleList1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateRebootSchedule1WithBody Create new reboot schedule
+	//
+	// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7586,6 +7244,8 @@ type ClientInterface interface {
 
 	// CreateRebootSchedule1 Create new reboot schedule
 	//
+	// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules (the `CreateRebootSchedule1` operationId).
@@ -7593,10 +7253,14 @@ type ClientInterface interface {
 
 	// DeleteRebootSchedule1 Delete reboot schedule
 	//
+	// Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `DeleteRebootSchedule1` operationId).
 	DeleteRebootSchedule1(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRebootSchedule1WithBody Modify reboot schedule
+	//
+	// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7605,6 +7269,8 @@ type ClientInterface interface {
 
 	// ModifyRebootSchedule1 Modify reboot schedule
 	//
+	// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `ModifyRebootSchedule1` operationId).
@@ -7612,12 +7278,14 @@ type ClientInterface interface {
 
 	// GetUpgradeScheduleList Get upgrade schedule list
 	//
-	// Get upgrade schedule list.
+	// Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules (the `GetUpgradeScheduleList` operationId).
 	GetUpgradeScheduleList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateUpgradeScheduleWithBody Create new upgrade schedule
+	//
+	// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7626,6 +7294,8 @@ type ClientInterface interface {
 
 	// CreateUpgradeSchedule Create new upgrade schedule
 	//
+	// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules (the `CreateUpgradeSchedule` operationId).
@@ -7633,10 +7303,14 @@ type ClientInterface interface {
 
 	// DeleteUpgradeSchedule Delete upgrade schedule
 	//
+	// Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `DeleteUpgradeSchedule` operationId).
 	DeleteUpgradeSchedule(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyUpgradeScheduleWithBody Modify upgrade schedule
+	//
+	// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7645,6 +7319,8 @@ type ClientInterface interface {
 
 	// ModifyUpgradeSchedule Modify upgrade schedule
 	//
+	// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `ModifyUpgradeSchedule` operationId).
@@ -7652,12 +7328,14 @@ type ClientInterface interface {
 
 	// GetRebootScheduleList Get reboot schedule template list
 	//
-	// Get reboot schedule list template.
+	// Get reboot schedule list template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules (the `GetRebootScheduleList` operationId).
 	GetRebootScheduleList(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateRebootScheduleWithBody Create new reboot schedule template
+	//
+	// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7666,6 +7344,8 @@ type ClientInterface interface {
 
 	// CreateRebootSchedule Create new reboot schedule template
 	//
+	// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules (the `CreateRebootSchedule` operationId).
@@ -7673,10 +7353,14 @@ type ClientInterface interface {
 
 	// DeleteRebootSchedule Delete reboot schedule template
 	//
+	// Delete reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `DeleteRebootSchedule` operationId).
 	DeleteRebootSchedule(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRebootScheduleWithBody Modify reboot schedule template
+	//
+	// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7685,6 +7369,8 @@ type ClientInterface interface {
 
 	// ModifyRebootSchedule Modify reboot schedule template
 	//
+	// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `ModifyRebootSchedule` operationId).
@@ -7692,14 +7378,14 @@ type ClientInterface interface {
 
 	// GetPortScheduleListTemplate Get port Schedule list
 	//
-	// Get port Schedule list with the given omadacId and siteTemplateId.
+	// Get port Schedule list with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/port-schedules (the `GetPortScheduleListTemplate` operationId).
 	GetPortScheduleListTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddPortScheduleTemplateWithBody Create a new Port Schedule Template
 	//
-	// Create a new Port Schedule Template with the given params.
+	// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7708,7 +7394,7 @@ type ClientInterface interface {
 
 	// AddPortScheduleTemplate Create a new Port Schedule Template
 	//
-	// Create a new Port Schedule Template with the given params.
+	// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7717,14 +7403,14 @@ type ClientInterface interface {
 
 	// RemovePortScheduleTemplate Delete Port Schedule Template
 	//
-	// Delete Port Schedule Template with the given params.
+	// Delete Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/port-schedules/{type}/{portScheduleId} (the `RemovePortScheduleTemplate` operationId).
 	RemovePortScheduleTemplate(ctx context.Context, omadacId string, siteTemplateId string, pType string, portScheduleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPortScheduleTemplateWithBody Modify a Port Schedule Template
 	//
-	// Modify a Port Schedule Template with the given params.
+	// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7733,7 +7419,7 @@ type ClientInterface interface {
 
 	// ModifyPortScheduleTemplate Modify a Port Schedule Template
 	//
-	// Modify a Port Schedule Template with the given params.
+	// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7742,12 +7428,14 @@ type ClientInterface interface {
 
 	// GetGridAutoCheckUpgrade Get autocheck upgrade plan
 	//
-	// Paging to get autocheck upgrade plan.
+	// Paging to get autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/autoCheck (the `GetGridAutoCheckUpgrade` operationId).
 	GetGridAutoCheckUpgrade(ctx context.Context, omadacId string, params *GetGridAutoCheckUpgradeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateAutoCheckUpgradeWithBody Create autocheck upgrade plan
+	//
+	// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7756,6 +7444,8 @@ type ClientInterface interface {
 
 	// CreateAutoCheckUpgrade Create autocheck upgrade plan
 	//
+	// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/upgrade/autoCheck (the `CreateAutoCheckUpgrade` operationId).
@@ -7763,17 +7453,21 @@ type ClientInterface interface {
 
 	// CheckUploadUpgradeFirmwareLimit Check the limit of the firmware pool
 	//
+	// Check the limit of the firmware pool<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34577  -  The file size has exceeded the limit.
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmware-size/{firmwareSize} (the `CheckUploadUpgradeFirmwareLimit` operationId).
 	CheckUploadUpgradeFirmwareLimit(ctx context.Context, omadacId string, firmwareSize string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridFirmwareList Get the uploaded firmware list
 	//
-	// Paging to get the uploaded firmware list.
+	// Paging to get the uploaded firmware list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/firmwares (the `GetGridFirmwareList` operationId).
 	GetGridFirmwareList(ctx context.Context, omadacId string, params *GetGridFirmwareListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditFirmwareUpgradeWithBody Edit the uploaded firmware
+	//
+	// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7782,6 +7476,8 @@ type ClientInterface interface {
 
 	// EditFirmwareUpgrade Edit the uploaded firmware
 	//
+	// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId} (the `EditFirmwareUpgrade` operationId).
@@ -7789,12 +7485,14 @@ type ClientInterface interface {
 
 	// GetTargetFirmwareAllSites Get all sites of target firmware
 	//
+	// Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for upgrading.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId}/target-sites (the `GetTargetFirmwareAllSites` operationId).
 	GetTargetFirmwareAllSites(ctx context.Context, omadacId string, firmwareId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetModelBySitesWithBody Get the model of the specified site
 	//
-	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7803,7 +7501,7 @@ type ClientInterface interface {
 
 	// GetModelBySites Get the model of the specified site
 	//
-	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7812,21 +7510,21 @@ type ClientInterface interface {
 
 	// GetcriticalModelNum Get the number of critical models
 	//
-	// You can get the number of critical models.
+	// You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/critical (the `GetcriticalModelNum` operationId).
 	GetcriticalModelNum(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridFirmwarePoolList Get firmware pool list
 	//
-	// Paging to get firmware pool list.
+	// Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/firmwares (the `GetGridFirmwarePoolList` operationId).
 	GetGridFirmwarePoolList(ctx context.Context, omadacId string, params *GetGridFirmwarePoolListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetModelFirmwareReleaseNotesWithBody Get release notes information
 	//
-	// Get release notes information of a firmware series.
+	// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7835,7 +7533,7 @@ type ClientInterface interface {
 
 	// GetModelFirmwareReleaseNotes Get release notes information
 	//
-	// Get release notes information of a firmware series.
+	// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7844,21 +7542,21 @@ type ClientInterface interface {
 
 	// GetGridUpgradeLogs Get firmware upgrade logs
 	//
-	// Paging to get firmware upgrade logs.
+	// Paging to get firmware upgrade logs.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/logs (the `GetGridUpgradeLogs` operationId).
 	GetGridUpgradeLogs(ctx context.Context, omadacId string, params *GetGridUpgradeLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetEmailReminderSwitchStatus Get Email Reminder Switch Status
 	//
-	// You can get email reminder switch status.
+	// You can get email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/mail/reminder (the `GetEmailReminderSwitchStatus` operationId).
 	GetEmailReminderSwitchStatus(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyEmailReminderSwitchStatusWithBody Modify Email Reminder Switch Status
 	//
-	// You can modify email reminder switch status.
+	// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7867,7 +7565,7 @@ type ClientInterface interface {
 
 	// ModifyEmailReminderSwitchStatus Modify Email Reminder Switch Status
 	//
-	// You can modify email reminder switch status.
+	// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7876,14 +7574,14 @@ type ClientInterface interface {
 
 	// GetGridUpgradePlans Get firmware upgrade plans
 	//
-	// Paging to get firmware upgrade plans.
+	// Paging to get firmware upgrade plans.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/plans (the `GetGridUpgradePlans` operationId).
 	GetGridUpgradePlans(ctx context.Context, omadacId string, params *GetGridUpgradePlansParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateUpgradePlanWithBody Create firmware upgrade plan
 	//
-	// Create firmware upgrade plan.
+	// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7892,7 +7590,7 @@ type ClientInterface interface {
 
 	// CreateUpgradePlan Create firmware upgrade plan
 	//
-	// Create firmware upgrade plan.
+	// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7901,14 +7599,14 @@ type ClientInterface interface {
 
 	// GetTryBetaStatus Get try-beta switch status
 	//
-	// You can get try-beta switch status.
+	// You can get try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/try-beta (the `GetTryBetaStatus` operationId).
 	GetTryBetaStatus(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTryBetaStatusWithBody Modify try-beta switch status
 	//
-	// You can modify the try-beta switch status.
+	// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7917,7 +7615,7 @@ type ClientInterface interface {
 
 	// ModifyTryBetaStatus Modify try-beta switch status
 	//
-	// You can modify the try-beta switch status.
+	// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7926,14 +7624,14 @@ type ClientInterface interface {
 
 	// GetTryBetaChannel Get try-beta Channel Info
 	//
-	// You can get try-beta channel info.
+	// You can get try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/try-beta/channel (the `GetTryBetaChannel` operationId).
 	GetTryBetaChannel(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTryBetaChannelWithBody Modify try-beta Channel Info
 	//
-	// You can modify try-beta channel info.
+	// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7942,7 +7640,7 @@ type ClientInterface interface {
 
 	// ModifyTryBetaChannel Modify try-beta Channel Info
 	//
-	// You can modify try-beta channel info.
+	// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7951,7 +7649,7 @@ type ClientInterface interface {
 
 	// GetPlanUpgradeModelInfoWithBody Get the upgradeable information of the selected model
 	//
-	// Get the upgradeable information of the selected model.
+	// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7960,7 +7658,7 @@ type ClientInterface interface {
 
 	// GetPlanUpgradeModelInfo Get the upgradeable information of the selected model
 	//
-	// Get the upgradeable information of the selected model.
+	// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7969,14 +7667,14 @@ type ClientInterface interface {
 
 	// GetGridPlanUpgradeModelList Get the list of models
 	//
-	// Get the list of models on the Controller upgrade plan page.
+	// Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/plan/models (the `GetGridPlanUpgradeModelList` operationId).
 	GetGridPlanUpgradeModelList(ctx context.Context, omadacId string, params *GetGridPlanUpgradeModelListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridPlanUpgradeSiteListWithBody Get the sites of the selected model
 	//
-	// Paging to get the sites of the selected model.
+	// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7985,7 +7683,7 @@ type ClientInterface interface {
 
 	// GetGridPlanUpgradeSiteList Get the sites of the selected model
 	//
-	// Paging to get the sites of the selected model.
+	// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7994,6 +7692,8 @@ type ClientInterface interface {
 }
 
 // GetMspAdoptTip MSP get adopt tip
+//
+// MSP get adopt tip<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/adopt-tip (the `GetMspAdoptTip` operationId).
 func (c *Client) GetMspAdoptTip(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8010,7 +7710,7 @@ func (c *Client) GetMspAdoptTip(ctx context.Context, mspId string, reqEditors ..
 
 // ExportMspAddFailDevices Export the device file that failed to add in MSP view.
 //
-// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.
+// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/devices/add/{operateId}/export (the `ExportMspAddFailDevices` operationId).
 func (c *Client) ExportMspAddFailDevices(ctx context.Context, mspId string, customerId string, operateId string, params *ExportMspAddFailDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8025,45 +7725,9 @@ func (c *Client) ExportMspAddFailDevices(ctx context.Context, mspId string, cust
 	return c.Client.Do(req)
 }
 
-// AddDevicesForMspWithBody Batch add devices in MSP view
-//
-// Batch add devices in MSP view.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-func (c *Client) AddDevicesForMspWithBody(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesForMspRequestWithBody(c.Server, mspId, customerId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddDevicesForMsp Batch add devices in MSP view
-//
-// Batch add devices in MSP view.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-func (c *Client) AddDevicesForMsp(ctx context.Context, mspId string, customerId string, siteId string, body AddDevicesForMspJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesForMspRequest(c.Server, mspId, customerId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // RetryAddDeviceByMspWithBody retry add device in msp view
+//
+// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -8082,6 +7746,8 @@ func (c *Client) RetryAddDeviceByMspWithBody(ctx context.Context, mspId string, 
 
 // RetryAddDeviceByMsp retry add device in msp view
 //
+// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDeviceByMsp` operationId).
@@ -8099,6 +7765,8 @@ func (c *Client) RetryAddDeviceByMsp(ctx context.Context, mspId string, customer
 
 // ForgetDeviceForMsp Forget one device in MSP view.
 //
+// Forget one device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify
+//
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/forget (the `ForgetDeviceForMsp` operationId).
 func (c *Client) ForgetDeviceForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewForgetDeviceForMspRequest(c.Server, mspId, customerId, siteId, deviceMac)
@@ -8113,6 +7781,8 @@ func (c *Client) ForgetDeviceForMsp(ctx context.Context, mspId string, customerI
 }
 
 // GetAdoptAbleDevicesForMspBatchAdopt Batch get info of adopted device in MSP view.
+//
+// Batch get info of adopted device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/devices/batch/info (the `GetAdoptAbleDevicesForMspBatchAdopt` operationId).
 func (c *Client) GetAdoptAbleDevicesForMspBatchAdopt(ctx context.Context, mspId string, params *GetAdoptAbleDevicesForMspBatchAdoptParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8129,6 +7799,8 @@ func (c *Client) GetAdoptAbleDevicesForMspBatchAdopt(ctx context.Context, mspId 
 
 // GetAdoptTip Get adopt tip
 //
+// Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+//
 // Corresponds with GET /openapi/v1/{omadacId}/adopt-tip (the `GetAdoptTip` operationId).
 func (c *Client) GetAdoptTip(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAdoptTipRequest(c.Server, omadacId)
@@ -8144,6 +7816,8 @@ func (c *Client) GetAdoptTip(ctx context.Context, omadacId string, reqEditors ..
 
 // DeleteAutoCheckUpgrade Delete autoCheck upgrade plan
 //
+// Delete autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `DeleteAutoCheckUpgrade` operationId).
 func (c *Client) DeleteAutoCheckUpgrade(ctx context.Context, omadacId string, autoCheckId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteAutoCheckUpgradeRequest(c.Server, omadacId, autoCheckId)
@@ -8158,6 +7832,8 @@ func (c *Client) DeleteAutoCheckUpgrade(ctx context.Context, omadacId string, au
 }
 
 // EditAutoCheckUpgradeWithBody Edit autoCheck upgrade plan
+//
+// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8176,6 +7852,8 @@ func (c *Client) EditAutoCheckUpgradeWithBody(ctx context.Context, omadacId stri
 
 // EditAutoCheckUpgrade Edit autoCheck upgrade plan
 //
+// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `EditAutoCheckUpgrade` operationId).
@@ -8193,7 +7871,7 @@ func (c *Client) EditAutoCheckUpgrade(ctx context.Context, omadacId string, auto
 
 // GetBackupScheduleTask Get backup schedule task
 //
-// Get backup schedule task.
+// Get backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/backupschedule/task (the `GetBackupScheduleTask` operationId).
 func (c *Client) GetBackupScheduleTask(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8210,7 +7888,7 @@ func (c *Client) GetBackupScheduleTask(ctx context.Context, omadacId string, req
 
 // ModifyBackupScheduleTaskWithBody Modify backup schedule task
 //
-// Modify backup schedule task.
+// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8229,7 +7907,7 @@ func (c *Client) ModifyBackupScheduleTaskWithBody(ctx context.Context, omadacId 
 
 // ModifyBackupScheduleTask Modify backup schedule task
 //
-// Modify backup schedule task.
+// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8248,7 +7926,7 @@ func (c *Client) ModifyBackupScheduleTask(ctx context.Context, omadacId string, 
 
 // GetDeviceAccessMgmtSetting Get device access management setting
 //
-// Get device access management setting.
+// Get device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/device-mgmt (the `GetDeviceAccessMgmtSetting` operationId).
 func (c *Client) GetDeviceAccessMgmtSetting(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8265,7 +7943,7 @@ func (c *Client) GetDeviceAccessMgmtSetting(ctx context.Context, omadacId string
 
 // ModifyDeviceAccessMgmtSettingWithBody Modify device access management setting
 //
-// Modify device access management setting.
+// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8284,7 +7962,7 @@ func (c *Client) ModifyDeviceAccessMgmtSettingWithBody(ctx context.Context, omad
 
 // ModifyDeviceAccessMgmtSetting Modify device access management setting
 //
-// Modify device access management setting.
+// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8303,6 +7981,8 @@ func (c *Client) ModifyDeviceAccessMgmtSetting(ctx context.Context, omadacId str
 
 // SearchGlobalDevice Global search for devices returns the devices under the sites that have permissions.
 //
+// Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/devices (the `SearchGlobalDevice` operationId).
 func (c *Client) SearchGlobalDevice(ctx context.Context, omadacId string, params *SearchGlobalDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSearchGlobalDeviceRequest(c.Server, omadacId, params)
@@ -8318,7 +7998,7 @@ func (c *Client) SearchGlobalDevice(ctx context.Context, omadacId string, params
 
 // ExportAddFailDevices Export the device file that failed to add in GLOBAL view.
 //
-// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.
+// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 //
 // Corresponds with GET /openapi/v1/{omadacId}/devices/add/{operateId}/export (the `ExportAddFailDevices` operationId).
 func (c *Client) ExportAddFailDevices(ctx context.Context, omadacId string, operateId string, params *ExportAddFailDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8335,6 +8015,8 @@ func (c *Client) ExportAddFailDevices(ctx context.Context, omadacId string, oper
 
 // GetAdoptAbleDevicesForGlobalBatchAdopt Batch get info of adopted device in global view.
 //
+// Batch get info of adopted device in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+//
 // Corresponds with GET /openapi/v1/{omadacId}/devices/batch/info (the `GetAdoptAbleDevicesForGlobalBatchAdopt` operationId).
 func (c *Client) GetAdoptAbleDevicesForGlobalBatchAdopt(ctx context.Context, omadacId string, params *GetAdoptAbleDevicesForGlobalBatchAdoptParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAdoptAbleDevicesForGlobalBatchAdoptRequest(c.Server, omadacId, params)
@@ -8350,7 +8032,7 @@ func (c *Client) GetAdoptAbleDevicesForGlobalBatchAdopt(ctx context.Context, oma
 
 // ExportGlobalDeviceListWithBody Export device list in GLOBAL view
 //
-// Export device list in GLOBAL view.
+// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -8369,7 +8051,7 @@ func (c *Client) ExportGlobalDeviceListWithBody(ctx context.Context, omadacId st
 
 // ExportGlobalDeviceList Export device list in GLOBAL view
 //
-// Export device list in GLOBAL view.
+// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8388,7 +8070,7 @@ func (c *Client) ExportGlobalDeviceList(ctx context.Context, omadacId string, bo
 
 // GetGlobalDeviceIncidentCountsWithBody Get global device incident counts
 //
-// Get incident counts for the specified devices globally.
+// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -8407,7 +8089,7 @@ func (c *Client) GetGlobalDeviceIncidentCountsWithBody(ctx context.Context, omad
 
 // GetGlobalDeviceIncidentCounts Get global device incident counts
 //
-// Get incident counts for the specified devices globally.
+// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8426,7 +8108,7 @@ func (c *Client) GetGlobalDeviceIncidentCounts(ctx context.Context, omadacId str
 
 // GetGlobalKnownDeviceList Get global known device list
 //
-// Get global known device list.
+// Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/devices/known-devices (the `GetGlobalKnownDeviceList` operationId).
 func (c *Client) GetGlobalKnownDeviceList(ctx context.Context, omadacId string, params *GetGlobalKnownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8443,6 +8125,8 @@ func (c *Client) GetGlobalKnownDeviceList(ctx context.Context, omadacId string, 
 
 // GetGridAdoptedDevicesStatByGlobal Query the statistics for the list of global adopted devices.
 //
+// Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/devices/stat (the `GetGridAdoptedDevicesStatByGlobal` operationId).
 func (c *Client) GetGridAdoptedDevicesStatByGlobal(ctx context.Context, omadacId string, params *GetGridAdoptedDevicesStatByGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridAdoptedDevicesStatByGlobalRequest(c.Server, omadacId, params)
@@ -8458,7 +8142,7 @@ func (c *Client) GetGridAdoptedDevicesStatByGlobal(ctx context.Context, omadacId
 
 // GetGlobalUnknownDeviceList Get global unknown device list
 //
-// Get global unknown device list.
+// Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/devices/unknown-devices (the `GetGlobalUnknownDeviceList` operationId).
 func (c *Client) GetGlobalUnknownDeviceList(ctx context.Context, omadacId string, params *GetGlobalUnknownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8474,6 +8158,8 @@ func (c *Client) GetGlobalUnknownDeviceList(ctx context.Context, omadacId string
 }
 
 // UploadUpgradeFirmwareWithBody Upload upgrade firmware
+//
+// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8492,6 +8178,8 @@ func (c *Client) UploadUpgradeFirmwareWithBody(ctx context.Context, omadacId str
 
 // UploadUpgradeFirmware Upload upgrade firmware
 //
+// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/upgrade/firmware (the `UploadUpgradeFirmware` operationId).
@@ -8509,7 +8197,7 @@ func (c *Client) UploadUpgradeFirmware(ctx context.Context, omadacId string, par
 
 // DeleteUpgradeFirmware Delete upgrade firmware
 //
-// Delete the manually uploaded firmware.
+// Delete the manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/firmwares/{firmwareId}/upgrade (the `DeleteUpgradeFirmware` operationId).
 func (c *Client) DeleteUpgradeFirmware(ctx context.Context, omadacId string, firmwareId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8526,7 +8214,7 @@ func (c *Client) DeleteUpgradeFirmware(ctx context.Context, omadacId string, fir
 
 // CreateFirmwareUpgradePlanWithBody Create firmware upgrade plan based on manually uploaded firmware
 //
-// Create an upgrade plan based on manually uploaded firmware.
+// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8545,7 +8233,7 @@ func (c *Client) CreateFirmwareUpgradePlanWithBody(ctx context.Context, omadacId
 
 // CreateFirmwareUpgradePlan Create firmware upgrade plan based on manually uploaded firmware
 //
-// Create an upgrade plan based on manually uploaded firmware.
+// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8564,7 +8252,7 @@ func (c *Client) CreateFirmwareUpgradePlan(ctx context.Context, omadacId string,
 
 // GetUpgradeFailedDeviceInfos Get the list of devices which upgrade failed
 //
-// Get the list of devices which upgrade failed through upgrade logs.
+// Get the list of devices which upgrade failed through upgrade logs<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-devices (the `GetUpgradeFailedDeviceInfos` operationId).
 func (c *Client) GetUpgradeFailedDeviceInfos(ctx context.Context, omadacId string, upgradeLogId string, params *GetUpgradeFailedDeviceInfosParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8581,6 +8269,8 @@ func (c *Client) GetUpgradeFailedDeviceInfos(ctx context.Context, omadacId strin
 
 // GetUpgradeFailedDeviceFirmwareInfo Get firmware information about the failed device to be upgraded
 //
+// Get firmware information about the failed device to be upgraded<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-34558  -  This model in the selected site has already specified a firmware version.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-firmware (the `GetUpgradeFailedDeviceFirmwareInfo` operationId).
 func (c *Client) GetUpgradeFailedDeviceFirmwareInfo(ctx context.Context, omadacId string, upgradeLogId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUpgradeFailedDeviceFirmwareInfoRequest(c.Server, omadacId, upgradeLogId)
@@ -8595,6 +8285,8 @@ func (c *Client) GetUpgradeFailedDeviceFirmwareInfo(ctx context.Context, omadacI
 }
 
 // CreateFailedDeviceModelPlanWithBody Create Upgrade Plan for Failed Device
+//
+// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8613,6 +8305,8 @@ func (c *Client) CreateFailedDeviceModelPlanWithBody(ctx context.Context, omadac
 
 // CreateFailedDeviceModelPlan Create Upgrade Plan for Failed Device
 //
+// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-plan (the `CreateFailedDeviceModelPlan` operationId).
@@ -8630,7 +8324,7 @@ func (c *Client) CreateFailedDeviceModelPlan(ctx context.Context, omadacId strin
 
 // CreateRollbackWithBody Create rollback plan
 //
-// You can choose a specific time to create a rollback plan.
+// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8649,7 +8343,7 @@ func (c *Client) CreateRollbackWithBody(ctx context.Context, omadacId string, up
 
 // CreateRollback Create rollback plan
 //
-// You can choose a specific time to create a rollback plan.
+// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8668,7 +8362,7 @@ func (c *Client) CreateRollback(ctx context.Context, omadacId string, upgradeLog
 
 // BackupFileServerWithBody Backup controller config to file server
 //
-// Backup controller config to file server.
+// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8687,7 +8381,7 @@ func (c *Client) BackupFileServerWithBody(ctx context.Context, omadacId string, 
 
 // BackupFileServer Backup controller config to file server
 //
-// Backup controller config to file server.
+// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8706,7 +8400,7 @@ func (c *Client) BackupFileServer(ctx context.Context, omadacId string, body Bac
 
 // GetSelfServerFileList Get controller backup file list in self server
 //
-// Get controller backup file list in self server.
+// Get controller backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/maintenance/backup/files (the `GetSelfServerFileList` operationId).
 func (c *Client) GetSelfServerFileList(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8723,7 +8417,7 @@ func (c *Client) GetSelfServerFileList(ctx context.Context, omadacId string, req
 
 // GetBackupResult Get controller backup result
 //
-// Get controller backup result.
+// Get controller backup result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/maintenance/backup/result (the `GetBackupResult` operationId).
 func (c *Client) GetBackupResult(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8738,47 +8432,9 @@ func (c *Client) GetBackupResult(ctx context.Context, omadacId string, reqEditor
 	return c.Client.Do(req)
 }
 
-// BackupSelfServerWithBody Backup controller config to cloud server
-//
-// Backup controller config to cloud server.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-func (c *Client) BackupSelfServerWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewBackupSelfServerRequestWithBody(c.Server, omadacId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// BackupSelfServer Backup controller config to cloud server
-//
-// Backup controller config to cloud server.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-func (c *Client) BackupSelfServer(ctx context.Context, omadacId string, body BackupSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewBackupSelfServerRequest(c.Server, omadacId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // RestoreFileServerWithBody Restore controller config from file server
 //
-// Restore controller config from file server.
+// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8797,7 +8453,7 @@ func (c *Client) RestoreFileServerWithBody(ctx context.Context, omadacId string,
 
 // RestoreFileServer Restore controller config from file server
 //
-// Restore controller config from file server.
+// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8816,7 +8472,7 @@ func (c *Client) RestoreFileServer(ctx context.Context, omadacId string, body Re
 
 // GetRestoreResult Get controller restore result
 //
-// Get controller restore result.
+// Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated gateway model.<br/>-30317  -  Cannot restore a site-level backup file into the controller. Please go to global Dashboard > Site List to import<br/>-30318  -  Invalid file. To restore controller data, please go to Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/maintenance/restore/result (the `GetRestoreResult` operationId).
 func (c *Client) GetRestoreResult(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8831,45 +8487,9 @@ func (c *Client) GetRestoreResult(ctx context.Context, omadacId string, reqEdito
 	return c.Client.Do(req)
 }
 
-// RestoreSelfServerWithBody Restore controller config from cloud server
-//
-// Restore controller config from cloud server.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-func (c *Client) RestoreSelfServerWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRestoreSelfServerRequestWithBody(c.Server, omadacId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RestoreSelfServer Restore controller config from cloud server
-//
-// Restore controller config from cloud server.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-func (c *Client) RestoreSelfServer(ctx context.Context, omadacId string, body RestoreSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRestoreSelfServerRequest(c.Server, omadacId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ExportPreConfigDevicesGlobal Export preconfigured devices in GLOBAL view.
+//
+// Export preconfigured devices in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/migrate/exportPreDevice (the `ExportPreConfigDevicesGlobal` operationId).
 func (c *Client) ExportPreConfigDevicesGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8886,7 +8506,7 @@ func (c *Client) ExportPreConfigDevicesGlobal(ctx context.Context, omadacId stri
 
 // ActiveDeviceWithMultiSiteWithBody Batch active devices with multi site
 //
-// Batch active devices with multi site.
+// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8905,7 +8525,7 @@ func (c *Client) ActiveDeviceWithMultiSiteWithBody(ctx context.Context, omadacId
 
 // ActiveDeviceWithMultiSite Batch active devices with multi site
 //
-// Batch active devices with multi site.
+// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8924,7 +8544,7 @@ func (c *Client) ActiveDeviceWithMultiSite(ctx context.Context, omadacId string,
 
 // GetAddDevicesStatusMultiSite Batch get added device status with multi site
 //
-// Batch get added device status with multi site.
+// Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 //
 // Corresponds with GET /openapi/v1/{omadacId}/multi-devices/add/{operateId}/status (the `GetAddDevicesStatusMultiSite` operationId).
 func (c *Client) GetAddDevicesStatusMultiSite(ctx context.Context, omadacId string, operateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8939,47 +8559,9 @@ func (c *Client) GetAddDevicesStatusMultiSite(ctx context.Context, omadacId stri
 	return c.Client.Do(req)
 }
 
-// AddDevicesBySnWithMultiSiteWithBody Batch add devices by SN with multi site
-//
-// Batch add devices by SN with multi site.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-func (c *Client) AddDevicesBySnWithMultiSiteWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesBySnWithMultiSiteRequestWithBody(c.Server, omadacId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddDevicesBySnWithMultiSite Batch add devices by SN with multi site
-//
-// Batch add devices by SN with multi site.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-func (c *Client) AddDevicesBySnWithMultiSite(ctx context.Context, omadacId string, body AddDevicesBySnWithMultiSiteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesBySnWithMultiSiteRequest(c.Server, omadacId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // DeleteUpgradePlan Delete firmware upgrade plan
 //
-// Delete firmware upgrade plan.
+// Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/plans/{planId}/upgrade/overview (the `DeleteUpgradePlan` operationId).
 func (c *Client) DeleteUpgradePlan(ctx context.Context, omadacId string, planId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8996,7 +8578,7 @@ func (c *Client) DeleteUpgradePlan(ctx context.Context, omadacId string, planId 
 
 // EditUpgradePlanWithBody Edit firmware upgrade plan
 //
-// Edit firmware upgrade plan.
+// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9015,7 +8597,7 @@ func (c *Client) EditUpgradePlanWithBody(ctx context.Context, omadacId string, p
 
 // EditUpgradePlan Edit firmware upgrade plan
 //
-// Edit firmware upgrade plan.
+// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9034,7 +8616,7 @@ func (c *Client) EditUpgradePlan(ctx context.Context, omadacId string, planId st
 
 // BackupSitesFileServerWithBody Backup multi sites config to file server
 //
-// Backup multi sites config to file server. At most 300 sites can backup.
+// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9053,7 +8635,7 @@ func (c *Client) BackupSitesFileServerWithBody(ctx context.Context, omadacId str
 
 // BackupSitesFileServer Backup multi sites config to file server
 //
-// Backup multi sites config to file server. At most 300 sites can backup.
+// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9072,7 +8654,7 @@ func (c *Client) BackupSitesFileServer(ctx context.Context, omadacId string, bod
 
 // BackupSitesSelfServerWithBody Backup multi sites config to self server
 //
-// Backup multi sites config to self server. At most 300 sites can backup.
+// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9091,7 +8673,7 @@ func (c *Client) BackupSitesSelfServerWithBody(ctx context.Context, omadacId str
 
 // BackupSitesSelfServer Backup multi sites config to self server
 //
-// Backup multi sites config to self server. At most 300 sites can backup.
+// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9110,7 +8692,7 @@ func (c *Client) BackupSitesSelfServer(ctx context.Context, omadacId string, bod
 
 // RestoreSitesFileServerWithBody Restore multi sites config from file server
 //
-// Restore multi sites config from file server. At most 300 sites can be restored.
+// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9129,7 +8711,7 @@ func (c *Client) RestoreSitesFileServerWithBody(ctx context.Context, omadacId st
 
 // RestoreSitesFileServer Restore multi sites config from file server
 //
-// Restore multi sites config from file server. At most 300 sites can be restored.
+// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9148,7 +8730,7 @@ func (c *Client) RestoreSitesFileServer(ctx context.Context, omadacId string, bo
 
 // RestoreSitesSelfServerWithBody Restore multi sites config from self server
 //
-// Restore multi sites config from self server. At most 300 sites can be restored.
+// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9167,7 +8749,7 @@ func (c *Client) RestoreSitesSelfServerWithBody(ctx context.Context, omadacId st
 
 // RestoreSitesSelfServer Restore multi sites config from self server
 //
-// Restore multi sites config from self server. At most 300 sites can be restored.
+// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9186,7 +8768,7 @@ func (c *Client) RestoreSitesSelfServer(ctx context.Context, omadacId string, bo
 
 // GetCheckFirmwareTaskResult Get the result of the given check latest firmware task
 //
-// # Get the result of the firmware update task, containing a list of devices with firmware updates
+// Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/all-devices/check-latest-firmware-tasks/{taskId} (the `GetCheckFirmwareTaskResult` operationId).
 func (c *Client) GetCheckFirmwareTaskResult(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9203,7 +8785,7 @@ func (c *Client) GetCheckFirmwareTaskResult(ctx context.Context, omadacId string
 
 // OnlineCheckUpgrade Start check latest firmware for all devices
 //
-// Start a task to query the latest firmware of all devices in the cloud.
+// Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/all-devices/start-check-latest-firmware (the `OnlineCheckUpgrade` operationId).
 func (c *Client) OnlineCheckUpgrade(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9220,7 +8802,7 @@ func (c *Client) OnlineCheckUpgrade(ctx context.Context, omadacId string, siteId
 
 // MoveSiteForApsWithBody Move aps to another site
 //
-// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9239,7 +8821,7 @@ func (c *Client) MoveSiteForApsWithBody(ctx context.Context, omadacId string, si
 
 // MoveSiteForAps Move aps to another site
 //
-// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9258,7 +8840,7 @@ func (c *Client) MoveSiteForAps(ctx context.Context, omadacId string, siteId str
 
 // GetSiteBackupResult Get site backup result
 //
-// Get site backup result.
+// Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/backup/result (the `GetSiteBackupResult` operationId).
 func (c *Client) GetSiteBackupResult(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9275,7 +8857,7 @@ func (c *Client) GetSiteBackupResult(ctx context.Context, omadacId string, siteI
 
 // BatchAdoptWithBody batch adopt device
 //
-// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -9294,7 +8876,7 @@ func (c *Client) BatchAdoptWithBody(ctx context.Context, omadacId string, siteId
 
 // BatchAdopt batch adopt device
 //
-// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9313,7 +8895,7 @@ func (c *Client) BatchAdopt(ctx context.Context, omadacId string, siteId string,
 
 // OnlineRollingUpgradeByQueryWithBody Start batch rolling upgrade By Query
 //
-// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9332,7 +8914,7 @@ func (c *Client) OnlineRollingUpgradeByQueryWithBody(ctx context.Context, omadac
 
 // OnlineRollingUpgradeByQuery Start batch rolling upgrade By Query
 //
-// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9351,6 +8933,8 @@ func (c *Client) OnlineRollingUpgradeByQuery(ctx context.Context, omadacId strin
 
 // DownloadDeviceInfo Download device information.
 //
+// Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/{deviceMac}/downloadDeviceInfo/{type} (the `DownloadDeviceInfo` operationId).
 func (c *Client) DownloadDeviceInfo(ctx context.Context, omadacId string, siteId string, deviceMac string, pType string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDownloadDeviceInfoRequest(c.Server, omadacId, siteId, deviceMac, pType)
@@ -9365,6 +8949,8 @@ func (c *Client) DownloadDeviceInfo(ctx context.Context, omadacId string, siteId
 }
 
 // GetDeviceWhiteList Get the whitelist list of devices.
+//
+// Get the whitelist list of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/device-white-list (the `GetDeviceWhiteList` operationId).
 func (c *Client) GetDeviceWhiteList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9381,7 +8967,7 @@ func (c *Client) GetDeviceWhiteList(ctx context.Context, omadacId string, siteId
 
 // GetDeviceList Get site device list
 //
-// Get site device list.
+// Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices (the `GetDeviceList` operationId).
 func (c *Client) GetDeviceList(ctx context.Context, omadacId string, siteId string, params *GetDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9398,6 +8984,8 @@ func (c *Client) GetDeviceList(ctx context.Context, omadacId string, siteId stri
 
 // GetAllDeviceBySite Get device list info.
 //
+// Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/all (the `GetAllDeviceBySite` operationId).
 func (c *Client) GetAllDeviceBySite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllDeviceBySiteRequest(c.Server, omadacId, siteId)
@@ -9413,7 +9001,7 @@ func (c *Client) GetAllDeviceBySite(ctx context.Context, omadacId string, siteId
 
 // CopyDeviceConfigurationWithBody Copy configuration
 //
-// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9432,7 +9020,7 @@ func (c *Client) CopyDeviceConfigurationWithBody(ctx context.Context, omadacId s
 
 // CopyDeviceConfiguration Copy configuration
 //
-// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9451,7 +9039,7 @@ func (c *Client) CopyDeviceConfiguration(ctx context.Context, omadacId string, s
 
 // ExportSiteDeviceListWithBody Export device list of site
 //
-// Export device list of site.
+// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -9470,7 +9058,7 @@ func (c *Client) ExportSiteDeviceListWithBody(ctx context.Context, omadacId stri
 
 // ExportSiteDeviceList Export device list of site
 //
-// Export device list of site.
+// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9489,7 +9077,7 @@ func (c *Client) ExportSiteDeviceList(ctx context.Context, omadacId string, site
 
 // GetForgetProcess Get batch forget process
 //
-// Get process of the batch forget operation. The expire time of result is 300 seconds.
+// Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/forget/{forgetId}/status (the `GetForgetProcess` operationId).
 func (c *Client) GetForgetProcess(ctx context.Context, omadacId string, siteId string, forgetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9506,7 +9094,7 @@ func (c *Client) GetForgetProcess(ctx context.Context, omadacId string, siteId s
 
 // GetDeviceIncidentCountsWithBody Get site device incident counts
 //
-// Get incident counts for the specified devices in a site.
+// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9525,7 +9113,7 @@ func (c *Client) GetDeviceIncidentCountsWithBody(ctx context.Context, omadacId s
 
 // GetDeviceIncidentCounts Get site device incident counts
 //
-// Get incident counts for the specified devices in a site.
+// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9544,6 +9132,8 @@ func (c *Client) GetDeviceIncidentCounts(ctx context.Context, omadacId string, s
 
 // LocatePortsWithBody Locate multiple ports of multiple switches
 //
+// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/locate/switch-ports (the `LocatePorts` operationId).
@@ -9560,6 +9150,8 @@ func (c *Client) LocatePortsWithBody(ctx context.Context, omadacId string, siteI
 }
 
 // LocatePorts Locate multiple ports of multiple switches
+//
+// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9578,7 +9170,7 @@ func (c *Client) LocatePorts(ctx context.Context, omadacId string, siteId string
 
 // GetMoveSiteProcess Get batch move site process
 //
-// Get process of the batch move site operation. The expire time of result is 300 seconds.
+// Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/move/{moveSiteId}/status (the `GetMoveSiteProcess` operationId).
 func (c *Client) GetMoveSiteProcess(ctx context.Context, omadacId string, siteId string, moveSiteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9593,87 +9185,9 @@ func (c *Client) GetMoveSiteProcess(ctx context.Context, omadacId string, siteId
 	return c.Client.Do(req)
 }
 
-// AddDevicesWithBody Batch add devices
-//
-// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) AddDevicesWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesRequestWithBody(c.Server, omadacId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddDevices Batch add devices
-//
-// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) AddDevices(ctx context.Context, omadacId string, siteId string, body AddDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesRequest(c.Server, omadacId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UnbindActiveDeviceBySnWithBody Change the license from the old device to the new device
-//
-// Change the license from the old device to the new device (using the same license).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-func (c *Client) UnbindActiveDeviceBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnbindActiveDeviceBySnRequestWithBody(c.Server, omadacId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UnbindActiveDeviceBySn Change the license from the old device to the new device
-//
-// Change the license from the old device to the new device (using the same license).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-func (c *Client) UnbindActiveDeviceBySn(ctx context.Context, omadacId string, siteId string, body UnbindActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnbindActiveDeviceBySnRequest(c.Server, omadacId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // DeleteTagWithBody Delete an existing tag
 //
-// Delete an existing tag.
+// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9692,7 +9206,7 @@ func (c *Client) DeleteTagWithBody(ctx context.Context, omadacId string, siteId 
 
 // DeleteTag Delete an existing tag
 //
-// Delete an existing tag.
+// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9711,7 +9225,7 @@ func (c *Client) DeleteTag(ctx context.Context, omadacId string, siteId string, 
 
 // GetTags Get tag list
 //
-// Get tag list.
+// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Map Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/tag (the `GetTags` operationId).
 func (c *Client) GetTags(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9728,7 +9242,7 @@ func (c *Client) GetTags(ctx context.Context, omadacId string, siteId string, re
 
 // ModifyTagWithBody Modify an existing tag
 //
-// Modify an existing tag.
+// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9747,7 +9261,7 @@ func (c *Client) ModifyTagWithBody(ctx context.Context, omadacId string, siteId 
 
 // ModifyTag Modify an existing tag
 //
-// Modify an existing tag.
+// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9766,7 +9280,7 @@ func (c *Client) ModifyTag(ctx context.Context, omadacId string, siteId string, 
 
 // AddTagWithBody Create new tag
 //
-// Create new tag.
+// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9785,7 +9299,7 @@ func (c *Client) AddTagWithBody(ctx context.Context, omadacId string, siteId str
 
 // AddTag Create new tag
 //
-// Create new tag.
+// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9804,7 +9318,7 @@ func (c *Client) AddTag(ctx context.Context, omadacId string, siteId string, bod
 
 // ExistUnSupportRadSecDevice Check for unsupported RadSec devices.
 //
-// Get the result of detecting devices that do not support the RadSec feature.
+// Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/un-support-radsec (the `ExistUnSupportRadSecDevice` operationId).
 func (c *Client) ExistUnSupportRadSecDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9821,7 +9335,7 @@ func (c *Client) ExistUnSupportRadSecDevice(ctx context.Context, omadacId string
 
 // UploadUpgradeFileWithBody Upload device firmware
 //
-// Upload device firmware for manually upgrade.
+// Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for upgrading.<br/>-39022  -  This file size is too large.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9840,6 +9354,8 @@ func (c *Client) UploadUpgradeFileWithBody(ctx context.Context, omadacId string,
 
 // GetUplinkDeviceInfoWithBody Query uplink information for specified device MAC addresses under the site.
 //
+// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/uplink-info (the `GetUplinkDeviceInfo` operationId).
@@ -9856,6 +9372,8 @@ func (c *Client) GetUplinkDeviceInfoWithBody(ctx context.Context, omadacId strin
 }
 
 // GetUplinkDeviceInfo Query uplink information for specified device MAC addresses under the site.
+//
+// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9874,6 +9392,8 @@ func (c *Client) GetUplinkDeviceInfo(ctx context.Context, omadacId string, siteI
 
 // RetryAddDeviceWithBody Retry add device
 //
+// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDevice` operationId).
@@ -9890,6 +9410,8 @@ func (c *Client) RetryAddDeviceWithBody(ctx context.Context, omadacId string, si
 }
 
 // RetryAddDevice Retry add device
+//
+// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9908,7 +9430,7 @@ func (c *Client) RetryAddDevice(ctx context.Context, omadacId string, siteId str
 
 // GetDeviceAdoptResult Get device adopt result
 //
-// Get device adopt result.
+// Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/adopt-result (the `GetDeviceAdoptResult` operationId).
 func (c *Client) GetDeviceAdoptResult(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9925,6 +9447,8 @@ func (c *Client) GetDeviceAdoptResult(ctx context.Context, omadacId string, site
 
 // CheckMacType Check the device type by mac.
 //
+// Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/check-mac-type (the `CheckMacType` operationId).
 func (c *Client) CheckMacType(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCheckMacTypeRequest(c.Server, omadacId, siteId, deviceMac)
@@ -9940,7 +9464,7 @@ func (c *Client) CheckMacType(ctx context.Context, omadacId string, siteId strin
 
 // ForceProvisionDevice Force provision device
 //
-// Force provision device.
+// Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/force-provision (the `ForceProvisionDevice` operationId).
 func (c *Client) ForceProvisionDevice(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9957,7 +9481,7 @@ func (c *Client) ForceProvisionDevice(ctx context.Context, omadacId string, site
 
 // ForgetDevice Forget device
 //
-// Forget device.
+// Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during upgrading.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/forget (the `ForgetDevice` operationId).
 func (c *Client) ForgetDevice(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9974,7 +9498,7 @@ func (c *Client) ForgetDevice(ctx context.Context, omadacId string, siteId strin
 
 // GetSingleForgetProcess Get forget process of device
 //
-// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.
+// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/forget/{forgetId}/status (the `GetSingleForgetProcess` operationId).
 func (c *Client) GetSingleForgetProcess(ctx context.Context, omadacId string, siteId string, deviceMac string, forgetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9991,7 +9515,7 @@ func (c *Client) GetSingleForgetProcess(ctx context.Context, omadacId string, si
 
 // GetFirmwareInfo Get the latest firmware info of the device
 //
-// Get latest firmware info of the device, including the latest firmware version and release logs.
+// Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/latest-firmware-info (the `GetFirmwareInfo` operationId).
 func (c *Client) GetFirmwareInfo(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10008,7 +9532,7 @@ func (c *Client) GetFirmwareInfo(ctx context.Context, omadacId string, siteId st
 
 // LocateDeviceWithBody Locate device
 //
-// Locate device.
+// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10027,7 +9551,7 @@ func (c *Client) LocateDeviceWithBody(ctx context.Context, omadacId string, site
 
 // LocateDevice Locate device
 //
-// Locate device.
+// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10046,7 +9570,7 @@ func (c *Client) LocateDevice(ctx context.Context, omadacId string, siteId strin
 
 // GetSingleMoveSiteProcess Get move site process of device
 //
-// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds
+// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/move/{moveSiteId}/status (the `GetSingleMoveSiteProcess` operationId).
 func (c *Client) GetSingleMoveSiteProcess(ctx context.Context, omadacId string, siteId string, deviceMac string, moveSiteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10063,7 +9587,7 @@ func (c *Client) GetSingleMoveSiteProcess(ctx context.Context, omadacId string, 
 
 // GetOnlineUpgradeRes Get online upgrade result
 //
-// Get the result of the online upgrade.
+// Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/online-upgrade-result (the `GetOnlineUpgradeRes` operationId).
 func (c *Client) GetOnlineUpgradeRes(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10080,7 +9604,7 @@ func (c *Client) GetOnlineUpgradeRes(ctx context.Context, omadacId string, siteI
 
 // RebootDevice Reboot device
 //
-// Reboot device.
+// Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during upgrading.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/reboot (the `RebootDevice` operationId).
 func (c *Client) RebootDevice(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10097,6 +9621,8 @@ func (c *Client) RebootDevice(ctx context.Context, omadacId string, siteId strin
 
 // GetDeviceRememberMe Get device remember Config
 //
+// Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `GetDeviceRememberMe` operationId).
 func (c *Client) GetDeviceRememberMe(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDeviceRememberMeRequest(c.Server, omadacId, siteId, deviceMac)
@@ -10111,6 +9637,8 @@ func (c *Client) GetDeviceRememberMe(ctx context.Context, omadacId string, siteI
 }
 
 // ModifyDeviceRememberMeWithBody Modify device remember Config
+//
+// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10129,6 +9657,8 @@ func (c *Client) ModifyDeviceRememberMeWithBody(ctx context.Context, omadacId st
 
 // ModifyDeviceRememberMe Modify device remember Config
 //
+// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `ModifyDeviceRememberMe` operationId).
@@ -10146,7 +9676,7 @@ func (c *Client) ModifyDeviceRememberMe(ctx context.Context, omadacId string, si
 
 // DeleteReplaceRecord Delete replace record
 //
-// Delete replace record.
+// Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/replace-device (the `DeleteReplaceRecord` operationId).
 func (c *Client) DeleteReplaceRecord(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10163,7 +9693,7 @@ func (c *Client) DeleteReplaceRecord(ctx context.Context, omadacId string, siteI
 
 // CreateReplaceRecordWithBody Create replace record
 //
-// Create replace record.
+// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10182,7 +9712,7 @@ func (c *Client) CreateReplaceRecordWithBody(ctx context.Context, omadacId strin
 
 // CreateReplaceRecord Create replace record
 //
-// Create replace record.
+// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10201,7 +9731,7 @@ func (c *Client) CreateReplaceRecord(ctx context.Context, omadacId string, siteI
 
 // ModifyReplaceRecordWithBody Modify replace record
 //
-// Modify replace record.
+// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10220,7 +9750,7 @@ func (c *Client) ModifyReplaceRecordWithBody(ctx context.Context, omadacId strin
 
 // ModifyReplaceRecord Modify replace record
 //
-// Modify replace record.
+// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10239,7 +9769,7 @@ func (c *Client) ModifyReplaceRecord(ctx context.Context, omadacId string, siteI
 
 // CheckReplaceRecordWithBody Check replace record
 //
-// Check replace record.
+// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10258,7 +9788,7 @@ func (c *Client) CheckReplaceRecordWithBody(ctx context.Context, omadacId string
 
 // CheckReplaceRecord Check replace record
 //
-// Check replace record.
+// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10277,7 +9807,7 @@ func (c *Client) CheckReplaceRecord(ctx context.Context, omadacId string, siteId
 
 // MoveSiteWithBody Move site
 //
-// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10296,7 +9826,7 @@ func (c *Client) MoveSiteWithBody(ctx context.Context, omadacId string, siteId s
 
 // MoveSite Move site
 //
-// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10315,7 +9845,7 @@ func (c *Client) MoveSite(ctx context.Context, omadacId string, siteId string, d
 
 // AdoptDeviceWithBody Start adopt device
 //
-// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -10334,7 +9864,7 @@ func (c *Client) AdoptDeviceWithBody(ctx context.Context, omadacId string, siteI
 
 // AdoptDevice Start adopt device
 //
-// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10353,7 +9883,7 @@ func (c *Client) AdoptDevice(ctx context.Context, omadacId string, siteId string
 
 // OnlineUpgrade Start online upgrade
 //
-// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39026  -  The upgrade file is the same with the current version.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/start-online-upgrade (the `OnlineUpgrade` operationId).
 func (c *Client) OnlineUpgrade(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10370,6 +9900,8 @@ func (c *Client) OnlineUpgrade(ctx context.Context, omadacId string, siteId stri
 
 // GetOnlineTimeline Get device online timeline
 //
+// Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/timeline (the `GetOnlineTimeline` operationId).
 func (c *Client) GetOnlineTimeline(ctx context.Context, omadacId string, siteId string, deviceMac string, params *GetOnlineTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnlineTimelineRequest(c.Server, omadacId, siteId, deviceMac, params)
@@ -10385,7 +9917,7 @@ func (c *Client) GetOnlineTimeline(ctx context.Context, omadacId string, siteId 
 
 // GetGridAdoptedBridgeDevicesBySite Get Bridge group grouped devices
 //
-// Get Bridge group grouped devices.
+// Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/bridge-devices/adopted (the `GetGridAdoptedBridgeDevicesBySite` operationId).
 func (c *Client) GetGridAdoptedBridgeDevicesBySite(ctx context.Context, omadacId string, siteId string, params *GetGridAdoptedBridgeDevicesBySiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10402,7 +9934,7 @@ func (c *Client) GetGridAdoptedBridgeDevicesBySite(ctx context.Context, omadacId
 
 // GetGridPendingBridgeDevicesBySite Get Bridge group ungrouped devices
 //
-// Get Bridge group ungrouped devices.
+// Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/bridge-devices/pending (the `GetGridPendingBridgeDevicesBySite` operationId).
 func (c *Client) GetGridPendingBridgeDevicesBySite(ctx context.Context, omadacId string, siteId string, params *GetGridPendingBridgeDevicesBySiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10419,7 +9951,7 @@ func (c *Client) GetGridPendingBridgeDevicesBySite(ctx context.Context, omadacId
 
 // GetGridPendingDevicesBySite Get adoptable device list of target site
 //
-// Get adoptable device list of target site.
+// Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/devices/pending (the `GetGridPendingDevicesBySite` operationId).
 func (c *Client) GetGridPendingDevicesBySite(ctx context.Context, omadacId string, siteId string, params *GetGridPendingDevicesBySiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10436,6 +9968,8 @@ func (c *Client) GetGridPendingDevicesBySite(ctx context.Context, omadacId strin
 
 // GetIntelliRecoverSetting Get intelli recover setting
 //
+// Get intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/config (the `GetIntelliRecoverSetting` operationId).
 func (c *Client) GetIntelliRecoverSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIntelliRecoverSettingRequest(c.Server, omadacId, siteId)
@@ -10450,6 +9984,8 @@ func (c *Client) GetIntelliRecoverSetting(ctx context.Context, omadacId string, 
 }
 
 // ModifyIntelliRecoverSettingWithBody Modify intelli recover setting
+//
+// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10468,6 +10004,8 @@ func (c *Client) ModifyIntelliRecoverSettingWithBody(ctx context.Context, omadac
 
 // ModifyIntelliRecoverSetting Modify intelli recover setting
 //
+// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/modify (the `ModifyIntelliRecoverSetting` operationId).
@@ -10485,7 +10023,7 @@ func (c *Client) ModifyIntelliRecoverSetting(ctx context.Context, omadacId strin
 
 // GetSelfServerSiteFileList Get site backup file list in self server
 //
-// Get site backup file list in self server.
+// Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/maintenance/backup/files (the `GetSelfServerSiteFileList` operationId).
 func (c *Client) GetSelfServerSiteFileList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10502,6 +10040,8 @@ func (c *Client) GetSelfServerSiteFileList(ctx context.Context, omadacId string,
 
 // ExportPreConfigDevices Export preconfigured devices of site.
 //
+// Export preconfigured devices of site.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/migrate/exportPreDevice (the `ExportPreConfigDevices` operationId).
 func (c *Client) ExportPreConfigDevices(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportPreConfigDevicesRequest(c.Server, omadacId, siteId)
@@ -10516,6 +10056,8 @@ func (c *Client) ExportPreConfigDevices(ctx context.Context, omadacId string, si
 }
 
 // AddMonitorDevicesWithBody Add device into intelli recover device list
+//
+// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10534,6 +10076,8 @@ func (c *Client) AddMonitorDevicesWithBody(ctx context.Context, omadacId string,
 
 // AddMonitorDevices Add device into intelli recover device list
 //
+// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/add (the `AddMonitorDevices` operationId).
@@ -10550,6 +10094,8 @@ func (c *Client) AddMonitorDevices(ctx context.Context, omadacId string, siteId 
 }
 
 // DeleteMonitorDevicesWithBody Delete the intelli recover device
+//
+// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10568,6 +10114,8 @@ func (c *Client) DeleteMonitorDevicesWithBody(ctx context.Context, omadacId stri
 
 // DeleteMonitorDevices Delete the intelli recover device
 //
+// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/delete (the `DeleteMonitorDevices` operationId).
@@ -10585,6 +10133,8 @@ func (c *Client) DeleteMonitorDevices(ctx context.Context, omadacId string, site
 
 // GetEligibleDeviceList Obtain the list of devices that can be monitored
 //
+// Obtain the list of devices that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/eligible-device-grids (the `GetEligibleDeviceList` operationId).
 func (c *Client) GetEligibleDeviceList(ctx context.Context, omadacId string, siteId string, params *GetEligibleDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEligibleDeviceListRequest(c.Server, omadacId, siteId, params)
@@ -10600,6 +10150,8 @@ func (c *Client) GetEligibleDeviceList(ctx context.Context, omadacId string, sit
 
 // GetGridMonitorDevice Get the intelli recover device list
 //
+// Get the intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/grids (the `GetGridMonitorDevice` operationId).
 func (c *Client) GetGridMonitorDevice(ctx context.Context, omadacId string, siteId string, params *GetGridMonitorDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridMonitorDeviceRequest(c.Server, omadacId, siteId, params)
@@ -10614,6 +10166,8 @@ func (c *Client) GetGridMonitorDevice(ctx context.Context, omadacId string, site
 }
 
 // RebootDeviceUplinkPoeWithBody Reboot the device uplinkDevice poe
+//
+// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10632,6 +10186,8 @@ func (c *Client) RebootDeviceUplinkPoeWithBody(ctx context.Context, omadacId str
 
 // RebootDeviceUplinkPoe Reboot the device uplinkDevice poe
 //
+// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/reboot-uplink-poe (the `RebootDeviceUplinkPoe` operationId).
@@ -10648,6 +10204,8 @@ func (c *Client) RebootDeviceUplinkPoe(ctx context.Context, omadacId string, sit
 }
 
 // VerifyMonitorDeviceWithBody Verify if the device is allowed to be monitored
+//
+// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10666,6 +10224,8 @@ func (c *Client) VerifyMonitorDeviceWithBody(ctx context.Context, omadacId strin
 
 // VerifyMonitorDevice Verify if the device is allowed to be monitored
 //
+// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/verify (the `VerifyMonitorDevice` operationId).
@@ -10683,7 +10243,7 @@ func (c *Client) VerifyMonitorDevice(ctx context.Context, omadacId string, siteI
 
 // ActiveDeviceWithBody Batch active devices
 //
-// Batch active devices.
+// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10702,7 +10262,7 @@ func (c *Client) ActiveDeviceWithBody(ctx context.Context, omadacId string, site
 
 // ActiveDevice Batch active devices
 //
-// Batch active devices.
+// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10721,7 +10281,7 @@ func (c *Client) ActiveDevice(ctx context.Context, omadacId string, siteId strin
 
 // GetAddDevicesStatus Batch get added device status
 //
-// Batch get added device status.
+// Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/add/{operateId}/status (the `GetAddDevicesStatus` operationId).
 func (c *Client) GetAddDevicesStatus(ctx context.Context, omadacId string, siteId string, operateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10737,6 +10297,8 @@ func (c *Client) GetAddDevicesStatus(ctx context.Context, omadacId string, siteI
 }
 
 // AddDevicesByDeviceKeyWithBody Batch add devices by DEVICE KEY.
+//
+// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10755,6 +10317,8 @@ func (c *Client) AddDevicesByDeviceKeyWithBody(ctx context.Context, omadacId str
 
 // AddDevicesByDeviceKey Batch add devices by DEVICE KEY.
 //
+// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/devicekey-add (the `AddDevicesByDeviceKey` operationId).
@@ -10772,7 +10336,7 @@ func (c *Client) AddDevicesByDeviceKey(ctx context.Context, omadacId string, sit
 
 // GetManuallyUpgradeRes Get the result of the given manually upgrade task
 //
-// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/manually-upgrade-tasks/{taskId} (the `GetManuallyUpgradeRes` operationId).
 func (c *Client) GetManuallyUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10789,7 +10353,7 @@ func (c *Client) GetManuallyUpgradeRes(ctx context.Context, omadacId string, sit
 
 // CancelRollingUpgrade End the rolling upgrade task
 //
-// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version
+// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/rolling-upgrade-tasks/{taskId} (the `CancelRollingUpgrade` operationId).
 func (c *Client) CancelRollingUpgrade(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10806,7 +10370,7 @@ func (c *Client) CancelRollingUpgrade(ctx context.Context, omadacId string, site
 
 // GetRollingUpgradeRes Get the result of the given rolling upgrade task
 //
-// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/rolling-upgrade-tasks/{taskId} (the `GetRollingUpgradeRes` operationId).
 func (c *Client) GetRollingUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10821,123 +10385,9 @@ func (c *Client) GetRollingUpgradeRes(ctx context.Context, omadacId string, site
 	return c.Client.Do(req)
 }
 
-// ActiveDeviceBySnWithBody Batch active devices by SN
-//
-// Batch active devices by SN.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-func (c *Client) ActiveDeviceBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewActiveDeviceBySnRequestWithBody(c.Server, omadacId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ActiveDeviceBySn Batch active devices by SN
-//
-// Batch active devices by SN.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-func (c *Client) ActiveDeviceBySn(ctx context.Context, omadacId string, siteId string, body ActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewActiveDeviceBySnRequest(c.Server, omadacId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddDevicesBySnWithBody Batch add devices by SN
-//
-// Batch add devices by SN.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-func (c *Client) AddDevicesBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesBySnRequestWithBody(c.Server, omadacId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddDevicesBySn Batch add devices by SN
-//
-// Batch add devices by SN.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-func (c *Client) AddDevicesBySn(ctx context.Context, omadacId string, siteId string, body AddDevicesBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddDevicesBySnRequest(c.Server, omadacId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UnbindDeviceBySnWithBody Batch unbind devices by SN
-//
-// Batch unbind devices by SN.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-func (c *Client) UnbindDeviceBySnWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnbindDeviceBySnRequestWithBody(c.Server, omadacId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UnbindDeviceBySn Batch unbind devices by SN
-//
-// Batch unbind devices by SN.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-func (c *Client) UnbindDeviceBySn(ctx context.Context, omadacId string, siteId string, body UnbindDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnbindDeviceBySnRequest(c.Server, omadacId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ManuallyUpgradeWithBody Start manually upgrade
 //
-// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10956,7 +10406,7 @@ func (c *Client) ManuallyUpgradeWithBody(ctx context.Context, omadacId string, s
 
 // ManuallyUpgrade Start manually upgrade
 //
-// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10975,7 +10425,7 @@ func (c *Client) ManuallyUpgrade(ctx context.Context, omadacId string, siteId st
 
 // OnlineRollingUpgradeWithBody Start batch rolling upgrade
 //
-// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10994,7 +10444,7 @@ func (c *Client) OnlineRollingUpgradeWithBody(ctx context.Context, omadacId stri
 
 // OnlineRollingUpgrade Start batch rolling upgrade
 //
-// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11013,7 +10463,7 @@ func (c *Client) OnlineRollingUpgrade(ctx context.Context, omadacId string, site
 
 // UpdateDeviceTagWithBody Set device tag for given devices
 //
-// Set device tag for given devices.
+// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11032,7 +10482,7 @@ func (c *Client) UpdateDeviceTagWithBody(ctx context.Context, omadacId string, s
 
 // UpdateDeviceTag Set device tag for given devices
 //
-// Set device tag for given devices.
+// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11051,7 +10501,7 @@ func (c *Client) UpdateDeviceTag(ctx context.Context, omadacId string, siteId st
 
 // UnbindDeviceWithBody Batch unbind devices
 //
-// Batch unbind devices.
+// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11070,7 +10520,7 @@ func (c *Client) UnbindDeviceWithBody(ctx context.Context, omadacId string, site
 
 // UnbindDevice Batch unbind devices
 //
-// Batch unbind devices.
+// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11089,6 +10539,8 @@ func (c *Client) UnbindDevice(ctx context.Context, omadacId string, siteId strin
 
 // GetPoePortsList Get PoE ports list
 //
+// Get PoE ports list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/poe-ports (the `GetPoePortsList` operationId).
 func (c *Client) GetPoePortsList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPoePortsListRequest(c.Server, omadacId, siteId)
@@ -11104,7 +10556,7 @@ func (c *Client) GetPoePortsList(ctx context.Context, omadacId string, siteId st
 
 // GetPoeScheduleList Get PoE schedule list
 //
-// Get poe schedule list.(Pagination)
+// Get poe schedule list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/poe-schedules (the `GetPoeScheduleList` operationId).
 func (c *Client) GetPoeScheduleList(ctx context.Context, omadacId string, siteId string, params *GetPoeScheduleListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11121,7 +10573,7 @@ func (c *Client) GetPoeScheduleList(ctx context.Context, omadacId string, siteId
 
 // CreatePoeScheduleWithBody Create new PoE Schedule
 //
-// Create new Poe Schedule.
+// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11140,7 +10592,7 @@ func (c *Client) CreatePoeScheduleWithBody(ctx context.Context, omadacId string,
 
 // CreatePoeSchedule Create new PoE Schedule
 //
-// Create new Poe Schedule.
+// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11159,7 +10611,7 @@ func (c *Client) CreatePoeSchedule(ctx context.Context, omadacId string, siteId 
 
 // DeletePoeSchedule Delete PoE Schedule
 //
-// Delete Poe Schedule.
+// Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/poe-schedules/{poeScheduleId} (the `DeletePoeSchedule` operationId).
 func (c *Client) DeletePoeSchedule(ctx context.Context, omadacId string, siteId string, poeScheduleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11176,7 +10628,7 @@ func (c *Client) DeletePoeSchedule(ctx context.Context, omadacId string, siteId 
 
 // ModifyPoeScheduleWithBody Modify PoE Schedule
 //
-// Modify Poe Schedule.
+// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11195,7 +10647,7 @@ func (c *Client) ModifyPoeScheduleWithBody(ctx context.Context, omadacId string,
 
 // ModifyPoeSchedule Modify PoE Schedule
 //
-// Modify Poe Schedule.
+// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11214,6 +10666,8 @@ func (c *Client) ModifyPoeSchedule(ctx context.Context, omadacId string, siteId 
 
 // GetPortScheduleList Get port schedule list
 //
+// Get port schedule list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/port-schedules (the `GetPortScheduleList` operationId).
 func (c *Client) GetPortScheduleList(ctx context.Context, omadacId string, siteId string, params *GetPortScheduleListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortScheduleListRequest(c.Server, omadacId, siteId, params)
@@ -11229,7 +10683,7 @@ func (c *Client) GetPortScheduleList(ctx context.Context, omadacId string, siteI
 
 // CreatePortScheduleWithBody Create new Port Schedule
 //
-// Create new Port Schedule.
+// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11248,7 +10702,7 @@ func (c *Client) CreatePortScheduleWithBody(ctx context.Context, omadacId string
 
 // CreatePortSchedule Create new Port Schedule
 //
-// Create new Port Schedule.
+// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11267,6 +10721,8 @@ func (c *Client) CreatePortSchedule(ctx context.Context, omadacId string, siteId
 
 // DeletePortSchedule Delete Port Schedule
 //
+// Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `DeletePortSchedule` operationId).
 func (c *Client) DeletePortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeletePortScheduleRequest(c.Server, omadacId, siteId, portScheduleId)
@@ -11281,6 +10737,8 @@ func (c *Client) DeletePortSchedule(ctx context.Context, omadacId string, siteId
 }
 
 // ModifyPortScheduleWithBody Modify Port Schedule
+//
+// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11299,6 +10757,8 @@ func (c *Client) ModifyPortScheduleWithBody(ctx context.Context, omadacId string
 
 // ModifyPortSchedule Modify Port Schedule
 //
+// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `ModifyPortSchedule` operationId).
@@ -11316,6 +10776,8 @@ func (c *Client) ModifyPortSchedule(ctx context.Context, omadacId string, siteId
 
 // GetPortSchedulePorts Get device ports list supporting port schedule
 //
+// Get device ports list supporting port schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/port-status-ports (the `GetPortSchedulePorts` operationId).
 func (c *Client) GetPortSchedulePorts(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortSchedulePortsRequest(c.Server, omadacId, siteId)
@@ -11330,6 +10792,8 @@ func (c *Client) GetPortSchedulePorts(ctx context.Context, omadacId string, site
 }
 
 // GetAutoSelectDevicesWithBody Get auto select devices in quick-config page.
+//
+// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -11348,6 +10812,8 @@ func (c *Client) GetAutoSelectDevicesWithBody(ctx context.Context, omadacId stri
 
 // GetAutoSelectDevices Get auto select devices in quick-config page.
 //
+// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/auto-select-devices (the `GetAutoSelectDevices` operationId).
@@ -11365,7 +10831,7 @@ func (c *Client) GetAutoSelectDevices(ctx context.Context, omadacId string, site
 
 // GetRebootScheduleList1 Get reboot schedule list
 //
-// Get reboot schedule list.
+// Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules (the `GetRebootScheduleList1` operationId).
 func (c *Client) GetRebootScheduleList1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11381,6 +10847,8 @@ func (c *Client) GetRebootScheduleList1(ctx context.Context, omadacId string, si
 }
 
 // CreateRebootSchedule1WithBody Create new reboot schedule
+//
+// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11399,6 +10867,8 @@ func (c *Client) CreateRebootSchedule1WithBody(ctx context.Context, omadacId str
 
 // CreateRebootSchedule1 Create new reboot schedule
 //
+// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules (the `CreateRebootSchedule1` operationId).
@@ -11416,6 +10886,8 @@ func (c *Client) CreateRebootSchedule1(ctx context.Context, omadacId string, sit
 
 // DeleteRebootSchedule1 Delete reboot schedule
 //
+// Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `DeleteRebootSchedule1` operationId).
 func (c *Client) DeleteRebootSchedule1(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteRebootSchedule1Request(c.Server, omadacId, siteId, id)
@@ -11430,6 +10902,8 @@ func (c *Client) DeleteRebootSchedule1(ctx context.Context, omadacId string, sit
 }
 
 // ModifyRebootSchedule1WithBody Modify reboot schedule
+//
+// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11448,6 +10922,8 @@ func (c *Client) ModifyRebootSchedule1WithBody(ctx context.Context, omadacId str
 
 // ModifyRebootSchedule1 Modify reboot schedule
 //
+// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `ModifyRebootSchedule1` operationId).
@@ -11465,7 +10941,7 @@ func (c *Client) ModifyRebootSchedule1(ctx context.Context, omadacId string, sit
 
 // GetUpgradeScheduleList Get upgrade schedule list
 //
-// Get upgrade schedule list.
+// Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules (the `GetUpgradeScheduleList` operationId).
 func (c *Client) GetUpgradeScheduleList(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11481,6 +10957,8 @@ func (c *Client) GetUpgradeScheduleList(ctx context.Context, omadacId string, si
 }
 
 // CreateUpgradeScheduleWithBody Create new upgrade schedule
+//
+// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11499,6 +10977,8 @@ func (c *Client) CreateUpgradeScheduleWithBody(ctx context.Context, omadacId str
 
 // CreateUpgradeSchedule Create new upgrade schedule
 //
+// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules (the `CreateUpgradeSchedule` operationId).
@@ -11516,6 +10996,8 @@ func (c *Client) CreateUpgradeSchedule(ctx context.Context, omadacId string, sit
 
 // DeleteUpgradeSchedule Delete upgrade schedule
 //
+// Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `DeleteUpgradeSchedule` operationId).
 func (c *Client) DeleteUpgradeSchedule(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteUpgradeScheduleRequest(c.Server, omadacId, siteId, id)
@@ -11530,6 +11012,8 @@ func (c *Client) DeleteUpgradeSchedule(ctx context.Context, omadacId string, sit
 }
 
 // ModifyUpgradeScheduleWithBody Modify upgrade schedule
+//
+// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11548,6 +11032,8 @@ func (c *Client) ModifyUpgradeScheduleWithBody(ctx context.Context, omadacId str
 
 // ModifyUpgradeSchedule Modify upgrade schedule
 //
+// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `ModifyUpgradeSchedule` operationId).
@@ -11565,7 +11051,7 @@ func (c *Client) ModifyUpgradeSchedule(ctx context.Context, omadacId string, sit
 
 // GetRebootScheduleList Get reboot schedule template list
 //
-// Get reboot schedule list template.
+// Get reboot schedule list template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules (the `GetRebootScheduleList` operationId).
 func (c *Client) GetRebootScheduleList(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11581,6 +11067,8 @@ func (c *Client) GetRebootScheduleList(ctx context.Context, omadacId string, sit
 }
 
 // CreateRebootScheduleWithBody Create new reboot schedule template
+//
+// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11599,6 +11087,8 @@ func (c *Client) CreateRebootScheduleWithBody(ctx context.Context, omadacId stri
 
 // CreateRebootSchedule Create new reboot schedule template
 //
+// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules (the `CreateRebootSchedule` operationId).
@@ -11616,6 +11106,8 @@ func (c *Client) CreateRebootSchedule(ctx context.Context, omadacId string, site
 
 // DeleteRebootSchedule Delete reboot schedule template
 //
+// Delete reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `DeleteRebootSchedule` operationId).
 func (c *Client) DeleteRebootSchedule(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteRebootScheduleRequest(c.Server, omadacId, siteTemplateId, id)
@@ -11630,6 +11122,8 @@ func (c *Client) DeleteRebootSchedule(ctx context.Context, omadacId string, site
 }
 
 // ModifyRebootScheduleWithBody Modify reboot schedule template
+//
+// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11648,6 +11142,8 @@ func (c *Client) ModifyRebootScheduleWithBody(ctx context.Context, omadacId stri
 
 // ModifyRebootSchedule Modify reboot schedule template
 //
+// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `ModifyRebootSchedule` operationId).
@@ -11665,7 +11161,7 @@ func (c *Client) ModifyRebootSchedule(ctx context.Context, omadacId string, site
 
 // GetPortScheduleListTemplate Get port Schedule list
 //
-// Get port Schedule list with the given omadacId and siteTemplateId.
+// Get port Schedule list with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/port-schedules (the `GetPortScheduleListTemplate` operationId).
 func (c *Client) GetPortScheduleListTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11682,7 +11178,7 @@ func (c *Client) GetPortScheduleListTemplate(ctx context.Context, omadacId strin
 
 // AddPortScheduleTemplateWithBody Create a new Port Schedule Template
 //
-// Create a new Port Schedule Template with the given params.
+// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11701,7 +11197,7 @@ func (c *Client) AddPortScheduleTemplateWithBody(ctx context.Context, omadacId s
 
 // AddPortScheduleTemplate Create a new Port Schedule Template
 //
-// Create a new Port Schedule Template with the given params.
+// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11720,7 +11216,7 @@ func (c *Client) AddPortScheduleTemplate(ctx context.Context, omadacId string, s
 
 // RemovePortScheduleTemplate Delete Port Schedule Template
 //
-// Delete Port Schedule Template with the given params.
+// Delete Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/port-schedules/{type}/{portScheduleId} (the `RemovePortScheduleTemplate` operationId).
 func (c *Client) RemovePortScheduleTemplate(ctx context.Context, omadacId string, siteTemplateId string, pType string, portScheduleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11737,7 +11233,7 @@ func (c *Client) RemovePortScheduleTemplate(ctx context.Context, omadacId string
 
 // ModifyPortScheduleTemplateWithBody Modify a Port Schedule Template
 //
-// Modify a Port Schedule Template with the given params.
+// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11756,7 +11252,7 @@ func (c *Client) ModifyPortScheduleTemplateWithBody(ctx context.Context, omadacI
 
 // ModifyPortScheduleTemplate Modify a Port Schedule Template
 //
-// Modify a Port Schedule Template with the given params.
+// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11775,7 +11271,7 @@ func (c *Client) ModifyPortScheduleTemplate(ctx context.Context, omadacId string
 
 // GetGridAutoCheckUpgrade Get autocheck upgrade plan
 //
-// Paging to get autocheck upgrade plan.
+// Paging to get autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/autoCheck (the `GetGridAutoCheckUpgrade` operationId).
 func (c *Client) GetGridAutoCheckUpgrade(ctx context.Context, omadacId string, params *GetGridAutoCheckUpgradeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11791,6 +11287,8 @@ func (c *Client) GetGridAutoCheckUpgrade(ctx context.Context, omadacId string, p
 }
 
 // CreateAutoCheckUpgradeWithBody Create autocheck upgrade plan
+//
+// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11809,6 +11307,8 @@ func (c *Client) CreateAutoCheckUpgradeWithBody(ctx context.Context, omadacId st
 
 // CreateAutoCheckUpgrade Create autocheck upgrade plan
 //
+// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/upgrade/autoCheck (the `CreateAutoCheckUpgrade` operationId).
@@ -11826,6 +11326,8 @@ func (c *Client) CreateAutoCheckUpgrade(ctx context.Context, omadacId string, bo
 
 // CheckUploadUpgradeFirmwareLimit Check the limit of the firmware pool
 //
+// Check the limit of the firmware pool<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34577  -  The file size has exceeded the limit.
+//
 // Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmware-size/{firmwareSize} (the `CheckUploadUpgradeFirmwareLimit` operationId).
 func (c *Client) CheckUploadUpgradeFirmwareLimit(ctx context.Context, omadacId string, firmwareSize string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCheckUploadUpgradeFirmwareLimitRequest(c.Server, omadacId, firmwareSize)
@@ -11841,7 +11343,7 @@ func (c *Client) CheckUploadUpgradeFirmwareLimit(ctx context.Context, omadacId s
 
 // GetGridFirmwareList Get the uploaded firmware list
 //
-// Paging to get the uploaded firmware list.
+// Paging to get the uploaded firmware list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/firmwares (the `GetGridFirmwareList` operationId).
 func (c *Client) GetGridFirmwareList(ctx context.Context, omadacId string, params *GetGridFirmwareListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11857,6 +11359,8 @@ func (c *Client) GetGridFirmwareList(ctx context.Context, omadacId string, param
 }
 
 // EditFirmwareUpgradeWithBody Edit the uploaded firmware
+//
+// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11875,6 +11379,8 @@ func (c *Client) EditFirmwareUpgradeWithBody(ctx context.Context, omadacId strin
 
 // EditFirmwareUpgrade Edit the uploaded firmware
 //
+// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId} (the `EditFirmwareUpgrade` operationId).
@@ -11892,6 +11398,8 @@ func (c *Client) EditFirmwareUpgrade(ctx context.Context, omadacId string, firmw
 
 // GetTargetFirmwareAllSites Get all sites of target firmware
 //
+// Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for upgrading.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId}/target-sites (the `GetTargetFirmwareAllSites` operationId).
 func (c *Client) GetTargetFirmwareAllSites(ctx context.Context, omadacId string, firmwareId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTargetFirmwareAllSitesRequest(c.Server, omadacId, firmwareId)
@@ -11907,7 +11415,7 @@ func (c *Client) GetTargetFirmwareAllSites(ctx context.Context, omadacId string,
 
 // GetModelBySitesWithBody Get the model of the specified site
 //
-// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -11926,7 +11434,7 @@ func (c *Client) GetModelBySitesWithBody(ctx context.Context, omadacId string, c
 
 // GetModelBySites Get the model of the specified site
 //
-// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11945,7 +11453,7 @@ func (c *Client) GetModelBySites(ctx context.Context, omadacId string, body GetM
 
 // GetcriticalModelNum Get the number of critical models
 //
-// You can get the number of critical models.
+// You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/critical (the `GetcriticalModelNum` operationId).
 func (c *Client) GetcriticalModelNum(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11962,7 +11470,7 @@ func (c *Client) GetcriticalModelNum(ctx context.Context, omadacId string, reqEd
 
 // GetGridFirmwarePoolList Get firmware pool list
 //
-// Paging to get firmware pool list.
+// Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/firmwares (the `GetGridFirmwarePoolList` operationId).
 func (c *Client) GetGridFirmwarePoolList(ctx context.Context, omadacId string, params *GetGridFirmwarePoolListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11979,7 +11487,7 @@ func (c *Client) GetGridFirmwarePoolList(ctx context.Context, omadacId string, p
 
 // GetModelFirmwareReleaseNotesWithBody Get release notes information
 //
-// Get release notes information of a firmware series.
+// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11998,7 +11506,7 @@ func (c *Client) GetModelFirmwareReleaseNotesWithBody(ctx context.Context, omada
 
 // GetModelFirmwareReleaseNotes Get release notes information
 //
-// Get release notes information of a firmware series.
+// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12017,7 +11525,7 @@ func (c *Client) GetModelFirmwareReleaseNotes(ctx context.Context, omadacId stri
 
 // GetGridUpgradeLogs Get firmware upgrade logs
 //
-// Paging to get firmware upgrade logs.
+// Paging to get firmware upgrade logs.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/logs (the `GetGridUpgradeLogs` operationId).
 func (c *Client) GetGridUpgradeLogs(ctx context.Context, omadacId string, params *GetGridUpgradeLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12034,7 +11542,7 @@ func (c *Client) GetGridUpgradeLogs(ctx context.Context, omadacId string, params
 
 // GetEmailReminderSwitchStatus Get Email Reminder Switch Status
 //
-// You can get email reminder switch status.
+// You can get email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/mail/reminder (the `GetEmailReminderSwitchStatus` operationId).
 func (c *Client) GetEmailReminderSwitchStatus(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12051,7 +11559,7 @@ func (c *Client) GetEmailReminderSwitchStatus(ctx context.Context, omadacId stri
 
 // ModifyEmailReminderSwitchStatusWithBody Modify Email Reminder Switch Status
 //
-// You can modify email reminder switch status.
+// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12070,7 +11578,7 @@ func (c *Client) ModifyEmailReminderSwitchStatusWithBody(ctx context.Context, om
 
 // ModifyEmailReminderSwitchStatus Modify Email Reminder Switch Status
 //
-// You can modify email reminder switch status.
+// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12089,7 +11597,7 @@ func (c *Client) ModifyEmailReminderSwitchStatus(ctx context.Context, omadacId s
 
 // GetGridUpgradePlans Get firmware upgrade plans
 //
-// Paging to get firmware upgrade plans.
+// Paging to get firmware upgrade plans.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/plans (the `GetGridUpgradePlans` operationId).
 func (c *Client) GetGridUpgradePlans(ctx context.Context, omadacId string, params *GetGridUpgradePlansParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12106,7 +11614,7 @@ func (c *Client) GetGridUpgradePlans(ctx context.Context, omadacId string, param
 
 // CreateUpgradePlanWithBody Create firmware upgrade plan
 //
-// Create firmware upgrade plan.
+// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12125,7 +11633,7 @@ func (c *Client) CreateUpgradePlanWithBody(ctx context.Context, omadacId string,
 
 // CreateUpgradePlan Create firmware upgrade plan
 //
-// Create firmware upgrade plan.
+// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12144,7 +11652,7 @@ func (c *Client) CreateUpgradePlan(ctx context.Context, omadacId string, body Cr
 
 // GetTryBetaStatus Get try-beta switch status
 //
-// You can get try-beta switch status.
+// You can get try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/try-beta (the `GetTryBetaStatus` operationId).
 func (c *Client) GetTryBetaStatus(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12161,7 +11669,7 @@ func (c *Client) GetTryBetaStatus(ctx context.Context, omadacId string, reqEdito
 
 // ModifyTryBetaStatusWithBody Modify try-beta switch status
 //
-// You can modify the try-beta switch status.
+// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12180,7 +11688,7 @@ func (c *Client) ModifyTryBetaStatusWithBody(ctx context.Context, omadacId strin
 
 // ModifyTryBetaStatus Modify try-beta switch status
 //
-// You can modify the try-beta switch status.
+// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12199,7 +11707,7 @@ func (c *Client) ModifyTryBetaStatus(ctx context.Context, omadacId string, body 
 
 // GetTryBetaChannel Get try-beta Channel Info
 //
-// You can get try-beta channel info.
+// You can get try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/overview/try-beta/channel (the `GetTryBetaChannel` operationId).
 func (c *Client) GetTryBetaChannel(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12216,7 +11724,7 @@ func (c *Client) GetTryBetaChannel(ctx context.Context, omadacId string, reqEdit
 
 // ModifyTryBetaChannelWithBody Modify try-beta Channel Info
 //
-// You can modify try-beta channel info.
+// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12235,7 +11743,7 @@ func (c *Client) ModifyTryBetaChannelWithBody(ctx context.Context, omadacId stri
 
 // ModifyTryBetaChannel Modify try-beta Channel Info
 //
-// You can modify try-beta channel info.
+// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12254,7 +11762,7 @@ func (c *Client) ModifyTryBetaChannel(ctx context.Context, omadacId string, body
 
 // GetPlanUpgradeModelInfoWithBody Get the upgradeable information of the selected model
 //
-// Get the upgradeable information of the selected model.
+// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12273,7 +11781,7 @@ func (c *Client) GetPlanUpgradeModelInfoWithBody(ctx context.Context, omadacId s
 
 // GetPlanUpgradeModelInfo Get the upgradeable information of the selected model
 //
-// Get the upgradeable information of the selected model.
+// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12292,7 +11800,7 @@ func (c *Client) GetPlanUpgradeModelInfo(ctx context.Context, omadacId string, b
 
 // GetGridPlanUpgradeModelList Get the list of models
 //
-// Get the list of models on the Controller upgrade plan page.
+// Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/plan/models (the `GetGridPlanUpgradeModelList` operationId).
 func (c *Client) GetGridPlanUpgradeModelList(ctx context.Context, omadacId string, params *GetGridPlanUpgradeModelListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12309,7 +11817,7 @@ func (c *Client) GetGridPlanUpgradeModelList(ctx context.Context, omadacId strin
 
 // GetGridPlanUpgradeSiteListWithBody Get the sites of the selected model
 //
-// Paging to get the sites of the selected model.
+// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -12328,7 +11836,7 @@ func (c *Client) GetGridPlanUpgradeSiteListWithBody(ctx context.Context, omadacI
 
 // GetGridPlanUpgradeSiteList Get the sites of the selected model
 //
-// Paging to get the sites of the selected model.
+// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12446,67 +11954,6 @@ func NewExportMspAddFailDevicesRequest(server string, mspId string, customerId s
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewAddDevicesForMspRequest calls the generic AddDevicesForMsp builder with application/json body
-func NewAddDevicesForMspRequest(server string, mspId string, customerId string, siteId string, body AddDevicesForMspJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAddDevicesForMspRequestWithBody(server, mspId, customerId, siteId, "application/json", bodyReader)
-}
-
-// NewAddDevicesForMspRequestWithBody constructs an http.Request for the AddDevicesForMsp method, with any body, and a specified content type
-func NewAddDevicesForMspRequestWithBody(server string, mspId string, customerId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mspId", mspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "customerId", customerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/customers/%s/sites/%s/devices/multi-add", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -14314,53 +13761,6 @@ func NewGetBackupResultRequest(server string, omadacId string) (*http.Request, e
 	return req, nil
 }
 
-// NewBackupSelfServerRequest calls the generic BackupSelfServer builder with application/json body
-func NewBackupSelfServerRequest(server string, omadacId string, body BackupSelfServerJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewBackupSelfServerRequestWithBody(server, omadacId, "application/json", bodyReader)
-}
-
-// NewBackupSelfServerRequestWithBody constructs an http.Request for the BackupSelfServer method, with any body, and a specified content type
-func NewBackupSelfServerRequestWithBody(server string, omadacId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/maintenance/backup/self-server", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewRestoreFileServerRequest calls the generic RestoreFileServer builder with application/json body
 func NewRestoreFileServerRequest(server string, omadacId string, body RestoreFileServerJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -14438,53 +13838,6 @@ func NewGetRestoreResultRequest(server string, omadacId string) (*http.Request, 
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewRestoreSelfServerRequest calls the generic RestoreSelfServer builder with application/json body
-func NewRestoreSelfServerRequest(server string, omadacId string, body RestoreSelfServerJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRestoreSelfServerRequestWithBody(server, omadacId, "application/json", bodyReader)
-}
-
-// NewRestoreSelfServerRequestWithBody constructs an http.Request for the RestoreSelfServer method, with any body, and a specified content type
-func NewRestoreSelfServerRequestWithBody(server string, omadacId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/maintenance/restore/self-server", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -14607,53 +13960,6 @@ func NewGetAddDevicesStatusMultiSiteRequest(server string, omadacId string, oper
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewAddDevicesBySnWithMultiSiteRequest calls the generic AddDevicesBySnWithMultiSite builder with application/json body
-func NewAddDevicesBySnWithMultiSiteRequest(server string, omadacId string, body AddDevicesBySnWithMultiSiteJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAddDevicesBySnWithMultiSiteRequestWithBody(server, omadacId, "application/json", bodyReader)
-}
-
-// NewAddDevicesBySnWithMultiSiteRequestWithBody constructs an http.Request for the AddDevicesBySnWithMultiSite method, with any body, and a specified content type
-func NewAddDevicesBySnWithMultiSiteRequestWithBody(server string, omadacId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/multi-devices/sn-add", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -15837,114 +15143,6 @@ func NewGetMoveSiteProcessRequest(server string, omadacId string, siteId string,
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewAddDevicesRequest calls the generic AddDevices builder with application/json body
-func NewAddDevicesRequest(server string, omadacId string, siteId string, body AddDevicesJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAddDevicesRequestWithBody(server, omadacId, siteId, "application/json", bodyReader)
-}
-
-// NewAddDevicesRequestWithBody constructs an http.Request for the AddDevices method, with any body, and a specified content type
-func NewAddDevicesRequestWithBody(server string, omadacId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/devices/multi-add", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUnbindActiveDeviceBySnRequest calls the generic UnbindActiveDeviceBySn builder with application/json body
-func NewUnbindActiveDeviceBySnRequest(server string, omadacId string, siteId string, body UnbindActiveDeviceBySnJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUnbindActiveDeviceBySnRequestWithBody(server, omadacId, siteId, "application/json", bodyReader)
-}
-
-// NewUnbindActiveDeviceBySnRequestWithBody constructs an http.Request for the UnbindActiveDeviceBySn method, with any body, and a specified content type
-func NewUnbindActiveDeviceBySnRequestWithBody(server string, omadacId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/devices/sn-unbind-active", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -18668,168 +17866,6 @@ func NewGetRollingUpgradeResRequest(server string, omadacId string, siteId strin
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewActiveDeviceBySnRequest calls the generic ActiveDeviceBySn builder with application/json body
-func NewActiveDeviceBySnRequest(server string, omadacId string, siteId string, body ActiveDeviceBySnJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewActiveDeviceBySnRequestWithBody(server, omadacId, siteId, "application/json", bodyReader)
-}
-
-// NewActiveDeviceBySnRequestWithBody constructs an http.Request for the ActiveDeviceBySn method, with any body, and a specified content type
-func NewActiveDeviceBySnRequestWithBody(server string, omadacId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/multi-devices/sn-active", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewAddDevicesBySnRequest calls the generic AddDevicesBySn builder with application/json body
-func NewAddDevicesBySnRequest(server string, omadacId string, siteId string, body AddDevicesBySnJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAddDevicesBySnRequestWithBody(server, omadacId, siteId, "application/json", bodyReader)
-}
-
-// NewAddDevicesBySnRequestWithBody constructs an http.Request for the AddDevicesBySn method, with any body, and a specified content type
-func NewAddDevicesBySnRequestWithBody(server string, omadacId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/multi-devices/sn-add", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUnbindDeviceBySnRequest calls the generic UnbindDeviceBySn builder with application/json body
-func NewUnbindDeviceBySnRequest(server string, omadacId string, siteId string, body UnbindDeviceBySnJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUnbindDeviceBySnRequestWithBody(server, omadacId, siteId, "application/json", bodyReader)
-}
-
-// NewUnbindDeviceBySnRequestWithBody constructs an http.Request for the UnbindDeviceBySn method, with any body, and a specified content type
-func NewUnbindDeviceBySnRequestWithBody(server string, omadacId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/multi-devices/sn-unbind", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -21781,6 +20817,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspAdoptTipWithResponse MSP get adopt tip
 	//
+	// MSP get adopt tip<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/adopt-tip (the `GetMspAdoptTip` operationId).
@@ -21788,32 +20826,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportMspAddFailDevicesWithResponse Export the device file that failed to add in MSP view.
 	//
-	// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.
+	// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/devices/add/{operateId}/export (the `ExportMspAddFailDevices` operationId).
 	ExportMspAddFailDevicesWithResponse(ctx context.Context, mspId string, customerId string, operateId string, params *ExportMspAddFailDevicesParams, reqEditors ...RequestEditorFn) (*ExportMspAddFailDevicesResponse, error)
 
-	// AddDevicesForMspWithBodyWithResponse Batch add devices in MSP view
-	//
-	// Batch add devices in MSP view.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-	AddDevicesForMspWithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesForMspResponse, error)
-
-	// AddDevicesForMspWithResponse Batch add devices in MSP view
-	//
-	// Batch add devices in MSP view.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-	AddDevicesForMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, body AddDevicesForMspJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesForMspResponse, error)
-
 	// RetryAddDeviceByMspWithBodyWithResponse retry add device in msp view
+	//
+	// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21822,12 +20844,16 @@ type ClientWithResponsesInterface interface {
 
 	// RetryAddDeviceByMspWithResponse retry add device in msp view
 	//
+	// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDeviceByMsp` operationId).
 	RetryAddDeviceByMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string, body RetryAddDeviceByMspJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAddDeviceByMspResponse, error)
 
 	// ForgetDeviceForMspWithResponse Forget one device in MSP view.
+	//
+	// Forget one device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21836,12 +20862,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAdoptAbleDevicesForMspBatchAdoptWithResponse Batch get info of adopted device in MSP view.
 	//
+	// Batch get info of adopted device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/batch/info (the `GetAdoptAbleDevicesForMspBatchAdopt` operationId).
 	GetAdoptAbleDevicesForMspBatchAdoptWithResponse(ctx context.Context, mspId string, params *GetAdoptAbleDevicesForMspBatchAdoptParams, reqEditors ...RequestEditorFn) (*GetAdoptAbleDevicesForMspBatchAdoptResponse, error)
 
 	// GetAdoptTipWithResponse Get adopt tip
+	//
+	// Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21850,12 +20880,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAutoCheckUpgradeWithResponse Delete autoCheck upgrade plan
 	//
+	// Delete autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `DeleteAutoCheckUpgrade` operationId).
 	DeleteAutoCheckUpgradeWithResponse(ctx context.Context, omadacId string, autoCheckId string, reqEditors ...RequestEditorFn) (*DeleteAutoCheckUpgradeResponse, error)
 
 	// EditAutoCheckUpgradeWithBodyWithResponse Edit autoCheck upgrade plan
+	//
+	// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21864,6 +20898,8 @@ type ClientWithResponsesInterface interface {
 
 	// EditAutoCheckUpgradeWithResponse Edit autoCheck upgrade plan
 	//
+	// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `EditAutoCheckUpgrade` operationId).
@@ -21871,7 +20907,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBackupScheduleTaskWithResponse Get backup schedule task
 	//
-	// Get backup schedule task.
+	// Get backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21880,7 +20916,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBackupScheduleTaskWithBodyWithResponse Modify backup schedule task
 	//
-	// Modify backup schedule task.
+	// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21889,7 +20925,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBackupScheduleTaskWithResponse Modify backup schedule task
 	//
-	// Modify backup schedule task.
+	// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21898,7 +20934,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceAccessMgmtSettingWithResponse Get device access management setting
 	//
-	// Get device access management setting.
+	// Get device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21907,7 +20943,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDeviceAccessMgmtSettingWithBodyWithResponse Modify device access management setting
 	//
-	// Modify device access management setting.
+	// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21916,7 +20952,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDeviceAccessMgmtSettingWithResponse Modify device access management setting
 	//
-	// Modify device access management setting.
+	// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21925,6 +20961,8 @@ type ClientWithResponsesInterface interface {
 
 	// SearchGlobalDeviceWithResponse Global search for devices returns the devices under the sites that have permissions.
 	//
+	// Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices (the `SearchGlobalDevice` operationId).
@@ -21932,7 +20970,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAddFailDevicesWithResponse Export the device file that failed to add in GLOBAL view.
 	//
-	// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.
+	// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21941,6 +20979,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetAdoptAbleDevicesForGlobalBatchAdoptWithResponse Batch get info of adopted device in global view.
 	//
+	// Batch get info of adopted device in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/batch/info (the `GetAdoptAbleDevicesForGlobalBatchAdopt` operationId).
@@ -21948,7 +20988,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportGlobalDeviceListWithBodyWithResponse Export device list in GLOBAL view
 	//
-	// Export device list in GLOBAL view.
+	// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21957,7 +20997,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportGlobalDeviceListWithResponse Export device list in GLOBAL view
 	//
-	// Export device list in GLOBAL view.
+	// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21966,7 +21006,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalDeviceIncidentCountsWithBodyWithResponse Get global device incident counts
 	//
-	// Get incident counts for the specified devices globally.
+	// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21975,7 +21015,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalDeviceIncidentCountsWithResponse Get global device incident counts
 	//
-	// Get incident counts for the specified devices globally.
+	// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21984,7 +21024,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalKnownDeviceListWithResponse Get global known device list
 	//
-	// Get global known device list.
+	// Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21993,6 +21033,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAdoptedDevicesStatByGlobalWithResponse Query the statistics for the list of global adopted devices.
 	//
+	// Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/devices/stat (the `GetGridAdoptedDevicesStatByGlobal` operationId).
@@ -22000,7 +21042,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalUnknownDeviceListWithResponse Get global unknown device list
 	//
-	// Get global unknown device list.
+	// Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22009,12 +21051,16 @@ type ClientWithResponsesInterface interface {
 
 	// UploadUpgradeFirmwareWithBodyWithResponse Upload upgrade firmware
 	//
+	// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/upgrade/firmware (the `UploadUpgradeFirmware` operationId).
 	UploadUpgradeFirmwareWithBodyWithResponse(ctx context.Context, omadacId string, params *UploadUpgradeFirmwareParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadUpgradeFirmwareResponse, error)
 
 	// UploadUpgradeFirmwareWithResponse Upload upgrade firmware
+	//
+	// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22023,7 +21069,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteUpgradeFirmwareWithResponse Delete upgrade firmware
 	//
-	// Delete the manually uploaded firmware.
+	// Delete the manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22032,7 +21078,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateFirmwareUpgradePlanWithBodyWithResponse Create firmware upgrade plan based on manually uploaded firmware
 	//
-	// Create an upgrade plan based on manually uploaded firmware.
+	// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22041,7 +21087,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateFirmwareUpgradePlanWithResponse Create firmware upgrade plan based on manually uploaded firmware
 	//
-	// Create an upgrade plan based on manually uploaded firmware.
+	// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22050,7 +21096,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUpgradeFailedDeviceInfosWithResponse Get the list of devices which upgrade failed
 	//
-	// Get the list of devices which upgrade failed through upgrade logs.
+	// Get the list of devices which upgrade failed through upgrade logs<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22059,12 +21105,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetUpgradeFailedDeviceFirmwareInfoWithResponse Get firmware information about the failed device to be upgraded
 	//
+	// Get firmware information about the failed device to be upgraded<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-34558  -  This model in the selected site has already specified a firmware version.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-firmware (the `GetUpgradeFailedDeviceFirmwareInfo` operationId).
 	GetUpgradeFailedDeviceFirmwareInfoWithResponse(ctx context.Context, omadacId string, upgradeLogId string, reqEditors ...RequestEditorFn) (*GetUpgradeFailedDeviceFirmwareInfoResponse, error)
 
 	// CreateFailedDeviceModelPlanWithBodyWithResponse Create Upgrade Plan for Failed Device
+	//
+	// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22073,6 +21123,8 @@ type ClientWithResponsesInterface interface {
 
 	// CreateFailedDeviceModelPlanWithResponse Create Upgrade Plan for Failed Device
 	//
+	// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-plan (the `CreateFailedDeviceModelPlan` operationId).
@@ -22080,7 +21132,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateRollbackWithBodyWithResponse Create rollback plan
 	//
-	// You can choose a specific time to create a rollback plan.
+	// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22089,7 +21141,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateRollbackWithResponse Create rollback plan
 	//
-	// You can choose a specific time to create a rollback plan.
+	// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22098,7 +21150,7 @@ type ClientWithResponsesInterface interface {
 
 	// BackupFileServerWithBodyWithResponse Backup controller config to file server
 	//
-	// Backup controller config to file server.
+	// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22107,7 +21159,7 @@ type ClientWithResponsesInterface interface {
 
 	// BackupFileServerWithResponse Backup controller config to file server
 	//
-	// Backup controller config to file server.
+	// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22116,7 +21168,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSelfServerFileListWithResponse Get controller backup file list in self server
 	//
-	// Get controller backup file list in self server.
+	// Get controller backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22125,34 +21177,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetBackupResultWithResponse Get controller backup result
 	//
-	// Get controller backup result.
+	// Get controller backup result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/maintenance/backup/result (the `GetBackupResult` operationId).
 	GetBackupResultWithResponse(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*GetBackupResultResponse, error)
 
-	// BackupSelfServerWithBodyWithResponse Backup controller config to cloud server
-	//
-	// Backup controller config to cloud server.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-	BackupSelfServerWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BackupSelfServerResponse, error)
-
-	// BackupSelfServerWithResponse Backup controller config to cloud server
-	//
-	// Backup controller config to cloud server.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-	BackupSelfServerWithResponse(ctx context.Context, omadacId string, body BackupSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*BackupSelfServerResponse, error)
-
 	// RestoreFileServerWithBodyWithResponse Restore controller config from file server
 	//
-	// Restore controller config from file server.
+	// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22161,7 +21195,7 @@ type ClientWithResponsesInterface interface {
 
 	// RestoreFileServerWithResponse Restore controller config from file server
 	//
-	// Restore controller config from file server.
+	// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22170,32 +21204,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRestoreResultWithResponse Get controller restore result
 	//
-	// Get controller restore result.
+	// Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated gateway model.<br/>-30317  -  Cannot restore a site-level backup file into the controller. Please go to global Dashboard > Site List to import<br/>-30318  -  Invalid file. To restore controller data, please go to Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/maintenance/restore/result (the `GetRestoreResult` operationId).
 	GetRestoreResultWithResponse(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*GetRestoreResultResponse, error)
 
-	// RestoreSelfServerWithBodyWithResponse Restore controller config from cloud server
-	//
-	// Restore controller config from cloud server.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-	RestoreSelfServerWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestoreSelfServerResponse, error)
-
-	// RestoreSelfServerWithResponse Restore controller config from cloud server
-	//
-	// Restore controller config from cloud server.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-	RestoreSelfServerWithResponse(ctx context.Context, omadacId string, body RestoreSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*RestoreSelfServerResponse, error)
-
 	// ExportPreConfigDevicesGlobalWithResponse Export preconfigured devices in GLOBAL view.
+	//
+	// Export preconfigured devices in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22204,7 +21222,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActiveDeviceWithMultiSiteWithBodyWithResponse Batch active devices with multi site
 	//
-	// Batch active devices with multi site.
+	// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22213,7 +21231,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActiveDeviceWithMultiSiteWithResponse Batch active devices with multi site
 	//
-	// Batch active devices with multi site.
+	// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22222,34 +21240,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAddDevicesStatusMultiSiteWithResponse Batch get added device status with multi site
 	//
-	// Batch get added device status with multi site.
+	// Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/multi-devices/add/{operateId}/status (the `GetAddDevicesStatusMultiSite` operationId).
 	GetAddDevicesStatusMultiSiteWithResponse(ctx context.Context, omadacId string, operateId string, reqEditors ...RequestEditorFn) (*GetAddDevicesStatusMultiSiteResponse, error)
 
-	// AddDevicesBySnWithMultiSiteWithBodyWithResponse Batch add devices by SN with multi site
-	//
-	// Batch add devices by SN with multi site.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-	AddDevicesBySnWithMultiSiteWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesBySnWithMultiSiteResponse, error)
-
-	// AddDevicesBySnWithMultiSiteWithResponse Batch add devices by SN with multi site
-	//
-	// Batch add devices by SN with multi site.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-	AddDevicesBySnWithMultiSiteWithResponse(ctx context.Context, omadacId string, body AddDevicesBySnWithMultiSiteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesBySnWithMultiSiteResponse, error)
-
 	// DeleteUpgradePlanWithResponse Delete firmware upgrade plan
 	//
-	// Delete firmware upgrade plan.
+	// Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22258,7 +21258,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditUpgradePlanWithBodyWithResponse Edit firmware upgrade plan
 	//
-	// Edit firmware upgrade plan.
+	// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22267,7 +21267,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditUpgradePlanWithResponse Edit firmware upgrade plan
 	//
-	// Edit firmware upgrade plan.
+	// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22276,7 +21276,7 @@ type ClientWithResponsesInterface interface {
 
 	// BackupSitesFileServerWithBodyWithResponse Backup multi sites config to file server
 	//
-	// Backup multi sites config to file server. At most 300 sites can backup.
+	// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22285,7 +21285,7 @@ type ClientWithResponsesInterface interface {
 
 	// BackupSitesFileServerWithResponse Backup multi sites config to file server
 	//
-	// Backup multi sites config to file server. At most 300 sites can backup.
+	// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22294,7 +21294,7 @@ type ClientWithResponsesInterface interface {
 
 	// BackupSitesSelfServerWithBodyWithResponse Backup multi sites config to self server
 	//
-	// Backup multi sites config to self server. At most 300 sites can backup.
+	// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22303,7 +21303,7 @@ type ClientWithResponsesInterface interface {
 
 	// BackupSitesSelfServerWithResponse Backup multi sites config to self server
 	//
-	// Backup multi sites config to self server. At most 300 sites can backup.
+	// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22312,7 +21312,7 @@ type ClientWithResponsesInterface interface {
 
 	// RestoreSitesFileServerWithBodyWithResponse Restore multi sites config from file server
 	//
-	// Restore multi sites config from file server. At most 300 sites can be restored.
+	// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22321,7 +21321,7 @@ type ClientWithResponsesInterface interface {
 
 	// RestoreSitesFileServerWithResponse Restore multi sites config from file server
 	//
-	// Restore multi sites config from file server. At most 300 sites can be restored.
+	// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22330,7 +21330,7 @@ type ClientWithResponsesInterface interface {
 
 	// RestoreSitesSelfServerWithBodyWithResponse Restore multi sites config from self server
 	//
-	// Restore multi sites config from self server. At most 300 sites can be restored.
+	// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22339,7 +21339,7 @@ type ClientWithResponsesInterface interface {
 
 	// RestoreSitesSelfServerWithResponse Restore multi sites config from self server
 	//
-	// Restore multi sites config from self server. At most 300 sites can be restored.
+	// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22348,7 +21348,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCheckFirmwareTaskResultWithResponse Get the result of the given check latest firmware task
 	//
-	// Get the result of the firmware update task, containing a list of devices with firmware updates
+	// Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22357,7 +21357,7 @@ type ClientWithResponsesInterface interface {
 
 	// OnlineCheckUpgradeWithResponse Start check latest firmware for all devices
 	//
-	// Start a task to query the latest firmware of all devices in the cloud.
+	// Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22366,7 +21366,7 @@ type ClientWithResponsesInterface interface {
 
 	// MoveSiteForApsWithBodyWithResponse Move aps to another site
 	//
-	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22375,7 +21375,7 @@ type ClientWithResponsesInterface interface {
 
 	// MoveSiteForApsWithResponse Move aps to another site
 	//
-	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+	// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22384,7 +21384,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteBackupResultWithResponse Get site backup result
 	//
-	// Get site backup result.
+	// Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22393,7 +21393,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchAdoptWithBodyWithResponse batch adopt device
 	//
-	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22402,7 +21402,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchAdoptWithResponse batch adopt device
 	//
-	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22411,7 +21411,7 @@ type ClientWithResponsesInterface interface {
 
 	// OnlineRollingUpgradeByQueryWithBodyWithResponse Start batch rolling upgrade By Query
 	//
-	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22420,7 +21420,7 @@ type ClientWithResponsesInterface interface {
 
 	// OnlineRollingUpgradeByQueryWithResponse Start batch rolling upgrade By Query
 	//
-	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+	// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22429,12 +21429,16 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadDeviceInfoWithResponse Download device information.
 	//
+	// Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/{deviceMac}/downloadDeviceInfo/{type} (the `DownloadDeviceInfo` operationId).
 	DownloadDeviceInfoWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, pType string, reqEditors ...RequestEditorFn) (*DownloadDeviceInfoResponse, error)
 
 	// GetDeviceWhiteListWithResponse Get the whitelist list of devices.
+	//
+	// Get the whitelist list of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22443,7 +21447,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceListWithResponse Get site device list
 	//
-	// Get site device list.
+	// Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22452,6 +21456,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllDeviceBySiteWithResponse Get device list info.
 	//
+	// Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/all (the `GetAllDeviceBySite` operationId).
@@ -22459,7 +21465,7 @@ type ClientWithResponsesInterface interface {
 
 	// CopyDeviceConfigurationWithBodyWithResponse Copy configuration
 	//
-	// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+	// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22468,7 +21474,7 @@ type ClientWithResponsesInterface interface {
 
 	// CopyDeviceConfigurationWithResponse Copy configuration
 	//
-	// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+	// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22477,7 +21483,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSiteDeviceListWithBodyWithResponse Export device list of site
 	//
-	// Export device list of site.
+	// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22486,7 +21492,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSiteDeviceListWithResponse Export device list of site
 	//
-	// Export device list of site.
+	// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22495,7 +21501,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetForgetProcessWithResponse Get batch forget process
 	//
-	// Get process of the batch forget operation. The expire time of result is 300 seconds.
+	// Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22504,7 +21510,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceIncidentCountsWithBodyWithResponse Get site device incident counts
 	//
-	// Get incident counts for the specified devices in a site.
+	// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22513,7 +21519,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceIncidentCountsWithResponse Get site device incident counts
 	//
-	// Get incident counts for the specified devices in a site.
+	// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22522,12 +21528,16 @@ type ClientWithResponsesInterface interface {
 
 	// LocatePortsWithBodyWithResponse Locate multiple ports of multiple switches
 	//
+	// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/locate/switch-ports (the `LocatePorts` operationId).
 	LocatePortsWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LocatePortsResponse, error)
 
 	// LocatePortsWithResponse Locate multiple ports of multiple switches
+	//
+	// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22536,56 +21546,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMoveSiteProcessWithResponse Get batch move site process
 	//
-	// Get process of the batch move site operation. The expire time of result is 300 seconds.
+	// Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/move/{moveSiteId}/status (the `GetMoveSiteProcess` operationId).
 	GetMoveSiteProcessWithResponse(ctx context.Context, omadacId string, siteId string, moveSiteId string, reqEditors ...RequestEditorFn) (*GetMoveSiteProcessResponse, error)
 
-	// AddDevicesWithBodyWithResponse Batch add devices
-	//
-	// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	AddDevicesWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesResponse, error)
-
-	// AddDevicesWithResponse Batch add devices
-	//
-	// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	AddDevicesWithResponse(ctx context.Context, omadacId string, siteId string, body AddDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesResponse, error)
-
-	// UnbindActiveDeviceBySnWithBodyWithResponse Change the license from the old device to the new device
-	//
-	// Change the license from the old device to the new device (using the same license).
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-	UnbindActiveDeviceBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnbindActiveDeviceBySnResponse, error)
-
-	// UnbindActiveDeviceBySnWithResponse Change the license from the old device to the new device
-	//
-	// Change the license from the old device to the new device (using the same license).
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-	UnbindActiveDeviceBySnWithResponse(ctx context.Context, omadacId string, siteId string, body UnbindActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*UnbindActiveDeviceBySnResponse, error)
-
 	// DeleteTagWithBodyWithResponse Delete an existing tag
 	//
-	// Delete an existing tag.
+	// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22594,7 +21564,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTagWithResponse Delete an existing tag
 	//
-	// Delete an existing tag.
+	// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22603,7 +21573,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTagsWithResponse Get tag list
 	//
-	// Get tag list.
+	// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Map Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22612,7 +21582,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTagWithBodyWithResponse Modify an existing tag
 	//
-	// Modify an existing tag.
+	// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22621,7 +21591,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTagWithResponse Modify an existing tag
 	//
-	// Modify an existing tag.
+	// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22630,7 +21600,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddTagWithBodyWithResponse Create new tag
 	//
-	// Create new tag.
+	// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22639,7 +21609,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddTagWithResponse Create new tag
 	//
-	// Create new tag.
+	// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22648,7 +21618,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExistUnSupportRadSecDeviceWithResponse Check for unsupported RadSec devices.
 	//
-	// Get the result of detecting devices that do not support the RadSec feature.
+	// Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22657,7 +21627,7 @@ type ClientWithResponsesInterface interface {
 
 	// UploadUpgradeFileWithBodyWithResponse Upload device firmware
 	//
-	// Upload device firmware for manually upgrade.
+	// Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for upgrading.<br/>-39022  -  This file size is too large.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22666,12 +21636,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetUplinkDeviceInfoWithBodyWithResponse Query uplink information for specified device MAC addresses under the site.
 	//
+	// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/uplink-info (the `GetUplinkDeviceInfo` operationId).
 	GetUplinkDeviceInfoWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetUplinkDeviceInfoResponse, error)
 
 	// GetUplinkDeviceInfoWithResponse Query uplink information for specified device MAC addresses under the site.
+	//
+	// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22680,12 +21654,16 @@ type ClientWithResponsesInterface interface {
 
 	// RetryAddDeviceWithBodyWithResponse Retry add device
 	//
+	// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDevice` operationId).
 	RetryAddDeviceWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAddDeviceResponse, error)
 
 	// RetryAddDeviceWithResponse Retry add device
+	//
+	// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22694,7 +21672,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceAdoptResultWithResponse Get device adopt result
 	//
-	// Get device adopt result.
+	// Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22703,6 +21681,8 @@ type ClientWithResponsesInterface interface {
 
 	// CheckMacTypeWithResponse Check the device type by mac.
 	//
+	// Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/check-mac-type (the `CheckMacType` operationId).
@@ -22710,7 +21690,7 @@ type ClientWithResponsesInterface interface {
 
 	// ForceProvisionDeviceWithResponse Force provision device
 	//
-	// Force provision device.
+	// Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22719,7 +21699,7 @@ type ClientWithResponsesInterface interface {
 
 	// ForgetDeviceWithResponse Forget device
 	//
-	// Forget device.
+	// Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during upgrading.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22728,7 +21708,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSingleForgetProcessWithResponse Get forget process of device
 	//
-	// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.
+	// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22737,7 +21717,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFirmwareInfoWithResponse Get the latest firmware info of the device
 	//
-	// Get latest firmware info of the device, including the latest firmware version and release logs.
+	// Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22746,7 +21726,7 @@ type ClientWithResponsesInterface interface {
 
 	// LocateDeviceWithBodyWithResponse Locate device
 	//
-	// Locate device.
+	// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22755,7 +21735,7 @@ type ClientWithResponsesInterface interface {
 
 	// LocateDeviceWithResponse Locate device
 	//
-	// Locate device.
+	// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22764,7 +21744,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSingleMoveSiteProcessWithResponse Get move site process of device
 	//
-	// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds
+	// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22773,7 +21753,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnlineUpgradeResWithResponse Get online upgrade result
 	//
-	// Get the result of the online upgrade.
+	// Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22782,7 +21762,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootDeviceWithResponse Reboot device
 	//
-	// Reboot device.
+	// Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during upgrading.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22791,12 +21771,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceRememberMeWithResponse Get device remember Config
 	//
+	// Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `GetDeviceRememberMe` operationId).
 	GetDeviceRememberMeWithResponse(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*GetDeviceRememberMeResponse, error)
 
 	// ModifyDeviceRememberMeWithBodyWithResponse Modify device remember Config
+	//
+	// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22805,6 +21789,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDeviceRememberMeWithResponse Modify device remember Config
 	//
+	// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `ModifyDeviceRememberMe` operationId).
@@ -22812,7 +21798,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteReplaceRecordWithResponse Delete replace record
 	//
-	// Delete replace record.
+	// Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22821,7 +21807,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateReplaceRecordWithBodyWithResponse Create replace record
 	//
-	// Create replace record.
+	// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22830,7 +21816,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateReplaceRecordWithResponse Create replace record
 	//
-	// Create replace record.
+	// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22839,7 +21825,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyReplaceRecordWithBodyWithResponse Modify replace record
 	//
-	// Modify replace record.
+	// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22848,7 +21834,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyReplaceRecordWithResponse Modify replace record
 	//
-	// Modify replace record.
+	// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22857,7 +21843,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckReplaceRecordWithBodyWithResponse Check replace record
 	//
-	// Check replace record.
+	// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22866,7 +21852,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckReplaceRecordWithResponse Check replace record
 	//
-	// Check replace record.
+	// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22875,7 +21861,7 @@ type ClientWithResponsesInterface interface {
 
 	// MoveSiteWithBodyWithResponse Move site
 	//
-	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22884,7 +21870,7 @@ type ClientWithResponsesInterface interface {
 
 	// MoveSiteWithResponse Move site
 	//
-	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+	// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22893,7 +21879,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdoptDeviceWithBodyWithResponse Start adopt device
 	//
-	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22902,7 +21888,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdoptDeviceWithResponse Start adopt device
 	//
-	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22911,7 +21897,7 @@ type ClientWithResponsesInterface interface {
 
 	// OnlineUpgradeWithResponse Start online upgrade
 	//
-	// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+	// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39026  -  The upgrade file is the same with the current version.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22920,6 +21906,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOnlineTimelineWithResponse Get device online timeline
 	//
+	// Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/timeline (the `GetOnlineTimeline` operationId).
@@ -22927,7 +21915,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAdoptedBridgeDevicesBySiteWithResponse Get Bridge group grouped devices
 	//
-	// Get Bridge group grouped devices.
+	// Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22936,7 +21924,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPendingBridgeDevicesBySiteWithResponse Get Bridge group ungrouped devices
 	//
-	// Get Bridge group ungrouped devices.
+	// Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22945,7 +21933,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPendingDevicesBySiteWithResponse Get adoptable device list of target site
 	//
-	// Get adoptable device list of target site.
+	// Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22954,12 +21942,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetIntelliRecoverSettingWithResponse Get intelli recover setting
 	//
+	// Get intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/config (the `GetIntelliRecoverSetting` operationId).
 	GetIntelliRecoverSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetIntelliRecoverSettingResponse, error)
 
 	// ModifyIntelliRecoverSettingWithBodyWithResponse Modify intelli recover setting
+	//
+	// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22968,6 +21960,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIntelliRecoverSettingWithResponse Modify intelli recover setting
 	//
+	// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/modify (the `ModifyIntelliRecoverSetting` operationId).
@@ -22975,7 +21969,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSelfServerSiteFileListWithResponse Get site backup file list in self server
 	//
-	// Get site backup file list in self server.
+	// Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22984,12 +21978,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportPreConfigDevicesWithResponse Export preconfigured devices of site.
 	//
+	// Export preconfigured devices of site.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/migrate/exportPreDevice (the `ExportPreConfigDevices` operationId).
 	ExportPreConfigDevicesWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*ExportPreConfigDevicesResponse, error)
 
 	// AddMonitorDevicesWithBodyWithResponse Add device into intelli recover device list
+	//
+	// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22998,12 +21996,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddMonitorDevicesWithResponse Add device into intelli recover device list
 	//
+	// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/add (the `AddMonitorDevices` operationId).
 	AddMonitorDevicesWithResponse(ctx context.Context, omadacId string, siteId string, body AddMonitorDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddMonitorDevicesResponse, error)
 
 	// DeleteMonitorDevicesWithBodyWithResponse Delete the intelli recover device
+	//
+	// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23012,12 +22014,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMonitorDevicesWithResponse Delete the intelli recover device
 	//
+	// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/delete (the `DeleteMonitorDevices` operationId).
 	DeleteMonitorDevicesWithResponse(ctx context.Context, omadacId string, siteId string, body DeleteMonitorDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteMonitorDevicesResponse, error)
 
 	// GetEligibleDeviceListWithResponse Obtain the list of devices that can be monitored
+	//
+	// Obtain the list of devices that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23026,12 +22032,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridMonitorDeviceWithResponse Get the intelli recover device list
 	//
+	// Get the intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/grids (the `GetGridMonitorDevice` operationId).
 	GetGridMonitorDeviceWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridMonitorDeviceParams, reqEditors ...RequestEditorFn) (*GetGridMonitorDeviceResponse, error)
 
 	// RebootDeviceUplinkPoeWithBodyWithResponse Reboot the device uplinkDevice poe
+	//
+	// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23040,12 +22050,16 @@ type ClientWithResponsesInterface interface {
 
 	// RebootDeviceUplinkPoeWithResponse Reboot the device uplinkDevice poe
 	//
+	// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/reboot-uplink-poe (the `RebootDeviceUplinkPoe` operationId).
 	RebootDeviceUplinkPoeWithResponse(ctx context.Context, omadacId string, siteId string, body RebootDeviceUplinkPoeJSONRequestBody, reqEditors ...RequestEditorFn) (*RebootDeviceUplinkPoeResponse, error)
 
 	// VerifyMonitorDeviceWithBodyWithResponse Verify if the device is allowed to be monitored
+	//
+	// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23054,6 +22068,8 @@ type ClientWithResponsesInterface interface {
 
 	// VerifyMonitorDeviceWithResponse Verify if the device is allowed to be monitored
 	//
+	// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/verify (the `VerifyMonitorDevice` operationId).
@@ -23061,7 +22077,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActiveDeviceWithBodyWithResponse Batch active devices
 	//
-	// Batch active devices.
+	// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23070,7 +22086,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActiveDeviceWithResponse Batch active devices
 	//
-	// Batch active devices.
+	// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23079,7 +22095,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAddDevicesStatusWithResponse Batch get added device status
 	//
-	// Batch get added device status.
+	// Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23088,12 +22104,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddDevicesByDeviceKeyWithBodyWithResponse Batch add devices by DEVICE KEY.
 	//
+	// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/devicekey-add (the `AddDevicesByDeviceKey` operationId).
 	AddDevicesByDeviceKeyWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesByDeviceKeyResponse, error)
 
 	// AddDevicesByDeviceKeyWithResponse Batch add devices by DEVICE KEY.
+	//
+	// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23102,7 +22122,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetManuallyUpgradeResWithResponse Get the result of the given manually upgrade task
 	//
-	// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+	// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23111,7 +22131,7 @@ type ClientWithResponsesInterface interface {
 
 	// CancelRollingUpgradeWithResponse End the rolling upgrade task
 	//
-	// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version
+	// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23120,70 +22140,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRollingUpgradeResWithResponse Get the result of the given rolling upgrade task
 	//
-	// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+	// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/rolling-upgrade-tasks/{taskId} (the `GetRollingUpgradeRes` operationId).
 	GetRollingUpgradeResWithResponse(ctx context.Context, omadacId string, siteId string, taskId string, reqEditors ...RequestEditorFn) (*GetRollingUpgradeResResponse, error)
 
-	// ActiveDeviceBySnWithBodyWithResponse Batch active devices by SN
-	//
-	// Batch active devices by SN.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-	ActiveDeviceBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActiveDeviceBySnResponse, error)
-
-	// ActiveDeviceBySnWithResponse Batch active devices by SN
-	//
-	// Batch active devices by SN.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-	ActiveDeviceBySnWithResponse(ctx context.Context, omadacId string, siteId string, body ActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*ActiveDeviceBySnResponse, error)
-
-	// AddDevicesBySnWithBodyWithResponse Batch add devices by SN
-	//
-	// Batch add devices by SN.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-	AddDevicesBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesBySnResponse, error)
-
-	// AddDevicesBySnWithResponse Batch add devices by SN
-	//
-	// Batch add devices by SN.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-	AddDevicesBySnWithResponse(ctx context.Context, omadacId string, siteId string, body AddDevicesBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesBySnResponse, error)
-
-	// UnbindDeviceBySnWithBodyWithResponse Batch unbind devices by SN
-	//
-	// Batch unbind devices by SN.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-	UnbindDeviceBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnbindDeviceBySnResponse, error)
-
-	// UnbindDeviceBySnWithResponse Batch unbind devices by SN
-	//
-	// Batch unbind devices by SN.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-	UnbindDeviceBySnWithResponse(ctx context.Context, omadacId string, siteId string, body UnbindDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*UnbindDeviceBySnResponse, error)
-
 	// ManuallyUpgradeWithBodyWithResponse Start manually upgrade
 	//
-	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23192,7 +22158,7 @@ type ClientWithResponsesInterface interface {
 
 	// ManuallyUpgradeWithResponse Start manually upgrade
 	//
-	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+	// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23201,7 +22167,7 @@ type ClientWithResponsesInterface interface {
 
 	// OnlineRollingUpgradeWithBodyWithResponse Start batch rolling upgrade
 	//
-	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23210,7 +22176,7 @@ type ClientWithResponsesInterface interface {
 
 	// OnlineRollingUpgradeWithResponse Start batch rolling upgrade
 	//
-	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+	// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23219,7 +22185,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateDeviceTagWithBodyWithResponse Set device tag for given devices
 	//
-	// Set device tag for given devices.
+	// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23228,7 +22194,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateDeviceTagWithResponse Set device tag for given devices
 	//
-	// Set device tag for given devices.
+	// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23237,7 +22203,7 @@ type ClientWithResponsesInterface interface {
 
 	// UnbindDeviceWithBodyWithResponse Batch unbind devices
 	//
-	// Batch unbind devices.
+	// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23246,7 +22212,7 @@ type ClientWithResponsesInterface interface {
 
 	// UnbindDeviceWithResponse Batch unbind devices
 	//
-	// Batch unbind devices.
+	// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23255,6 +22221,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetPoePortsListWithResponse Get PoE ports list
 	//
+	// Get PoE ports list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/poe-ports (the `GetPoePortsList` operationId).
@@ -23262,7 +22230,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPoeScheduleListWithResponse Get PoE schedule list
 	//
-	// Get poe schedule list.(Pagination)
+	// Get poe schedule list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23271,7 +22239,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreatePoeScheduleWithBodyWithResponse Create new PoE Schedule
 	//
-	// Create new Poe Schedule.
+	// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23280,7 +22248,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreatePoeScheduleWithResponse Create new PoE Schedule
 	//
-	// Create new Poe Schedule.
+	// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23289,7 +22257,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePoeScheduleWithResponse Delete PoE Schedule
 	//
-	// Delete Poe Schedule.
+	// Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23298,7 +22266,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPoeScheduleWithBodyWithResponse Modify PoE Schedule
 	//
-	// Modify Poe Schedule.
+	// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23307,7 +22275,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPoeScheduleWithResponse Modify PoE Schedule
 	//
-	// Modify Poe Schedule.
+	// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23316,6 +22284,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortScheduleListWithResponse Get port schedule list
 	//
+	// Get port schedule list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/port-schedules (the `GetPortScheduleList` operationId).
@@ -23323,7 +22293,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreatePortScheduleWithBodyWithResponse Create new Port Schedule
 	//
-	// Create new Port Schedule.
+	// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23332,7 +22302,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreatePortScheduleWithResponse Create new Port Schedule
 	//
-	// Create new Port Schedule.
+	// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23341,12 +22311,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePortScheduleWithResponse Delete Port Schedule
 	//
+	// Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `DeletePortSchedule` operationId).
 	DeletePortScheduleWithResponse(ctx context.Context, omadacId string, siteId string, portScheduleId string, reqEditors ...RequestEditorFn) (*DeletePortScheduleResponse, error)
 
 	// ModifyPortScheduleWithBodyWithResponse Modify Port Schedule
+	//
+	// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23355,12 +22329,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortScheduleWithResponse Modify Port Schedule
 	//
+	// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `ModifyPortSchedule` operationId).
 	ModifyPortScheduleWithResponse(ctx context.Context, omadacId string, siteId string, portScheduleId string, body ModifyPortScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyPortScheduleResponse, error)
 
 	// GetPortSchedulePortsWithResponse Get device ports list supporting port schedule
+	//
+	// Get device ports list supporting port schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23369,12 +22347,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAutoSelectDevicesWithBodyWithResponse Get auto select devices in quick-config page.
 	//
+	// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/auto-select-devices (the `GetAutoSelectDevices` operationId).
 	GetAutoSelectDevicesWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetAutoSelectDevicesResponse, error)
 
 	// GetAutoSelectDevicesWithResponse Get auto select devices in quick-config page.
+	//
+	// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23383,7 +22365,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRebootScheduleList1WithResponse Get reboot schedule list
 	//
-	// Get reboot schedule list.
+	// Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23392,12 +22374,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateRebootSchedule1WithBodyWithResponse Create new reboot schedule
 	//
+	// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules (the `CreateRebootSchedule1` operationId).
 	CreateRebootSchedule1WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateRebootSchedule1Response, error)
 
 	// CreateRebootSchedule1WithResponse Create new reboot schedule
+	//
+	// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23406,12 +22392,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteRebootSchedule1WithResponse Delete reboot schedule
 	//
+	// Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `DeleteRebootSchedule1` operationId).
 	DeleteRebootSchedule1WithResponse(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*DeleteRebootSchedule1Response, error)
 
 	// ModifyRebootSchedule1WithBodyWithResponse Modify reboot schedule
+	//
+	// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23420,6 +22410,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRebootSchedule1WithResponse Modify reboot schedule
 	//
+	// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `ModifyRebootSchedule1` operationId).
@@ -23427,7 +22419,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUpgradeScheduleListWithResponse Get upgrade schedule list
 	//
-	// Get upgrade schedule list.
+	// Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23436,12 +22428,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUpgradeScheduleWithBodyWithResponse Create new upgrade schedule
 	//
+	// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules (the `CreateUpgradeSchedule` operationId).
 	CreateUpgradeScheduleWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateUpgradeScheduleResponse, error)
 
 	// CreateUpgradeScheduleWithResponse Create new upgrade schedule
+	//
+	// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23450,12 +22446,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteUpgradeScheduleWithResponse Delete upgrade schedule
 	//
+	// Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `DeleteUpgradeSchedule` operationId).
 	DeleteUpgradeScheduleWithResponse(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*DeleteUpgradeScheduleResponse, error)
 
 	// ModifyUpgradeScheduleWithBodyWithResponse Modify upgrade schedule
+	//
+	// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23464,6 +22464,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUpgradeScheduleWithResponse Modify upgrade schedule
 	//
+	// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `ModifyUpgradeSchedule` operationId).
@@ -23471,7 +22473,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRebootScheduleListWithResponse Get reboot schedule template list
 	//
-	// Get reboot schedule list template.
+	// Get reboot schedule list template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23480,12 +22482,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateRebootScheduleWithBodyWithResponse Create new reboot schedule template
 	//
+	// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules (the `CreateRebootSchedule` operationId).
 	CreateRebootScheduleWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateRebootScheduleResponse, error)
 
 	// CreateRebootScheduleWithResponse Create new reboot schedule template
+	//
+	// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23494,12 +22500,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteRebootScheduleWithResponse Delete reboot schedule template
 	//
+	// Delete reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `DeleteRebootSchedule` operationId).
 	DeleteRebootScheduleWithResponse(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*DeleteRebootScheduleResponse, error)
 
 	// ModifyRebootScheduleWithBodyWithResponse Modify reboot schedule template
+	//
+	// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23508,6 +22518,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRebootScheduleWithResponse Modify reboot schedule template
 	//
+	// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `ModifyRebootSchedule` operationId).
@@ -23515,7 +22527,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortScheduleListTemplateWithResponse Get port Schedule list
 	//
-	// Get port Schedule list with the given omadacId and siteTemplateId.
+	// Get port Schedule list with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23524,7 +22536,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddPortScheduleTemplateWithBodyWithResponse Create a new Port Schedule Template
 	//
-	// Create a new Port Schedule Template with the given params.
+	// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23533,7 +22545,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddPortScheduleTemplateWithResponse Create a new Port Schedule Template
 	//
-	// Create a new Port Schedule Template with the given params.
+	// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23542,7 +22554,7 @@ type ClientWithResponsesInterface interface {
 
 	// RemovePortScheduleTemplateWithResponse Delete Port Schedule Template
 	//
-	// Delete Port Schedule Template with the given params.
+	// Delete Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23551,7 +22563,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortScheduleTemplateWithBodyWithResponse Modify a Port Schedule Template
 	//
-	// Modify a Port Schedule Template with the given params.
+	// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23560,7 +22572,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortScheduleTemplateWithResponse Modify a Port Schedule Template
 	//
-	// Modify a Port Schedule Template with the given params.
+	// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23569,7 +22581,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAutoCheckUpgradeWithResponse Get autocheck upgrade plan
 	//
-	// Paging to get autocheck upgrade plan.
+	// Paging to get autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23578,12 +22590,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateAutoCheckUpgradeWithBodyWithResponse Create autocheck upgrade plan
 	//
+	// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/upgrade/autoCheck (the `CreateAutoCheckUpgrade` operationId).
 	CreateAutoCheckUpgradeWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAutoCheckUpgradeResponse, error)
 
 	// CreateAutoCheckUpgradeWithResponse Create autocheck upgrade plan
+	//
+	// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23592,6 +22608,8 @@ type ClientWithResponsesInterface interface {
 
 	// CheckUploadUpgradeFirmwareLimitWithResponse Check the limit of the firmware pool
 	//
+	// Check the limit of the firmware pool<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34577  -  The file size has exceeded the limit.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmware-size/{firmwareSize} (the `CheckUploadUpgradeFirmwareLimit` operationId).
@@ -23599,7 +22617,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridFirmwareListWithResponse Get the uploaded firmware list
 	//
-	// Paging to get the uploaded firmware list.
+	// Paging to get the uploaded firmware list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23608,12 +22626,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditFirmwareUpgradeWithBodyWithResponse Edit the uploaded firmware
 	//
+	// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId} (the `EditFirmwareUpgrade` operationId).
 	EditFirmwareUpgradeWithBodyWithResponse(ctx context.Context, omadacId string, firmwareId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditFirmwareUpgradeResponse, error)
 
 	// EditFirmwareUpgradeWithResponse Edit the uploaded firmware
+	//
+	// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23622,6 +22644,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetTargetFirmwareAllSitesWithResponse Get all sites of target firmware
 	//
+	// Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for upgrading.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId}/target-sites (the `GetTargetFirmwareAllSites` operationId).
@@ -23629,7 +22653,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetModelBySitesWithBodyWithResponse Get the model of the specified site
 	//
-	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23638,7 +22662,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetModelBySitesWithResponse Get the model of the specified site
 	//
-	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+	// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23647,7 +22671,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetcriticalModelNumWithResponse Get the number of critical models
 	//
-	// You can get the number of critical models.
+	// You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23656,7 +22680,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridFirmwarePoolListWithResponse Get firmware pool list
 	//
-	// Paging to get firmware pool list.
+	// Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23665,7 +22689,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetModelFirmwareReleaseNotesWithBodyWithResponse Get release notes information
 	//
-	// Get release notes information of a firmware series.
+	// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23674,7 +22698,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetModelFirmwareReleaseNotesWithResponse Get release notes information
 	//
-	// Get release notes information of a firmware series.
+	// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23683,7 +22707,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridUpgradeLogsWithResponse Get firmware upgrade logs
 	//
-	// Paging to get firmware upgrade logs.
+	// Paging to get firmware upgrade logs.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23692,7 +22716,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEmailReminderSwitchStatusWithResponse Get Email Reminder Switch Status
 	//
-	// You can get email reminder switch status.
+	// You can get email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23701,7 +22725,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyEmailReminderSwitchStatusWithBodyWithResponse Modify Email Reminder Switch Status
 	//
-	// You can modify email reminder switch status.
+	// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23710,7 +22734,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyEmailReminderSwitchStatusWithResponse Modify Email Reminder Switch Status
 	//
-	// You can modify email reminder switch status.
+	// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23719,7 +22743,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridUpgradePlansWithResponse Get firmware upgrade plans
 	//
-	// Paging to get firmware upgrade plans.
+	// Paging to get firmware upgrade plans.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23728,7 +22752,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUpgradePlanWithBodyWithResponse Create firmware upgrade plan
 	//
-	// Create firmware upgrade plan.
+	// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23737,7 +22761,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUpgradePlanWithResponse Create firmware upgrade plan
 	//
-	// Create firmware upgrade plan.
+	// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23746,7 +22770,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTryBetaStatusWithResponse Get try-beta switch status
 	//
-	// You can get try-beta switch status.
+	// You can get try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23755,7 +22779,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTryBetaStatusWithBodyWithResponse Modify try-beta switch status
 	//
-	// You can modify the try-beta switch status.
+	// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23764,7 +22788,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTryBetaStatusWithResponse Modify try-beta switch status
 	//
-	// You can modify the try-beta switch status.
+	// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23773,7 +22797,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTryBetaChannelWithResponse Get try-beta Channel Info
 	//
-	// You can get try-beta channel info.
+	// You can get try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23782,7 +22806,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTryBetaChannelWithBodyWithResponse Modify try-beta Channel Info
 	//
-	// You can modify try-beta channel info.
+	// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23791,7 +22815,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTryBetaChannelWithResponse Modify try-beta Channel Info
 	//
-	// You can modify try-beta channel info.
+	// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23800,7 +22824,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPlanUpgradeModelInfoWithBodyWithResponse Get the upgradeable information of the selected model
 	//
-	// Get the upgradeable information of the selected model.
+	// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23809,7 +22833,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPlanUpgradeModelInfoWithResponse Get the upgradeable information of the selected model
 	//
-	// Get the upgradeable information of the selected model.
+	// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23818,7 +22842,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPlanUpgradeModelListWithResponse Get the list of models
 	//
-	// Get the list of models on the Controller upgrade plan page.
+	// Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23827,7 +22851,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPlanUpgradeSiteListWithBodyWithResponse Get the sites of the selected model
 	//
-	// Paging to get the sites of the selected model.
+	// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23836,7 +22860,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPlanUpgradeSiteListWithResponse Get the sites of the selected model
 	//
-	// Paging to get the sites of the selected model.
+	// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -23906,40 +22930,6 @@ func (r ExportMspAddFailDevicesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ExportMspAddFailDevicesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AddDevicesForMspResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r AddDevicesForMspResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AddDevicesForMspResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AddDevicesForMspResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AddDevicesForMspResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24898,40 +23888,6 @@ func (r GetBackupResultResponse) ContentType() string {
 	return ""
 }
 
-type BackupSelfServerResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r BackupSelfServerResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r BackupSelfServerResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r BackupSelfServerResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r BackupSelfServerResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type RestoreFileServerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -24994,40 +23950,6 @@ func (r GetRestoreResultResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetRestoreResultResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RestoreSelfServerResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r RestoreSelfServerResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RestoreSelfServerResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RestoreSelfServerResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RestoreSelfServerResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25130,40 +24052,6 @@ func (r GetAddDevicesStatusMultiSiteResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetAddDevicesStatusMultiSiteResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AddDevicesBySnWithMultiSiteResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r AddDevicesBySnWithMultiSiteResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AddDevicesBySnWithMultiSiteResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AddDevicesBySnWithMultiSiteResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AddDevicesBySnWithMultiSiteResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25912,74 +24800,6 @@ func (r GetMoveSiteProcessResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMoveSiteProcessResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AddDevicesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r AddDevicesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AddDevicesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AddDevicesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AddDevicesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UnbindActiveDeviceBySnResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r UnbindActiveDeviceBySnResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UnbindActiveDeviceBySnResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UnbindActiveDeviceBySnResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UnbindActiveDeviceBySnResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27578,108 +26398,6 @@ func (r GetRollingUpgradeResResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetRollingUpgradeResResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ActiveDeviceBySnResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r ActiveDeviceBySnResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ActiveDeviceBySnResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ActiveDeviceBySnResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ActiveDeviceBySnResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AddDevicesBySnResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r AddDevicesBySnResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AddDevicesBySnResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AddDevicesBySnResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AddDevicesBySnResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UnbindDeviceBySnResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r UnbindDeviceBySnResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UnbindDeviceBySnResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UnbindDeviceBySnResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UnbindDeviceBySnResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29490,6 +28208,8 @@ func (r GetGridPlanUpgradeSiteListResponse) ContentType() string {
 
 // GetMspAdoptTipWithResponse MSP get adopt tip
 //
+// MSP get adopt tip<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/adopt-tip (the `GetMspAdoptTip` operationId).
@@ -29503,7 +28223,7 @@ func (c *ClientWithResponses) GetMspAdoptTipWithResponse(ctx context.Context, ms
 
 // ExportMspAddFailDevicesWithResponse Export the device file that failed to add in MSP view.
 //
-// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.
+// Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29516,37 +28236,9 @@ func (c *ClientWithResponses) ExportMspAddFailDevicesWithResponse(ctx context.Co
 	return ParseExportMspAddFailDevicesResponse(rsp)
 }
 
-// AddDevicesForMspWithBodyWithResponse Batch add devices in MSP view
-//
-// Batch add devices in MSP view.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-func (c *ClientWithResponses) AddDevicesForMspWithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesForMspResponse, error) {
-	rsp, err := c.AddDevicesForMspWithBody(ctx, mspId, customerId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesForMspResponse(rsp)
-}
-
-// AddDevicesForMspWithResponse Batch add devices in MSP view
-//
-// Batch add devices in MSP view.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add (the `AddDevicesForMsp` operationId).
-func (c *ClientWithResponses) AddDevicesForMspWithResponse(ctx context.Context, mspId string, customerId string, siteId string, body AddDevicesForMspJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesForMspResponse, error) {
-	rsp, err := c.AddDevicesForMsp(ctx, mspId, customerId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesForMspResponse(rsp)
-}
-
 // RetryAddDeviceByMspWithBodyWithResponse retry add device in msp view
+//
+// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29561,6 +28253,8 @@ func (c *ClientWithResponses) RetryAddDeviceByMspWithBodyWithResponse(ctx contex
 
 // RetryAddDeviceByMspWithResponse retry add device in msp view
 //
+// retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDeviceByMsp` operationId).
@@ -29573,6 +28267,8 @@ func (c *ClientWithResponses) RetryAddDeviceByMspWithResponse(ctx context.Contex
 }
 
 // ForgetDeviceForMspWithResponse Forget one device in MSP view.
+//
+// Forget one device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29587,6 +28283,8 @@ func (c *ClientWithResponses) ForgetDeviceForMspWithResponse(ctx context.Context
 
 // GetAdoptAbleDevicesForMspBatchAdoptWithResponse Batch get info of adopted device in MSP view.
 //
+// Batch get info of adopted device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/devices/batch/info (the `GetAdoptAbleDevicesForMspBatchAdopt` operationId).
@@ -29599,6 +28297,8 @@ func (c *ClientWithResponses) GetAdoptAbleDevicesForMspBatchAdoptWithResponse(ct
 }
 
 // GetAdoptTipWithResponse Get adopt tip
+//
+// Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29613,6 +28313,8 @@ func (c *ClientWithResponses) GetAdoptTipWithResponse(ctx context.Context, omada
 
 // DeleteAutoCheckUpgradeWithResponse Delete autoCheck upgrade plan
 //
+// Delete autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `DeleteAutoCheckUpgrade` operationId).
@@ -29625,6 +28327,8 @@ func (c *ClientWithResponses) DeleteAutoCheckUpgradeWithResponse(ctx context.Con
 }
 
 // EditAutoCheckUpgradeWithBodyWithResponse Edit autoCheck upgrade plan
+//
+// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29639,6 +28343,8 @@ func (c *ClientWithResponses) EditAutoCheckUpgradeWithBodyWithResponse(ctx conte
 
 // EditAutoCheckUpgradeWithResponse Edit autoCheck upgrade plan
 //
+// Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade (the `EditAutoCheckUpgrade` operationId).
@@ -29652,7 +28358,7 @@ func (c *ClientWithResponses) EditAutoCheckUpgradeWithResponse(ctx context.Conte
 
 // GetBackupScheduleTaskWithResponse Get backup schedule task
 //
-// Get backup schedule task.
+// Get backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29667,7 +28373,7 @@ func (c *ClientWithResponses) GetBackupScheduleTaskWithResponse(ctx context.Cont
 
 // ModifyBackupScheduleTaskWithBodyWithResponse Modify backup schedule task
 //
-// Modify backup schedule task.
+// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29682,7 +28388,7 @@ func (c *ClientWithResponses) ModifyBackupScheduleTaskWithBodyWithResponse(ctx c
 
 // ModifyBackupScheduleTaskWithResponse Modify backup schedule task
 //
-// Modify backup schedule task.
+// Modify backup schedule task.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29697,7 +28403,7 @@ func (c *ClientWithResponses) ModifyBackupScheduleTaskWithResponse(ctx context.C
 
 // GetDeviceAccessMgmtSettingWithResponse Get device access management setting
 //
-// Get device access management setting.
+// Get device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29712,7 +28418,7 @@ func (c *ClientWithResponses) GetDeviceAccessMgmtSettingWithResponse(ctx context
 
 // ModifyDeviceAccessMgmtSettingWithBodyWithResponse Modify device access management setting
 //
-// Modify device access management setting.
+// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29727,7 +28433,7 @@ func (c *ClientWithResponses) ModifyDeviceAccessMgmtSettingWithBodyWithResponse(
 
 // ModifyDeviceAccessMgmtSettingWithResponse Modify device access management setting
 //
-// Modify device access management setting.
+// Modify device access management setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29742,6 +28448,8 @@ func (c *ClientWithResponses) ModifyDeviceAccessMgmtSettingWithResponse(ctx cont
 
 // SearchGlobalDeviceWithResponse Global search for devices returns the devices under the sites that have permissions.
 //
+// Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/devices (the `SearchGlobalDevice` operationId).
@@ -29755,7 +28463,7 @@ func (c *ClientWithResponses) SearchGlobalDeviceWithResponse(ctx context.Context
 
 // ExportAddFailDevicesWithResponse Export the device file that failed to add in GLOBAL view.
 //
-// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.
+// Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29770,6 +28478,8 @@ func (c *ClientWithResponses) ExportAddFailDevicesWithResponse(ctx context.Conte
 
 // GetAdoptAbleDevicesForGlobalBatchAdoptWithResponse Batch get info of adopted device in global view.
 //
+// Batch get info of adopted device in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/devices/batch/info (the `GetAdoptAbleDevicesForGlobalBatchAdopt` operationId).
@@ -29783,7 +28493,7 @@ func (c *ClientWithResponses) GetAdoptAbleDevicesForGlobalBatchAdoptWithResponse
 
 // ExportGlobalDeviceListWithBodyWithResponse Export device list in GLOBAL view
 //
-// Export device list in GLOBAL view.
+// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29798,7 +28508,7 @@ func (c *ClientWithResponses) ExportGlobalDeviceListWithBodyWithResponse(ctx con
 
 // ExportGlobalDeviceListWithResponse Export device list in GLOBAL view
 //
-// Export device list in GLOBAL view.
+// Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29813,7 +28523,7 @@ func (c *ClientWithResponses) ExportGlobalDeviceListWithResponse(ctx context.Con
 
 // GetGlobalDeviceIncidentCountsWithBodyWithResponse Get global device incident counts
 //
-// Get incident counts for the specified devices globally.
+// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29828,7 +28538,7 @@ func (c *ClientWithResponses) GetGlobalDeviceIncidentCountsWithBodyWithResponse(
 
 // GetGlobalDeviceIncidentCountsWithResponse Get global device incident counts
 //
-// Get incident counts for the specified devices globally.
+// Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29843,7 +28553,7 @@ func (c *ClientWithResponses) GetGlobalDeviceIncidentCountsWithResponse(ctx cont
 
 // GetGlobalKnownDeviceListWithResponse Get global known device list
 //
-// Get global known device list.
+// Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29858,6 +28568,8 @@ func (c *ClientWithResponses) GetGlobalKnownDeviceListWithResponse(ctx context.C
 
 // GetGridAdoptedDevicesStatByGlobalWithResponse Query the statistics for the list of global adopted devices.
 //
+// Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/devices/stat (the `GetGridAdoptedDevicesStatByGlobal` operationId).
@@ -29871,7 +28583,7 @@ func (c *ClientWithResponses) GetGridAdoptedDevicesStatByGlobalWithResponse(ctx 
 
 // GetGlobalUnknownDeviceListWithResponse Get global unknown device list
 //
-// Get global unknown device list.
+// Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29886,6 +28598,8 @@ func (c *ClientWithResponses) GetGlobalUnknownDeviceListWithResponse(ctx context
 
 // UploadUpgradeFirmwareWithBodyWithResponse Upload upgrade firmware
 //
+// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/upgrade/firmware (the `UploadUpgradeFirmware` operationId).
@@ -29898,6 +28612,8 @@ func (c *ClientWithResponses) UploadUpgradeFirmwareWithBodyWithResponse(ctx cont
 }
 
 // UploadUpgradeFirmwareWithResponse Upload upgrade firmware
+//
+// Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29912,7 +28628,7 @@ func (c *ClientWithResponses) UploadUpgradeFirmwareWithResponse(ctx context.Cont
 
 // DeleteUpgradeFirmwareWithResponse Delete upgrade firmware
 //
-// Delete the manually uploaded firmware.
+// Delete the manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29927,7 +28643,7 @@ func (c *ClientWithResponses) DeleteUpgradeFirmwareWithResponse(ctx context.Cont
 
 // CreateFirmwareUpgradePlanWithBodyWithResponse Create firmware upgrade plan based on manually uploaded firmware
 //
-// Create an upgrade plan based on manually uploaded firmware.
+// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29942,7 +28658,7 @@ func (c *ClientWithResponses) CreateFirmwareUpgradePlanWithBodyWithResponse(ctx 
 
 // CreateFirmwareUpgradePlanWithResponse Create firmware upgrade plan based on manually uploaded firmware
 //
-// Create an upgrade plan based on manually uploaded firmware.
+// Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29957,7 +28673,7 @@ func (c *ClientWithResponses) CreateFirmwareUpgradePlanWithResponse(ctx context.
 
 // GetUpgradeFailedDeviceInfosWithResponse Get the list of devices which upgrade failed
 //
-// Get the list of devices which upgrade failed through upgrade logs.
+// Get the list of devices which upgrade failed through upgrade logs<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29972,6 +28688,8 @@ func (c *ClientWithResponses) GetUpgradeFailedDeviceInfosWithResponse(ctx contex
 
 // GetUpgradeFailedDeviceFirmwareInfoWithResponse Get firmware information about the failed device to be upgraded
 //
+// Get firmware information about the failed device to be upgraded<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-34558  -  This model in the selected site has already specified a firmware version.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-firmware (the `GetUpgradeFailedDeviceFirmwareInfo` operationId).
@@ -29984,6 +28702,8 @@ func (c *ClientWithResponses) GetUpgradeFailedDeviceFirmwareInfoWithResponse(ctx
 }
 
 // CreateFailedDeviceModelPlanWithBodyWithResponse Create Upgrade Plan for Failed Device
+//
+// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29998,6 +28718,8 @@ func (c *ClientWithResponses) CreateFailedDeviceModelPlanWithBodyWithResponse(ct
 
 // CreateFailedDeviceModelPlanWithResponse Create Upgrade Plan for Failed Device
 //
+// Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-plan (the `CreateFailedDeviceModelPlan` operationId).
@@ -30011,7 +28733,7 @@ func (c *ClientWithResponses) CreateFailedDeviceModelPlanWithResponse(ctx contex
 
 // CreateRollbackWithBodyWithResponse Create rollback plan
 //
-// You can choose a specific time to create a rollback plan.
+// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30026,7 +28748,7 @@ func (c *ClientWithResponses) CreateRollbackWithBodyWithResponse(ctx context.Con
 
 // CreateRollbackWithResponse Create rollback plan
 //
-// You can choose a specific time to create a rollback plan.
+// You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30041,7 +28763,7 @@ func (c *ClientWithResponses) CreateRollbackWithResponse(ctx context.Context, om
 
 // BackupFileServerWithBodyWithResponse Backup controller config to file server
 //
-// Backup controller config to file server.
+// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30056,7 +28778,7 @@ func (c *ClientWithResponses) BackupFileServerWithBodyWithResponse(ctx context.C
 
 // BackupFileServerWithResponse Backup controller config to file server
 //
-// Backup controller config to file server.
+// Backup controller config to file server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30071,7 +28793,7 @@ func (c *ClientWithResponses) BackupFileServerWithResponse(ctx context.Context, 
 
 // GetSelfServerFileListWithResponse Get controller backup file list in self server
 //
-// Get controller backup file list in self server.
+// Get controller backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30086,7 +28808,7 @@ func (c *ClientWithResponses) GetSelfServerFileListWithResponse(ctx context.Cont
 
 // GetBackupResultWithResponse Get controller backup result
 //
-// Get controller backup result.
+// Get controller backup result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30099,39 +28821,9 @@ func (c *ClientWithResponses) GetBackupResultWithResponse(ctx context.Context, o
 	return ParseGetBackupResultResponse(rsp)
 }
 
-// BackupSelfServerWithBodyWithResponse Backup controller config to cloud server
-//
-// Backup controller config to cloud server.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-func (c *ClientWithResponses) BackupSelfServerWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BackupSelfServerResponse, error) {
-	rsp, err := c.BackupSelfServerWithBody(ctx, omadacId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseBackupSelfServerResponse(rsp)
-}
-
-// BackupSelfServerWithResponse Backup controller config to cloud server
-//
-// Backup controller config to cloud server.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/backup/self-server (the `BackupSelfServer` operationId).
-func (c *ClientWithResponses) BackupSelfServerWithResponse(ctx context.Context, omadacId string, body BackupSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*BackupSelfServerResponse, error) {
-	rsp, err := c.BackupSelfServer(ctx, omadacId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseBackupSelfServerResponse(rsp)
-}
-
 // RestoreFileServerWithBodyWithResponse Restore controller config from file server
 //
-// Restore controller config from file server.
+// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30146,7 +28838,7 @@ func (c *ClientWithResponses) RestoreFileServerWithBodyWithResponse(ctx context.
 
 // RestoreFileServerWithResponse Restore controller config from file server
 //
-// Restore controller config from file server.
+// Restore controller config from file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30161,7 +28853,7 @@ func (c *ClientWithResponses) RestoreFileServerWithResponse(ctx context.Context,
 
 // GetRestoreResultWithResponse Get controller restore result
 //
-// Get controller restore result.
+// Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated gateway model.<br/>-30317  -  Cannot restore a site-level backup file into the controller. Please go to global Dashboard > Site List to import<br/>-30318  -  Invalid file. To restore controller data, please go to Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30174,37 +28866,9 @@ func (c *ClientWithResponses) GetRestoreResultWithResponse(ctx context.Context, 
 	return ParseGetRestoreResultResponse(rsp)
 }
 
-// RestoreSelfServerWithBodyWithResponse Restore controller config from cloud server
-//
-// Restore controller config from cloud server.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-func (c *ClientWithResponses) RestoreSelfServerWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestoreSelfServerResponse, error) {
-	rsp, err := c.RestoreSelfServerWithBody(ctx, omadacId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRestoreSelfServerResponse(rsp)
-}
-
-// RestoreSelfServerWithResponse Restore controller config from cloud server
-//
-// Restore controller config from cloud server.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/maintenance/restore/self-server (the `RestoreSelfServer` operationId).
-func (c *ClientWithResponses) RestoreSelfServerWithResponse(ctx context.Context, omadacId string, body RestoreSelfServerJSONRequestBody, reqEditors ...RequestEditorFn) (*RestoreSelfServerResponse, error) {
-	rsp, err := c.RestoreSelfServer(ctx, omadacId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRestoreSelfServerResponse(rsp)
-}
-
 // ExportPreConfigDevicesGlobalWithResponse Export preconfigured devices in GLOBAL view.
+//
+// Export preconfigured devices in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30219,7 +28883,7 @@ func (c *ClientWithResponses) ExportPreConfigDevicesGlobalWithResponse(ctx conte
 
 // ActiveDeviceWithMultiSiteWithBodyWithResponse Batch active devices with multi site
 //
-// Batch active devices with multi site.
+// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30234,7 +28898,7 @@ func (c *ClientWithResponses) ActiveDeviceWithMultiSiteWithBodyWithResponse(ctx 
 
 // ActiveDeviceWithMultiSiteWithResponse Batch active devices with multi site
 //
-// Batch active devices with multi site.
+// Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30249,7 +28913,7 @@ func (c *ClientWithResponses) ActiveDeviceWithMultiSiteWithResponse(ctx context.
 
 // GetAddDevicesStatusMultiSiteWithResponse Batch get added device status with multi site
 //
-// Batch get added device status with multi site.
+// Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30262,39 +28926,9 @@ func (c *ClientWithResponses) GetAddDevicesStatusMultiSiteWithResponse(ctx conte
 	return ParseGetAddDevicesStatusMultiSiteResponse(rsp)
 }
 
-// AddDevicesBySnWithMultiSiteWithBodyWithResponse Batch add devices by SN with multi site
-//
-// Batch add devices by SN with multi site.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-func (c *ClientWithResponses) AddDevicesBySnWithMultiSiteWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesBySnWithMultiSiteResponse, error) {
-	rsp, err := c.AddDevicesBySnWithMultiSiteWithBody(ctx, omadacId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesBySnWithMultiSiteResponse(rsp)
-}
-
-// AddDevicesBySnWithMultiSiteWithResponse Batch add devices by SN with multi site
-//
-// Batch add devices by SN with multi site.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/multi-devices/sn-add (the `AddDevicesBySnWithMultiSite` operationId).
-func (c *ClientWithResponses) AddDevicesBySnWithMultiSiteWithResponse(ctx context.Context, omadacId string, body AddDevicesBySnWithMultiSiteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesBySnWithMultiSiteResponse, error) {
-	rsp, err := c.AddDevicesBySnWithMultiSite(ctx, omadacId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesBySnWithMultiSiteResponse(rsp)
-}
-
 // DeleteUpgradePlanWithResponse Delete firmware upgrade plan
 //
-// Delete firmware upgrade plan.
+// Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30309,7 +28943,7 @@ func (c *ClientWithResponses) DeleteUpgradePlanWithResponse(ctx context.Context,
 
 // EditUpgradePlanWithBodyWithResponse Edit firmware upgrade plan
 //
-// Edit firmware upgrade plan.
+// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30324,7 +28958,7 @@ func (c *ClientWithResponses) EditUpgradePlanWithBodyWithResponse(ctx context.Co
 
 // EditUpgradePlanWithResponse Edit firmware upgrade plan
 //
-// Edit firmware upgrade plan.
+// Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30339,7 +28973,7 @@ func (c *ClientWithResponses) EditUpgradePlanWithResponse(ctx context.Context, o
 
 // BackupSitesFileServerWithBodyWithResponse Backup multi sites config to file server
 //
-// Backup multi sites config to file server. At most 300 sites can backup.
+// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30354,7 +28988,7 @@ func (c *ClientWithResponses) BackupSitesFileServerWithBodyWithResponse(ctx cont
 
 // BackupSitesFileServerWithResponse Backup multi sites config to file server
 //
-// Backup multi sites config to file server. At most 300 sites can backup.
+// Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30369,7 +29003,7 @@ func (c *ClientWithResponses) BackupSitesFileServerWithResponse(ctx context.Cont
 
 // BackupSitesSelfServerWithBodyWithResponse Backup multi sites config to self server
 //
-// Backup multi sites config to self server. At most 300 sites can backup.
+// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30384,7 +29018,7 @@ func (c *ClientWithResponses) BackupSitesSelfServerWithBodyWithResponse(ctx cont
 
 // BackupSitesSelfServerWithResponse Backup multi sites config to self server
 //
-// Backup multi sites config to self server. At most 300 sites can backup.
+// Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30399,7 +29033,7 @@ func (c *ClientWithResponses) BackupSitesSelfServerWithResponse(ctx context.Cont
 
 // RestoreSitesFileServerWithBodyWithResponse Restore multi sites config from file server
 //
-// Restore multi sites config from file server. At most 300 sites can be restored.
+// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30414,7 +29048,7 @@ func (c *ClientWithResponses) RestoreSitesFileServerWithBodyWithResponse(ctx con
 
 // RestoreSitesFileServerWithResponse Restore multi sites config from file server
 //
-// Restore multi sites config from file server. At most 300 sites can be restored.
+// Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30429,7 +29063,7 @@ func (c *ClientWithResponses) RestoreSitesFileServerWithResponse(ctx context.Con
 
 // RestoreSitesSelfServerWithBodyWithResponse Restore multi sites config from self server
 //
-// Restore multi sites config from self server. At most 300 sites can be restored.
+// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30444,7 +29078,7 @@ func (c *ClientWithResponses) RestoreSitesSelfServerWithBodyWithResponse(ctx con
 
 // RestoreSitesSelfServerWithResponse Restore multi sites config from self server
 //
-// Restore multi sites config from self server. At most 300 sites can be restored.
+// Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30459,7 +29093,7 @@ func (c *ClientWithResponses) RestoreSitesSelfServerWithResponse(ctx context.Con
 
 // GetCheckFirmwareTaskResultWithResponse Get the result of the given check latest firmware task
 //
-// # Get the result of the firmware update task, containing a list of devices with firmware updates
+// Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30474,7 +29108,7 @@ func (c *ClientWithResponses) GetCheckFirmwareTaskResultWithResponse(ctx context
 
 // OnlineCheckUpgradeWithResponse Start check latest firmware for all devices
 //
-// Start a task to query the latest firmware of all devices in the cloud.
+// Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30489,7 +29123,7 @@ func (c *ClientWithResponses) OnlineCheckUpgradeWithResponse(ctx context.Context
 
 // MoveSiteForApsWithBodyWithResponse Move aps to another site
 //
-// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30504,7 +29138,7 @@ func (c *ClientWithResponses) MoveSiteForApsWithBodyWithResponse(ctx context.Con
 
 // MoveSiteForApsWithResponse Move aps to another site
 //
-// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.
+// Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30519,7 +29153,7 @@ func (c *ClientWithResponses) MoveSiteForApsWithResponse(ctx context.Context, om
 
 // GetSiteBackupResultWithResponse Get site backup result
 //
-// Get site backup result.
+// Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30534,7 +29168,7 @@ func (c *ClientWithResponses) GetSiteBackupResultWithResponse(ctx context.Contex
 
 // BatchAdoptWithBodyWithResponse batch adopt device
 //
-// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30549,7 +29183,7 @@ func (c *ClientWithResponses) BatchAdoptWithBodyWithResponse(ctx context.Context
 
 // BatchAdoptWithResponse batch adopt device
 //
-// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30564,7 +29198,7 @@ func (c *ClientWithResponses) BatchAdoptWithResponse(ctx context.Context, omadac
 
 // OnlineRollingUpgradeByQueryWithBodyWithResponse Start batch rolling upgrade By Query
 //
-// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30579,7 +29213,7 @@ func (c *ClientWithResponses) OnlineRollingUpgradeByQueryWithBodyWithResponse(ct
 
 // OnlineRollingUpgradeByQueryWithResponse Start batch rolling upgrade By Query
 //
-// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version
+// Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30594,6 +29228,8 @@ func (c *ClientWithResponses) OnlineRollingUpgradeByQueryWithResponse(ctx contex
 
 // DownloadDeviceInfoWithResponse Download device information.
 //
+// Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/{deviceMac}/downloadDeviceInfo/{type} (the `DownloadDeviceInfo` operationId).
@@ -30606,6 +29242,8 @@ func (c *ClientWithResponses) DownloadDeviceInfoWithResponse(ctx context.Context
 }
 
 // GetDeviceWhiteListWithResponse Get the whitelist list of devices.
+//
+// Get the whitelist list of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30620,7 +29258,7 @@ func (c *ClientWithResponses) GetDeviceWhiteListWithResponse(ctx context.Context
 
 // GetDeviceListWithResponse Get site device list
 //
-// Get site device list.
+// Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30635,6 +29273,8 @@ func (c *ClientWithResponses) GetDeviceListWithResponse(ctx context.Context, oma
 
 // GetAllDeviceBySiteWithResponse Get device list info.
 //
+// Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/all (the `GetAllDeviceBySite` operationId).
@@ -30648,7 +29288,7 @@ func (c *ClientWithResponses) GetAllDeviceBySiteWithResponse(ctx context.Context
 
 // CopyDeviceConfigurationWithBodyWithResponse Copy configuration
 //
-// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30663,7 +29303,7 @@ func (c *ClientWithResponses) CopyDeviceConfigurationWithBodyWithResponse(ctx co
 
 // CopyDeviceConfigurationWithResponse Copy configuration
 //
-// Copy the configuration of one device to another device of the same model. Only for switch and access point.
+// Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30678,7 +29318,7 @@ func (c *ClientWithResponses) CopyDeviceConfigurationWithResponse(ctx context.Co
 
 // ExportSiteDeviceListWithBodyWithResponse Export device list of site
 //
-// Export device list of site.
+// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30693,7 +29333,7 @@ func (c *ClientWithResponses) ExportSiteDeviceListWithBodyWithResponse(ctx conte
 
 // ExportSiteDeviceListWithResponse Export device list of site
 //
-// Export device list of site.
+// Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30708,7 +29348,7 @@ func (c *ClientWithResponses) ExportSiteDeviceListWithResponse(ctx context.Conte
 
 // GetForgetProcessWithResponse Get batch forget process
 //
-// Get process of the batch forget operation. The expire time of result is 300 seconds.
+// Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30723,7 +29363,7 @@ func (c *ClientWithResponses) GetForgetProcessWithResponse(ctx context.Context, 
 
 // GetDeviceIncidentCountsWithBodyWithResponse Get site device incident counts
 //
-// Get incident counts for the specified devices in a site.
+// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30738,7 +29378,7 @@ func (c *ClientWithResponses) GetDeviceIncidentCountsWithBodyWithResponse(ctx co
 
 // GetDeviceIncidentCountsWithResponse Get site device incident counts
 //
-// Get incident counts for the specified devices in a site.
+// Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30753,6 +29393,8 @@ func (c *ClientWithResponses) GetDeviceIncidentCountsWithResponse(ctx context.Co
 
 // LocatePortsWithBodyWithResponse Locate multiple ports of multiple switches
 //
+// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/locate/switch-ports (the `LocatePorts` operationId).
@@ -30765,6 +29407,8 @@ func (c *ClientWithResponses) LocatePortsWithBodyWithResponse(ctx context.Contex
 }
 
 // LocatePortsWithResponse Locate multiple ports of multiple switches
+//
+// Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30779,7 +29423,7 @@ func (c *ClientWithResponses) LocatePortsWithResponse(ctx context.Context, omada
 
 // GetMoveSiteProcessWithResponse Get batch move site process
 //
-// Get process of the batch move site operation. The expire time of result is 300 seconds.
+// Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30792,72 +29436,9 @@ func (c *ClientWithResponses) GetMoveSiteProcessWithResponse(ctx context.Context
 	return ParseGetMoveSiteProcessResponse(rsp)
 }
 
-// AddDevicesWithBodyWithResponse Batch add devices
-//
-// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) AddDevicesWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesResponse, error) {
-	rsp, err := c.AddDevicesWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesResponse(rsp)
-}
-
-// AddDevicesWithResponse Batch add devices
-//
-// Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/multi-add (the `AddDevices` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) AddDevicesWithResponse(ctx context.Context, omadacId string, siteId string, body AddDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesResponse, error) {
-	rsp, err := c.AddDevices(ctx, omadacId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesResponse(rsp)
-}
-
-// UnbindActiveDeviceBySnWithBodyWithResponse Change the license from the old device to the new device
-//
-// Change the license from the old device to the new device (using the same license).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-func (c *ClientWithResponses) UnbindActiveDeviceBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnbindActiveDeviceBySnResponse, error) {
-	rsp, err := c.UnbindActiveDeviceBySnWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnbindActiveDeviceBySnResponse(rsp)
-}
-
-// UnbindActiveDeviceBySnWithResponse Change the license from the old device to the new device
-//
-// Change the license from the old device to the new device (using the same license).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active (the `UnbindActiveDeviceBySn` operationId).
-func (c *ClientWithResponses) UnbindActiveDeviceBySnWithResponse(ctx context.Context, omadacId string, siteId string, body UnbindActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*UnbindActiveDeviceBySnResponse, error) {
-	rsp, err := c.UnbindActiveDeviceBySn(ctx, omadacId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnbindActiveDeviceBySnResponse(rsp)
-}
-
 // DeleteTagWithBodyWithResponse Delete an existing tag
 //
-// Delete an existing tag.
+// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30872,7 +29453,7 @@ func (c *ClientWithResponses) DeleteTagWithBodyWithResponse(ctx context.Context,
 
 // DeleteTagWithResponse Delete an existing tag
 //
-// Delete an existing tag.
+// Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30887,7 +29468,7 @@ func (c *ClientWithResponses) DeleteTagWithResponse(ctx context.Context, omadacI
 
 // GetTagsWithResponse Get tag list
 //
-// Get tag list.
+// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Map Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30902,7 +29483,7 @@ func (c *ClientWithResponses) GetTagsWithResponse(ctx context.Context, omadacId 
 
 // ModifyTagWithBodyWithResponse Modify an existing tag
 //
-// Modify an existing tag.
+// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30917,7 +29498,7 @@ func (c *ClientWithResponses) ModifyTagWithBodyWithResponse(ctx context.Context,
 
 // ModifyTagWithResponse Modify an existing tag
 //
-// Modify an existing tag.
+// Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30932,7 +29513,7 @@ func (c *ClientWithResponses) ModifyTagWithResponse(ctx context.Context, omadacI
 
 // AddTagWithBodyWithResponse Create new tag
 //
-// Create new tag.
+// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30947,7 +29528,7 @@ func (c *ClientWithResponses) AddTagWithBodyWithResponse(ctx context.Context, om
 
 // AddTagWithResponse Create new tag
 //
-// Create new tag.
+// Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30962,7 +29543,7 @@ func (c *ClientWithResponses) AddTagWithResponse(ctx context.Context, omadacId s
 
 // ExistUnSupportRadSecDeviceWithResponse Check for unsupported RadSec devices.
 //
-// Get the result of detecting devices that do not support the RadSec feature.
+// Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30977,7 +29558,7 @@ func (c *ClientWithResponses) ExistUnSupportRadSecDeviceWithResponse(ctx context
 
 // UploadUpgradeFileWithBodyWithResponse Upload device firmware
 //
-// Upload device firmware for manually upgrade.
+// Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for upgrading.<br/>-39022  -  This file size is too large.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30992,6 +29573,8 @@ func (c *ClientWithResponses) UploadUpgradeFileWithBodyWithResponse(ctx context.
 
 // GetUplinkDeviceInfoWithBodyWithResponse Query uplink information for specified device MAC addresses under the site.
 //
+// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/uplink-info (the `GetUplinkDeviceInfo` operationId).
@@ -31004,6 +29587,8 @@ func (c *ClientWithResponses) GetUplinkDeviceInfoWithBodyWithResponse(ctx contex
 }
 
 // GetUplinkDeviceInfoWithResponse Query uplink information for specified device MAC addresses under the site.
+//
+// Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31018,6 +29603,8 @@ func (c *ClientWithResponses) GetUplinkDeviceInfoWithResponse(ctx context.Contex
 
 // RetryAddDeviceWithBodyWithResponse Retry add device
 //
+// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/add/retry (the `RetryAddDevice` operationId).
@@ -31030,6 +29617,8 @@ func (c *ClientWithResponses) RetryAddDeviceWithBodyWithResponse(ctx context.Con
 }
 
 // RetryAddDeviceWithResponse Retry add device
+//
+// Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31044,7 +29633,7 @@ func (c *ClientWithResponses) RetryAddDeviceWithResponse(ctx context.Context, om
 
 // GetDeviceAdoptResultWithResponse Get device adopt result
 //
-// Get device adopt result.
+// Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31059,6 +29648,8 @@ func (c *ClientWithResponses) GetDeviceAdoptResultWithResponse(ctx context.Conte
 
 // CheckMacTypeWithResponse Check the device type by mac.
 //
+// Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/check-mac-type (the `CheckMacType` operationId).
@@ -31072,7 +29663,7 @@ func (c *ClientWithResponses) CheckMacTypeWithResponse(ctx context.Context, omad
 
 // ForceProvisionDeviceWithResponse Force provision device
 //
-// Force provision device.
+// Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31087,7 +29678,7 @@ func (c *ClientWithResponses) ForceProvisionDeviceWithResponse(ctx context.Conte
 
 // ForgetDeviceWithResponse Forget device
 //
-// Forget device.
+// Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during upgrading.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31102,7 +29693,7 @@ func (c *ClientWithResponses) ForgetDeviceWithResponse(ctx context.Context, omad
 
 // GetSingleForgetProcessWithResponse Get forget process of device
 //
-// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.
+// Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31117,7 +29708,7 @@ func (c *ClientWithResponses) GetSingleForgetProcessWithResponse(ctx context.Con
 
 // GetFirmwareInfoWithResponse Get the latest firmware info of the device
 //
-// Get latest firmware info of the device, including the latest firmware version and release logs.
+// Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31132,7 +29723,7 @@ func (c *ClientWithResponses) GetFirmwareInfoWithResponse(ctx context.Context, o
 
 // LocateDeviceWithBodyWithResponse Locate device
 //
-// Locate device.
+// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31147,7 +29738,7 @@ func (c *ClientWithResponses) LocateDeviceWithBodyWithResponse(ctx context.Conte
 
 // LocateDeviceWithResponse Locate device
 //
-// Locate device.
+// Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31162,7 +29753,7 @@ func (c *ClientWithResponses) LocateDeviceWithResponse(ctx context.Context, omad
 
 // GetSingleMoveSiteProcessWithResponse Get move site process of device
 //
-// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds
+// Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31177,7 +29768,7 @@ func (c *ClientWithResponses) GetSingleMoveSiteProcessWithResponse(ctx context.C
 
 // GetOnlineUpgradeResWithResponse Get online upgrade result
 //
-// Get the result of the online upgrade.
+// Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31192,7 +29783,7 @@ func (c *ClientWithResponses) GetOnlineUpgradeResWithResponse(ctx context.Contex
 
 // RebootDeviceWithResponse Reboot device
 //
-// Reboot device.
+// Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during upgrading.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31207,6 +29798,8 @@ func (c *ClientWithResponses) RebootDeviceWithResponse(ctx context.Context, omad
 
 // GetDeviceRememberMeWithResponse Get device remember Config
 //
+// Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `GetDeviceRememberMe` operationId).
@@ -31219,6 +29812,8 @@ func (c *ClientWithResponses) GetDeviceRememberMeWithResponse(ctx context.Contex
 }
 
 // ModifyDeviceRememberMeWithBodyWithResponse Modify device remember Config
+//
+// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31233,6 +29828,8 @@ func (c *ClientWithResponses) ModifyDeviceRememberMeWithBodyWithResponse(ctx con
 
 // ModifyDeviceRememberMeWithResponse Modify device remember Config
 //
+// Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember (the `ModifyDeviceRememberMe` operationId).
@@ -31246,7 +29843,7 @@ func (c *ClientWithResponses) ModifyDeviceRememberMeWithResponse(ctx context.Con
 
 // DeleteReplaceRecordWithResponse Delete replace record
 //
-// Delete replace record.
+// Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31261,7 +29858,7 @@ func (c *ClientWithResponses) DeleteReplaceRecordWithResponse(ctx context.Contex
 
 // CreateReplaceRecordWithBodyWithResponse Create replace record
 //
-// Create replace record.
+// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31276,7 +29873,7 @@ func (c *ClientWithResponses) CreateReplaceRecordWithBodyWithResponse(ctx contex
 
 // CreateReplaceRecordWithResponse Create replace record
 //
-// Create replace record.
+// Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31291,7 +29888,7 @@ func (c *ClientWithResponses) CreateReplaceRecordWithResponse(ctx context.Contex
 
 // ModifyReplaceRecordWithBodyWithResponse Modify replace record
 //
-// Modify replace record.
+// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31306,7 +29903,7 @@ func (c *ClientWithResponses) ModifyReplaceRecordWithBodyWithResponse(ctx contex
 
 // ModifyReplaceRecordWithResponse Modify replace record
 //
-// Modify replace record.
+// Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31321,7 +29918,7 @@ func (c *ClientWithResponses) ModifyReplaceRecordWithResponse(ctx context.Contex
 
 // CheckReplaceRecordWithBodyWithResponse Check replace record
 //
-// Check replace record.
+// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31336,7 +29933,7 @@ func (c *ClientWithResponses) CheckReplaceRecordWithBodyWithResponse(ctx context
 
 // CheckReplaceRecordWithResponse Check replace record
 //
-// Check replace record.
+// Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31351,7 +29948,7 @@ func (c *ClientWithResponses) CheckReplaceRecordWithResponse(ctx context.Context
 
 // MoveSiteWithBodyWithResponse Move site
 //
-// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31366,7 +29963,7 @@ func (c *ClientWithResponses) MoveSiteWithBodyWithResponse(ctx context.Context, 
 
 // MoveSiteWithResponse Move site
 //
-// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.
+// Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31381,7 +29978,7 @@ func (c *ClientWithResponses) MoveSiteWithResponse(ctx context.Context, omadacId
 
 // AdoptDeviceWithBodyWithResponse Start adopt device
 //
-// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31396,7 +29993,7 @@ func (c *ClientWithResponses) AdoptDeviceWithBodyWithResponse(ctx context.Contex
 
 // AdoptDeviceWithResponse Start adopt device
 //
-// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31411,7 +30008,7 @@ func (c *ClientWithResponses) AdoptDeviceWithResponse(ctx context.Context, omada
 
 // OnlineUpgradeWithResponse Start online upgrade
 //
-// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+// Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39026  -  The upgrade file is the same with the current version.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31426,6 +30023,8 @@ func (c *ClientWithResponses) OnlineUpgradeWithResponse(ctx context.Context, oma
 
 // GetOnlineTimelineWithResponse Get device online timeline
 //
+// Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/timeline (the `GetOnlineTimeline` operationId).
@@ -31439,7 +30038,7 @@ func (c *ClientWithResponses) GetOnlineTimelineWithResponse(ctx context.Context,
 
 // GetGridAdoptedBridgeDevicesBySiteWithResponse Get Bridge group grouped devices
 //
-// Get Bridge group grouped devices.
+// Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31454,7 +30053,7 @@ func (c *ClientWithResponses) GetGridAdoptedBridgeDevicesBySiteWithResponse(ctx 
 
 // GetGridPendingBridgeDevicesBySiteWithResponse Get Bridge group ungrouped devices
 //
-// Get Bridge group ungrouped devices.
+// Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31469,7 +30068,7 @@ func (c *ClientWithResponses) GetGridPendingBridgeDevicesBySiteWithResponse(ctx 
 
 // GetGridPendingDevicesBySiteWithResponse Get adoptable device list of target site
 //
-// Get adoptable device list of target site.
+// Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31484,6 +30083,8 @@ func (c *ClientWithResponses) GetGridPendingDevicesBySiteWithResponse(ctx contex
 
 // GetIntelliRecoverSettingWithResponse Get intelli recover setting
 //
+// Get intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/config (the `GetIntelliRecoverSetting` operationId).
@@ -31496,6 +30097,8 @@ func (c *ClientWithResponses) GetIntelliRecoverSettingWithResponse(ctx context.C
 }
 
 // ModifyIntelliRecoverSettingWithBodyWithResponse Modify intelli recover setting
+//
+// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31510,6 +30113,8 @@ func (c *ClientWithResponses) ModifyIntelliRecoverSettingWithBodyWithResponse(ct
 
 // ModifyIntelliRecoverSettingWithResponse Modify intelli recover setting
 //
+// Modify intelli recover setting<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/modify (the `ModifyIntelliRecoverSetting` operationId).
@@ -31523,7 +30128,7 @@ func (c *ClientWithResponses) ModifyIntelliRecoverSettingWithResponse(ctx contex
 
 // GetSelfServerSiteFileListWithResponse Get site backup file list in self server
 //
-// Get site backup file list in self server.
+// Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31538,6 +30143,8 @@ func (c *ClientWithResponses) GetSelfServerSiteFileListWithResponse(ctx context.
 
 // ExportPreConfigDevicesWithResponse Export preconfigured devices of site.
 //
+// Export preconfigured devices of site.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/migrate/exportPreDevice (the `ExportPreConfigDevices` operationId).
@@ -31550,6 +30157,8 @@ func (c *ClientWithResponses) ExportPreConfigDevicesWithResponse(ctx context.Con
 }
 
 // AddMonitorDevicesWithBodyWithResponse Add device into intelli recover device list
+//
+// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31564,6 +30173,8 @@ func (c *ClientWithResponses) AddMonitorDevicesWithBodyWithResponse(ctx context.
 
 // AddMonitorDevicesWithResponse Add device into intelli recover device list
 //
+// Add device into intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/add (the `AddMonitorDevices` operationId).
@@ -31576,6 +30187,8 @@ func (c *ClientWithResponses) AddMonitorDevicesWithResponse(ctx context.Context,
 }
 
 // DeleteMonitorDevicesWithBodyWithResponse Delete the intelli recover device
+//
+// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31590,6 +30203,8 @@ func (c *ClientWithResponses) DeleteMonitorDevicesWithBodyWithResponse(ctx conte
 
 // DeleteMonitorDevicesWithResponse Delete the intelli recover device
 //
+// Delete the intelli recover device<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/delete (the `DeleteMonitorDevices` operationId).
@@ -31602,6 +30217,8 @@ func (c *ClientWithResponses) DeleteMonitorDevicesWithResponse(ctx context.Conte
 }
 
 // GetEligibleDeviceListWithResponse Obtain the list of devices that can be monitored
+//
+// Obtain the list of devices that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31616,6 +30233,8 @@ func (c *ClientWithResponses) GetEligibleDeviceListWithResponse(ctx context.Cont
 
 // GetGridMonitorDeviceWithResponse Get the intelli recover device list
 //
+// Get the intelli recover device list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/grids (the `GetGridMonitorDevice` operationId).
@@ -31628,6 +30247,8 @@ func (c *ClientWithResponses) GetGridMonitorDeviceWithResponse(ctx context.Conte
 }
 
 // RebootDeviceUplinkPoeWithBodyWithResponse Reboot the device uplinkDevice poe
+//
+// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31642,6 +30263,8 @@ func (c *ClientWithResponses) RebootDeviceUplinkPoeWithBodyWithResponse(ctx cont
 
 // RebootDeviceUplinkPoeWithResponse Reboot the device uplinkDevice poe
 //
+// Reboot the device uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/reboot-uplink-poe (the `RebootDeviceUplinkPoe` operationId).
@@ -31654,6 +30277,8 @@ func (c *ClientWithResponses) RebootDeviceUplinkPoeWithResponse(ctx context.Cont
 }
 
 // VerifyMonitorDeviceWithBodyWithResponse Verify if the device is allowed to be monitored
+//
+// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31668,6 +30293,8 @@ func (c *ClientWithResponses) VerifyMonitorDeviceWithBodyWithResponse(ctx contex
 
 // VerifyMonitorDeviceWithResponse Verify if the device is allowed to be monitored
 //
+// Verify if the device is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/verify (the `VerifyMonitorDevice` operationId).
@@ -31681,7 +30308,7 @@ func (c *ClientWithResponses) VerifyMonitorDeviceWithResponse(ctx context.Contex
 
 // ActiveDeviceWithBodyWithResponse Batch active devices
 //
-// Batch active devices.
+// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31696,7 +30323,7 @@ func (c *ClientWithResponses) ActiveDeviceWithBodyWithResponse(ctx context.Conte
 
 // ActiveDeviceWithResponse Batch active devices
 //
-// Batch active devices.
+// Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31711,7 +30338,7 @@ func (c *ClientWithResponses) ActiveDeviceWithResponse(ctx context.Context, omad
 
 // GetAddDevicesStatusWithResponse Batch get added device status
 //
-// Batch get added device status.
+// Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31726,6 +30353,8 @@ func (c *ClientWithResponses) GetAddDevicesStatusWithResponse(ctx context.Contex
 
 // AddDevicesByDeviceKeyWithBodyWithResponse Batch add devices by DEVICE KEY.
 //
+// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/devicekey-add (the `AddDevicesByDeviceKey` operationId).
@@ -31738,6 +30367,8 @@ func (c *ClientWithResponses) AddDevicesByDeviceKeyWithBodyWithResponse(ctx cont
 }
 
 // AddDevicesByDeviceKeyWithResponse Batch add devices by DEVICE KEY.
+//
+// Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31752,7 +30383,7 @@ func (c *ClientWithResponses) AddDevicesByDeviceKeyWithResponse(ctx context.Cont
 
 // GetManuallyUpgradeResWithResponse Get the result of the given manually upgrade task
 //
-// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+// Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31767,7 +30398,7 @@ func (c *ClientWithResponses) GetManuallyUpgradeResWithResponse(ctx context.Cont
 
 // CancelRollingUpgradeWithResponse End the rolling upgrade task
 //
-// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version
+// Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31782,7 +30413,7 @@ func (c *ClientWithResponses) CancelRollingUpgradeWithResponse(ctx context.Conte
 
 // GetRollingUpgradeResWithResponse Get the result of the given rolling upgrade task
 //
-// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.
+// Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31795,99 +30426,9 @@ func (c *ClientWithResponses) GetRollingUpgradeResWithResponse(ctx context.Conte
 	return ParseGetRollingUpgradeResResponse(rsp)
 }
 
-// ActiveDeviceBySnWithBodyWithResponse Batch active devices by SN
-//
-// Batch active devices by SN.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-func (c *ClientWithResponses) ActiveDeviceBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActiveDeviceBySnResponse, error) {
-	rsp, err := c.ActiveDeviceBySnWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseActiveDeviceBySnResponse(rsp)
-}
-
-// ActiveDeviceBySnWithResponse Batch active devices by SN
-//
-// Batch active devices by SN.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active (the `ActiveDeviceBySn` operationId).
-func (c *ClientWithResponses) ActiveDeviceBySnWithResponse(ctx context.Context, omadacId string, siteId string, body ActiveDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*ActiveDeviceBySnResponse, error) {
-	rsp, err := c.ActiveDeviceBySn(ctx, omadacId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseActiveDeviceBySnResponse(rsp)
-}
-
-// AddDevicesBySnWithBodyWithResponse Batch add devices by SN
-//
-// Batch add devices by SN.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-func (c *ClientWithResponses) AddDevicesBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddDevicesBySnResponse, error) {
-	rsp, err := c.AddDevicesBySnWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesBySnResponse(rsp)
-}
-
-// AddDevicesBySnWithResponse Batch add devices by SN
-//
-// Batch add devices by SN.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-add (the `AddDevicesBySn` operationId).
-func (c *ClientWithResponses) AddDevicesBySnWithResponse(ctx context.Context, omadacId string, siteId string, body AddDevicesBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*AddDevicesBySnResponse, error) {
-	rsp, err := c.AddDevicesBySn(ctx, omadacId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddDevicesBySnResponse(rsp)
-}
-
-// UnbindDeviceBySnWithBodyWithResponse Batch unbind devices by SN
-//
-// Batch unbind devices by SN.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-func (c *ClientWithResponses) UnbindDeviceBySnWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnbindDeviceBySnResponse, error) {
-	rsp, err := c.UnbindDeviceBySnWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnbindDeviceBySnResponse(rsp)
-}
-
-// UnbindDeviceBySnWithResponse Batch unbind devices by SN
-//
-// Batch unbind devices by SN.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind (the `UnbindDeviceBySn` operationId).
-func (c *ClientWithResponses) UnbindDeviceBySnWithResponse(ctx context.Context, omadacId string, siteId string, body UnbindDeviceBySnJSONRequestBody, reqEditors ...RequestEditorFn) (*UnbindDeviceBySnResponse, error) {
-	rsp, err := c.UnbindDeviceBySn(ctx, omadacId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnbindDeviceBySnResponse(rsp)
-}
-
 // ManuallyUpgradeWithBodyWithResponse Start manually upgrade
 //
-// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31902,7 +30443,7 @@ func (c *ClientWithResponses) ManuallyUpgradeWithBodyWithResponse(ctx context.Co
 
 // ManuallyUpgradeWithResponse Start manually upgrade
 //
-// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.
+// Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31917,7 +30458,7 @@ func (c *ClientWithResponses) ManuallyUpgradeWithResponse(ctx context.Context, o
 
 // OnlineRollingUpgradeWithBodyWithResponse Start batch rolling upgrade
 //
-// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31932,7 +30473,7 @@ func (c *ClientWithResponses) OnlineRollingUpgradeWithBodyWithResponse(ctx conte
 
 // OnlineRollingUpgradeWithResponse Start batch rolling upgrade
 //
-// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest
+// Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31947,7 +30488,7 @@ func (c *ClientWithResponses) OnlineRollingUpgradeWithResponse(ctx context.Conte
 
 // UpdateDeviceTagWithBodyWithResponse Set device tag for given devices
 //
-// Set device tag for given devices.
+// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31962,7 +30503,7 @@ func (c *ClientWithResponses) UpdateDeviceTagWithBodyWithResponse(ctx context.Co
 
 // UpdateDeviceTagWithResponse Set device tag for given devices
 //
-// Set device tag for given devices.
+// Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31977,7 +30518,7 @@ func (c *ClientWithResponses) UpdateDeviceTagWithResponse(ctx context.Context, o
 
 // UnbindDeviceWithBodyWithResponse Batch unbind devices
 //
-// Batch unbind devices.
+// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31992,7 +30533,7 @@ func (c *ClientWithResponses) UnbindDeviceWithBodyWithResponse(ctx context.Conte
 
 // UnbindDeviceWithResponse Batch unbind devices
 //
-// Batch unbind devices.
+// Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32007,6 +30548,8 @@ func (c *ClientWithResponses) UnbindDeviceWithResponse(ctx context.Context, omad
 
 // GetPoePortsListWithResponse Get PoE ports list
 //
+// Get PoE ports list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/poe-ports (the `GetPoePortsList` operationId).
@@ -32020,7 +30563,7 @@ func (c *ClientWithResponses) GetPoePortsListWithResponse(ctx context.Context, o
 
 // GetPoeScheduleListWithResponse Get PoE schedule list
 //
-// Get poe schedule list.(Pagination)
+// Get poe schedule list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32035,7 +30578,7 @@ func (c *ClientWithResponses) GetPoeScheduleListWithResponse(ctx context.Context
 
 // CreatePoeScheduleWithBodyWithResponse Create new PoE Schedule
 //
-// Create new Poe Schedule.
+// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32050,7 +30593,7 @@ func (c *ClientWithResponses) CreatePoeScheduleWithBodyWithResponse(ctx context.
 
 // CreatePoeScheduleWithResponse Create new PoE Schedule
 //
-// Create new Poe Schedule.
+// Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32065,7 +30608,7 @@ func (c *ClientWithResponses) CreatePoeScheduleWithResponse(ctx context.Context,
 
 // DeletePoeScheduleWithResponse Delete PoE Schedule
 //
-// Delete Poe Schedule.
+// Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32080,7 +30623,7 @@ func (c *ClientWithResponses) DeletePoeScheduleWithResponse(ctx context.Context,
 
 // ModifyPoeScheduleWithBodyWithResponse Modify PoE Schedule
 //
-// Modify Poe Schedule.
+// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32095,7 +30638,7 @@ func (c *ClientWithResponses) ModifyPoeScheduleWithBodyWithResponse(ctx context.
 
 // ModifyPoeScheduleWithResponse Modify PoE Schedule
 //
-// Modify Poe Schedule.
+// Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32110,6 +30653,8 @@ func (c *ClientWithResponses) ModifyPoeScheduleWithResponse(ctx context.Context,
 
 // GetPortScheduleListWithResponse Get port schedule list
 //
+// Get port schedule list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/port-schedules (the `GetPortScheduleList` operationId).
@@ -32123,7 +30668,7 @@ func (c *ClientWithResponses) GetPortScheduleListWithResponse(ctx context.Contex
 
 // CreatePortScheduleWithBodyWithResponse Create new Port Schedule
 //
-// Create new Port Schedule.
+// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32138,7 +30683,7 @@ func (c *ClientWithResponses) CreatePortScheduleWithBodyWithResponse(ctx context
 
 // CreatePortScheduleWithResponse Create new Port Schedule
 //
-// Create new Port Schedule.
+// Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32153,6 +30698,8 @@ func (c *ClientWithResponses) CreatePortScheduleWithResponse(ctx context.Context
 
 // DeletePortScheduleWithResponse Delete Port Schedule
 //
+// Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `DeletePortSchedule` operationId).
@@ -32165,6 +30712,8 @@ func (c *ClientWithResponses) DeletePortScheduleWithResponse(ctx context.Context
 }
 
 // ModifyPortScheduleWithBodyWithResponse Modify Port Schedule
+//
+// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32179,6 +30728,8 @@ func (c *ClientWithResponses) ModifyPortScheduleWithBodyWithResponse(ctx context
 
 // ModifyPortScheduleWithResponse Modify Port Schedule
 //
+// Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/port-schedules/{portScheduleId} (the `ModifyPortSchedule` operationId).
@@ -32191,6 +30742,8 @@ func (c *ClientWithResponses) ModifyPortScheduleWithResponse(ctx context.Context
 }
 
 // GetPortSchedulePortsWithResponse Get device ports list supporting port schedule
+//
+// Get device ports list supporting port schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32205,6 +30758,8 @@ func (c *ClientWithResponses) GetPortSchedulePortsWithResponse(ctx context.Conte
 
 // GetAutoSelectDevicesWithBodyWithResponse Get auto select devices in quick-config page.
 //
+// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/auto-select-devices (the `GetAutoSelectDevices` operationId).
@@ -32217,6 +30772,8 @@ func (c *ClientWithResponses) GetAutoSelectDevicesWithBodyWithResponse(ctx conte
 }
 
 // GetAutoSelectDevicesWithResponse Get auto select devices in quick-config page.
+//
+// Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32231,7 +30788,7 @@ func (c *ClientWithResponses) GetAutoSelectDevicesWithResponse(ctx context.Conte
 
 // GetRebootScheduleList1WithResponse Get reboot schedule list
 //
-// Get reboot schedule list.
+// Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32246,6 +30803,8 @@ func (c *ClientWithResponses) GetRebootScheduleList1WithResponse(ctx context.Con
 
 // CreateRebootSchedule1WithBodyWithResponse Create new reboot schedule
 //
+// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules (the `CreateRebootSchedule1` operationId).
@@ -32258,6 +30817,8 @@ func (c *ClientWithResponses) CreateRebootSchedule1WithBodyWithResponse(ctx cont
 }
 
 // CreateRebootSchedule1WithResponse Create new reboot schedule
+//
+// Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32272,6 +30833,8 @@ func (c *ClientWithResponses) CreateRebootSchedule1WithResponse(ctx context.Cont
 
 // DeleteRebootSchedule1WithResponse Delete reboot schedule
 //
+// Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `DeleteRebootSchedule1` operationId).
@@ -32284,6 +30847,8 @@ func (c *ClientWithResponses) DeleteRebootSchedule1WithResponse(ctx context.Cont
 }
 
 // ModifyRebootSchedule1WithBodyWithResponse Modify reboot schedule
+//
+// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32298,6 +30863,8 @@ func (c *ClientWithResponses) ModifyRebootSchedule1WithBodyWithResponse(ctx cont
 
 // ModifyRebootSchedule1WithResponse Modify reboot schedule
 //
+// Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id} (the `ModifyRebootSchedule1` operationId).
@@ -32311,7 +30878,7 @@ func (c *ClientWithResponses) ModifyRebootSchedule1WithResponse(ctx context.Cont
 
 // GetUpgradeScheduleListWithResponse Get upgrade schedule list
 //
-// Get upgrade schedule list.
+// Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32326,6 +30893,8 @@ func (c *ClientWithResponses) GetUpgradeScheduleListWithResponse(ctx context.Con
 
 // CreateUpgradeScheduleWithBodyWithResponse Create new upgrade schedule
 //
+// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules (the `CreateUpgradeSchedule` operationId).
@@ -32338,6 +30907,8 @@ func (c *ClientWithResponses) CreateUpgradeScheduleWithBodyWithResponse(ctx cont
 }
 
 // CreateUpgradeScheduleWithResponse Create new upgrade schedule
+//
+// Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32352,6 +30923,8 @@ func (c *ClientWithResponses) CreateUpgradeScheduleWithResponse(ctx context.Cont
 
 // DeleteUpgradeScheduleWithResponse Delete upgrade schedule
 //
+// Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `DeleteUpgradeSchedule` operationId).
@@ -32364,6 +30937,8 @@ func (c *ClientWithResponses) DeleteUpgradeScheduleWithResponse(ctx context.Cont
 }
 
 // ModifyUpgradeScheduleWithBodyWithResponse Modify upgrade schedule
+//
+// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32378,6 +30953,8 @@ func (c *ClientWithResponses) ModifyUpgradeScheduleWithBodyWithResponse(ctx cont
 
 // ModifyUpgradeScheduleWithResponse Modify upgrade schedule
 //
+// Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id} (the `ModifyUpgradeSchedule` operationId).
@@ -32391,7 +30968,7 @@ func (c *ClientWithResponses) ModifyUpgradeScheduleWithResponse(ctx context.Cont
 
 // GetRebootScheduleListWithResponse Get reboot schedule template list
 //
-// Get reboot schedule list template.
+// Get reboot schedule list template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32406,6 +30983,8 @@ func (c *ClientWithResponses) GetRebootScheduleListWithResponse(ctx context.Cont
 
 // CreateRebootScheduleWithBodyWithResponse Create new reboot schedule template
 //
+// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules (the `CreateRebootSchedule` operationId).
@@ -32418,6 +30997,8 @@ func (c *ClientWithResponses) CreateRebootScheduleWithBodyWithResponse(ctx conte
 }
 
 // CreateRebootScheduleWithResponse Create new reboot schedule template
+//
+// Create new reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32432,6 +31013,8 @@ func (c *ClientWithResponses) CreateRebootScheduleWithResponse(ctx context.Conte
 
 // DeleteRebootScheduleWithResponse Delete reboot schedule template
 //
+// Delete reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `DeleteRebootSchedule` operationId).
@@ -32444,6 +31027,8 @@ func (c *ClientWithResponses) DeleteRebootScheduleWithResponse(ctx context.Conte
 }
 
 // ModifyRebootScheduleWithBodyWithResponse Modify reboot schedule template
+//
+// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32458,6 +31043,8 @@ func (c *ClientWithResponses) ModifyRebootScheduleWithBodyWithResponse(ctx conte
 
 // ModifyRebootScheduleWithResponse Modify reboot schedule template
 //
+// Modify reboot schedule template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/reboot-schedules/{id} (the `ModifyRebootSchedule` operationId).
@@ -32471,7 +31058,7 @@ func (c *ClientWithResponses) ModifyRebootScheduleWithResponse(ctx context.Conte
 
 // GetPortScheduleListTemplateWithResponse Get port Schedule list
 //
-// Get port Schedule list with the given omadacId and siteTemplateId.
+// Get port Schedule list with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32486,7 +31073,7 @@ func (c *ClientWithResponses) GetPortScheduleListTemplateWithResponse(ctx contex
 
 // AddPortScheduleTemplateWithBodyWithResponse Create a new Port Schedule Template
 //
-// Create a new Port Schedule Template with the given params.
+// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32501,7 +31088,7 @@ func (c *ClientWithResponses) AddPortScheduleTemplateWithBodyWithResponse(ctx co
 
 // AddPortScheduleTemplateWithResponse Create a new Port Schedule Template
 //
-// Create a new Port Schedule Template with the given params.
+// Create a new Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32516,7 +31103,7 @@ func (c *ClientWithResponses) AddPortScheduleTemplateWithResponse(ctx context.Co
 
 // RemovePortScheduleTemplateWithResponse Delete Port Schedule Template
 //
-// Delete Port Schedule Template with the given params.
+// Delete Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32531,7 +31118,7 @@ func (c *ClientWithResponses) RemovePortScheduleTemplateWithResponse(ctx context
 
 // ModifyPortScheduleTemplateWithBodyWithResponse Modify a Port Schedule Template
 //
-// Modify a Port Schedule Template with the given params.
+// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32546,7 +31133,7 @@ func (c *ClientWithResponses) ModifyPortScheduleTemplateWithBodyWithResponse(ctx
 
 // ModifyPortScheduleTemplateWithResponse Modify a Port Schedule Template
 //
-// Modify a Port Schedule Template with the given params.
+// Modify a Port Schedule Template with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32561,7 +31148,7 @@ func (c *ClientWithResponses) ModifyPortScheduleTemplateWithResponse(ctx context
 
 // GetGridAutoCheckUpgradeWithResponse Get autocheck upgrade plan
 //
-// Paging to get autocheck upgrade plan.
+// Paging to get autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32576,6 +31163,8 @@ func (c *ClientWithResponses) GetGridAutoCheckUpgradeWithResponse(ctx context.Co
 
 // CreateAutoCheckUpgradeWithBodyWithResponse Create autocheck upgrade plan
 //
+// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/upgrade/autoCheck (the `CreateAutoCheckUpgrade` operationId).
@@ -32588,6 +31177,8 @@ func (c *ClientWithResponses) CreateAutoCheckUpgradeWithBodyWithResponse(ctx con
 }
 
 // CreateAutoCheckUpgradeWithResponse Create autocheck upgrade plan
+//
+// Create autocheck upgrade plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32602,6 +31193,8 @@ func (c *ClientWithResponses) CreateAutoCheckUpgradeWithResponse(ctx context.Con
 
 // CheckUploadUpgradeFirmwareLimitWithResponse Check the limit of the firmware pool
 //
+// Check the limit of the firmware pool<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34577  -  The file size has exceeded the limit.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmware-size/{firmwareSize} (the `CheckUploadUpgradeFirmwareLimit` operationId).
@@ -32615,7 +31208,7 @@ func (c *ClientWithResponses) CheckUploadUpgradeFirmwareLimitWithResponse(ctx co
 
 // GetGridFirmwareListWithResponse Get the uploaded firmware list
 //
-// Paging to get the uploaded firmware list.
+// Paging to get the uploaded firmware list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32630,6 +31223,8 @@ func (c *ClientWithResponses) GetGridFirmwareListWithResponse(ctx context.Contex
 
 // EditFirmwareUpgradeWithBodyWithResponse Edit the uploaded firmware
 //
+// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId} (the `EditFirmwareUpgrade` operationId).
@@ -32642,6 +31237,8 @@ func (c *ClientWithResponses) EditFirmwareUpgradeWithBodyWithResponse(ctx contex
 }
 
 // EditFirmwareUpgradeWithResponse Edit the uploaded firmware
+//
+// Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32656,6 +31253,8 @@ func (c *ClientWithResponses) EditFirmwareUpgradeWithResponse(ctx context.Contex
 
 // GetTargetFirmwareAllSitesWithResponse Get all sites of target firmware
 //
+// Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for upgrading.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId}/target-sites (the `GetTargetFirmwareAllSites` operationId).
@@ -32669,7 +31268,7 @@ func (c *ClientWithResponses) GetTargetFirmwareAllSitesWithResponse(ctx context.
 
 // GetModelBySitesWithBodyWithResponse Get the model of the specified site
 //
-// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32684,7 +31283,7 @@ func (c *ClientWithResponses) GetModelBySitesWithBodyWithResponse(ctx context.Co
 
 // GetModelBySitesWithResponse Get the model of the specified site
 //
-// Get the model of the specified site. If no site is specified, it defaults to all authorized sites
+// Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32699,7 +31298,7 @@ func (c *ClientWithResponses) GetModelBySitesWithResponse(ctx context.Context, o
 
 // GetcriticalModelNumWithResponse Get the number of critical models
 //
-// You can get the number of critical models.
+// You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32714,7 +31313,7 @@ func (c *ClientWithResponses) GetcriticalModelNumWithResponse(ctx context.Contex
 
 // GetGridFirmwarePoolListWithResponse Get firmware pool list
 //
-// Paging to get firmware pool list.
+// Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32729,7 +31328,7 @@ func (c *ClientWithResponses) GetGridFirmwarePoolListWithResponse(ctx context.Co
 
 // GetModelFirmwareReleaseNotesWithBodyWithResponse Get release notes information
 //
-// Get release notes information of a firmware series.
+// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32744,7 +31343,7 @@ func (c *ClientWithResponses) GetModelFirmwareReleaseNotesWithBodyWithResponse(c
 
 // GetModelFirmwareReleaseNotesWithResponse Get release notes information
 //
-// Get release notes information of a firmware series.
+// Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32759,7 +31358,7 @@ func (c *ClientWithResponses) GetModelFirmwareReleaseNotesWithResponse(ctx conte
 
 // GetGridUpgradeLogsWithResponse Get firmware upgrade logs
 //
-// Paging to get firmware upgrade logs.
+// Paging to get firmware upgrade logs.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32774,7 +31373,7 @@ func (c *ClientWithResponses) GetGridUpgradeLogsWithResponse(ctx context.Context
 
 // GetEmailReminderSwitchStatusWithResponse Get Email Reminder Switch Status
 //
-// You can get email reminder switch status.
+// You can get email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32789,7 +31388,7 @@ func (c *ClientWithResponses) GetEmailReminderSwitchStatusWithResponse(ctx conte
 
 // ModifyEmailReminderSwitchStatusWithBodyWithResponse Modify Email Reminder Switch Status
 //
-// You can modify email reminder switch status.
+// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32804,7 +31403,7 @@ func (c *ClientWithResponses) ModifyEmailReminderSwitchStatusWithBodyWithRespons
 
 // ModifyEmailReminderSwitchStatusWithResponse Modify Email Reminder Switch Status
 //
-// You can modify email reminder switch status.
+// You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32819,7 +31418,7 @@ func (c *ClientWithResponses) ModifyEmailReminderSwitchStatusWithResponse(ctx co
 
 // GetGridUpgradePlansWithResponse Get firmware upgrade plans
 //
-// Paging to get firmware upgrade plans.
+// Paging to get firmware upgrade plans.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32834,7 +31433,7 @@ func (c *ClientWithResponses) GetGridUpgradePlansWithResponse(ctx context.Contex
 
 // CreateUpgradePlanWithBodyWithResponse Create firmware upgrade plan
 //
-// Create firmware upgrade plan.
+// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32849,7 +31448,7 @@ func (c *ClientWithResponses) CreateUpgradePlanWithBodyWithResponse(ctx context.
 
 // CreateUpgradePlanWithResponse Create firmware upgrade plan
 //
-// Create firmware upgrade plan.
+// Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32864,7 +31463,7 @@ func (c *ClientWithResponses) CreateUpgradePlanWithResponse(ctx context.Context,
 
 // GetTryBetaStatusWithResponse Get try-beta switch status
 //
-// You can get try-beta switch status.
+// You can get try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32879,7 +31478,7 @@ func (c *ClientWithResponses) GetTryBetaStatusWithResponse(ctx context.Context, 
 
 // ModifyTryBetaStatusWithBodyWithResponse Modify try-beta switch status
 //
-// You can modify the try-beta switch status.
+// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32894,7 +31493,7 @@ func (c *ClientWithResponses) ModifyTryBetaStatusWithBodyWithResponse(ctx contex
 
 // ModifyTryBetaStatusWithResponse Modify try-beta switch status
 //
-// You can modify the try-beta switch status.
+// You can modify the try-beta switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34556  -  Try Beta switch cannot be turned off after being turned on.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32909,7 +31508,7 @@ func (c *ClientWithResponses) ModifyTryBetaStatusWithResponse(ctx context.Contex
 
 // GetTryBetaChannelWithResponse Get try-beta Channel Info
 //
-// You can get try-beta channel info.
+// You can get try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32924,7 +31523,7 @@ func (c *ClientWithResponses) GetTryBetaChannelWithResponse(ctx context.Context,
 
 // ModifyTryBetaChannelWithBodyWithResponse Modify try-beta Channel Info
 //
-// You can modify try-beta channel info.
+// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32939,7 +31538,7 @@ func (c *ClientWithResponses) ModifyTryBetaChannelWithBodyWithResponse(ctx conte
 
 // ModifyTryBetaChannelWithResponse Modify try-beta Channel Info
 //
-// You can modify try-beta channel info.
+// You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32954,7 +31553,7 @@ func (c *ClientWithResponses) ModifyTryBetaChannelWithResponse(ctx context.Conte
 
 // GetPlanUpgradeModelInfoWithBodyWithResponse Get the upgradeable information of the selected model
 //
-// Get the upgradeable information of the selected model.
+// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32969,7 +31568,7 @@ func (c *ClientWithResponses) GetPlanUpgradeModelInfoWithBodyWithResponse(ctx co
 
 // GetPlanUpgradeModelInfoWithResponse Get the upgradeable information of the selected model
 //
-// Get the upgradeable information of the selected model.
+// Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -32984,7 +31583,7 @@ func (c *ClientWithResponses) GetPlanUpgradeModelInfoWithResponse(ctx context.Co
 
 // GetGridPlanUpgradeModelListWithResponse Get the list of models
 //
-// Get the list of models on the Controller upgrade plan page.
+// Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32999,7 +31598,7 @@ func (c *ClientWithResponses) GetGridPlanUpgradeModelListWithResponse(ctx contex
 
 // GetGridPlanUpgradeSiteListWithBodyWithResponse Get the sites of the selected model
 //
-// Paging to get the sites of the selected model.
+// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33014,7 +31613,7 @@ func (c *ClientWithResponses) GetGridPlanUpgradeSiteListWithBodyWithResponse(ctx
 
 // GetGridPlanUpgradeSiteListWithResponse Get the sites of the selected model
 //
-// Paging to get the sites of the selected model.
+// Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33052,22 +31651,6 @@ func ParseExportMspAddFailDevicesResponse(rsp *http.Response) (*ExportMspAddFail
 	}
 
 	response := &ExportMspAddFailDevicesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseAddDevicesForMspResponse parses an HTTP response from a AddDevicesForMspWithResponse call
-func ParseAddDevicesForMspResponse(rsp *http.Response) (*AddDevicesForMspResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddDevicesForMspResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33523,22 +32106,6 @@ func ParseGetBackupResultResponse(rsp *http.Response) (*GetBackupResultResponse,
 	return response, nil
 }
 
-// ParseBackupSelfServerResponse parses an HTTP response from a BackupSelfServerWithResponse call
-func ParseBackupSelfServerResponse(rsp *http.Response) (*BackupSelfServerResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &BackupSelfServerResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseRestoreFileServerResponse parses an HTTP response from a RestoreFileServerWithResponse call
 func ParseRestoreFileServerResponse(rsp *http.Response) (*RestoreFileServerResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -33564,22 +32131,6 @@ func ParseGetRestoreResultResponse(rsp *http.Response) (*GetRestoreResultRespons
 	}
 
 	response := &GetRestoreResultResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseRestoreSelfServerResponse parses an HTTP response from a RestoreSelfServerWithResponse call
-func ParseRestoreSelfServerResponse(rsp *http.Response) (*RestoreSelfServerResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RestoreSelfServerResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33628,22 +32179,6 @@ func ParseGetAddDevicesStatusMultiSiteResponse(rsp *http.Response) (*GetAddDevic
 	}
 
 	response := &GetAddDevicesStatusMultiSiteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseAddDevicesBySnWithMultiSiteResponse parses an HTTP response from a AddDevicesBySnWithMultiSiteWithResponse call
-func ParseAddDevicesBySnWithMultiSiteResponse(rsp *http.Response) (*AddDevicesBySnWithMultiSiteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddDevicesBySnWithMultiSiteResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33996,38 +32531,6 @@ func ParseGetMoveSiteProcessResponse(rsp *http.Response) (*GetMoveSiteProcessRes
 	}
 
 	response := &GetMoveSiteProcessResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseAddDevicesResponse parses an HTTP response from a AddDevicesWithResponse call
-func ParseAddDevicesResponse(rsp *http.Response) (*AddDevicesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddDevicesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseUnbindActiveDeviceBySnResponse parses an HTTP response from a UnbindActiveDeviceBySnWithResponse call
-func ParseUnbindActiveDeviceBySnResponse(rsp *http.Response) (*UnbindActiveDeviceBySnResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UnbindActiveDeviceBySnResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -34780,54 +33283,6 @@ func ParseGetRollingUpgradeResResponse(rsp *http.Response) (*GetRollingUpgradeRe
 	}
 
 	response := &GetRollingUpgradeResResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseActiveDeviceBySnResponse parses an HTTP response from a ActiveDeviceBySnWithResponse call
-func ParseActiveDeviceBySnResponse(rsp *http.Response) (*ActiveDeviceBySnResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ActiveDeviceBySnResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseAddDevicesBySnResponse parses an HTTP response from a AddDevicesBySnWithResponse call
-func ParseAddDevicesBySnResponse(rsp *http.Response) (*AddDevicesBySnResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddDevicesBySnResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseUnbindDeviceBySnResponse parses an HTTP response from a UnbindDeviceBySnWithResponse call
-func ParseUnbindDeviceBySnResponse(rsp *http.Response) (*UnbindDeviceBySnResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UnbindDeviceBySnResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

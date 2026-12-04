@@ -3369,20 +3369,6 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "msp.GetMspRadiusProxy",
-		need: []string{"mspId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.msp.GetMspRadiusProxy(ctx, s.mspID)
-		},
-	},
-	{
-		name: "msp.GetMspRadiusServer",
-		need: []string{"mspId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.msp.GetMspRadiusServer(ctx, s.mspID)
-		},
-	},
-	{
 		name: "msp.GetMspRole",
 		need: []string{"mspId", "roleId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -3639,20 +3625,6 @@ var liveOps = []opEntry{
 		need: []string{"omadacId", "siteTemplateId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.security.GetAttackDefenseSettingTemplate(ctx, s.omadacID, s.missing)
-		},
-	},
-	{
-		name: "security.GetAutoFreeAuthPolicy",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetAutoFreeAuthPolicy(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
-		name: "security.GetAutoFreeAuthPolicyTemplate",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetAutoFreeAuthPolicyTemplate(ctx, s.omadacID, s.missing)
 		},
 	},
 	{
@@ -4087,41 +4059,6 @@ var liveOps = []opEntry{
 		need: []string{"omadacId", "siteId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.security.GetThreatList(ctx, s.omadacID, s.siteID, &security.GetThreatListParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "security.GetUpgradeableDevicesStatOnMsp",
-		need: []string{"mspId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetUpgradeableDevicesStatOnMsp(ctx, s.mspID)
-		},
-	},
-	{
-		name: "security.GetUpgradeableDevicesStatOnOmada",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetUpgradeableDevicesStatOnOmada(ctx, s.omadacID)
-		},
-	},
-	{
-		name: "security.GetUpgradeableGridDevicesOnMsp",
-		need: []string{"mspId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetUpgradeableGridDevicesOnMsp(ctx, s.mspID, &security.GetUpgradeableGridDevicesOnMspParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "security.GetUpgradeableGridDevicesOnOmada",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetUpgradeableGridDevicesOnOmada(ctx, s.omadacID, &security.GetUpgradeableGridDevicesOnOmadaParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "security.GetUpgradeableGridDevicesOnSite",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.security.GetUpgradeableGridDevicesOnSite(ctx, s.omadacID, s.siteID, &security.GetUpgradeableGridDevicesOnSiteParams{Page: 1, PageSize: 10})
 		},
 	},
 	{
@@ -5434,20 +5371,6 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "switch.GetAllSupportAutoAddVlanSwitchList",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetAllSupportAutoAddVlanSwitchList(ctx, s.omadacID, s.siteID, &switchpkg.GetAllSupportAutoAddVlanSwitchListParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "switch.GetAllSupportAutoAddVlanSwitchListTemplate",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetAllSupportAutoAddVlanSwitchListTemplate(ctx, s.omadacID, s.missing, &switchpkg.GetAllSupportAutoAddVlanSwitchListTemplateParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
 		name: "switch.GetCableTestFullResults",
 		need: []string{"omadacId", "siteId", "switchMac"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -5693,20 +5616,6 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "switch.GetOuiBasedVlanSwitchList",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetOuiBasedVlanSwitchList(ctx, s.omadacID, s.siteID, &switchpkg.GetOuiBasedVlanSwitchListParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "switch.GetOuiBasedVlanSwitchListTemplate",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetOuiBasedVlanSwitchListTemplate(ctx, s.omadacID, s.missing, &switchpkg.GetOuiBasedVlanSwitchListTemplateParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
 		name: "switch.GetPortAndLagNetwork",
 		need: []string{"omadacId", "siteTemplateId", "deviceTemplateId", "networkId", "vlan"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -5816,34 +5725,6 @@ var liveOps = []opEntry{
 		need: []string{"omadacId", "siteId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.switches.GetUpgradableDevices(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
-		name: "switch.GetWhetherAllSwitchSupportAutoAddVlan",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetWhetherAllSwitchSupportAutoAddVlan(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
-		name: "switch.GetWhetherAllSwitchSupportAutoAddVlanTemplate",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetWhetherAllSwitchSupportAutoAddVlanTemplate(ctx, s.omadacID, s.missing)
-		},
-	},
-	{
-		name: "switch.GetWhetherSiteOpenAutoAddVlan",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetWhetherSiteOpenAutoAddVlan(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
-		name: "switch.GetWhetherSiteOpenAutoAddVlanTemplate",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.switches.GetWhetherSiteOpenAutoAddVlanTemplate(ctx, s.omadacID, s.missing)
 		},
 	},
 	{
@@ -6064,17 +5945,17 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "user.GetAutoRenew",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetAutoRenew(ctx, s.omadacID)
-		},
-	},
-	{
 		name: "user.GetAvailableRole",
 		need: []string{"omadacId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetAvailableRole(ctx, s.omadacID)
+		},
+	},
+	{
+		name: "user.GetCertificate",
+		need: []string{"omadacId"},
+		call: func(ctx context.Context, s *scope) (*http.Response, error) {
+			return s.users.GetCertificate(ctx, s.omadacID)
 		},
 	},
 	{
@@ -6113,10 +5994,10 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "user.GetControllerGeneralSettings",
+		name: "user.GetControllerPort",
 		need: []string{"omadacId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetControllerGeneralSettings(ctx, s.omadacID)
+			return s.users.GetControllerPort(ctx, s.omadacID)
 		},
 	},
 	{
@@ -6124,6 +6005,13 @@ var liveOps = []opEntry{
 		need: []string{"omadacId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetControllerStatus(ctx, s.omadacID)
+		},
+	},
+	{
+		name: "user.GetDeviceAccessManagement",
+		need: []string{"omadacId"},
+		call: func(ctx context.Context, s *scope) (*http.Response, error) {
+			return s.users.GetDeviceAccessManagement(ctx, s.omadacID)
 		},
 	},
 	{
@@ -6162,13 +6050,6 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "user.GetFeatures",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetFeatures(ctx, s.omadacID)
-		},
-	},
-	{
 		name: "user.GetFormAuthResult",
 		need: []string{"omadacId", "siteId", "surveyResultId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -6180,20 +6061,6 @@ var liveOps = []opEntry{
 		need: []string{"omadacId", "siteId", "surveyId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetFormAuthResults(ctx, s.omadacID, s.siteID, s.missing, &user.GetFormAuthResultsParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "user.GetGatewayDetailBySite",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetGatewayDetailBySite(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
-		name: "user.GetGatewaySsidOverrideBySite",
-		need: []string{"omadacId", "siteId", "ssidId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetGatewaySsidOverrideBySite(ctx, s.omadacID, s.siteID, s.ssidID)
 		},
 	},
 	{
@@ -6222,13 +6089,6 @@ var liveOps = []opEntry{
 		need: []string{"omadacId", "siteId", "formId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetGridFormAuthResults(ctx, s.omadacID, s.siteID, s.missing, &user.GetGridFormAuthResultsParams{})
-		},
-	},
-	{
-		name: "user.GetGridNotSupportWpa3PpskAps",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetGridNotSupportWpa3PpskAps(ctx, s.omadacID, s.siteID, &user.GetGridNotSupportWpa3PpskApsParams{Page: 1, PageSize: 10})
 		},
 	},
 	{
@@ -6264,6 +6124,13 @@ var liveOps = []opEntry{
 		need: []string{"omadacId", "siteId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetLocalUsers(ctx, s.omadacID, s.siteID, &user.GetLocalUsersParams{Page: 1, PageSize: 10})
+		},
+	},
+	{
+		name: "user.GetLogging",
+		need: []string{"omadacId"},
+		call: func(ctx context.Context, s *scope) (*http.Response, error) {
+			return s.users.GetLogging(ctx, s.omadacID)
 		},
 	},
 	{
@@ -6309,20 +6176,6 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "user.GetMspFeatures",
-		need: []string{"mspId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetMspFeatures(ctx, s.mspID)
-		},
-	},
-	{
-		name: "user.GetNetworkMdnsExceptionInfo",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetNetworkMdnsExceptionInfo(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
 		name: "user.GetOmadacDstInfo1",
 		need: []string{"omadacId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -6365,6 +6218,13 @@ var liveOps = []opEntry{
 		},
 	},
 	{
+		name: "user.GetPortalPort",
+		need: []string{"omadacId"},
+		call: func(ctx context.Context, s *scope) (*http.Response, error) {
+			return s.users.GetPortalPort(ctx, s.omadacID)
+		},
+	},
+	{
 		name: "user.GetPortalTemplateCustomization",
 		need: []string{"omadacId", "siteTemplateId", "portalId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -6383,20 +6243,6 @@ var liveOps = []opEntry{
 		need: []string{"omadacId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetPrivacyPolicy(ctx, s.omadacID)
-		},
-	},
-	{
-		name: "user.GetRadiusProxy",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetRadiusProxy(ctx, s.omadacID)
-		},
-	},
-	{
-		name: "user.GetRadiusServer",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetRadiusServer(ctx, s.omadacID)
 		},
 	},
 	{
@@ -6428,13 +6274,6 @@ var liveOps = []opEntry{
 		},
 	},
 	{
-		name: "user.GetSiteAutoRenew",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetSiteAutoRenew(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
 		name: "user.GetSwitchDot1xCandidates",
 		need: []string{"omadacId", "siteId"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
@@ -6456,87 +6295,17 @@ var liveOps = []opEntry{
 		},
 	},
 	{
+		name: "user.GetUpgradePort",
+		need: []string{"omadacId"},
+		call: func(ctx context.Context, s *scope) (*http.Response, error) {
+			return s.users.GetUpgradePort(ctx, s.omadacID)
+		},
+	},
+	{
 		name: "user.GetUser",
 		need: []string{"omadacId", "userID"},
 		call: func(ctx context.Context, s *scope) (*http.Response, error) {
 			return s.users.GetUser(ctx, s.omadacID, s.missing)
-		},
-	},
-	{
-		name: "user.GetUserFavoriteSites",
-		need: []string{"omadacId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.GetUserFavoriteSites(ctx, s.omadacID)
-		},
-	},
-	{
-		name: "user.ListApByApGroup",
-		need: []string{"omadacId", "siteId", "apGroupId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.ListApByApGroup(ctx, s.omadacID, s.siteID, s.missing, &user.ListApByApGroupParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "user.ListApNotInApGroup",
-		need: []string{"omadacId", "siteId", "apGroupId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.ListApNotInApGroup(ctx, s.omadacID, s.siteID, s.missing, &user.ListApNotInApGroupParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "user.ListSsidBySite",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.ListSsidBySite(ctx, s.omadacID, s.siteID, &user.ListSsidBySiteParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "user.ListSsidOverrideBySite",
-		need: []string{"omadacId", "siteId", "ssidId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.ListSsidOverrideBySite(ctx, s.omadacID, s.siteID, s.ssidID, &user.ListSsidOverrideBySiteParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "user.ListTemplateSsids",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.ListTemplateSsids(ctx, s.omadacID, s.missing, &user.ListTemplateSsidsParams{Page: 1, PageSize: 10})
-		},
-	},
-	{
-		name: "user.ListWlanAndSsid",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.ListWlanAndSsid(ctx, s.omadacID, s.siteID, &user.ListWlanAndSsidParams{})
-		},
-	},
-	{
-		name: "user.QuerySsidChangedDeviceType",
-		need: []string{"omadacId", "siteTemplateId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.QuerySsidChangedDeviceType(ctx, s.omadacID, s.missing)
-		},
-	},
-	{
-		name: "user.QuerySsidChangedDeviceTypeBySite",
-		need: []string{"omadacId", "siteId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.QuerySsidChangedDeviceTypeBySite(ctx, s.omadacID, s.siteID)
-		},
-	},
-	{
-		name: "user.QuerySsidDuplicateNameDeviceType",
-		need: []string{"omadacId", "siteId", "ssidId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.QuerySsidDuplicateNameDeviceType(ctx, s.omadacID, s.siteID, s.ssidID, &user.QuerySsidDuplicateNameDeviceTypeParams{})
-		},
-	},
-	{
-		name: "user.QueryTemplateSsidDuplicateNameDeviceType",
-		need: []string{"omadacId", "siteTemplateId", "ssidId"},
-		call: func(ctx context.Context, s *scope) (*http.Response, error) {
-			return s.users.QueryTemplateSsidDuplicateNameDeviceType(ctx, s.omadacID, s.missing, s.ssidID, &user.QueryTemplateSsidDuplicateNameDeviceTypeParams{})
 		},
 	},
 	{

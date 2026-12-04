@@ -658,16 +658,10 @@ type DeleteTelephoneNumber struct {
 	ForceDelete bool `json:"forceDelete"`
 }
 
-// DeviceOpenApiVO Auto adopt device details.
+// DeviceOpenApiVO Telephony devices.
 type DeviceOpenApiVO struct {
-	// Discovery Discovery udp packet from device.
-	Discovery *map[string]map[string]interface{} `json:"discovery,omitempty"`
-
-	// Password The password of device.
-	Password *string `json:"password,omitempty"`
-
-	// Username The username of device.
-	Username *string `json:"username,omitempty"`
+	// TelephonyDeviceId telephony device id
+	TelephonyDeviceId *int32 `json:"telephony device id,omitempty"`
 }
 
 // DeviceTelephoneNumber defines model for DeviceTelephoneNumber.
@@ -2334,7 +2328,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -2643,45 +2637,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -3072,69 +3027,6 @@ type SpanningTreeSettingVO struct {
 
 	// TcGuard Indicates whether tcGuard is enabled
 	TcGuard *bool `json:"tcGuard,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TelephoneNumberAdvancedSettingApOpenApiVO Advanced settings.
@@ -4603,7 +4495,7 @@ type ClientInterface interface {
 
 	// GetIotBlueToothAgingTime Get Aging Time
 	//
-	// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.
+	// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/aging-time (the `GetIotBlueToothAgingTime` operationId).
 	//
@@ -4612,7 +4504,7 @@ type ClientInterface interface {
 
 	// ModifyIotBlueToothAgingTimeWithBody Modify Aging Time
 	//
-	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4623,7 +4515,7 @@ type ClientInterface interface {
 
 	// ModifyIotBlueToothAgingTime Modify Aging Time
 	//
-	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4634,14 +4526,14 @@ type ClientInterface interface {
 
 	// GetGridBtIbeaconDevices Get Bluetooth Advertising Devices
 	//
-	// Gets a list of devices that can configure iBeacon.
+	// Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices (the `GetGridBtIbeaconDevices` operationId).
 	GetGridBtIbeaconDevices(ctx context.Context, omadacId string, siteId string, params *GetGridBtIbeaconDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridBtIbeaconList Get Bluetooth Advertising
 	//
-	// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.
+	// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config (the `GetGridBtIbeaconList` operationId).
 	//
@@ -4650,7 +4542,7 @@ type ClientInterface interface {
 
 	// CreateBtIbeaconConfigWithBody Create Bluetooth Advertising
 	//
-	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4661,7 +4553,7 @@ type ClientInterface interface {
 
 	// CreateBtIbeaconConfig Create Bluetooth Advertising
 	//
-	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4672,7 +4564,7 @@ type ClientInterface interface {
 
 	// BatchDeleteBtIbeaconConfigWithBody Batch delete Bluetooth Advertising
 	//
-	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4683,7 +4575,7 @@ type ClientInterface interface {
 
 	// BatchDeleteBtIbeaconConfig Batch delete Bluetooth Advertising
 	//
-	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4694,7 +4586,7 @@ type ClientInterface interface {
 
 	// BatchModifyBtIbeaconConfigWithBody Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4705,7 +4597,7 @@ type ClientInterface interface {
 
 	// BatchModifyBtIbeaconConfig Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4716,7 +4608,7 @@ type ClientInterface interface {
 
 	// DeleteBtIbeaconConfig Delete Bluetooth Advertising
 	//
-	// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} (the `DeleteBtIbeaconConfig` operationId).
 	//
@@ -4725,7 +4617,7 @@ type ClientInterface interface {
 
 	// ModifyBtIbeaconConfigWithBody Modify Bluetooth Advertising
 	//
-	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4736,7 +4628,7 @@ type ClientInterface interface {
 
 	// ModifyBtIbeaconConfig Modify Bluetooth Advertising
 	//
-	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4747,14 +4639,14 @@ type ClientInterface interface {
 
 	// GetIotRadioSetting Get Iot Radio Setting
 	//
-	// Get Iot Radio Setting.
+	// Get Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio (the `GetIotRadioSetting` operationId).
 	GetIotRadioSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIotRadioSettingWithBody Modify Iot Radio Setting
 	//
-	// Modify Iot Radio Setting.
+	// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4763,7 +4655,7 @@ type ClientInterface interface {
 
 	// ModifyIotRadioSetting Modify Iot Radio Setting
 	//
-	// Modify Iot Radio Setting.
+	// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4772,12 +4664,14 @@ type ClientInterface interface {
 
 	// GetIotDeviceTransmitPowerInfoList Get IoT devices with transmit power
 	//
-	// Get the list of Iot devices with transmit power information.
+	// Get the list of Iot devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power (the `GetIotDeviceTransmitPowerInfoList` operationId).
 	GetIotDeviceTransmitPowerInfoList(ctx context.Context, omadacId string, siteId string, params *GetIotDeviceTransmitPowerInfoListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyIotDeviceTransmitPowerWithBody Batch Modify transmit power of IoT devices.
+	//
+	// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4786,6 +4680,8 @@ type ClientInterface interface {
 
 	// BatchModifyIotDeviceTransmitPower Batch Modify transmit power of IoT devices.
 	//
+	// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power (the `BatchModifyIotDeviceTransmitPower` operationId).
@@ -4793,14 +4689,14 @@ type ClientInterface interface {
 
 	// GetGridIotServer Get IoT Transport Steam
 	//
-	// Get IoT Transport Steam.
+	// Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers (the `GetGridIotServer` operationId).
 	GetGridIotServer(ctx context.Context, omadacId string, siteId string, params *GetGridIotServerParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateIotServerWithBody Create IoT Transport Stream
 	//
-	// Create IoT Transport Stream setting.
+	// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4809,7 +4705,7 @@ type ClientInterface interface {
 
 	// CreateIotServer Create IoT Transport Stream
 	//
-	// Create IoT Transport Stream setting.
+	// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4818,7 +4714,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIotServerWithBody Batch Delete IoT Transport Stream
 	//
-	// Batch Delete IoT Transport Stream.
+	// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4827,7 +4723,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIotServer Batch Delete IoT Transport Stream
 	//
-	// Batch Delete IoT Transport Stream.
+	// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4836,14 +4732,14 @@ type ClientInterface interface {
 
 	// DeleteIotServer Delete IoT Transport Stream
 	//
-	// Delete IoT Transport Stream setting.
+	// Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{id} (the `DeleteIotServer` operationId).
 	DeleteIotServer(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIotServerWithBody Modify IoT Transport Steam
 	//
-	// Modify IoT Transport Steam.
+	// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4852,7 +4748,7 @@ type ClientInterface interface {
 
 	// ModifyIotServer Modify IoT Transport Steam
 	//
-	// Modify IoT Transport Steam.
+	// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4861,14 +4757,14 @@ type ClientInterface interface {
 
 	// GetCallBlockingProfiles1 Get call blocking profile list
 	//
-	// Get call blocking profile list.
+	// Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking (the `GetCallBlockingProfiles1` operationId).
 	GetCallBlockingProfiles1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCallBlockingProfile1WithBody Create new call blocking profile
 	//
-	// Create new call blocking profile.
+	// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4877,7 +4773,7 @@ type ClientInterface interface {
 
 	// CreateCallBlockingProfile1 Create new call blocking profile
 	//
-	// Create new call blocking profile.
+	// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4886,7 +4782,7 @@ type ClientInterface interface {
 
 	// DeleteCallBlockingProfileWithBody Delete call blocking profile
 	//
-	// Delete call blocking profile.
+	// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4895,7 +4791,7 @@ type ClientInterface interface {
 
 	// DeleteCallBlockingProfile Delete call blocking profile
 	//
-	// Delete call blocking profile.
+	// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4904,7 +4800,7 @@ type ClientInterface interface {
 
 	// ModifyCallBlockingProfile1WithBody Modify a call blocking profile
 	//
-	// Modify a call blocking profile.
+	// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4913,7 +4809,7 @@ type ClientInterface interface {
 
 	// ModifyCallBlockingProfile1 Modify a call blocking profile
 	//
-	// Modify a call blocking profile.
+	// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4922,12 +4818,16 @@ type ClientInterface interface {
 
 	// DeleteCallForwardingRule1WithBody Delete call forwarding rules
 	//
+	// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `DeleteCallForwardingRule1` operationId).
 	DeleteCallForwardingRule1WithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCallForwardingRule1 Delete call forwarding rules
+	//
+	// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4936,12 +4836,16 @@ type ClientInterface interface {
 
 	// ModifyCallForwardingRule1WithBody Modify call forwarding rules
 	//
+	// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `ModifyCallForwardingRule1` operationId).
 	ModifyCallForwardingRule1WithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCallForwardingRule1 Modify call forwarding rules
+	//
+	// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4950,12 +4854,16 @@ type ClientInterface interface {
 
 	// AddCallForwardingRule1WithBody Add call forwarding rules
 	//
+	// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `AddCallForwardingRule1` operationId).
 	AddCallForwardingRule1WithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddCallForwardingRule1 Add call forwarding rules
+	//
+	// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4964,19 +4872,21 @@ type ClientInterface interface {
 
 	// GetCallForwardingRulesGrid Get call forwarding rules
 	//
+	// Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/grid (the `GetCallForwardingRulesGrid` operationId).
 	GetCallForwardingRulesGrid(ctx context.Context, omadacId string, siteId string, params *GetCallForwardingRulesGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDigitMapProfiles Get digit map profile list
 	//
-	// Get digit map profile list.
+	// Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map (the `GetDigitMapProfiles` operationId).
 	GetDigitMapProfiles(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDigitMapProfileWithBody Create new digit map profile
 	//
-	// Create new digit map profile.
+	// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4985,7 +4895,7 @@ type ClientInterface interface {
 
 	// CreateDigitMapProfile Create new digit map profile
 	//
-	// Create new digit map profile.
+	// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4994,7 +4904,7 @@ type ClientInterface interface {
 
 	// DeleteDigitMapProfileWithBody Delete digit map profile
 	//
-	// Delete digit map profile.
+	// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5003,7 +4913,7 @@ type ClientInterface interface {
 
 	// DeleteDigitMapProfile Delete digit map profile
 	//
-	// Delete digit map profile.
+	// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5012,7 +4922,7 @@ type ClientInterface interface {
 
 	// ModifyDigitMapProfileWithBody Modify a digit map profile
 	//
-	// Modify a digit map profile.
+	// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5021,7 +4931,7 @@ type ClientInterface interface {
 
 	// ModifyDigitMapProfile Modify a digit map profile
 	//
-	// Modify a digit map profile.
+	// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5030,10 +4940,14 @@ type ClientInterface interface {
 
 	// GetDndSettings1 Get DND settings
 	//
+	// Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `GetDndSettings1` operationId).
 	GetDndSettings1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDndSettings1WithBody Modify DND settings
+	//
+	// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5042,6 +4956,8 @@ type ClientInterface interface {
 
 	// ModifyDndSettings1 Modify DND settings
 	//
+	// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `ModifyDndSettings1` operationId).
@@ -5049,14 +4965,14 @@ type ClientInterface interface {
 
 	// GetGridProviderProfileList1 Get the grid of provider profile list
 	//
-	// Get the grid of provider profile list.
+	// Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/grid/provider-profiles (the `GetGridProviderProfileList1` operationId).
 	GetGridProviderProfileList1(ctx context.Context, omadacId string, siteId string, params *GetGridProviderProfileList1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProviderProfile1WithBody Create new provider profile
 	//
-	// Create new provider profile.
+	// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5065,7 +4981,7 @@ type ClientInterface interface {
 
 	// CreateProviderProfile1 Create new provider profile
 	//
-	// Create new provider profile.
+	// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5074,7 +4990,7 @@ type ClientInterface interface {
 
 	// DeleteProviderProfilesWithBody Delete provider profile(s)
 	//
-	// Delete provider profile(s).
+	// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5083,7 +4999,7 @@ type ClientInterface interface {
 
 	// DeleteProviderProfiles Delete provider profile(s)
 	//
-	// Delete provider profile(s).
+	// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5092,7 +5008,7 @@ type ClientInterface interface {
 
 	// ModifyProviderProfile1WithBody Modify a provider profile
 	//
-	// Modify a provider profile.
+	// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5101,7 +5017,7 @@ type ClientInterface interface {
 
 	// ModifyProviderProfile1 Modify a provider profile
 	//
-	// Modify a provider profile.
+	// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5110,10 +5026,14 @@ type ClientInterface interface {
 
 	// DeleteTelephoneNumber1 Delete all voice mail
 	//
+	// Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/all (the `DeleteTelephoneNumber1` operationId).
 	DeleteTelephoneNumber1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteVoipMailWithBody Batch delete voice mail
+	//
+	// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5122,6 +5042,8 @@ type ClientInterface interface {
 
 	// DeleteVoipMail Batch delete voice mail
 	//
+	// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete (the `DeleteVoipMail` operationId).
@@ -5129,15 +5051,21 @@ type ClientInterface interface {
 
 	// GetVoipMailGrid Get voice mail list
 	//
+	// Get voice mail list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/grid (the `GetVoipMailGrid` operationId).
 	GetVoipMailGrid(ctx context.Context, omadacId string, siteId string, params *GetVoipMailGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoipMailSettings Get voice mail settings
 	//
+	// Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `GetVoipMailSettings` operationId).
 	GetVoipMailSettings(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetVoipMailSettingsWithBody Edit voice mail settings
+	//
+	// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5146,6 +5074,8 @@ type ClientInterface interface {
 
 	// SetVoipMailSettings Edit voice mail settings
 	//
+	// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `SetVoipMailSettings` operationId).
@@ -5153,24 +5083,28 @@ type ClientInterface interface {
 
 	// GetUsbInfo Get USB info
 	//
+	// Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings/usbInfo (the `GetUsbInfo` operationId).
 	GetUsbInfo(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DownloadVoiceMail Get voice mail
+	//
+	// Get voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/{voiceId}/download (the `DownloadVoiceMail` operationId).
 	DownloadVoiceMail(ctx context.Context, omadacId string, siteId string, voiceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoipDeviceList Get Voip Device List
 	//
-	// Get Voip Device List.
+	// Get Voip Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices (the `GetVoipDeviceList` operationId).
 	GetVoipDeviceList(ctx context.Context, omadacId string, siteId string, params *GetVoipDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyVoipDeviceSettingWithBody Batch Modify Voip Device Setting
 	//
-	// Batch modify VoIP device setting.
+	// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5179,7 +5113,7 @@ type ClientInterface interface {
 
 	// BatchModifyVoipDeviceSetting Batch Modify Voip Device Setting
 	//
-	// Batch modify VoIP device setting.
+	// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5188,28 +5122,28 @@ type ClientInterface interface {
 
 	// GetAllCallBlockingProfiles Get All Call Blocking Profiles
 	//
-	// Get All Call Blocking Profiles.
+	// Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/call-blocking (the `GetAllCallBlockingProfiles` operationId).
 	GetAllCallBlockingProfiles(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllDigitMapProfiles Get All Digit Map Profiles
 	//
-	// Get All Digit Map Profiles.
+	// Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/digit-map (the `GetAllDigitMapProfiles` operationId).
 	GetAllDigitMapProfiles(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridTelephoneNumberRegistrationResults Get Grid of Telephone Number Registration Results
 	//
-	// Get Grid of Telephone Number Registration Results.
+	// Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/grid/telephone-number (the `GetGridTelephoneNumberRegistrationResults` operationId).
 	GetGridTelephoneNumberRegistrationResults(ctx context.Context, omadacId string, siteId string, params *GetGridTelephoneNumberRegistrationResultsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipDeviceOsgSettingWithBody Modify Voip Device OSG Setting
 	//
-	// Modify Voip Device OSG Setting.
+	// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5218,7 +5152,7 @@ type ClientInterface interface {
 
 	// ModifyVoipDeviceOsgSetting Modify Voip Device OSG Setting
 	//
-	// Modify Voip Device OSG Setting.
+	// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5227,21 +5161,21 @@ type ClientInterface interface {
 
 	// GetGridSimplifiedVoipDevices Get Grid of Simplified VoIP Devices
 	//
-	// Get Grid of Simplified VoIP Devices.
+	// Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/simplied-list (the `GetGridSimplifiedVoipDevices` operationId).
 	GetGridSimplifiedVoipDevices(ctx context.Context, omadacId string, siteId string, params *GetGridSimplifiedVoipDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTelephoneNumberBatchConfigList Get Telephone Number Config List
 	//
-	// Get Telephone Number Config List.
+	// Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/batch-config-list (the `GetTelephoneNumberBatchConfigList` operationId).
 	GetTelephoneNumberBatchConfigList(ctx context.Context, omadacId string, siteId string, params *GetTelephoneNumberBatchConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateTelephoneNumberListWithBody Update Telephone Number List
 	//
-	// Update Telephone Number List.
+	// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5250,7 +5184,7 @@ type ClientInterface interface {
 
 	// UpdateTelephoneNumberList Update Telephone Number List
 	//
-	// Update Telephone Number List.
+	// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5259,14 +5193,14 @@ type ClientInterface interface {
 
 	// ExportTelephoneNumberListToFile Export telephone number list to file
 	//
-	// Export existed telephone number list to file.
+	// Export existed telephone number list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/export (the `ExportTelephoneNumberListToFile` operationId).
 	ExportTelephoneNumberListToFile(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ImportTelephoneNumberListFromFileWithBody Import telephone number list from file
 	//
-	// Import telephone number list from existed file.
+	// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5275,7 +5209,7 @@ type ClientInterface interface {
 
 	// ImportTelephoneNumberListFromFile Import telephone number list from file
 	//
-	// Import telephone number list from existed file.
+	// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5284,14 +5218,14 @@ type ClientInterface interface {
 
 	// DownloadTelephoneNumberImportResult Download telephone number list import result
 	//
-	// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.
+	// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/import-result (the `DownloadTelephoneNumberImportResult` operationId).
 	DownloadTelephoneNumberImportResult(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipDeviceSettingWithBody Modify Voip Device AP Setting
 	//
-	// Modify Voip Device AP Setting.
+	// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5300,7 +5234,7 @@ type ClientInterface interface {
 
 	// ModifyVoipDeviceSetting Modify Voip Device AP Setting
 	//
-	// Modify Voip Device AP Setting.
+	// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5309,7 +5243,7 @@ type ClientInterface interface {
 
 	// BindTelephoneNumberWithBody Bind Telephone Number
 	//
-	// Bind Telephone Number.
+	// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5318,7 +5252,7 @@ type ClientInterface interface {
 
 	// BindTelephoneNumber Bind Telephone Number
 	//
-	// Bind Telephone Number.
+	// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5327,14 +5261,14 @@ type ClientInterface interface {
 
 	// GetTelephoneNumberRegistrationResults Get Telephone Number Registration Results
 	//
-	// Get Telephone Number Registration Results.
+	// Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/registration-result (the `GetTelephoneNumberRegistrationResults` operationId).
 	GetTelephoneNumberRegistrationResults(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteTelephoneNumberWithBody Delete Telephone Number
 	//
-	// Delete Telephone Number.
+	// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5343,7 +5277,7 @@ type ClientInterface interface {
 
 	// DeleteTelephoneNumber Delete Telephone Number
 	//
-	// Delete Telephone Number.
+	// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5352,21 +5286,21 @@ type ClientInterface interface {
 
 	// GetVoipCallLog Get Voip CallLog Data List
 	//
-	// Get Voip CallLog Data List.
+	// Get Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log (the `GetVoipCallLog` operationId).
 	GetVoipCallLog(ctx context.Context, omadacId string, siteId string, params *GetVoipCallLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoipCallLogEnable1 Get Voip CallLog Setting
 	//
-	// Get Voip CallLog Setting.
+	// Get Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log-enable (the `GetVoipCallLogEnable1` operationId).
 	GetVoipCallLogEnable1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipCallLogEnable1WithBody Modify Voip CallLog Setting
 	//
-	// Modify Voip CallLog Setting.
+	// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5375,7 +5309,7 @@ type ClientInterface interface {
 
 	// ModifyVoipCallLogEnable1 Modify Voip CallLog Setting
 	//
-	// Modify Voip CallLog Setting.
+	// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5384,21 +5318,21 @@ type ClientInterface interface {
 
 	// ClearVoipCallLog Delete Voip CallLog Data List
 	//
-	// Delete Voip CallLog Data List.
+	// Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log/delete-all (the `ClearVoipCallLog` operationId).
 	ClearVoipCallLog(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoipEmergency1 Get Voip Emergency Number Info
 	//
-	// Get Voip Emergency Number Info.
+	// Get Voip Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/emergency-number-settings (the `GetVoipEmergency1` operationId).
 	GetVoipEmergency1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipEmergency1WithBody Modify Voip Emergency Number Setting
 	//
-	// Modify Voip Emergency Number Setting.
+	// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5407,7 +5341,7 @@ type ClientInterface interface {
 
 	// ModifyVoipEmergency1 Modify Voip Emergency Number Setting
 	//
-	// Modify Voip Emergency Number Setting.
+	// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5416,14 +5350,14 @@ type ClientInterface interface {
 
 	// GetVoipTelephoneBook Get Voip TelephoneBook List
 	//
-	// Get Voip TelephoneBook List.
+	// Get Voip TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book (the `GetVoipTelephoneBook` operationId).
 	GetVoipTelephoneBook(ctx context.Context, omadacId string, siteId string, params *GetVoipTelephoneBookParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVoipTelephoneBookWithBody Create New Contact Person
 	//
-	// Create New Contact Person.
+	// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5432,7 +5366,7 @@ type ClientInterface interface {
 
 	// CreateVoipTelephoneBook Create New Contact Person
 	//
-	// Create New Contact Person.
+	// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5441,7 +5375,7 @@ type ClientInterface interface {
 
 	// BatchDeleteVoipTelephoneBookWithBody Batch Delete Contact Person
 	//
-	// Batch Delete Contact Person.
+	// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5450,7 +5384,7 @@ type ClientInterface interface {
 
 	// BatchDeleteVoipTelephoneBook Batch Delete Contact Person
 	//
-	// Batch Delete Contact Person.
+	// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5459,7 +5393,7 @@ type ClientInterface interface {
 
 	// DeleteVoipTelephoneBookWithBody Delete Contact Person
 	//
-	// Delete Contact Person.
+	// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5468,7 +5402,7 @@ type ClientInterface interface {
 
 	// DeleteVoipTelephoneBook Delete Contact Person
 	//
-	// Delete Contact Person.
+	// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5477,7 +5411,7 @@ type ClientInterface interface {
 
 	// ModifyVoipTelephoneBookWithBody Modify Contact Person
 	//
-	// Modify Contact Person.
+	// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5486,7 +5420,7 @@ type ClientInterface interface {
 
 	// ModifyVoipTelephoneBook Modify Contact Person
 	//
-	// Modify Contact Person.
+	// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5495,14 +5429,14 @@ type ClientInterface interface {
 
 	// GetIotBlueToothAgingTimeTemplate Get Aging Time(Template)
 	//
-	// Get Aging Time setting in site template.
+	// Get Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/aging-time (the `GetIotBlueToothAgingTimeTemplate` operationId).
 	GetIotBlueToothAgingTimeTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIotBlueToothAgingTimeTemplateWithBody Modify Aging Time(Template)
 	//
-	// Modify Aging Time setting in site template.
+	// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5511,7 +5445,7 @@ type ClientInterface interface {
 
 	// ModifyIotBlueToothAgingTimeTemplate Modify Aging Time(Template)
 	//
-	// Modify Aging Time setting in site template.
+	// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5520,14 +5454,14 @@ type ClientInterface interface {
 
 	// GetIotRadioSettingTemplate Get Iot Radio Setting(Template)
 	//
-	// Get Iot Radio Setting in site template.
+	// Get Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/radio (the `GetIotRadioSettingTemplate` operationId).
 	GetIotRadioSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIotRadioSettingTemplateWithBody Modify Iot Radio Setting(Template)
 	//
-	// Modify Iot Radio Setting in site template.
+	// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5536,7 +5470,7 @@ type ClientInterface interface {
 
 	// ModifyIotRadioSettingTemplate Modify Iot Radio Setting(Template)
 	//
-	// Modify Iot Radio Setting in site template.
+	// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5545,14 +5479,14 @@ type ClientInterface interface {
 
 	// GetGridIotServerTemplate Get IoT Transport Stream(Template)
 	//
-	// Get IoT Transport Stream setting in site template.
+	// Get IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/servers (the `GetGridIotServerTemplate` operationId).
 	GetGridIotServerTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridIotServerTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateIotServerTemplateWithBody Create IoT Transport Stream(Template)
 	//
-	// Create IoT Transport Stream setting in site Template.
+	// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5561,7 +5495,7 @@ type ClientInterface interface {
 
 	// CreateIotServerTemplate Create IoT Transport Stream(Template)
 	//
-	// Create IoT Transport Stream setting in site Template.
+	// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5570,7 +5504,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIotServerTemplateWithBody Batch delete IoT Transport Stream(Template)
 	//
-	// Batch delete IoT Transport Stream setting in site template.
+	// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5579,7 +5513,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIotServerTemplate Batch delete IoT Transport Stream(Template)
 	//
-	// Batch delete IoT Transport Stream setting in site template.
+	// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5588,14 +5522,14 @@ type ClientInterface interface {
 
 	// DeleteIotServerTemplate Delete IoT Transport Stream(Template)
 	//
-	// Delete IoT Transport Stream setting in site template.
+	// Delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/servers/{id} (the `DeleteIotServerTemplate` operationId).
 	DeleteIotServerTemplate(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIotServerTemplateWithBody Modify IoT Transport Stream(Template)
 	//
-	// Modify IoT Transport Stream setting in site template.
+	// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5604,7 +5538,7 @@ type ClientInterface interface {
 
 	// ModifyIotServerTemplate Modify IoT Transport Stream(Template)
 	//
-	// Modify IoT Transport Stream setting in site template.
+	// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5613,14 +5547,14 @@ type ClientInterface interface {
 
 	// GetCallBlockingProfiles Get call blocking profile list template
 	//
-	// Get call blocking profile list template.
+	// Get call blocking profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/call-blocking (the `GetCallBlockingProfiles` operationId).
 	GetCallBlockingProfiles(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCallBlockingProfileWithBody Create new call blocking profile template
 	//
-	// Create new call blocking profile template.
+	// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5629,7 +5563,7 @@ type ClientInterface interface {
 
 	// CreateCallBlockingProfile Create new call blocking profile template
 	//
-	// Create new call blocking profile template.
+	// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5638,7 +5572,7 @@ type ClientInterface interface {
 
 	// DeleteCallBlockingProfile1WithBody Delete call blocking profile template
 	//
-	// Delete call blocking profile template.
+	// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5647,7 +5581,7 @@ type ClientInterface interface {
 
 	// DeleteCallBlockingProfile1 Delete call blocking profile template
 	//
-	// Delete call blocking profile template.
+	// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5656,7 +5590,7 @@ type ClientInterface interface {
 
 	// ModifyCallBlockingProfileWithBody Modify a call blocking profile template
 	//
-	// Modify a call blocking profile template.
+	// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5665,7 +5599,7 @@ type ClientInterface interface {
 
 	// ModifyCallBlockingProfile Modify a call blocking profile template
 	//
-	// Modify a call blocking profile template.
+	// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5674,14 +5608,14 @@ type ClientInterface interface {
 
 	// GetDigitMapProfilesTemplate Get digit map profile list template
 	//
-	// Get digit map profile list template.
+	// Get digit map profile list template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map (the `GetDigitMapProfilesTemplate` operationId).
 	GetDigitMapProfilesTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDigitMapProfileTemplateWithBody Create new digit map profile template
 	//
-	// Create new digit map profile template.
+	// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5690,7 +5624,7 @@ type ClientInterface interface {
 
 	// CreateDigitMapProfileTemplate Create new digit map profile template
 	//
-	// Create new digit map profile template.
+	// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5699,7 +5633,7 @@ type ClientInterface interface {
 
 	// DeleteDigitMapProfileTemplateWithBody Delete digit map profile template
 	//
-	// Delete digit map profile template.
+	// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5708,7 +5642,7 @@ type ClientInterface interface {
 
 	// DeleteDigitMapProfileTemplate Delete digit map profile template
 	//
-	// Delete digit map profile template.
+	// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5717,7 +5651,7 @@ type ClientInterface interface {
 
 	// ModifyDigitMapProfileTemplateWithBody Modify a digit map profile template
 	//
-	// Modify a digit map profile template.
+	// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5726,7 +5660,7 @@ type ClientInterface interface {
 
 	// ModifyDigitMapProfileTemplate Modify a digit map profile template
 	//
-	// Modify a digit map profile template.
+	// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5735,10 +5669,14 @@ type ClientInterface interface {
 
 	// GetDndSettings Get DND settings template
 	//
+	// Get DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `GetDndSettings` operationId).
 	GetDndSettings(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDndSettingsWithBody Modify DND settings template
+	//
+	// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5747,6 +5685,8 @@ type ClientInterface interface {
 
 	// ModifyDndSettings Modify DND settings template
 	//
+	// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `ModifyDndSettings` operationId).
@@ -5754,14 +5694,14 @@ type ClientInterface interface {
 
 	// GetVoipEmergency Get Voip Emergency Number Info Template
 	//
-	// Get Voip Emergency Number Info Template.
+	// Get Voip Emergency Number Info Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/emergency-number-settings (the `GetVoipEmergency` operationId).
 	GetVoipEmergency(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipEmergencyWithBody Modify Voip Emergency Number Setting Template
 	//
-	// Modify Voip Emergency Number Setting Template.
+	// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5770,7 +5710,7 @@ type ClientInterface interface {
 
 	// ModifyVoipEmergency Modify Voip Emergency Number Setting Template
 	//
-	// Modify Voip Emergency Number Setting Template.
+	// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5779,14 +5719,14 @@ type ClientInterface interface {
 
 	// GetGridProviderProfileList Get the grid of provider profile list template
 	//
-	// Get the grid of provider profile list template.
+	// Get the grid of provider profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/grid/provider-profiles (the `GetGridProviderProfileList` operationId).
 	GetGridProviderProfileList(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridProviderProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProviderProfileWithBody Create new provider profile template
 	//
-	// Create new provider profile template.
+	// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5795,7 +5735,7 @@ type ClientInterface interface {
 
 	// CreateProviderProfile Create new provider profile template
 	//
-	// Create new provider profile template.
+	// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5804,7 +5744,7 @@ type ClientInterface interface {
 
 	// DeleteProviderProfiles1WithBody Delete provider profile(s) template
 	//
-	// Delete provider profile(s) template.
+	// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5813,7 +5753,7 @@ type ClientInterface interface {
 
 	// DeleteProviderProfiles1 Delete provider profile(s) template
 	//
-	// Delete provider profile(s) template.
+	// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5822,7 +5762,7 @@ type ClientInterface interface {
 
 	// ModifyProviderProfileWithBody Modify a provider profile template
 	//
-	// Modify a provider profile template.
+	// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5831,7 +5771,7 @@ type ClientInterface interface {
 
 	// ModifyProviderProfile Modify a provider profile template
 	//
-	// Modify a provider profile template.
+	// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5840,7 +5780,7 @@ type ClientInterface interface {
 
 	// DeleteCallForwardingRuleWithBody Batch delete existing Call Forwarding in siteTemplate
 	//
-	// Batch delete existing Call Forwarding in siteTemplate.
+	// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5849,7 +5789,7 @@ type ClientInterface interface {
 
 	// DeleteCallForwardingRule Batch delete existing Call Forwarding in siteTemplate
 	//
-	// Batch delete existing Call Forwarding in siteTemplate.
+	// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5858,7 +5798,7 @@ type ClientInterface interface {
 
 	// AddCallForwardingRuleWithBody Create new siteTemplate's Call Forwarding
 	//
-	// Create new siteTemplate's Call Forwarding.
+	// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5867,7 +5807,7 @@ type ClientInterface interface {
 
 	// AddCallForwardingRule Create new siteTemplate's Call Forwarding
 	//
-	// Create new siteTemplate's Call Forwarding.
+	// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5876,14 +5816,14 @@ type ClientInterface interface {
 
 	// GetCallForwardingRulesGridTemplate Get siteTemplate's Call Forwarding list
 	//
-	// Get siteTemplate's Call Forwarding list.
+	// Get siteTemplate's Call Forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/voip/call-forwarding/grid (the `GetCallForwardingRulesGridTemplate` operationId).
 	GetCallForwardingRulesGridTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetCallForwardingRulesGridTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCallForwardingRuleWithBody Modify an existing Call Forwarding in siteTemplate
 	//
-	// Modify an existing Call Forwarding in siteTemplate.
+	// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5892,7 +5832,7 @@ type ClientInterface interface {
 
 	// ModifyCallForwardingRule Modify an existing Call Forwarding in siteTemplate
 	//
-	// Modify an existing Call Forwarding in siteTemplate.
+	// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5901,14 +5841,14 @@ type ClientInterface interface {
 
 	// GetVoipCallLogEnable Get siteTemplate's Voip CallLog Setting
 	//
-	// Get siteTemplate's Voip CallLog Setting.
+	// Get siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/voip/call-log-enable (the `GetVoipCallLogEnable` operationId).
 	GetVoipCallLogEnable(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyVoipCallLogEnableWithBody Modify siteTemplate's Voip CallLog Setting
 	//
-	// Modify siteTemplate's Voip CallLog Setting.
+	// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5917,7 +5857,7 @@ type ClientInterface interface {
 
 	// ModifyVoipCallLogEnable Modify siteTemplate's Voip CallLog Setting
 	//
-	// Modify siteTemplate's Voip CallLog Setting.
+	// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5926,14 +5866,14 @@ type ClientInterface interface {
 
 	// GetVoipTelephoneBookTemplate Get siteTemplate's Voip Contact Person list
 	//
-	// Get siteTemplate's Voip Contact Person list.
+	// Get siteTemplate's Voip Contact Person list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/voip/telephone-book (the `GetVoipTelephoneBookTemplate` operationId).
 	GetVoipTelephoneBookTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetVoipTelephoneBookTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVoipTelephoneBookTemplateWithBody Create new siteTemplate's Contact Person
 	//
-	// Create new siteTemplate's Contact Person.
+	// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5942,7 +5882,7 @@ type ClientInterface interface {
 
 	// CreateVoipTelephoneBookTemplate Create new siteTemplate's Contact Person
 	//
-	// Create new siteTemplate's Contact Person.
+	// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5951,7 +5891,7 @@ type ClientInterface interface {
 
 	// BatchDeleteVoipTelephoneBookTemplateWithBody Batch delete existing Contact Person in siteTemplate
 	//
-	// Batch delete existing Contact Person in siteTemplate.
+	// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5960,7 +5900,7 @@ type ClientInterface interface {
 
 	// BatchDeleteVoipTelephoneBookTemplate Batch delete existing Contact Person in siteTemplate
 	//
-	// Batch delete existing Contact Person in siteTemplate.
+	// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5969,7 +5909,7 @@ type ClientInterface interface {
 
 	// DeleteVoipTelephoneBookTemplateWithBody Delete an existing Contact Person in siteTemplate
 	//
-	// Delete an existing Contact Person in siteTemplate.
+	// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5978,7 +5918,7 @@ type ClientInterface interface {
 
 	// DeleteVoipTelephoneBookTemplate Delete an existing Contact Person in siteTemplate
 	//
-	// Delete an existing Contact Person in siteTemplate.
+	// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5987,7 +5927,7 @@ type ClientInterface interface {
 
 	// ModifyVoipTelephoneBookTemplateWithBody Modify an existing Contact Person in siteTemplate
 	//
-	// Modify an existing Contact Person in siteTemplate.
+	// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5996,7 +5936,7 @@ type ClientInterface interface {
 
 	// ModifyVoipTelephoneBookTemplate Modify an existing Contact Person in siteTemplate
 	//
-	// Modify an existing Contact Person in siteTemplate.
+	// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6005,14 +5945,14 @@ type ClientInterface interface {
 
 	// GetGridBtIbeaconListV2 Get Bluetooth Advertising v2
 	//
-	// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config (the `GetGridBtIbeaconListV2` operationId).
 	GetGridBtIbeaconListV2(ctx context.Context, omadacId string, siteId string, params *GetGridBtIbeaconListV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateBtIbeaconConfigV2WithBody Create Bluetooth Advertising v2
 	//
-	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6021,7 +5961,7 @@ type ClientInterface interface {
 
 	// CreateBtIbeaconConfigV2 Create Bluetooth Advertising v2
 	//
-	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6030,7 +5970,7 @@ type ClientInterface interface {
 
 	// BatchDeleteBtIbeaconConfigV2WithBody Batch delete Bluetooth Advertising v2
 	//
-	// Batch delete Bluetooth Advertising v2.
+	// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6039,7 +5979,7 @@ type ClientInterface interface {
 
 	// BatchDeleteBtIbeaconConfigV2 Batch delete Bluetooth Advertising v2
 	//
-	// Batch delete Bluetooth Advertising v2.
+	// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6048,7 +5988,7 @@ type ClientInterface interface {
 
 	// BatchModifyBtIbeaconConfigV2WithBody Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6057,7 +5997,7 @@ type ClientInterface interface {
 
 	// BatchModifyBtIbeaconConfigV2 Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6066,14 +6006,14 @@ type ClientInterface interface {
 
 	// DeleteBtIbeaconConfigV2 Delete Bluetooth Advertising v2
 	//
-	// Delete Bluetooth Advertising v2.
+	// Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} (the `DeleteBtIbeaconConfigV2` operationId).
 	DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBtIbeaconConfigV2WithBody Modify Bluetooth Advertising v2
 	//
-	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6082,7 +6022,7 @@ type ClientInterface interface {
 
 	// ModifyBtIbeaconConfigV2 Modify Bluetooth Advertising v2
 	//
-	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6092,7 +6032,7 @@ type ClientInterface interface {
 
 // GetIotBlueToothAgingTime Get Aging Time
 //
-// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.
+// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/aging-time (the `GetIotBlueToothAgingTime` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -6110,7 +6050,7 @@ func (c *Client) GetIotBlueToothAgingTime(ctx context.Context, omadacId string, 
 
 // ModifyIotBlueToothAgingTimeWithBody Modify Aging Time
 //
-// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6130,7 +6070,7 @@ func (c *Client) ModifyIotBlueToothAgingTimeWithBody(ctx context.Context, omadac
 
 // ModifyIotBlueToothAgingTime Modify Aging Time
 //
-// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6150,7 +6090,7 @@ func (c *Client) ModifyIotBlueToothAgingTime(ctx context.Context, omadacId strin
 
 // GetGridBtIbeaconDevices Get Bluetooth Advertising Devices
 //
-// Gets a list of devices that can configure iBeacon.
+// Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices (the `GetGridBtIbeaconDevices` operationId).
 func (c *Client) GetGridBtIbeaconDevices(ctx context.Context, omadacId string, siteId string, params *GetGridBtIbeaconDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6167,7 +6107,7 @@ func (c *Client) GetGridBtIbeaconDevices(ctx context.Context, omadacId string, s
 
 // GetGridBtIbeaconList Get Bluetooth Advertising
 //
-// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.
+// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config (the `GetGridBtIbeaconList` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -6185,7 +6125,7 @@ func (c *Client) GetGridBtIbeaconList(ctx context.Context, omadacId string, site
 
 // CreateBtIbeaconConfigWithBody Create Bluetooth Advertising
 //
-// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6205,7 +6145,7 @@ func (c *Client) CreateBtIbeaconConfigWithBody(ctx context.Context, omadacId str
 
 // CreateBtIbeaconConfig Create Bluetooth Advertising
 //
-// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6225,7 +6165,7 @@ func (c *Client) CreateBtIbeaconConfig(ctx context.Context, omadacId string, sit
 
 // BatchDeleteBtIbeaconConfigWithBody Batch delete Bluetooth Advertising
 //
-// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6245,7 +6185,7 @@ func (c *Client) BatchDeleteBtIbeaconConfigWithBody(ctx context.Context, omadacI
 
 // BatchDeleteBtIbeaconConfig Batch delete Bluetooth Advertising
 //
-// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6265,7 +6205,7 @@ func (c *Client) BatchDeleteBtIbeaconConfig(ctx context.Context, omadacId string
 
 // BatchModifyBtIbeaconConfigWithBody Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6285,7 +6225,7 @@ func (c *Client) BatchModifyBtIbeaconConfigWithBody(ctx context.Context, omadacI
 
 // BatchModifyBtIbeaconConfig Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6305,7 +6245,7 @@ func (c *Client) BatchModifyBtIbeaconConfig(ctx context.Context, omadacId string
 
 // DeleteBtIbeaconConfig Delete Bluetooth Advertising
 //
-// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} (the `DeleteBtIbeaconConfig` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -6323,7 +6263,7 @@ func (c *Client) DeleteBtIbeaconConfig(ctx context.Context, omadacId string, sit
 
 // ModifyBtIbeaconConfigWithBody Modify Bluetooth Advertising
 //
-// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6343,7 +6283,7 @@ func (c *Client) ModifyBtIbeaconConfigWithBody(ctx context.Context, omadacId str
 
 // ModifyBtIbeaconConfig Modify Bluetooth Advertising
 //
-// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6363,7 +6303,7 @@ func (c *Client) ModifyBtIbeaconConfig(ctx context.Context, omadacId string, sit
 
 // GetIotRadioSetting Get Iot Radio Setting
 //
-// Get Iot Radio Setting.
+// Get Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio (the `GetIotRadioSetting` operationId).
 func (c *Client) GetIotRadioSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6380,7 +6320,7 @@ func (c *Client) GetIotRadioSetting(ctx context.Context, omadacId string, siteId
 
 // ModifyIotRadioSettingWithBody Modify Iot Radio Setting
 //
-// Modify Iot Radio Setting.
+// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6399,7 +6339,7 @@ func (c *Client) ModifyIotRadioSettingWithBody(ctx context.Context, omadacId str
 
 // ModifyIotRadioSetting Modify Iot Radio Setting
 //
-// Modify Iot Radio Setting.
+// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6418,7 +6358,7 @@ func (c *Client) ModifyIotRadioSetting(ctx context.Context, omadacId string, sit
 
 // GetIotDeviceTransmitPowerInfoList Get IoT devices with transmit power
 //
-// Get the list of Iot devices with transmit power information.
+// Get the list of Iot devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power (the `GetIotDeviceTransmitPowerInfoList` operationId).
 func (c *Client) GetIotDeviceTransmitPowerInfoList(ctx context.Context, omadacId string, siteId string, params *GetIotDeviceTransmitPowerInfoListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6434,6 +6374,8 @@ func (c *Client) GetIotDeviceTransmitPowerInfoList(ctx context.Context, omadacId
 }
 
 // BatchModifyIotDeviceTransmitPowerWithBody Batch Modify transmit power of IoT devices.
+//
+// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6452,6 +6394,8 @@ func (c *Client) BatchModifyIotDeviceTransmitPowerWithBody(ctx context.Context, 
 
 // BatchModifyIotDeviceTransmitPower Batch Modify transmit power of IoT devices.
 //
+// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power (the `BatchModifyIotDeviceTransmitPower` operationId).
@@ -6469,7 +6413,7 @@ func (c *Client) BatchModifyIotDeviceTransmitPower(ctx context.Context, omadacId
 
 // GetGridIotServer Get IoT Transport Steam
 //
-// Get IoT Transport Steam.
+// Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers (the `GetGridIotServer` operationId).
 func (c *Client) GetGridIotServer(ctx context.Context, omadacId string, siteId string, params *GetGridIotServerParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6486,7 +6430,7 @@ func (c *Client) GetGridIotServer(ctx context.Context, omadacId string, siteId s
 
 // CreateIotServerWithBody Create IoT Transport Stream
 //
-// Create IoT Transport Stream setting.
+// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6505,7 +6449,7 @@ func (c *Client) CreateIotServerWithBody(ctx context.Context, omadacId string, s
 
 // CreateIotServer Create IoT Transport Stream
 //
-// Create IoT Transport Stream setting.
+// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6524,7 +6468,7 @@ func (c *Client) CreateIotServer(ctx context.Context, omadacId string, siteId st
 
 // BatchDeleteIotServerWithBody Batch Delete IoT Transport Stream
 //
-// Batch Delete IoT Transport Stream.
+// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6543,7 +6487,7 @@ func (c *Client) BatchDeleteIotServerWithBody(ctx context.Context, omadacId stri
 
 // BatchDeleteIotServer Batch Delete IoT Transport Stream
 //
-// Batch Delete IoT Transport Stream.
+// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6562,7 +6506,7 @@ func (c *Client) BatchDeleteIotServer(ctx context.Context, omadacId string, site
 
 // DeleteIotServer Delete IoT Transport Stream
 //
-// Delete IoT Transport Stream setting.
+// Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{id} (the `DeleteIotServer` operationId).
 func (c *Client) DeleteIotServer(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6579,7 +6523,7 @@ func (c *Client) DeleteIotServer(ctx context.Context, omadacId string, siteId st
 
 // ModifyIotServerWithBody Modify IoT Transport Steam
 //
-// Modify IoT Transport Steam.
+// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6598,7 +6542,7 @@ func (c *Client) ModifyIotServerWithBody(ctx context.Context, omadacId string, s
 
 // ModifyIotServer Modify IoT Transport Steam
 //
-// Modify IoT Transport Steam.
+// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6617,7 +6561,7 @@ func (c *Client) ModifyIotServer(ctx context.Context, omadacId string, siteId st
 
 // GetCallBlockingProfiles1 Get call blocking profile list
 //
-// Get call blocking profile list.
+// Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking (the `GetCallBlockingProfiles1` operationId).
 func (c *Client) GetCallBlockingProfiles1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6634,7 +6578,7 @@ func (c *Client) GetCallBlockingProfiles1(ctx context.Context, omadacId string, 
 
 // CreateCallBlockingProfile1WithBody Create new call blocking profile
 //
-// Create new call blocking profile.
+// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6653,7 +6597,7 @@ func (c *Client) CreateCallBlockingProfile1WithBody(ctx context.Context, omadacI
 
 // CreateCallBlockingProfile1 Create new call blocking profile
 //
-// Create new call blocking profile.
+// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6672,7 +6616,7 @@ func (c *Client) CreateCallBlockingProfile1(ctx context.Context, omadacId string
 
 // DeleteCallBlockingProfileWithBody Delete call blocking profile
 //
-// Delete call blocking profile.
+// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6691,7 +6635,7 @@ func (c *Client) DeleteCallBlockingProfileWithBody(ctx context.Context, omadacId
 
 // DeleteCallBlockingProfile Delete call blocking profile
 //
-// Delete call blocking profile.
+// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6710,7 +6654,7 @@ func (c *Client) DeleteCallBlockingProfile(ctx context.Context, omadacId string,
 
 // ModifyCallBlockingProfile1WithBody Modify a call blocking profile
 //
-// Modify a call blocking profile.
+// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6729,7 +6673,7 @@ func (c *Client) ModifyCallBlockingProfile1WithBody(ctx context.Context, omadacI
 
 // ModifyCallBlockingProfile1 Modify a call blocking profile
 //
-// Modify a call blocking profile.
+// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6748,6 +6692,8 @@ func (c *Client) ModifyCallBlockingProfile1(ctx context.Context, omadacId string
 
 // DeleteCallForwardingRule1WithBody Delete call forwarding rules
 //
+// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `DeleteCallForwardingRule1` operationId).
@@ -6764,6 +6710,8 @@ func (c *Client) DeleteCallForwardingRule1WithBody(ctx context.Context, omadacId
 }
 
 // DeleteCallForwardingRule1 Delete call forwarding rules
+//
+// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6782,6 +6730,8 @@ func (c *Client) DeleteCallForwardingRule1(ctx context.Context, omadacId string,
 
 // ModifyCallForwardingRule1WithBody Modify call forwarding rules
 //
+// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `ModifyCallForwardingRule1` operationId).
@@ -6798,6 +6748,8 @@ func (c *Client) ModifyCallForwardingRule1WithBody(ctx context.Context, omadacId
 }
 
 // ModifyCallForwardingRule1 Modify call forwarding rules
+//
+// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6816,6 +6768,8 @@ func (c *Client) ModifyCallForwardingRule1(ctx context.Context, omadacId string,
 
 // AddCallForwardingRule1WithBody Add call forwarding rules
 //
+// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `AddCallForwardingRule1` operationId).
@@ -6832,6 +6786,8 @@ func (c *Client) AddCallForwardingRule1WithBody(ctx context.Context, omadacId st
 }
 
 // AddCallForwardingRule1 Add call forwarding rules
+//
+// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6850,6 +6806,8 @@ func (c *Client) AddCallForwardingRule1(ctx context.Context, omadacId string, si
 
 // GetCallForwardingRulesGrid Get call forwarding rules
 //
+// Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/grid (the `GetCallForwardingRulesGrid` operationId).
 func (c *Client) GetCallForwardingRulesGrid(ctx context.Context, omadacId string, siteId string, params *GetCallForwardingRulesGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCallForwardingRulesGridRequest(c.Server, omadacId, siteId, params)
@@ -6865,7 +6823,7 @@ func (c *Client) GetCallForwardingRulesGrid(ctx context.Context, omadacId string
 
 // GetDigitMapProfiles Get digit map profile list
 //
-// Get digit map profile list.
+// Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map (the `GetDigitMapProfiles` operationId).
 func (c *Client) GetDigitMapProfiles(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6882,7 +6840,7 @@ func (c *Client) GetDigitMapProfiles(ctx context.Context, omadacId string, siteI
 
 // CreateDigitMapProfileWithBody Create new digit map profile
 //
-// Create new digit map profile.
+// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6901,7 +6859,7 @@ func (c *Client) CreateDigitMapProfileWithBody(ctx context.Context, omadacId str
 
 // CreateDigitMapProfile Create new digit map profile
 //
-// Create new digit map profile.
+// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6920,7 +6878,7 @@ func (c *Client) CreateDigitMapProfile(ctx context.Context, omadacId string, sit
 
 // DeleteDigitMapProfileWithBody Delete digit map profile
 //
-// Delete digit map profile.
+// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6939,7 +6897,7 @@ func (c *Client) DeleteDigitMapProfileWithBody(ctx context.Context, omadacId str
 
 // DeleteDigitMapProfile Delete digit map profile
 //
-// Delete digit map profile.
+// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6958,7 +6916,7 @@ func (c *Client) DeleteDigitMapProfile(ctx context.Context, omadacId string, sit
 
 // ModifyDigitMapProfileWithBody Modify a digit map profile
 //
-// Modify a digit map profile.
+// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6977,7 +6935,7 @@ func (c *Client) ModifyDigitMapProfileWithBody(ctx context.Context, omadacId str
 
 // ModifyDigitMapProfile Modify a digit map profile
 //
-// Modify a digit map profile.
+// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6996,6 +6954,8 @@ func (c *Client) ModifyDigitMapProfile(ctx context.Context, omadacId string, sit
 
 // GetDndSettings1 Get DND settings
 //
+// Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `GetDndSettings1` operationId).
 func (c *Client) GetDndSettings1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDndSettings1Request(c.Server, omadacId, siteId)
@@ -7010,6 +6970,8 @@ func (c *Client) GetDndSettings1(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyDndSettings1WithBody Modify DND settings
+//
+// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7028,6 +6990,8 @@ func (c *Client) ModifyDndSettings1WithBody(ctx context.Context, omadacId string
 
 // ModifyDndSettings1 Modify DND settings
 //
+// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `ModifyDndSettings1` operationId).
@@ -7045,7 +7009,7 @@ func (c *Client) ModifyDndSettings1(ctx context.Context, omadacId string, siteId
 
 // GetGridProviderProfileList1 Get the grid of provider profile list
 //
-// Get the grid of provider profile list.
+// Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/grid/provider-profiles (the `GetGridProviderProfileList1` operationId).
 func (c *Client) GetGridProviderProfileList1(ctx context.Context, omadacId string, siteId string, params *GetGridProviderProfileList1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7062,7 +7026,7 @@ func (c *Client) GetGridProviderProfileList1(ctx context.Context, omadacId strin
 
 // CreateProviderProfile1WithBody Create new provider profile
 //
-// Create new provider profile.
+// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7081,7 +7045,7 @@ func (c *Client) CreateProviderProfile1WithBody(ctx context.Context, omadacId st
 
 // CreateProviderProfile1 Create new provider profile
 //
-// Create new provider profile.
+// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7100,7 +7064,7 @@ func (c *Client) CreateProviderProfile1(ctx context.Context, omadacId string, si
 
 // DeleteProviderProfilesWithBody Delete provider profile(s)
 //
-// Delete provider profile(s).
+// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7119,7 +7083,7 @@ func (c *Client) DeleteProviderProfilesWithBody(ctx context.Context, omadacId st
 
 // DeleteProviderProfiles Delete provider profile(s)
 //
-// Delete provider profile(s).
+// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7138,7 +7102,7 @@ func (c *Client) DeleteProviderProfiles(ctx context.Context, omadacId string, si
 
 // ModifyProviderProfile1WithBody Modify a provider profile
 //
-// Modify a provider profile.
+// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7157,7 +7121,7 @@ func (c *Client) ModifyProviderProfile1WithBody(ctx context.Context, omadacId st
 
 // ModifyProviderProfile1 Modify a provider profile
 //
-// Modify a provider profile.
+// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7176,6 +7140,8 @@ func (c *Client) ModifyProviderProfile1(ctx context.Context, omadacId string, si
 
 // DeleteTelephoneNumber1 Delete all voice mail
 //
+// Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/all (the `DeleteTelephoneNumber1` operationId).
 func (c *Client) DeleteTelephoneNumber1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteTelephoneNumber1Request(c.Server, omadacId, siteId)
@@ -7190,6 +7156,8 @@ func (c *Client) DeleteTelephoneNumber1(ctx context.Context, omadacId string, si
 }
 
 // DeleteVoipMailWithBody Batch delete voice mail
+//
+// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7208,6 +7176,8 @@ func (c *Client) DeleteVoipMailWithBody(ctx context.Context, omadacId string, si
 
 // DeleteVoipMail Batch delete voice mail
 //
+// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete (the `DeleteVoipMail` operationId).
@@ -7225,6 +7195,8 @@ func (c *Client) DeleteVoipMail(ctx context.Context, omadacId string, siteId str
 
 // GetVoipMailGrid Get voice mail list
 //
+// Get voice mail list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/grid (the `GetVoipMailGrid` operationId).
 func (c *Client) GetVoipMailGrid(ctx context.Context, omadacId string, siteId string, params *GetVoipMailGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetVoipMailGridRequest(c.Server, omadacId, siteId, params)
@@ -7240,6 +7212,8 @@ func (c *Client) GetVoipMailGrid(ctx context.Context, omadacId string, siteId st
 
 // GetVoipMailSettings Get voice mail settings
 //
+// Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `GetVoipMailSettings` operationId).
 func (c *Client) GetVoipMailSettings(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetVoipMailSettingsRequest(c.Server, omadacId, siteId)
@@ -7254,6 +7228,8 @@ func (c *Client) GetVoipMailSettings(ctx context.Context, omadacId string, siteI
 }
 
 // SetVoipMailSettingsWithBody Edit voice mail settings
+//
+// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7272,6 +7248,8 @@ func (c *Client) SetVoipMailSettingsWithBody(ctx context.Context, omadacId strin
 
 // SetVoipMailSettings Edit voice mail settings
 //
+// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `SetVoipMailSettings` operationId).
@@ -7289,6 +7267,8 @@ func (c *Client) SetVoipMailSettings(ctx context.Context, omadacId string, siteI
 
 // GetUsbInfo Get USB info
 //
+// Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings/usbInfo (the `GetUsbInfo` operationId).
 func (c *Client) GetUsbInfo(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUsbInfoRequest(c.Server, omadacId, siteId)
@@ -7303,6 +7283,8 @@ func (c *Client) GetUsbInfo(ctx context.Context, omadacId string, siteId string,
 }
 
 // DownloadVoiceMail Get voice mail
+//
+// Get voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/{voiceId}/download (the `DownloadVoiceMail` operationId).
 func (c *Client) DownloadVoiceMail(ctx context.Context, omadacId string, siteId string, voiceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7319,7 +7301,7 @@ func (c *Client) DownloadVoiceMail(ctx context.Context, omadacId string, siteId 
 
 // GetVoipDeviceList Get Voip Device List
 //
-// Get Voip Device List.
+// Get Voip Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices (the `GetVoipDeviceList` operationId).
 func (c *Client) GetVoipDeviceList(ctx context.Context, omadacId string, siteId string, params *GetVoipDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7336,7 +7318,7 @@ func (c *Client) GetVoipDeviceList(ctx context.Context, omadacId string, siteId 
 
 // BatchModifyVoipDeviceSettingWithBody Batch Modify Voip Device Setting
 //
-// Batch modify VoIP device setting.
+// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7355,7 +7337,7 @@ func (c *Client) BatchModifyVoipDeviceSettingWithBody(ctx context.Context, omada
 
 // BatchModifyVoipDeviceSetting Batch Modify Voip Device Setting
 //
-// Batch modify VoIP device setting.
+// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7374,7 +7356,7 @@ func (c *Client) BatchModifyVoipDeviceSetting(ctx context.Context, omadacId stri
 
 // GetAllCallBlockingProfiles Get All Call Blocking Profiles
 //
-// Get All Call Blocking Profiles.
+// Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/call-blocking (the `GetAllCallBlockingProfiles` operationId).
 func (c *Client) GetAllCallBlockingProfiles(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7391,7 +7373,7 @@ func (c *Client) GetAllCallBlockingProfiles(ctx context.Context, omadacId string
 
 // GetAllDigitMapProfiles Get All Digit Map Profiles
 //
-// Get All Digit Map Profiles.
+// Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/digit-map (the `GetAllDigitMapProfiles` operationId).
 func (c *Client) GetAllDigitMapProfiles(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7408,7 +7390,7 @@ func (c *Client) GetAllDigitMapProfiles(ctx context.Context, omadacId string, si
 
 // GetGridTelephoneNumberRegistrationResults Get Grid of Telephone Number Registration Results
 //
-// Get Grid of Telephone Number Registration Results.
+// Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/grid/telephone-number (the `GetGridTelephoneNumberRegistrationResults` operationId).
 func (c *Client) GetGridTelephoneNumberRegistrationResults(ctx context.Context, omadacId string, siteId string, params *GetGridTelephoneNumberRegistrationResultsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7425,7 +7407,7 @@ func (c *Client) GetGridTelephoneNumberRegistrationResults(ctx context.Context, 
 
 // ModifyVoipDeviceOsgSettingWithBody Modify Voip Device OSG Setting
 //
-// Modify Voip Device OSG Setting.
+// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7444,7 +7426,7 @@ func (c *Client) ModifyVoipDeviceOsgSettingWithBody(ctx context.Context, omadacI
 
 // ModifyVoipDeviceOsgSetting Modify Voip Device OSG Setting
 //
-// Modify Voip Device OSG Setting.
+// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7463,7 +7445,7 @@ func (c *Client) ModifyVoipDeviceOsgSetting(ctx context.Context, omadacId string
 
 // GetGridSimplifiedVoipDevices Get Grid of Simplified VoIP Devices
 //
-// Get Grid of Simplified VoIP Devices.
+// Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/simplied-list (the `GetGridSimplifiedVoipDevices` operationId).
 func (c *Client) GetGridSimplifiedVoipDevices(ctx context.Context, omadacId string, siteId string, params *GetGridSimplifiedVoipDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7480,7 +7462,7 @@ func (c *Client) GetGridSimplifiedVoipDevices(ctx context.Context, omadacId stri
 
 // GetTelephoneNumberBatchConfigList Get Telephone Number Config List
 //
-// Get Telephone Number Config List.
+// Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/batch-config-list (the `GetTelephoneNumberBatchConfigList` operationId).
 func (c *Client) GetTelephoneNumberBatchConfigList(ctx context.Context, omadacId string, siteId string, params *GetTelephoneNumberBatchConfigListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7497,7 +7479,7 @@ func (c *Client) GetTelephoneNumberBatchConfigList(ctx context.Context, omadacId
 
 // UpdateTelephoneNumberListWithBody Update Telephone Number List
 //
-// Update Telephone Number List.
+// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7516,7 +7498,7 @@ func (c *Client) UpdateTelephoneNumberListWithBody(ctx context.Context, omadacId
 
 // UpdateTelephoneNumberList Update Telephone Number List
 //
-// Update Telephone Number List.
+// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7535,7 +7517,7 @@ func (c *Client) UpdateTelephoneNumberList(ctx context.Context, omadacId string,
 
 // ExportTelephoneNumberListToFile Export telephone number list to file
 //
-// Export existed telephone number list to file.
+// Export existed telephone number list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/export (the `ExportTelephoneNumberListToFile` operationId).
 func (c *Client) ExportTelephoneNumberListToFile(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7552,7 +7534,7 @@ func (c *Client) ExportTelephoneNumberListToFile(ctx context.Context, omadacId s
 
 // ImportTelephoneNumberListFromFileWithBody Import telephone number list from file
 //
-// Import telephone number list from existed file.
+// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7571,7 +7553,7 @@ func (c *Client) ImportTelephoneNumberListFromFileWithBody(ctx context.Context, 
 
 // ImportTelephoneNumberListFromFile Import telephone number list from file
 //
-// Import telephone number list from existed file.
+// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7590,7 +7572,7 @@ func (c *Client) ImportTelephoneNumberListFromFile(ctx context.Context, omadacId
 
 // DownloadTelephoneNumberImportResult Download telephone number list import result
 //
-// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.
+// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/import-result (the `DownloadTelephoneNumberImportResult` operationId).
 func (c *Client) DownloadTelephoneNumberImportResult(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7607,7 +7589,7 @@ func (c *Client) DownloadTelephoneNumberImportResult(ctx context.Context, omadac
 
 // ModifyVoipDeviceSettingWithBody Modify Voip Device AP Setting
 //
-// Modify Voip Device AP Setting.
+// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7626,7 +7608,7 @@ func (c *Client) ModifyVoipDeviceSettingWithBody(ctx context.Context, omadacId s
 
 // ModifyVoipDeviceSetting Modify Voip Device AP Setting
 //
-// Modify Voip Device AP Setting.
+// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7645,7 +7627,7 @@ func (c *Client) ModifyVoipDeviceSetting(ctx context.Context, omadacId string, s
 
 // BindTelephoneNumberWithBody Bind Telephone Number
 //
-// Bind Telephone Number.
+// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7664,7 +7646,7 @@ func (c *Client) BindTelephoneNumberWithBody(ctx context.Context, omadacId strin
 
 // BindTelephoneNumber Bind Telephone Number
 //
-// Bind Telephone Number.
+// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7683,7 +7665,7 @@ func (c *Client) BindTelephoneNumber(ctx context.Context, omadacId string, siteI
 
 // GetTelephoneNumberRegistrationResults Get Telephone Number Registration Results
 //
-// Get Telephone Number Registration Results.
+// Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/registration-result (the `GetTelephoneNumberRegistrationResults` operationId).
 func (c *Client) GetTelephoneNumberRegistrationResults(ctx context.Context, omadacId string, siteId string, deviceMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7700,7 +7682,7 @@ func (c *Client) GetTelephoneNumberRegistrationResults(ctx context.Context, omad
 
 // DeleteTelephoneNumberWithBody Delete Telephone Number
 //
-// Delete Telephone Number.
+// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7719,7 +7701,7 @@ func (c *Client) DeleteTelephoneNumberWithBody(ctx context.Context, omadacId str
 
 // DeleteTelephoneNumber Delete Telephone Number
 //
-// Delete Telephone Number.
+// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7738,7 +7720,7 @@ func (c *Client) DeleteTelephoneNumber(ctx context.Context, omadacId string, sit
 
 // GetVoipCallLog Get Voip CallLog Data List
 //
-// Get Voip CallLog Data List.
+// Get Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log (the `GetVoipCallLog` operationId).
 func (c *Client) GetVoipCallLog(ctx context.Context, omadacId string, siteId string, params *GetVoipCallLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7755,7 +7737,7 @@ func (c *Client) GetVoipCallLog(ctx context.Context, omadacId string, siteId str
 
 // GetVoipCallLogEnable1 Get Voip CallLog Setting
 //
-// Get Voip CallLog Setting.
+// Get Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log-enable (the `GetVoipCallLogEnable1` operationId).
 func (c *Client) GetVoipCallLogEnable1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7772,7 +7754,7 @@ func (c *Client) GetVoipCallLogEnable1(ctx context.Context, omadacId string, sit
 
 // ModifyVoipCallLogEnable1WithBody Modify Voip CallLog Setting
 //
-// Modify Voip CallLog Setting.
+// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7791,7 +7773,7 @@ func (c *Client) ModifyVoipCallLogEnable1WithBody(ctx context.Context, omadacId 
 
 // ModifyVoipCallLogEnable1 Modify Voip CallLog Setting
 //
-// Modify Voip CallLog Setting.
+// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7810,7 +7792,7 @@ func (c *Client) ModifyVoipCallLogEnable1(ctx context.Context, omadacId string, 
 
 // ClearVoipCallLog Delete Voip CallLog Data List
 //
-// Delete Voip CallLog Data List.
+// Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log/delete-all (the `ClearVoipCallLog` operationId).
 func (c *Client) ClearVoipCallLog(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7827,7 +7809,7 @@ func (c *Client) ClearVoipCallLog(ctx context.Context, omadacId string, siteId s
 
 // GetVoipEmergency1 Get Voip Emergency Number Info
 //
-// Get Voip Emergency Number Info.
+// Get Voip Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/emergency-number-settings (the `GetVoipEmergency1` operationId).
 func (c *Client) GetVoipEmergency1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7844,7 +7826,7 @@ func (c *Client) GetVoipEmergency1(ctx context.Context, omadacId string, siteId 
 
 // ModifyVoipEmergency1WithBody Modify Voip Emergency Number Setting
 //
-// Modify Voip Emergency Number Setting.
+// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7863,7 +7845,7 @@ func (c *Client) ModifyVoipEmergency1WithBody(ctx context.Context, omadacId stri
 
 // ModifyVoipEmergency1 Modify Voip Emergency Number Setting
 //
-// Modify Voip Emergency Number Setting.
+// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7882,7 +7864,7 @@ func (c *Client) ModifyVoipEmergency1(ctx context.Context, omadacId string, site
 
 // GetVoipTelephoneBook Get Voip TelephoneBook List
 //
-// Get Voip TelephoneBook List.
+// Get Voip TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book (the `GetVoipTelephoneBook` operationId).
 func (c *Client) GetVoipTelephoneBook(ctx context.Context, omadacId string, siteId string, params *GetVoipTelephoneBookParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7899,7 +7881,7 @@ func (c *Client) GetVoipTelephoneBook(ctx context.Context, omadacId string, site
 
 // CreateVoipTelephoneBookWithBody Create New Contact Person
 //
-// Create New Contact Person.
+// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7918,7 +7900,7 @@ func (c *Client) CreateVoipTelephoneBookWithBody(ctx context.Context, omadacId s
 
 // CreateVoipTelephoneBook Create New Contact Person
 //
-// Create New Contact Person.
+// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7937,7 +7919,7 @@ func (c *Client) CreateVoipTelephoneBook(ctx context.Context, omadacId string, s
 
 // BatchDeleteVoipTelephoneBookWithBody Batch Delete Contact Person
 //
-// Batch Delete Contact Person.
+// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7956,7 +7938,7 @@ func (c *Client) BatchDeleteVoipTelephoneBookWithBody(ctx context.Context, omada
 
 // BatchDeleteVoipTelephoneBook Batch Delete Contact Person
 //
-// Batch Delete Contact Person.
+// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7975,7 +7957,7 @@ func (c *Client) BatchDeleteVoipTelephoneBook(ctx context.Context, omadacId stri
 
 // DeleteVoipTelephoneBookWithBody Delete Contact Person
 //
-// Delete Contact Person.
+// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7994,7 +7976,7 @@ func (c *Client) DeleteVoipTelephoneBookWithBody(ctx context.Context, omadacId s
 
 // DeleteVoipTelephoneBook Delete Contact Person
 //
-// Delete Contact Person.
+// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8013,7 +7995,7 @@ func (c *Client) DeleteVoipTelephoneBook(ctx context.Context, omadacId string, s
 
 // ModifyVoipTelephoneBookWithBody Modify Contact Person
 //
-// Modify Contact Person.
+// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8032,7 +8014,7 @@ func (c *Client) ModifyVoipTelephoneBookWithBody(ctx context.Context, omadacId s
 
 // ModifyVoipTelephoneBook Modify Contact Person
 //
-// Modify Contact Person.
+// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8051,7 +8033,7 @@ func (c *Client) ModifyVoipTelephoneBook(ctx context.Context, omadacId string, s
 
 // GetIotBlueToothAgingTimeTemplate Get Aging Time(Template)
 //
-// Get Aging Time setting in site template.
+// Get Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/aging-time (the `GetIotBlueToothAgingTimeTemplate` operationId).
 func (c *Client) GetIotBlueToothAgingTimeTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8068,7 +8050,7 @@ func (c *Client) GetIotBlueToothAgingTimeTemplate(ctx context.Context, omadacId 
 
 // ModifyIotBlueToothAgingTimeTemplateWithBody Modify Aging Time(Template)
 //
-// Modify Aging Time setting in site template.
+// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8087,7 +8069,7 @@ func (c *Client) ModifyIotBlueToothAgingTimeTemplateWithBody(ctx context.Context
 
 // ModifyIotBlueToothAgingTimeTemplate Modify Aging Time(Template)
 //
-// Modify Aging Time setting in site template.
+// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8106,7 +8088,7 @@ func (c *Client) ModifyIotBlueToothAgingTimeTemplate(ctx context.Context, omadac
 
 // GetIotRadioSettingTemplate Get Iot Radio Setting(Template)
 //
-// Get Iot Radio Setting in site template.
+// Get Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/radio (the `GetIotRadioSettingTemplate` operationId).
 func (c *Client) GetIotRadioSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8123,7 +8105,7 @@ func (c *Client) GetIotRadioSettingTemplate(ctx context.Context, omadacId string
 
 // ModifyIotRadioSettingTemplateWithBody Modify Iot Radio Setting(Template)
 //
-// Modify Iot Radio Setting in site template.
+// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8142,7 +8124,7 @@ func (c *Client) ModifyIotRadioSettingTemplateWithBody(ctx context.Context, omad
 
 // ModifyIotRadioSettingTemplate Modify Iot Radio Setting(Template)
 //
-// Modify Iot Radio Setting in site template.
+// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8161,7 +8143,7 @@ func (c *Client) ModifyIotRadioSettingTemplate(ctx context.Context, omadacId str
 
 // GetGridIotServerTemplate Get IoT Transport Stream(Template)
 //
-// Get IoT Transport Stream setting in site template.
+// Get IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/servers (the `GetGridIotServerTemplate` operationId).
 func (c *Client) GetGridIotServerTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridIotServerTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8178,7 +8160,7 @@ func (c *Client) GetGridIotServerTemplate(ctx context.Context, omadacId string, 
 
 // CreateIotServerTemplateWithBody Create IoT Transport Stream(Template)
 //
-// Create IoT Transport Stream setting in site Template.
+// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8197,7 +8179,7 @@ func (c *Client) CreateIotServerTemplateWithBody(ctx context.Context, omadacId s
 
 // CreateIotServerTemplate Create IoT Transport Stream(Template)
 //
-// Create IoT Transport Stream setting in site Template.
+// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8216,7 +8198,7 @@ func (c *Client) CreateIotServerTemplate(ctx context.Context, omadacId string, s
 
 // BatchDeleteIotServerTemplateWithBody Batch delete IoT Transport Stream(Template)
 //
-// Batch delete IoT Transport Stream setting in site template.
+// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8235,7 +8217,7 @@ func (c *Client) BatchDeleteIotServerTemplateWithBody(ctx context.Context, omada
 
 // BatchDeleteIotServerTemplate Batch delete IoT Transport Stream(Template)
 //
-// Batch delete IoT Transport Stream setting in site template.
+// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8254,7 +8236,7 @@ func (c *Client) BatchDeleteIotServerTemplate(ctx context.Context, omadacId stri
 
 // DeleteIotServerTemplate Delete IoT Transport Stream(Template)
 //
-// Delete IoT Transport Stream setting in site template.
+// Delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/iot/servers/{id} (the `DeleteIotServerTemplate` operationId).
 func (c *Client) DeleteIotServerTemplate(ctx context.Context, omadacId string, siteTemplateId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8271,7 +8253,7 @@ func (c *Client) DeleteIotServerTemplate(ctx context.Context, omadacId string, s
 
 // ModifyIotServerTemplateWithBody Modify IoT Transport Stream(Template)
 //
-// Modify IoT Transport Stream setting in site template.
+// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8290,7 +8272,7 @@ func (c *Client) ModifyIotServerTemplateWithBody(ctx context.Context, omadacId s
 
 // ModifyIotServerTemplate Modify IoT Transport Stream(Template)
 //
-// Modify IoT Transport Stream setting in site template.
+// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8309,7 +8291,7 @@ func (c *Client) ModifyIotServerTemplate(ctx context.Context, omadacId string, s
 
 // GetCallBlockingProfiles Get call blocking profile list template
 //
-// Get call blocking profile list template.
+// Get call blocking profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/call-blocking (the `GetCallBlockingProfiles` operationId).
 func (c *Client) GetCallBlockingProfiles(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8326,7 +8308,7 @@ func (c *Client) GetCallBlockingProfiles(ctx context.Context, omadacId string, s
 
 // CreateCallBlockingProfileWithBody Create new call blocking profile template
 //
-// Create new call blocking profile template.
+// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8345,7 +8327,7 @@ func (c *Client) CreateCallBlockingProfileWithBody(ctx context.Context, omadacId
 
 // CreateCallBlockingProfile Create new call blocking profile template
 //
-// Create new call blocking profile template.
+// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8364,7 +8346,7 @@ func (c *Client) CreateCallBlockingProfile(ctx context.Context, omadacId string,
 
 // DeleteCallBlockingProfile1WithBody Delete call blocking profile template
 //
-// Delete call blocking profile template.
+// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8383,7 +8365,7 @@ func (c *Client) DeleteCallBlockingProfile1WithBody(ctx context.Context, omadacI
 
 // DeleteCallBlockingProfile1 Delete call blocking profile template
 //
-// Delete call blocking profile template.
+// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8402,7 +8384,7 @@ func (c *Client) DeleteCallBlockingProfile1(ctx context.Context, omadacId string
 
 // ModifyCallBlockingProfileWithBody Modify a call blocking profile template
 //
-// Modify a call blocking profile template.
+// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8421,7 +8403,7 @@ func (c *Client) ModifyCallBlockingProfileWithBody(ctx context.Context, omadacId
 
 // ModifyCallBlockingProfile Modify a call blocking profile template
 //
-// Modify a call blocking profile template.
+// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8440,7 +8422,7 @@ func (c *Client) ModifyCallBlockingProfile(ctx context.Context, omadacId string,
 
 // GetDigitMapProfilesTemplate Get digit map profile list template
 //
-// Get digit map profile list template.
+// Get digit map profile list template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map (the `GetDigitMapProfilesTemplate` operationId).
 func (c *Client) GetDigitMapProfilesTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8457,7 +8439,7 @@ func (c *Client) GetDigitMapProfilesTemplate(ctx context.Context, omadacId strin
 
 // CreateDigitMapProfileTemplateWithBody Create new digit map profile template
 //
-// Create new digit map profile template.
+// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8476,7 +8458,7 @@ func (c *Client) CreateDigitMapProfileTemplateWithBody(ctx context.Context, omad
 
 // CreateDigitMapProfileTemplate Create new digit map profile template
 //
-// Create new digit map profile template.
+// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8495,7 +8477,7 @@ func (c *Client) CreateDigitMapProfileTemplate(ctx context.Context, omadacId str
 
 // DeleteDigitMapProfileTemplateWithBody Delete digit map profile template
 //
-// Delete digit map profile template.
+// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8514,7 +8496,7 @@ func (c *Client) DeleteDigitMapProfileTemplateWithBody(ctx context.Context, omad
 
 // DeleteDigitMapProfileTemplate Delete digit map profile template
 //
-// Delete digit map profile template.
+// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8533,7 +8515,7 @@ func (c *Client) DeleteDigitMapProfileTemplate(ctx context.Context, omadacId str
 
 // ModifyDigitMapProfileTemplateWithBody Modify a digit map profile template
 //
-// Modify a digit map profile template.
+// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8552,7 +8534,7 @@ func (c *Client) ModifyDigitMapProfileTemplateWithBody(ctx context.Context, omad
 
 // ModifyDigitMapProfileTemplate Modify a digit map profile template
 //
-// Modify a digit map profile template.
+// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8571,6 +8553,8 @@ func (c *Client) ModifyDigitMapProfileTemplate(ctx context.Context, omadacId str
 
 // GetDndSettings Get DND settings template
 //
+// Get DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `GetDndSettings` operationId).
 func (c *Client) GetDndSettings(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDndSettingsRequest(c.Server, omadacId, siteTemplateId)
@@ -8585,6 +8569,8 @@ func (c *Client) GetDndSettings(ctx context.Context, omadacId string, siteTempla
 }
 
 // ModifyDndSettingsWithBody Modify DND settings template
+//
+// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8603,6 +8589,8 @@ func (c *Client) ModifyDndSettingsWithBody(ctx context.Context, omadacId string,
 
 // ModifyDndSettings Modify DND settings template
 //
+// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `ModifyDndSettings` operationId).
@@ -8620,7 +8608,7 @@ func (c *Client) ModifyDndSettings(ctx context.Context, omadacId string, siteTem
 
 // GetVoipEmergency Get Voip Emergency Number Info Template
 //
-// Get Voip Emergency Number Info Template.
+// Get Voip Emergency Number Info Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/emergency-number-settings (the `GetVoipEmergency` operationId).
 func (c *Client) GetVoipEmergency(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8637,7 +8625,7 @@ func (c *Client) GetVoipEmergency(ctx context.Context, omadacId string, siteTemp
 
 // ModifyVoipEmergencyWithBody Modify Voip Emergency Number Setting Template
 //
-// Modify Voip Emergency Number Setting Template.
+// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8656,7 +8644,7 @@ func (c *Client) ModifyVoipEmergencyWithBody(ctx context.Context, omadacId strin
 
 // ModifyVoipEmergency Modify Voip Emergency Number Setting Template
 //
-// Modify Voip Emergency Number Setting Template.
+// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8675,7 +8663,7 @@ func (c *Client) ModifyVoipEmergency(ctx context.Context, omadacId string, siteT
 
 // GetGridProviderProfileList Get the grid of provider profile list template
 //
-// Get the grid of provider profile list template.
+// Get the grid of provider profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/grid/provider-profiles (the `GetGridProviderProfileList` operationId).
 func (c *Client) GetGridProviderProfileList(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridProviderProfileListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8692,7 +8680,7 @@ func (c *Client) GetGridProviderProfileList(ctx context.Context, omadacId string
 
 // CreateProviderProfileWithBody Create new provider profile template
 //
-// Create new provider profile template.
+// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8711,7 +8699,7 @@ func (c *Client) CreateProviderProfileWithBody(ctx context.Context, omadacId str
 
 // CreateProviderProfile Create new provider profile template
 //
-// Create new provider profile template.
+// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8730,7 +8718,7 @@ func (c *Client) CreateProviderProfile(ctx context.Context, omadacId string, sit
 
 // DeleteProviderProfiles1WithBody Delete provider profile(s) template
 //
-// Delete provider profile(s) template.
+// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8749,7 +8737,7 @@ func (c *Client) DeleteProviderProfiles1WithBody(ctx context.Context, omadacId s
 
 // DeleteProviderProfiles1 Delete provider profile(s) template
 //
-// Delete provider profile(s) template.
+// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8768,7 +8756,7 @@ func (c *Client) DeleteProviderProfiles1(ctx context.Context, omadacId string, s
 
 // ModifyProviderProfileWithBody Modify a provider profile template
 //
-// Modify a provider profile template.
+// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8787,7 +8775,7 @@ func (c *Client) ModifyProviderProfileWithBody(ctx context.Context, omadacId str
 
 // ModifyProviderProfile Modify a provider profile template
 //
-// Modify a provider profile template.
+// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8806,7 +8794,7 @@ func (c *Client) ModifyProviderProfile(ctx context.Context, omadacId string, sit
 
 // DeleteCallForwardingRuleWithBody Batch delete existing Call Forwarding in siteTemplate
 //
-// Batch delete existing Call Forwarding in siteTemplate.
+// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8825,7 +8813,7 @@ func (c *Client) DeleteCallForwardingRuleWithBody(ctx context.Context, omadacId 
 
 // DeleteCallForwardingRule Batch delete existing Call Forwarding in siteTemplate
 //
-// Batch delete existing Call Forwarding in siteTemplate.
+// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8844,7 +8832,7 @@ func (c *Client) DeleteCallForwardingRule(ctx context.Context, omadacId string, 
 
 // AddCallForwardingRuleWithBody Create new siteTemplate's Call Forwarding
 //
-// Create new siteTemplate's Call Forwarding.
+// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8863,7 +8851,7 @@ func (c *Client) AddCallForwardingRuleWithBody(ctx context.Context, omadacId str
 
 // AddCallForwardingRule Create new siteTemplate's Call Forwarding
 //
-// Create new siteTemplate's Call Forwarding.
+// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8882,7 +8870,7 @@ func (c *Client) AddCallForwardingRule(ctx context.Context, omadacId string, sit
 
 // GetCallForwardingRulesGridTemplate Get siteTemplate's Call Forwarding list
 //
-// Get siteTemplate's Call Forwarding list.
+// Get siteTemplate's Call Forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/voip/call-forwarding/grid (the `GetCallForwardingRulesGridTemplate` operationId).
 func (c *Client) GetCallForwardingRulesGridTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetCallForwardingRulesGridTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8899,7 +8887,7 @@ func (c *Client) GetCallForwardingRulesGridTemplate(ctx context.Context, omadacI
 
 // ModifyCallForwardingRuleWithBody Modify an existing Call Forwarding in siteTemplate
 //
-// Modify an existing Call Forwarding in siteTemplate.
+// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8918,7 +8906,7 @@ func (c *Client) ModifyCallForwardingRuleWithBody(ctx context.Context, omadacId 
 
 // ModifyCallForwardingRule Modify an existing Call Forwarding in siteTemplate
 //
-// Modify an existing Call Forwarding in siteTemplate.
+// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8937,7 +8925,7 @@ func (c *Client) ModifyCallForwardingRule(ctx context.Context, omadacId string, 
 
 // GetVoipCallLogEnable Get siteTemplate's Voip CallLog Setting
 //
-// Get siteTemplate's Voip CallLog Setting.
+// Get siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/voip/call-log-enable (the `GetVoipCallLogEnable` operationId).
 func (c *Client) GetVoipCallLogEnable(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8954,7 +8942,7 @@ func (c *Client) GetVoipCallLogEnable(ctx context.Context, omadacId string, site
 
 // ModifyVoipCallLogEnableWithBody Modify siteTemplate's Voip CallLog Setting
 //
-// Modify siteTemplate's Voip CallLog Setting.
+// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8973,7 +8961,7 @@ func (c *Client) ModifyVoipCallLogEnableWithBody(ctx context.Context, omadacId s
 
 // ModifyVoipCallLogEnable Modify siteTemplate's Voip CallLog Setting
 //
-// Modify siteTemplate's Voip CallLog Setting.
+// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8992,7 +8980,7 @@ func (c *Client) ModifyVoipCallLogEnable(ctx context.Context, omadacId string, s
 
 // GetVoipTelephoneBookTemplate Get siteTemplate's Voip Contact Person list
 //
-// Get siteTemplate's Voip Contact Person list.
+// Get siteTemplate's Voip Contact Person list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/voip/telephone-book (the `GetVoipTelephoneBookTemplate` operationId).
 func (c *Client) GetVoipTelephoneBookTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetVoipTelephoneBookTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9009,7 +8997,7 @@ func (c *Client) GetVoipTelephoneBookTemplate(ctx context.Context, omadacId stri
 
 // CreateVoipTelephoneBookTemplateWithBody Create new siteTemplate's Contact Person
 //
-// Create new siteTemplate's Contact Person.
+// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9028,7 +9016,7 @@ func (c *Client) CreateVoipTelephoneBookTemplateWithBody(ctx context.Context, om
 
 // CreateVoipTelephoneBookTemplate Create new siteTemplate's Contact Person
 //
-// Create new siteTemplate's Contact Person.
+// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9047,7 +9035,7 @@ func (c *Client) CreateVoipTelephoneBookTemplate(ctx context.Context, omadacId s
 
 // BatchDeleteVoipTelephoneBookTemplateWithBody Batch delete existing Contact Person in siteTemplate
 //
-// Batch delete existing Contact Person in siteTemplate.
+// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9066,7 +9054,7 @@ func (c *Client) BatchDeleteVoipTelephoneBookTemplateWithBody(ctx context.Contex
 
 // BatchDeleteVoipTelephoneBookTemplate Batch delete existing Contact Person in siteTemplate
 //
-// Batch delete existing Contact Person in siteTemplate.
+// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9085,7 +9073,7 @@ func (c *Client) BatchDeleteVoipTelephoneBookTemplate(ctx context.Context, omada
 
 // DeleteVoipTelephoneBookTemplateWithBody Delete an existing Contact Person in siteTemplate
 //
-// Delete an existing Contact Person in siteTemplate.
+// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9104,7 +9092,7 @@ func (c *Client) DeleteVoipTelephoneBookTemplateWithBody(ctx context.Context, om
 
 // DeleteVoipTelephoneBookTemplate Delete an existing Contact Person in siteTemplate
 //
-// Delete an existing Contact Person in siteTemplate.
+// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9123,7 +9111,7 @@ func (c *Client) DeleteVoipTelephoneBookTemplate(ctx context.Context, omadacId s
 
 // ModifyVoipTelephoneBookTemplateWithBody Modify an existing Contact Person in siteTemplate
 //
-// Modify an existing Contact Person in siteTemplate.
+// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9142,7 +9130,7 @@ func (c *Client) ModifyVoipTelephoneBookTemplateWithBody(ctx context.Context, om
 
 // ModifyVoipTelephoneBookTemplate Modify an existing Contact Person in siteTemplate
 //
-// Modify an existing Contact Person in siteTemplate.
+// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9161,7 +9149,7 @@ func (c *Client) ModifyVoipTelephoneBookTemplate(ctx context.Context, omadacId s
 
 // GetGridBtIbeaconListV2 Get Bluetooth Advertising v2
 //
-// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config (the `GetGridBtIbeaconListV2` operationId).
 func (c *Client) GetGridBtIbeaconListV2(ctx context.Context, omadacId string, siteId string, params *GetGridBtIbeaconListV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9178,7 +9166,7 @@ func (c *Client) GetGridBtIbeaconListV2(ctx context.Context, omadacId string, si
 
 // CreateBtIbeaconConfigV2WithBody Create Bluetooth Advertising v2
 //
-// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9197,7 +9185,7 @@ func (c *Client) CreateBtIbeaconConfigV2WithBody(ctx context.Context, omadacId s
 
 // CreateBtIbeaconConfigV2 Create Bluetooth Advertising v2
 //
-// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9216,7 +9204,7 @@ func (c *Client) CreateBtIbeaconConfigV2(ctx context.Context, omadacId string, s
 
 // BatchDeleteBtIbeaconConfigV2WithBody Batch delete Bluetooth Advertising v2
 //
-// Batch delete Bluetooth Advertising v2.
+// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9235,7 +9223,7 @@ func (c *Client) BatchDeleteBtIbeaconConfigV2WithBody(ctx context.Context, omada
 
 // BatchDeleteBtIbeaconConfigV2 Batch delete Bluetooth Advertising v2
 //
-// Batch delete Bluetooth Advertising v2.
+// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9254,7 +9242,7 @@ func (c *Client) BatchDeleteBtIbeaconConfigV2(ctx context.Context, omadacId stri
 
 // BatchModifyBtIbeaconConfigV2WithBody Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9273,7 +9261,7 @@ func (c *Client) BatchModifyBtIbeaconConfigV2WithBody(ctx context.Context, omada
 
 // BatchModifyBtIbeaconConfigV2 Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9292,7 +9280,7 @@ func (c *Client) BatchModifyBtIbeaconConfigV2(ctx context.Context, omadacId stri
 
 // DeleteBtIbeaconConfigV2 Delete Bluetooth Advertising v2
 //
-// Delete Bluetooth Advertising v2.
+// Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Corresponds with DELETE /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} (the `DeleteBtIbeaconConfigV2` operationId).
 func (c *Client) DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9309,7 +9297,7 @@ func (c *Client) DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, s
 
 // ModifyBtIbeaconConfigV2WithBody Modify Bluetooth Advertising v2
 //
-// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9328,7 +9316,7 @@ func (c *Client) ModifyBtIbeaconConfigV2WithBody(ctx context.Context, omadacId s
 
 // ModifyBtIbeaconConfigV2 Modify Bluetooth Advertising v2
 //
-// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15629,7 +15617,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIotBlueToothAgingTimeWithResponse Get Aging Time
 	//
-	// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.
+	// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15640,7 +15628,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotBlueToothAgingTimeWithBodyWithResponse Modify Aging Time
 	//
-	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15651,7 +15639,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotBlueToothAgingTimeWithResponse Modify Aging Time
 	//
-	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+	// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15662,7 +15650,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridBtIbeaconDevicesWithResponse Get Bluetooth Advertising Devices
 	//
-	// Gets a list of devices that can configure iBeacon.
+	// Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15671,7 +15659,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridBtIbeaconListWithResponse Get Bluetooth Advertising
 	//
-	// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.
+	// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15682,7 +15670,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBtIbeaconConfigWithBodyWithResponse Create Bluetooth Advertising
 	//
-	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15693,7 +15681,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBtIbeaconConfigWithResponse Create Bluetooth Advertising
 	//
-	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15704,7 +15692,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteBtIbeaconConfigWithBodyWithResponse Batch delete Bluetooth Advertising
 	//
-	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15715,7 +15703,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteBtIbeaconConfigWithResponse Batch delete Bluetooth Advertising
 	//
-	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15726,7 +15714,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyBtIbeaconConfigWithBodyWithResponse Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15737,7 +15725,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyBtIbeaconConfigWithResponse Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15748,7 +15736,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteBtIbeaconConfigWithResponse Delete Bluetooth Advertising
 	//
-	// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15759,7 +15747,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBtIbeaconConfigWithBodyWithResponse Modify Bluetooth Advertising
 	//
-	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15770,7 +15758,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBtIbeaconConfigWithResponse Modify Bluetooth Advertising
 	//
-	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+	// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15781,7 +15769,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIotRadioSettingWithResponse Get Iot Radio Setting
 	//
-	// Get Iot Radio Setting.
+	// Get Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15790,7 +15778,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotRadioSettingWithBodyWithResponse Modify Iot Radio Setting
 	//
-	// Modify Iot Radio Setting.
+	// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15799,7 +15787,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotRadioSettingWithResponse Modify Iot Radio Setting
 	//
-	// Modify Iot Radio Setting.
+	// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15808,7 +15796,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIotDeviceTransmitPowerInfoListWithResponse Get IoT devices with transmit power
 	//
-	// Get the list of Iot devices with transmit power information.
+	// Get the list of Iot devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15817,12 +15805,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyIotDeviceTransmitPowerWithBodyWithResponse Batch Modify transmit power of IoT devices.
 	//
+	// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power (the `BatchModifyIotDeviceTransmitPower` operationId).
 	BatchModifyIotDeviceTransmitPowerWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchModifyIotDeviceTransmitPowerResponse, error)
 
 	// BatchModifyIotDeviceTransmitPowerWithResponse Batch Modify transmit power of IoT devices.
+	//
+	// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15831,7 +15823,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridIotServerWithResponse Get IoT Transport Steam
 	//
-	// Get IoT Transport Steam.
+	// Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15840,7 +15832,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIotServerWithBodyWithResponse Create IoT Transport Stream
 	//
-	// Create IoT Transport Stream setting.
+	// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15849,7 +15841,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIotServerWithResponse Create IoT Transport Stream
 	//
-	// Create IoT Transport Stream setting.
+	// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15858,7 +15850,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIotServerWithBodyWithResponse Batch Delete IoT Transport Stream
 	//
-	// Batch Delete IoT Transport Stream.
+	// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15867,7 +15859,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIotServerWithResponse Batch Delete IoT Transport Stream
 	//
-	// Batch Delete IoT Transport Stream.
+	// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15876,7 +15868,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIotServerWithResponse Delete IoT Transport Stream
 	//
-	// Delete IoT Transport Stream setting.
+	// Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15885,7 +15877,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotServerWithBodyWithResponse Modify IoT Transport Steam
 	//
-	// Modify IoT Transport Steam.
+	// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15894,7 +15886,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotServerWithResponse Modify IoT Transport Steam
 	//
-	// Modify IoT Transport Steam.
+	// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15903,7 +15895,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCallBlockingProfiles1WithResponse Get call blocking profile list
 	//
-	// Get call blocking profile list.
+	// Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15912,7 +15904,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCallBlockingProfile1WithBodyWithResponse Create new call blocking profile
 	//
-	// Create new call blocking profile.
+	// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15921,7 +15913,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCallBlockingProfile1WithResponse Create new call blocking profile
 	//
-	// Create new call blocking profile.
+	// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15930,7 +15922,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallBlockingProfileWithBodyWithResponse Delete call blocking profile
 	//
-	// Delete call blocking profile.
+	// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15939,7 +15931,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallBlockingProfileWithResponse Delete call blocking profile
 	//
-	// Delete call blocking profile.
+	// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15948,7 +15940,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallBlockingProfile1WithBodyWithResponse Modify a call blocking profile
 	//
-	// Modify a call blocking profile.
+	// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15957,7 +15949,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallBlockingProfile1WithResponse Modify a call blocking profile
 	//
-	// Modify a call blocking profile.
+	// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15966,12 +15958,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallForwardingRule1WithBodyWithResponse Delete call forwarding rules
 	//
+	// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `DeleteCallForwardingRule1` operationId).
 	DeleteCallForwardingRule1WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteCallForwardingRule1Response, error)
 
 	// DeleteCallForwardingRule1WithResponse Delete call forwarding rules
+	//
+	// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15980,12 +15976,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallForwardingRule1WithBodyWithResponse Modify call forwarding rules
 	//
+	// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `ModifyCallForwardingRule1` operationId).
 	ModifyCallForwardingRule1WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyCallForwardingRule1Response, error)
 
 	// ModifyCallForwardingRule1WithResponse Modify call forwarding rules
+	//
+	// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15994,12 +15994,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddCallForwardingRule1WithBodyWithResponse Add call forwarding rules
 	//
+	// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `AddCallForwardingRule1` operationId).
 	AddCallForwardingRule1WithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddCallForwardingRule1Response, error)
 
 	// AddCallForwardingRule1WithResponse Add call forwarding rules
+	//
+	// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16008,6 +16012,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetCallForwardingRulesGridWithResponse Get call forwarding rules
 	//
+	// Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/grid (the `GetCallForwardingRulesGrid` operationId).
@@ -16015,7 +16021,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDigitMapProfilesWithResponse Get digit map profile list
 	//
-	// Get digit map profile list.
+	// Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16024,7 +16030,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDigitMapProfileWithBodyWithResponse Create new digit map profile
 	//
-	// Create new digit map profile.
+	// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16033,7 +16039,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDigitMapProfileWithResponse Create new digit map profile
 	//
-	// Create new digit map profile.
+	// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16042,7 +16048,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDigitMapProfileWithBodyWithResponse Delete digit map profile
 	//
-	// Delete digit map profile.
+	// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16051,7 +16057,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDigitMapProfileWithResponse Delete digit map profile
 	//
-	// Delete digit map profile.
+	// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16060,7 +16066,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDigitMapProfileWithBodyWithResponse Modify a digit map profile
 	//
-	// Modify a digit map profile.
+	// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16069,7 +16075,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDigitMapProfileWithResponse Modify a digit map profile
 	//
-	// Modify a digit map profile.
+	// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16078,12 +16084,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDndSettings1WithResponse Get DND settings
 	//
+	// Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `GetDndSettings1` operationId).
 	GetDndSettings1WithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetDndSettings1Response, error)
 
 	// ModifyDndSettings1WithBodyWithResponse Modify DND settings
+	//
+	// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16092,6 +16102,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDndSettings1WithResponse Modify DND settings
 	//
+	// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `ModifyDndSettings1` operationId).
@@ -16099,7 +16111,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridProviderProfileList1WithResponse Get the grid of provider profile list
 	//
-	// Get the grid of provider profile list.
+	// Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16108,7 +16120,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateProviderProfile1WithBodyWithResponse Create new provider profile
 	//
-	// Create new provider profile.
+	// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16117,7 +16129,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateProviderProfile1WithResponse Create new provider profile
 	//
-	// Create new provider profile.
+	// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16126,7 +16138,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteProviderProfilesWithBodyWithResponse Delete provider profile(s)
 	//
-	// Delete provider profile(s).
+	// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16135,7 +16147,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteProviderProfilesWithResponse Delete provider profile(s)
 	//
-	// Delete provider profile(s).
+	// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16144,7 +16156,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyProviderProfile1WithBodyWithResponse Modify a provider profile
 	//
-	// Modify a provider profile.
+	// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16153,7 +16165,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyProviderProfile1WithResponse Modify a provider profile
 	//
-	// Modify a provider profile.
+	// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16162,12 +16174,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTelephoneNumber1WithResponse Delete all voice mail
 	//
+	// Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/all (the `DeleteTelephoneNumber1` operationId).
 	DeleteTelephoneNumber1WithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*DeleteTelephoneNumber1Response, error)
 
 	// DeleteVoipMailWithBodyWithResponse Batch delete voice mail
+	//
+	// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16176,12 +16192,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoipMailWithResponse Batch delete voice mail
 	//
+	// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete (the `DeleteVoipMail` operationId).
 	DeleteVoipMailWithResponse(ctx context.Context, omadacId string, siteId string, body DeleteVoipMailJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteVoipMailResponse, error)
 
 	// GetVoipMailGridWithResponse Get voice mail list
+	//
+	// Get voice mail list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16190,12 +16210,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipMailSettingsWithResponse Get voice mail settings
 	//
+	// Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `GetVoipMailSettings` operationId).
 	GetVoipMailSettingsWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetVoipMailSettingsResponse, error)
 
 	// SetVoipMailSettingsWithBodyWithResponse Edit voice mail settings
+	//
+	// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16204,12 +16228,16 @@ type ClientWithResponsesInterface interface {
 
 	// SetVoipMailSettingsWithResponse Edit voice mail settings
 	//
+	// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `SetVoipMailSettings` operationId).
 	SetVoipMailSettingsWithResponse(ctx context.Context, omadacId string, siteId string, body SetVoipMailSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*SetVoipMailSettingsResponse, error)
 
 	// GetUsbInfoWithResponse Get USB info
+	//
+	// Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16218,6 +16246,8 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadVoiceMailWithResponse Get voice mail
 	//
+	// Get voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/{voiceId}/download (the `DownloadVoiceMail` operationId).
@@ -16225,7 +16255,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipDeviceListWithResponse Get Voip Device List
 	//
-	// Get Voip Device List.
+	// Get Voip Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16234,7 +16264,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyVoipDeviceSettingWithBodyWithResponse Batch Modify Voip Device Setting
 	//
-	// Batch modify VoIP device setting.
+	// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16243,7 +16273,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyVoipDeviceSettingWithResponse Batch Modify Voip Device Setting
 	//
-	// Batch modify VoIP device setting.
+	// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16252,7 +16282,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllCallBlockingProfilesWithResponse Get All Call Blocking Profiles
 	//
-	// Get All Call Blocking Profiles.
+	// Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16261,7 +16291,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllDigitMapProfilesWithResponse Get All Digit Map Profiles
 	//
-	// Get All Digit Map Profiles.
+	// Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16270,7 +16300,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridTelephoneNumberRegistrationResultsWithResponse Get Grid of Telephone Number Registration Results
 	//
-	// Get Grid of Telephone Number Registration Results.
+	// Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16279,7 +16309,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipDeviceOsgSettingWithBodyWithResponse Modify Voip Device OSG Setting
 	//
-	// Modify Voip Device OSG Setting.
+	// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16288,7 +16318,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipDeviceOsgSettingWithResponse Modify Voip Device OSG Setting
 	//
-	// Modify Voip Device OSG Setting.
+	// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16297,7 +16327,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSimplifiedVoipDevicesWithResponse Get Grid of Simplified VoIP Devices
 	//
-	// Get Grid of Simplified VoIP Devices.
+	// Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16306,7 +16336,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTelephoneNumberBatchConfigListWithResponse Get Telephone Number Config List
 	//
-	// Get Telephone Number Config List.
+	// Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16315,7 +16345,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateTelephoneNumberListWithBodyWithResponse Update Telephone Number List
 	//
-	// Update Telephone Number List.
+	// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16324,7 +16354,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateTelephoneNumberListWithResponse Update Telephone Number List
 	//
-	// Update Telephone Number List.
+	// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16333,7 +16363,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportTelephoneNumberListToFileWithResponse Export telephone number list to file
 	//
-	// Export existed telephone number list to file.
+	// Export existed telephone number list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16342,7 +16372,7 @@ type ClientWithResponsesInterface interface {
 
 	// ImportTelephoneNumberListFromFileWithBodyWithResponse Import telephone number list from file
 	//
-	// Import telephone number list from existed file.
+	// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16351,7 +16381,7 @@ type ClientWithResponsesInterface interface {
 
 	// ImportTelephoneNumberListFromFileWithResponse Import telephone number list from file
 	//
-	// Import telephone number list from existed file.
+	// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16360,7 +16390,7 @@ type ClientWithResponsesInterface interface {
 
 	// DownloadTelephoneNumberImportResultWithResponse Download telephone number list import result
 	//
-	// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.
+	// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16369,7 +16399,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipDeviceSettingWithBodyWithResponse Modify Voip Device AP Setting
 	//
-	// Modify Voip Device AP Setting.
+	// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16378,7 +16408,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipDeviceSettingWithResponse Modify Voip Device AP Setting
 	//
-	// Modify Voip Device AP Setting.
+	// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16387,7 +16417,7 @@ type ClientWithResponsesInterface interface {
 
 	// BindTelephoneNumberWithBodyWithResponse Bind Telephone Number
 	//
-	// Bind Telephone Number.
+	// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16396,7 +16426,7 @@ type ClientWithResponsesInterface interface {
 
 	// BindTelephoneNumberWithResponse Bind Telephone Number
 	//
-	// Bind Telephone Number.
+	// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16405,7 +16435,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTelephoneNumberRegistrationResultsWithResponse Get Telephone Number Registration Results
 	//
-	// Get Telephone Number Registration Results.
+	// Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16414,7 +16444,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTelephoneNumberWithBodyWithResponse Delete Telephone Number
 	//
-	// Delete Telephone Number.
+	// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16423,7 +16453,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTelephoneNumberWithResponse Delete Telephone Number
 	//
-	// Delete Telephone Number.
+	// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16432,7 +16462,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipCallLogWithResponse Get Voip CallLog Data List
 	//
-	// Get Voip CallLog Data List.
+	// Get Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16441,7 +16471,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipCallLogEnable1WithResponse Get Voip CallLog Setting
 	//
-	// Get Voip CallLog Setting.
+	// Get Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16450,7 +16480,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipCallLogEnable1WithBodyWithResponse Modify Voip CallLog Setting
 	//
-	// Modify Voip CallLog Setting.
+	// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16459,7 +16489,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipCallLogEnable1WithResponse Modify Voip CallLog Setting
 	//
-	// Modify Voip CallLog Setting.
+	// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16468,7 +16498,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearVoipCallLogWithResponse Delete Voip CallLog Data List
 	//
-	// Delete Voip CallLog Data List.
+	// Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16477,7 +16507,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipEmergency1WithResponse Get Voip Emergency Number Info
 	//
-	// Get Voip Emergency Number Info.
+	// Get Voip Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16486,7 +16516,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipEmergency1WithBodyWithResponse Modify Voip Emergency Number Setting
 	//
-	// Modify Voip Emergency Number Setting.
+	// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16495,7 +16525,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipEmergency1WithResponse Modify Voip Emergency Number Setting
 	//
-	// Modify Voip Emergency Number Setting.
+	// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16504,7 +16534,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipTelephoneBookWithResponse Get Voip TelephoneBook List
 	//
-	// Get Voip TelephoneBook List.
+	// Get Voip TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16513,7 +16543,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVoipTelephoneBookWithBodyWithResponse Create New Contact Person
 	//
-	// Create New Contact Person.
+	// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16522,7 +16552,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVoipTelephoneBookWithResponse Create New Contact Person
 	//
-	// Create New Contact Person.
+	// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16531,7 +16561,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVoipTelephoneBookWithBodyWithResponse Batch Delete Contact Person
 	//
-	// Batch Delete Contact Person.
+	// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16540,7 +16570,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVoipTelephoneBookWithResponse Batch Delete Contact Person
 	//
-	// Batch Delete Contact Person.
+	// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16549,7 +16579,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoipTelephoneBookWithBodyWithResponse Delete Contact Person
 	//
-	// Delete Contact Person.
+	// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16558,7 +16588,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoipTelephoneBookWithResponse Delete Contact Person
 	//
-	// Delete Contact Person.
+	// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16567,7 +16597,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipTelephoneBookWithBodyWithResponse Modify Contact Person
 	//
-	// Modify Contact Person.
+	// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16576,7 +16606,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipTelephoneBookWithResponse Modify Contact Person
 	//
-	// Modify Contact Person.
+	// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16585,7 +16615,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIotBlueToothAgingTimeTemplateWithResponse Get Aging Time(Template)
 	//
-	// Get Aging Time setting in site template.
+	// Get Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16594,7 +16624,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotBlueToothAgingTimeTemplateWithBodyWithResponse Modify Aging Time(Template)
 	//
-	// Modify Aging Time setting in site template.
+	// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16603,7 +16633,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotBlueToothAgingTimeTemplateWithResponse Modify Aging Time(Template)
 	//
-	// Modify Aging Time setting in site template.
+	// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16612,7 +16642,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIotRadioSettingTemplateWithResponse Get Iot Radio Setting(Template)
 	//
-	// Get Iot Radio Setting in site template.
+	// Get Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16621,7 +16651,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotRadioSettingTemplateWithBodyWithResponse Modify Iot Radio Setting(Template)
 	//
-	// Modify Iot Radio Setting in site template.
+	// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16630,7 +16660,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotRadioSettingTemplateWithResponse Modify Iot Radio Setting(Template)
 	//
-	// Modify Iot Radio Setting in site template.
+	// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16639,7 +16669,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridIotServerTemplateWithResponse Get IoT Transport Stream(Template)
 	//
-	// Get IoT Transport Stream setting in site template.
+	// Get IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16648,7 +16678,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIotServerTemplateWithBodyWithResponse Create IoT Transport Stream(Template)
 	//
-	// Create IoT Transport Stream setting in site Template.
+	// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16657,7 +16687,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIotServerTemplateWithResponse Create IoT Transport Stream(Template)
 	//
-	// Create IoT Transport Stream setting in site Template.
+	// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16666,7 +16696,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIotServerTemplateWithBodyWithResponse Batch delete IoT Transport Stream(Template)
 	//
-	// Batch delete IoT Transport Stream setting in site template.
+	// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16675,7 +16705,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIotServerTemplateWithResponse Batch delete IoT Transport Stream(Template)
 	//
-	// Batch delete IoT Transport Stream setting in site template.
+	// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16684,7 +16714,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIotServerTemplateWithResponse Delete IoT Transport Stream(Template)
 	//
-	// Delete IoT Transport Stream setting in site template.
+	// Delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16693,7 +16723,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotServerTemplateWithBodyWithResponse Modify IoT Transport Stream(Template)
 	//
-	// Modify IoT Transport Stream setting in site template.
+	// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16702,7 +16732,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIotServerTemplateWithResponse Modify IoT Transport Stream(Template)
 	//
-	// Modify IoT Transport Stream setting in site template.
+	// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16711,7 +16741,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCallBlockingProfilesWithResponse Get call blocking profile list template
 	//
-	// Get call blocking profile list template.
+	// Get call blocking profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16720,7 +16750,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCallBlockingProfileWithBodyWithResponse Create new call blocking profile template
 	//
-	// Create new call blocking profile template.
+	// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16729,7 +16759,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCallBlockingProfileWithResponse Create new call blocking profile template
 	//
-	// Create new call blocking profile template.
+	// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16738,7 +16768,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallBlockingProfile1WithBodyWithResponse Delete call blocking profile template
 	//
-	// Delete call blocking profile template.
+	// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16747,7 +16777,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallBlockingProfile1WithResponse Delete call blocking profile template
 	//
-	// Delete call blocking profile template.
+	// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16756,7 +16786,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallBlockingProfileWithBodyWithResponse Modify a call blocking profile template
 	//
-	// Modify a call blocking profile template.
+	// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16765,7 +16795,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallBlockingProfileWithResponse Modify a call blocking profile template
 	//
-	// Modify a call blocking profile template.
+	// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16774,7 +16804,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDigitMapProfilesTemplateWithResponse Get digit map profile list template
 	//
-	// Get digit map profile list template.
+	// Get digit map profile list template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16783,7 +16813,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDigitMapProfileTemplateWithBodyWithResponse Create new digit map profile template
 	//
-	// Create new digit map profile template.
+	// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16792,7 +16822,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDigitMapProfileTemplateWithResponse Create new digit map profile template
 	//
-	// Create new digit map profile template.
+	// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16801,7 +16831,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDigitMapProfileTemplateWithBodyWithResponse Delete digit map profile template
 	//
-	// Delete digit map profile template.
+	// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16810,7 +16840,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDigitMapProfileTemplateWithResponse Delete digit map profile template
 	//
-	// Delete digit map profile template.
+	// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16819,7 +16849,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDigitMapProfileTemplateWithBodyWithResponse Modify a digit map profile template
 	//
-	// Modify a digit map profile template.
+	// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16828,7 +16858,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDigitMapProfileTemplateWithResponse Modify a digit map profile template
 	//
-	// Modify a digit map profile template.
+	// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16837,12 +16867,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDndSettingsWithResponse Get DND settings template
 	//
+	// Get DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `GetDndSettings` operationId).
 	GetDndSettingsWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetDndSettingsResponse, error)
 
 	// ModifyDndSettingsWithBodyWithResponse Modify DND settings template
+	//
+	// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16851,6 +16885,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDndSettingsWithResponse Modify DND settings template
 	//
+	// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `ModifyDndSettings` operationId).
@@ -16858,7 +16894,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipEmergencyWithResponse Get Voip Emergency Number Info Template
 	//
-	// Get Voip Emergency Number Info Template.
+	// Get Voip Emergency Number Info Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16867,7 +16903,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipEmergencyWithBodyWithResponse Modify Voip Emergency Number Setting Template
 	//
-	// Modify Voip Emergency Number Setting Template.
+	// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16876,7 +16912,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipEmergencyWithResponse Modify Voip Emergency Number Setting Template
 	//
-	// Modify Voip Emergency Number Setting Template.
+	// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16885,7 +16921,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridProviderProfileListWithResponse Get the grid of provider profile list template
 	//
-	// Get the grid of provider profile list template.
+	// Get the grid of provider profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16894,7 +16930,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateProviderProfileWithBodyWithResponse Create new provider profile template
 	//
-	// Create new provider profile template.
+	// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16903,7 +16939,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateProviderProfileWithResponse Create new provider profile template
 	//
-	// Create new provider profile template.
+	// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16912,7 +16948,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteProviderProfiles1WithBodyWithResponse Delete provider profile(s) template
 	//
-	// Delete provider profile(s) template.
+	// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16921,7 +16957,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteProviderProfiles1WithResponse Delete provider profile(s) template
 	//
-	// Delete provider profile(s) template.
+	// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16930,7 +16966,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyProviderProfileWithBodyWithResponse Modify a provider profile template
 	//
-	// Modify a provider profile template.
+	// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16939,7 +16975,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyProviderProfileWithResponse Modify a provider profile template
 	//
-	// Modify a provider profile template.
+	// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16948,7 +16984,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallForwardingRuleWithBodyWithResponse Batch delete existing Call Forwarding in siteTemplate
 	//
-	// Batch delete existing Call Forwarding in siteTemplate.
+	// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16957,7 +16993,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCallForwardingRuleWithResponse Batch delete existing Call Forwarding in siteTemplate
 	//
-	// Batch delete existing Call Forwarding in siteTemplate.
+	// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16966,7 +17002,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddCallForwardingRuleWithBodyWithResponse Create new siteTemplate's Call Forwarding
 	//
-	// Create new siteTemplate's Call Forwarding.
+	// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16975,7 +17011,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddCallForwardingRuleWithResponse Create new siteTemplate's Call Forwarding
 	//
-	// Create new siteTemplate's Call Forwarding.
+	// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16984,7 +17020,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCallForwardingRulesGridTemplateWithResponse Get siteTemplate's Call Forwarding list
 	//
-	// Get siteTemplate's Call Forwarding list.
+	// Get siteTemplate's Call Forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16993,7 +17029,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallForwardingRuleWithBodyWithResponse Modify an existing Call Forwarding in siteTemplate
 	//
-	// Modify an existing Call Forwarding in siteTemplate.
+	// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17002,7 +17038,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCallForwardingRuleWithResponse Modify an existing Call Forwarding in siteTemplate
 	//
-	// Modify an existing Call Forwarding in siteTemplate.
+	// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17011,7 +17047,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipCallLogEnableWithResponse Get siteTemplate's Voip CallLog Setting
 	//
-	// Get siteTemplate's Voip CallLog Setting.
+	// Get siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17020,7 +17056,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipCallLogEnableWithBodyWithResponse Modify siteTemplate's Voip CallLog Setting
 	//
-	// Modify siteTemplate's Voip CallLog Setting.
+	// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17029,7 +17065,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipCallLogEnableWithResponse Modify siteTemplate's Voip CallLog Setting
 	//
-	// Modify siteTemplate's Voip CallLog Setting.
+	// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17038,7 +17074,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoipTelephoneBookTemplateWithResponse Get siteTemplate's Voip Contact Person list
 	//
-	// Get siteTemplate's Voip Contact Person list.
+	// Get siteTemplate's Voip Contact Person list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17047,7 +17083,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVoipTelephoneBookTemplateWithBodyWithResponse Create new siteTemplate's Contact Person
 	//
-	// Create new siteTemplate's Contact Person.
+	// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17056,7 +17092,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVoipTelephoneBookTemplateWithResponse Create new siteTemplate's Contact Person
 	//
-	// Create new siteTemplate's Contact Person.
+	// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17065,7 +17101,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVoipTelephoneBookTemplateWithBodyWithResponse Batch delete existing Contact Person in siteTemplate
 	//
-	// Batch delete existing Contact Person in siteTemplate.
+	// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17074,7 +17110,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteVoipTelephoneBookTemplateWithResponse Batch delete existing Contact Person in siteTemplate
 	//
-	// Batch delete existing Contact Person in siteTemplate.
+	// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17083,7 +17119,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoipTelephoneBookTemplateWithBodyWithResponse Delete an existing Contact Person in siteTemplate
 	//
-	// Delete an existing Contact Person in siteTemplate.
+	// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17092,7 +17128,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoipTelephoneBookTemplateWithResponse Delete an existing Contact Person in siteTemplate
 	//
-	// Delete an existing Contact Person in siteTemplate.
+	// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17101,7 +17137,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipTelephoneBookTemplateWithBodyWithResponse Modify an existing Contact Person in siteTemplate
 	//
-	// Modify an existing Contact Person in siteTemplate.
+	// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17110,7 +17146,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyVoipTelephoneBookTemplateWithResponse Modify an existing Contact Person in siteTemplate
 	//
-	// Modify an existing Contact Person in siteTemplate.
+	// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17119,7 +17155,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridBtIbeaconListV2WithResponse Get Bluetooth Advertising v2
 	//
-	// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17128,7 +17164,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBtIbeaconConfigV2WithBodyWithResponse Create Bluetooth Advertising v2
 	//
-	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17137,7 +17173,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBtIbeaconConfigV2WithResponse Create Bluetooth Advertising v2
 	//
-	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17146,7 +17182,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteBtIbeaconConfigV2WithBodyWithResponse Batch delete Bluetooth Advertising v2
 	//
-	// Batch delete Bluetooth Advertising v2.
+	// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17155,7 +17191,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteBtIbeaconConfigV2WithResponse Batch delete Bluetooth Advertising v2
 	//
-	// Batch delete Bluetooth Advertising v2.
+	// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17164,7 +17200,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyBtIbeaconConfigV2WithBodyWithResponse Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17173,7 +17209,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyBtIbeaconConfigV2WithResponse Batch modify Bluetooth Advertising
 	//
-	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+	// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17182,7 +17218,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteBtIbeaconConfigV2WithResponse Delete Bluetooth Advertising v2
 	//
-	// Delete Bluetooth Advertising v2.
+	// Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17191,7 +17227,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBtIbeaconConfigV2WithBodyWithResponse Modify Bluetooth Advertising v2
 	//
-	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17200,7 +17236,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBtIbeaconConfigV2WithResponse Modify Bluetooth Advertising v2
 	//
-	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+	// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21018,7 +21054,7 @@ func (r ModifyBtIbeaconConfigV2Response) ContentType() string {
 
 // GetIotBlueToothAgingTimeWithResponse Get Aging Time
 //
-// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.
+// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21035,7 +21071,7 @@ func (c *ClientWithResponses) GetIotBlueToothAgingTimeWithResponse(ctx context.C
 
 // ModifyIotBlueToothAgingTimeWithBodyWithResponse Modify Aging Time
 //
-// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21052,7 +21088,7 @@ func (c *ClientWithResponses) ModifyIotBlueToothAgingTimeWithBodyWithResponse(ct
 
 // ModifyIotBlueToothAgingTimeWithResponse Modify Aging Time
 //
-// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.
+// Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21068,7 +21104,7 @@ func (c *ClientWithResponses) ModifyIotBlueToothAgingTimeWithResponse(ctx contex
 
 // GetGridBtIbeaconDevicesWithResponse Get Bluetooth Advertising Devices
 //
-// Gets a list of devices that can configure iBeacon.
+// Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21083,7 +21119,7 @@ func (c *ClientWithResponses) GetGridBtIbeaconDevicesWithResponse(ctx context.Co
 
 // GetGridBtIbeaconListWithResponse Get Bluetooth Advertising
 //
-// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.
+// Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21100,7 +21136,7 @@ func (c *ClientWithResponses) GetGridBtIbeaconListWithResponse(ctx context.Conte
 
 // CreateBtIbeaconConfigWithBodyWithResponse Create Bluetooth Advertising
 //
-// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21117,7 +21153,7 @@ func (c *ClientWithResponses) CreateBtIbeaconConfigWithBodyWithResponse(ctx cont
 
 // CreateBtIbeaconConfigWithResponse Create Bluetooth Advertising
 //
-// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21133,7 +21169,7 @@ func (c *ClientWithResponses) CreateBtIbeaconConfigWithResponse(ctx context.Cont
 
 // BatchDeleteBtIbeaconConfigWithBodyWithResponse Batch delete Bluetooth Advertising
 //
-// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21150,7 +21186,7 @@ func (c *ClientWithResponses) BatchDeleteBtIbeaconConfigWithBodyWithResponse(ctx
 
 // BatchDeleteBtIbeaconConfigWithResponse Batch delete Bluetooth Advertising
 //
-// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21166,7 +21202,7 @@ func (c *ClientWithResponses) BatchDeleteBtIbeaconConfigWithResponse(ctx context
 
 // BatchModifyBtIbeaconConfigWithBodyWithResponse Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21183,7 +21219,7 @@ func (c *ClientWithResponses) BatchModifyBtIbeaconConfigWithBodyWithResponse(ctx
 
 // BatchModifyBtIbeaconConfigWithResponse Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21199,7 +21235,7 @@ func (c *ClientWithResponses) BatchModifyBtIbeaconConfigWithResponse(ctx context
 
 // DeleteBtIbeaconConfigWithResponse Delete Bluetooth Advertising
 //
-// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21216,7 +21252,7 @@ func (c *ClientWithResponses) DeleteBtIbeaconConfigWithResponse(ctx context.Cont
 
 // ModifyBtIbeaconConfigWithBodyWithResponse Modify Bluetooth Advertising
 //
-// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21233,7 +21269,7 @@ func (c *ClientWithResponses) ModifyBtIbeaconConfigWithBodyWithResponse(ctx cont
 
 // ModifyBtIbeaconConfigWithResponse Modify Bluetooth Advertising
 //
-// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.
+// Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21249,7 +21285,7 @@ func (c *ClientWithResponses) ModifyBtIbeaconConfigWithResponse(ctx context.Cont
 
 // GetIotRadioSettingWithResponse Get Iot Radio Setting
 //
-// Get Iot Radio Setting.
+// Get Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21264,7 +21300,7 @@ func (c *ClientWithResponses) GetIotRadioSettingWithResponse(ctx context.Context
 
 // ModifyIotRadioSettingWithBodyWithResponse Modify Iot Radio Setting
 //
-// Modify Iot Radio Setting.
+// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21279,7 +21315,7 @@ func (c *ClientWithResponses) ModifyIotRadioSettingWithBodyWithResponse(ctx cont
 
 // ModifyIotRadioSettingWithResponse Modify Iot Radio Setting
 //
-// Modify Iot Radio Setting.
+// Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21294,7 +21330,7 @@ func (c *ClientWithResponses) ModifyIotRadioSettingWithResponse(ctx context.Cont
 
 // GetIotDeviceTransmitPowerInfoListWithResponse Get IoT devices with transmit power
 //
-// Get the list of Iot devices with transmit power information.
+// Get the list of Iot devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21309,6 +21345,8 @@ func (c *ClientWithResponses) GetIotDeviceTransmitPowerInfoListWithResponse(ctx 
 
 // BatchModifyIotDeviceTransmitPowerWithBodyWithResponse Batch Modify transmit power of IoT devices.
 //
+// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power (the `BatchModifyIotDeviceTransmitPower` operationId).
@@ -21321,6 +21359,8 @@ func (c *ClientWithResponses) BatchModifyIotDeviceTransmitPowerWithBodyWithRespo
 }
 
 // BatchModifyIotDeviceTransmitPowerWithResponse Batch Modify transmit power of IoT devices.
+//
+// Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21335,7 +21375,7 @@ func (c *ClientWithResponses) BatchModifyIotDeviceTransmitPowerWithResponse(ctx 
 
 // GetGridIotServerWithResponse Get IoT Transport Steam
 //
-// Get IoT Transport Steam.
+// Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21350,7 +21390,7 @@ func (c *ClientWithResponses) GetGridIotServerWithResponse(ctx context.Context, 
 
 // CreateIotServerWithBodyWithResponse Create IoT Transport Stream
 //
-// Create IoT Transport Stream setting.
+// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21365,7 +21405,7 @@ func (c *ClientWithResponses) CreateIotServerWithBodyWithResponse(ctx context.Co
 
 // CreateIotServerWithResponse Create IoT Transport Stream
 //
-// Create IoT Transport Stream setting.
+// Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21380,7 +21420,7 @@ func (c *ClientWithResponses) CreateIotServerWithResponse(ctx context.Context, o
 
 // BatchDeleteIotServerWithBodyWithResponse Batch Delete IoT Transport Stream
 //
-// Batch Delete IoT Transport Stream.
+// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21395,7 +21435,7 @@ func (c *ClientWithResponses) BatchDeleteIotServerWithBodyWithResponse(ctx conte
 
 // BatchDeleteIotServerWithResponse Batch Delete IoT Transport Stream
 //
-// Batch Delete IoT Transport Stream.
+// Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21410,7 +21450,7 @@ func (c *ClientWithResponses) BatchDeleteIotServerWithResponse(ctx context.Conte
 
 // DeleteIotServerWithResponse Delete IoT Transport Stream
 //
-// Delete IoT Transport Stream setting.
+// Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21425,7 +21465,7 @@ func (c *ClientWithResponses) DeleteIotServerWithResponse(ctx context.Context, o
 
 // ModifyIotServerWithBodyWithResponse Modify IoT Transport Steam
 //
-// Modify IoT Transport Steam.
+// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21440,7 +21480,7 @@ func (c *ClientWithResponses) ModifyIotServerWithBodyWithResponse(ctx context.Co
 
 // ModifyIotServerWithResponse Modify IoT Transport Steam
 //
-// Modify IoT Transport Steam.
+// Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21455,7 +21495,7 @@ func (c *ClientWithResponses) ModifyIotServerWithResponse(ctx context.Context, o
 
 // GetCallBlockingProfiles1WithResponse Get call blocking profile list
 //
-// Get call blocking profile list.
+// Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21470,7 +21510,7 @@ func (c *ClientWithResponses) GetCallBlockingProfiles1WithResponse(ctx context.C
 
 // CreateCallBlockingProfile1WithBodyWithResponse Create new call blocking profile
 //
-// Create new call blocking profile.
+// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21485,7 +21525,7 @@ func (c *ClientWithResponses) CreateCallBlockingProfile1WithBodyWithResponse(ctx
 
 // CreateCallBlockingProfile1WithResponse Create new call blocking profile
 //
-// Create new call blocking profile.
+// Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21500,7 +21540,7 @@ func (c *ClientWithResponses) CreateCallBlockingProfile1WithResponse(ctx context
 
 // DeleteCallBlockingProfileWithBodyWithResponse Delete call blocking profile
 //
-// Delete call blocking profile.
+// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21515,7 +21555,7 @@ func (c *ClientWithResponses) DeleteCallBlockingProfileWithBodyWithResponse(ctx 
 
 // DeleteCallBlockingProfileWithResponse Delete call blocking profile
 //
-// Delete call blocking profile.
+// Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21530,7 +21570,7 @@ func (c *ClientWithResponses) DeleteCallBlockingProfileWithResponse(ctx context.
 
 // ModifyCallBlockingProfile1WithBodyWithResponse Modify a call blocking profile
 //
-// Modify a call blocking profile.
+// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21545,7 +21585,7 @@ func (c *ClientWithResponses) ModifyCallBlockingProfile1WithBodyWithResponse(ctx
 
 // ModifyCallBlockingProfile1WithResponse Modify a call blocking profile
 //
-// Modify a call blocking profile.
+// Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21560,6 +21600,8 @@ func (c *ClientWithResponses) ModifyCallBlockingProfile1WithResponse(ctx context
 
 // DeleteCallForwardingRule1WithBodyWithResponse Delete call forwarding rules
 //
+// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `DeleteCallForwardingRule1` operationId).
@@ -21572,6 +21614,8 @@ func (c *ClientWithResponses) DeleteCallForwardingRule1WithBodyWithResponse(ctx 
 }
 
 // DeleteCallForwardingRule1WithResponse Delete call forwarding rules
+//
+// Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21586,6 +21630,8 @@ func (c *ClientWithResponses) DeleteCallForwardingRule1WithResponse(ctx context.
 
 // ModifyCallForwardingRule1WithBodyWithResponse Modify call forwarding rules
 //
+// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `ModifyCallForwardingRule1` operationId).
@@ -21598,6 +21644,8 @@ func (c *ClientWithResponses) ModifyCallForwardingRule1WithBodyWithResponse(ctx 
 }
 
 // ModifyCallForwardingRule1WithResponse Modify call forwarding rules
+//
+// Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21612,6 +21660,8 @@ func (c *ClientWithResponses) ModifyCallForwardingRule1WithResponse(ctx context.
 
 // AddCallForwardingRule1WithBodyWithResponse Add call forwarding rules
 //
+// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding (the `AddCallForwardingRule1` operationId).
@@ -21624,6 +21674,8 @@ func (c *ClientWithResponses) AddCallForwardingRule1WithBodyWithResponse(ctx con
 }
 
 // AddCallForwardingRule1WithResponse Add call forwarding rules
+//
+// Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21638,6 +21690,8 @@ func (c *ClientWithResponses) AddCallForwardingRule1WithResponse(ctx context.Con
 
 // GetCallForwardingRulesGridWithResponse Get call forwarding rules
 //
+// Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/grid (the `GetCallForwardingRulesGrid` operationId).
@@ -21651,7 +21705,7 @@ func (c *ClientWithResponses) GetCallForwardingRulesGridWithResponse(ctx context
 
 // GetDigitMapProfilesWithResponse Get digit map profile list
 //
-// Get digit map profile list.
+// Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21666,7 +21720,7 @@ func (c *ClientWithResponses) GetDigitMapProfilesWithResponse(ctx context.Contex
 
 // CreateDigitMapProfileWithBodyWithResponse Create new digit map profile
 //
-// Create new digit map profile.
+// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21681,7 +21735,7 @@ func (c *ClientWithResponses) CreateDigitMapProfileWithBodyWithResponse(ctx cont
 
 // CreateDigitMapProfileWithResponse Create new digit map profile
 //
-// Create new digit map profile.
+// Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21696,7 +21750,7 @@ func (c *ClientWithResponses) CreateDigitMapProfileWithResponse(ctx context.Cont
 
 // DeleteDigitMapProfileWithBodyWithResponse Delete digit map profile
 //
-// Delete digit map profile.
+// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21711,7 +21765,7 @@ func (c *ClientWithResponses) DeleteDigitMapProfileWithBodyWithResponse(ctx cont
 
 // DeleteDigitMapProfileWithResponse Delete digit map profile
 //
-// Delete digit map profile.
+// Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21726,7 +21780,7 @@ func (c *ClientWithResponses) DeleteDigitMapProfileWithResponse(ctx context.Cont
 
 // ModifyDigitMapProfileWithBodyWithResponse Modify a digit map profile
 //
-// Modify a digit map profile.
+// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21741,7 +21795,7 @@ func (c *ClientWithResponses) ModifyDigitMapProfileWithBodyWithResponse(ctx cont
 
 // ModifyDigitMapProfileWithResponse Modify a digit map profile
 //
-// Modify a digit map profile.
+// Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21756,6 +21810,8 @@ func (c *ClientWithResponses) ModifyDigitMapProfileWithResponse(ctx context.Cont
 
 // GetDndSettings1WithResponse Get DND settings
 //
+// Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `GetDndSettings1` operationId).
@@ -21768,6 +21824,8 @@ func (c *ClientWithResponses) GetDndSettings1WithResponse(ctx context.Context, o
 }
 
 // ModifyDndSettings1WithBodyWithResponse Modify DND settings
+//
+// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21782,6 +21840,8 @@ func (c *ClientWithResponses) ModifyDndSettings1WithBodyWithResponse(ctx context
 
 // ModifyDndSettings1WithResponse Modify DND settings
 //
+// Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings (the `ModifyDndSettings1` operationId).
@@ -21795,7 +21855,7 @@ func (c *ClientWithResponses) ModifyDndSettings1WithResponse(ctx context.Context
 
 // GetGridProviderProfileList1WithResponse Get the grid of provider profile list
 //
-// Get the grid of provider profile list.
+// Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21810,7 +21870,7 @@ func (c *ClientWithResponses) GetGridProviderProfileList1WithResponse(ctx contex
 
 // CreateProviderProfile1WithBodyWithResponse Create new provider profile
 //
-// Create new provider profile.
+// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21825,7 +21885,7 @@ func (c *ClientWithResponses) CreateProviderProfile1WithBodyWithResponse(ctx con
 
 // CreateProviderProfile1WithResponse Create new provider profile
 //
-// Create new provider profile.
+// Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21840,7 +21900,7 @@ func (c *ClientWithResponses) CreateProviderProfile1WithResponse(ctx context.Con
 
 // DeleteProviderProfilesWithBodyWithResponse Delete provider profile(s)
 //
-// Delete provider profile(s).
+// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21855,7 +21915,7 @@ func (c *ClientWithResponses) DeleteProviderProfilesWithBodyWithResponse(ctx con
 
 // DeleteProviderProfilesWithResponse Delete provider profile(s)
 //
-// Delete provider profile(s).
+// Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21870,7 +21930,7 @@ func (c *ClientWithResponses) DeleteProviderProfilesWithResponse(ctx context.Con
 
 // ModifyProviderProfile1WithBodyWithResponse Modify a provider profile
 //
-// Modify a provider profile.
+// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21885,7 +21945,7 @@ func (c *ClientWithResponses) ModifyProviderProfile1WithBodyWithResponse(ctx con
 
 // ModifyProviderProfile1WithResponse Modify a provider profile
 //
-// Modify a provider profile.
+// Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21900,6 +21960,8 @@ func (c *ClientWithResponses) ModifyProviderProfile1WithResponse(ctx context.Con
 
 // DeleteTelephoneNumber1WithResponse Delete all voice mail
 //
+// Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/all (the `DeleteTelephoneNumber1` operationId).
@@ -21912,6 +21974,8 @@ func (c *ClientWithResponses) DeleteTelephoneNumber1WithResponse(ctx context.Con
 }
 
 // DeleteVoipMailWithBodyWithResponse Batch delete voice mail
+//
+// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21926,6 +21990,8 @@ func (c *ClientWithResponses) DeleteVoipMailWithBodyWithResponse(ctx context.Con
 
 // DeleteVoipMailWithResponse Batch delete voice mail
 //
+// Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete (the `DeleteVoipMail` operationId).
@@ -21938,6 +22004,8 @@ func (c *ClientWithResponses) DeleteVoipMailWithResponse(ctx context.Context, om
 }
 
 // GetVoipMailGridWithResponse Get voice mail list
+//
+// Get voice mail list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21952,6 +22020,8 @@ func (c *ClientWithResponses) GetVoipMailGridWithResponse(ctx context.Context, o
 
 // GetVoipMailSettingsWithResponse Get voice mail settings
 //
+// Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `GetVoipMailSettings` operationId).
@@ -21964,6 +22034,8 @@ func (c *ClientWithResponses) GetVoipMailSettingsWithResponse(ctx context.Contex
 }
 
 // SetVoipMailSettingsWithBodyWithResponse Edit voice mail settings
+//
+// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21978,6 +22050,8 @@ func (c *ClientWithResponses) SetVoipMailSettingsWithBodyWithResponse(ctx contex
 
 // SetVoipMailSettingsWithResponse Edit voice mail settings
 //
+// Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings (the `SetVoipMailSettings` operationId).
@@ -21990,6 +22064,8 @@ func (c *ClientWithResponses) SetVoipMailSettingsWithResponse(ctx context.Contex
 }
 
 // GetUsbInfoWithResponse Get USB info
+//
+// Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22004,6 +22080,8 @@ func (c *ClientWithResponses) GetUsbInfoWithResponse(ctx context.Context, omadac
 
 // DownloadVoiceMailWithResponse Get voice mail
 //
+// Get voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/{voiceId}/download (the `DownloadVoiceMail` operationId).
@@ -22017,7 +22095,7 @@ func (c *ClientWithResponses) DownloadVoiceMailWithResponse(ctx context.Context,
 
 // GetVoipDeviceListWithResponse Get Voip Device List
 //
-// Get Voip Device List.
+// Get Voip Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22032,7 +22110,7 @@ func (c *ClientWithResponses) GetVoipDeviceListWithResponse(ctx context.Context,
 
 // BatchModifyVoipDeviceSettingWithBodyWithResponse Batch Modify Voip Device Setting
 //
-// Batch modify VoIP device setting.
+// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22047,7 +22125,7 @@ func (c *ClientWithResponses) BatchModifyVoipDeviceSettingWithBodyWithResponse(c
 
 // BatchModifyVoipDeviceSettingWithResponse Batch Modify Voip Device Setting
 //
-// Batch modify VoIP device setting.
+// Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22062,7 +22140,7 @@ func (c *ClientWithResponses) BatchModifyVoipDeviceSettingWithResponse(ctx conte
 
 // GetAllCallBlockingProfilesWithResponse Get All Call Blocking Profiles
 //
-// Get All Call Blocking Profiles.
+// Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22077,7 +22155,7 @@ func (c *ClientWithResponses) GetAllCallBlockingProfilesWithResponse(ctx context
 
 // GetAllDigitMapProfilesWithResponse Get All Digit Map Profiles
 //
-// Get All Digit Map Profiles.
+// Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22092,7 +22170,7 @@ func (c *ClientWithResponses) GetAllDigitMapProfilesWithResponse(ctx context.Con
 
 // GetGridTelephoneNumberRegistrationResultsWithResponse Get Grid of Telephone Number Registration Results
 //
-// Get Grid of Telephone Number Registration Results.
+// Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22107,7 +22185,7 @@ func (c *ClientWithResponses) GetGridTelephoneNumberRegistrationResultsWithRespo
 
 // ModifyVoipDeviceOsgSettingWithBodyWithResponse Modify Voip Device OSG Setting
 //
-// Modify Voip Device OSG Setting.
+// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22122,7 +22200,7 @@ func (c *ClientWithResponses) ModifyVoipDeviceOsgSettingWithBodyWithResponse(ctx
 
 // ModifyVoipDeviceOsgSettingWithResponse Modify Voip Device OSG Setting
 //
-// Modify Voip Device OSG Setting.
+// Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22137,7 +22215,7 @@ func (c *ClientWithResponses) ModifyVoipDeviceOsgSettingWithResponse(ctx context
 
 // GetGridSimplifiedVoipDevicesWithResponse Get Grid of Simplified VoIP Devices
 //
-// Get Grid of Simplified VoIP Devices.
+// Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22152,7 +22230,7 @@ func (c *ClientWithResponses) GetGridSimplifiedVoipDevicesWithResponse(ctx conte
 
 // GetTelephoneNumberBatchConfigListWithResponse Get Telephone Number Config List
 //
-// Get Telephone Number Config List.
+// Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22167,7 +22245,7 @@ func (c *ClientWithResponses) GetTelephoneNumberBatchConfigListWithResponse(ctx 
 
 // UpdateTelephoneNumberListWithBodyWithResponse Update Telephone Number List
 //
-// Update Telephone Number List.
+// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22182,7 +22260,7 @@ func (c *ClientWithResponses) UpdateTelephoneNumberListWithBodyWithResponse(ctx 
 
 // UpdateTelephoneNumberListWithResponse Update Telephone Number List
 //
-// Update Telephone Number List.
+// Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22197,7 +22275,7 @@ func (c *ClientWithResponses) UpdateTelephoneNumberListWithResponse(ctx context.
 
 // ExportTelephoneNumberListToFileWithResponse Export telephone number list to file
 //
-// Export existed telephone number list to file.
+// Export existed telephone number list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22212,7 +22290,7 @@ func (c *ClientWithResponses) ExportTelephoneNumberListToFileWithResponse(ctx co
 
 // ImportTelephoneNumberListFromFileWithBodyWithResponse Import telephone number list from file
 //
-// Import telephone number list from existed file.
+// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22227,7 +22305,7 @@ func (c *ClientWithResponses) ImportTelephoneNumberListFromFileWithBodyWithRespo
 
 // ImportTelephoneNumberListFromFileWithResponse Import telephone number list from file
 //
-// Import telephone number list from existed file.
+// Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22242,7 +22320,7 @@ func (c *ClientWithResponses) ImportTelephoneNumberListFromFileWithResponse(ctx 
 
 // DownloadTelephoneNumberImportResultWithResponse Download telephone number list import result
 //
-// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.
+// Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22257,7 +22335,7 @@ func (c *ClientWithResponses) DownloadTelephoneNumberImportResultWithResponse(ct
 
 // ModifyVoipDeviceSettingWithBodyWithResponse Modify Voip Device AP Setting
 //
-// Modify Voip Device AP Setting.
+// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22272,7 +22350,7 @@ func (c *ClientWithResponses) ModifyVoipDeviceSettingWithBodyWithResponse(ctx co
 
 // ModifyVoipDeviceSettingWithResponse Modify Voip Device AP Setting
 //
-// Modify Voip Device AP Setting.
+// Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22287,7 +22365,7 @@ func (c *ClientWithResponses) ModifyVoipDeviceSettingWithResponse(ctx context.Co
 
 // BindTelephoneNumberWithBodyWithResponse Bind Telephone Number
 //
-// Bind Telephone Number.
+// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22302,7 +22380,7 @@ func (c *ClientWithResponses) BindTelephoneNumberWithBodyWithResponse(ctx contex
 
 // BindTelephoneNumberWithResponse Bind Telephone Number
 //
-// Bind Telephone Number.
+// Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22317,7 +22395,7 @@ func (c *ClientWithResponses) BindTelephoneNumberWithResponse(ctx context.Contex
 
 // GetTelephoneNumberRegistrationResultsWithResponse Get Telephone Number Registration Results
 //
-// Get Telephone Number Registration Results.
+// Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22332,7 +22410,7 @@ func (c *ClientWithResponses) GetTelephoneNumberRegistrationResultsWithResponse(
 
 // DeleteTelephoneNumberWithBodyWithResponse Delete Telephone Number
 //
-// Delete Telephone Number.
+// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22347,7 +22425,7 @@ func (c *ClientWithResponses) DeleteTelephoneNumberWithBodyWithResponse(ctx cont
 
 // DeleteTelephoneNumberWithResponse Delete Telephone Number
 //
-// Delete Telephone Number.
+// Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22362,7 +22440,7 @@ func (c *ClientWithResponses) DeleteTelephoneNumberWithResponse(ctx context.Cont
 
 // GetVoipCallLogWithResponse Get Voip CallLog Data List
 //
-// Get Voip CallLog Data List.
+// Get Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22377,7 +22455,7 @@ func (c *ClientWithResponses) GetVoipCallLogWithResponse(ctx context.Context, om
 
 // GetVoipCallLogEnable1WithResponse Get Voip CallLog Setting
 //
-// Get Voip CallLog Setting.
+// Get Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22392,7 +22470,7 @@ func (c *ClientWithResponses) GetVoipCallLogEnable1WithResponse(ctx context.Cont
 
 // ModifyVoipCallLogEnable1WithBodyWithResponse Modify Voip CallLog Setting
 //
-// Modify Voip CallLog Setting.
+// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22407,7 +22485,7 @@ func (c *ClientWithResponses) ModifyVoipCallLogEnable1WithBodyWithResponse(ctx c
 
 // ModifyVoipCallLogEnable1WithResponse Modify Voip CallLog Setting
 //
-// Modify Voip CallLog Setting.
+// Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22422,7 +22500,7 @@ func (c *ClientWithResponses) ModifyVoipCallLogEnable1WithResponse(ctx context.C
 
 // ClearVoipCallLogWithResponse Delete Voip CallLog Data List
 //
-// Delete Voip CallLog Data List.
+// Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22437,7 +22515,7 @@ func (c *ClientWithResponses) ClearVoipCallLogWithResponse(ctx context.Context, 
 
 // GetVoipEmergency1WithResponse Get Voip Emergency Number Info
 //
-// Get Voip Emergency Number Info.
+// Get Voip Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22452,7 +22530,7 @@ func (c *ClientWithResponses) GetVoipEmergency1WithResponse(ctx context.Context,
 
 // ModifyVoipEmergency1WithBodyWithResponse Modify Voip Emergency Number Setting
 //
-// Modify Voip Emergency Number Setting.
+// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22467,7 +22545,7 @@ func (c *ClientWithResponses) ModifyVoipEmergency1WithBodyWithResponse(ctx conte
 
 // ModifyVoipEmergency1WithResponse Modify Voip Emergency Number Setting
 //
-// Modify Voip Emergency Number Setting.
+// Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22482,7 +22560,7 @@ func (c *ClientWithResponses) ModifyVoipEmergency1WithResponse(ctx context.Conte
 
 // GetVoipTelephoneBookWithResponse Get Voip TelephoneBook List
 //
-// Get Voip TelephoneBook List.
+// Get Voip TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22497,7 +22575,7 @@ func (c *ClientWithResponses) GetVoipTelephoneBookWithResponse(ctx context.Conte
 
 // CreateVoipTelephoneBookWithBodyWithResponse Create New Contact Person
 //
-// Create New Contact Person.
+// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22512,7 +22590,7 @@ func (c *ClientWithResponses) CreateVoipTelephoneBookWithBodyWithResponse(ctx co
 
 // CreateVoipTelephoneBookWithResponse Create New Contact Person
 //
-// Create New Contact Person.
+// Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22527,7 +22605,7 @@ func (c *ClientWithResponses) CreateVoipTelephoneBookWithResponse(ctx context.Co
 
 // BatchDeleteVoipTelephoneBookWithBodyWithResponse Batch Delete Contact Person
 //
-// Batch Delete Contact Person.
+// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22542,7 +22620,7 @@ func (c *ClientWithResponses) BatchDeleteVoipTelephoneBookWithBodyWithResponse(c
 
 // BatchDeleteVoipTelephoneBookWithResponse Batch Delete Contact Person
 //
-// Batch Delete Contact Person.
+// Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22557,7 +22635,7 @@ func (c *ClientWithResponses) BatchDeleteVoipTelephoneBookWithResponse(ctx conte
 
 // DeleteVoipTelephoneBookWithBodyWithResponse Delete Contact Person
 //
-// Delete Contact Person.
+// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22572,7 +22650,7 @@ func (c *ClientWithResponses) DeleteVoipTelephoneBookWithBodyWithResponse(ctx co
 
 // DeleteVoipTelephoneBookWithResponse Delete Contact Person
 //
-// Delete Contact Person.
+// Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22587,7 +22665,7 @@ func (c *ClientWithResponses) DeleteVoipTelephoneBookWithResponse(ctx context.Co
 
 // ModifyVoipTelephoneBookWithBodyWithResponse Modify Contact Person
 //
-// Modify Contact Person.
+// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22602,7 +22680,7 @@ func (c *ClientWithResponses) ModifyVoipTelephoneBookWithBodyWithResponse(ctx co
 
 // ModifyVoipTelephoneBookWithResponse Modify Contact Person
 //
-// Modify Contact Person.
+// Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22617,7 +22695,7 @@ func (c *ClientWithResponses) ModifyVoipTelephoneBookWithResponse(ctx context.Co
 
 // GetIotBlueToothAgingTimeTemplateWithResponse Get Aging Time(Template)
 //
-// Get Aging Time setting in site template.
+// Get Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22632,7 +22710,7 @@ func (c *ClientWithResponses) GetIotBlueToothAgingTimeTemplateWithResponse(ctx c
 
 // ModifyIotBlueToothAgingTimeTemplateWithBodyWithResponse Modify Aging Time(Template)
 //
-// Modify Aging Time setting in site template.
+// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22647,7 +22725,7 @@ func (c *ClientWithResponses) ModifyIotBlueToothAgingTimeTemplateWithBodyWithRes
 
 // ModifyIotBlueToothAgingTimeTemplateWithResponse Modify Aging Time(Template)
 //
-// Modify Aging Time setting in site template.
+// Modify Aging Time setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22662,7 +22740,7 @@ func (c *ClientWithResponses) ModifyIotBlueToothAgingTimeTemplateWithResponse(ct
 
 // GetIotRadioSettingTemplateWithResponse Get Iot Radio Setting(Template)
 //
-// Get Iot Radio Setting in site template.
+// Get Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22677,7 +22755,7 @@ func (c *ClientWithResponses) GetIotRadioSettingTemplateWithResponse(ctx context
 
 // ModifyIotRadioSettingTemplateWithBodyWithResponse Modify Iot Radio Setting(Template)
 //
-// Modify Iot Radio Setting in site template.
+// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22692,7 +22770,7 @@ func (c *ClientWithResponses) ModifyIotRadioSettingTemplateWithBodyWithResponse(
 
 // ModifyIotRadioSettingTemplateWithResponse Modify Iot Radio Setting(Template)
 //
-// Modify Iot Radio Setting in site template.
+// Modify Iot Radio Setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22707,7 +22785,7 @@ func (c *ClientWithResponses) ModifyIotRadioSettingTemplateWithResponse(ctx cont
 
 // GetGridIotServerTemplateWithResponse Get IoT Transport Stream(Template)
 //
-// Get IoT Transport Stream setting in site template.
+// Get IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22722,7 +22800,7 @@ func (c *ClientWithResponses) GetGridIotServerTemplateWithResponse(ctx context.C
 
 // CreateIotServerTemplateWithBodyWithResponse Create IoT Transport Stream(Template)
 //
-// Create IoT Transport Stream setting in site Template.
+// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22737,7 +22815,7 @@ func (c *ClientWithResponses) CreateIotServerTemplateWithBodyWithResponse(ctx co
 
 // CreateIotServerTemplateWithResponse Create IoT Transport Stream(Template)
 //
-// Create IoT Transport Stream setting in site Template.
+// Create IoT Transport Stream setting in site Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22752,7 +22830,7 @@ func (c *ClientWithResponses) CreateIotServerTemplateWithResponse(ctx context.Co
 
 // BatchDeleteIotServerTemplateWithBodyWithResponse Batch delete IoT Transport Stream(Template)
 //
-// Batch delete IoT Transport Stream setting in site template.
+// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22767,7 +22845,7 @@ func (c *ClientWithResponses) BatchDeleteIotServerTemplateWithBodyWithResponse(c
 
 // BatchDeleteIotServerTemplateWithResponse Batch delete IoT Transport Stream(Template)
 //
-// Batch delete IoT Transport Stream setting in site template.
+// Batch delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22782,7 +22860,7 @@ func (c *ClientWithResponses) BatchDeleteIotServerTemplateWithResponse(ctx conte
 
 // DeleteIotServerTemplateWithResponse Delete IoT Transport Stream(Template)
 //
-// Delete IoT Transport Stream setting in site template.
+// Delete IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22797,7 +22875,7 @@ func (c *ClientWithResponses) DeleteIotServerTemplateWithResponse(ctx context.Co
 
 // ModifyIotServerTemplateWithBodyWithResponse Modify IoT Transport Stream(Template)
 //
-// Modify IoT Transport Stream setting in site template.
+// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22812,7 +22890,7 @@ func (c *ClientWithResponses) ModifyIotServerTemplateWithBodyWithResponse(ctx co
 
 // ModifyIotServerTemplateWithResponse Modify IoT Transport Stream(Template)
 //
-// Modify IoT Transport Stream setting in site template.
+// Modify IoT Transport Stream setting in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22827,7 +22905,7 @@ func (c *ClientWithResponses) ModifyIotServerTemplateWithResponse(ctx context.Co
 
 // GetCallBlockingProfilesWithResponse Get call blocking profile list template
 //
-// Get call blocking profile list template.
+// Get call blocking profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22842,7 +22920,7 @@ func (c *ClientWithResponses) GetCallBlockingProfilesWithResponse(ctx context.Co
 
 // CreateCallBlockingProfileWithBodyWithResponse Create new call blocking profile template
 //
-// Create new call blocking profile template.
+// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22857,7 +22935,7 @@ func (c *ClientWithResponses) CreateCallBlockingProfileWithBodyWithResponse(ctx 
 
 // CreateCallBlockingProfileWithResponse Create new call blocking profile template
 //
-// Create new call blocking profile template.
+// Create new call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22872,7 +22950,7 @@ func (c *ClientWithResponses) CreateCallBlockingProfileWithResponse(ctx context.
 
 // DeleteCallBlockingProfile1WithBodyWithResponse Delete call blocking profile template
 //
-// Delete call blocking profile template.
+// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22887,7 +22965,7 @@ func (c *ClientWithResponses) DeleteCallBlockingProfile1WithBodyWithResponse(ctx
 
 // DeleteCallBlockingProfile1WithResponse Delete call blocking profile template
 //
-// Delete call blocking profile template.
+// Delete call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22902,7 +22980,7 @@ func (c *ClientWithResponses) DeleteCallBlockingProfile1WithResponse(ctx context
 
 // ModifyCallBlockingProfileWithBodyWithResponse Modify a call blocking profile template
 //
-// Modify a call blocking profile template.
+// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22917,7 +22995,7 @@ func (c *ClientWithResponses) ModifyCallBlockingProfileWithBodyWithResponse(ctx 
 
 // ModifyCallBlockingProfileWithResponse Modify a call blocking profile template
 //
-// Modify a call blocking profile template.
+// Modify a call blocking profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22932,7 +23010,7 @@ func (c *ClientWithResponses) ModifyCallBlockingProfileWithResponse(ctx context.
 
 // GetDigitMapProfilesTemplateWithResponse Get digit map profile list template
 //
-// Get digit map profile list template.
+// Get digit map profile list template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22947,7 +23025,7 @@ func (c *ClientWithResponses) GetDigitMapProfilesTemplateWithResponse(ctx contex
 
 // CreateDigitMapProfileTemplateWithBodyWithResponse Create new digit map profile template
 //
-// Create new digit map profile template.
+// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22962,7 +23040,7 @@ func (c *ClientWithResponses) CreateDigitMapProfileTemplateWithBodyWithResponse(
 
 // CreateDigitMapProfileTemplateWithResponse Create new digit map profile template
 //
-// Create new digit map profile template.
+// Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22977,7 +23055,7 @@ func (c *ClientWithResponses) CreateDigitMapProfileTemplateWithResponse(ctx cont
 
 // DeleteDigitMapProfileTemplateWithBodyWithResponse Delete digit map profile template
 //
-// Delete digit map profile template.
+// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22992,7 +23070,7 @@ func (c *ClientWithResponses) DeleteDigitMapProfileTemplateWithBodyWithResponse(
 
 // DeleteDigitMapProfileTemplateWithResponse Delete digit map profile template
 //
-// Delete digit map profile template.
+// Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23007,7 +23085,7 @@ func (c *ClientWithResponses) DeleteDigitMapProfileTemplateWithResponse(ctx cont
 
 // ModifyDigitMapProfileTemplateWithBodyWithResponse Modify a digit map profile template
 //
-// Modify a digit map profile template.
+// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23022,7 +23100,7 @@ func (c *ClientWithResponses) ModifyDigitMapProfileTemplateWithBodyWithResponse(
 
 // ModifyDigitMapProfileTemplateWithResponse Modify a digit map profile template
 //
-// Modify a digit map profile template.
+// Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23037,6 +23115,8 @@ func (c *ClientWithResponses) ModifyDigitMapProfileTemplateWithResponse(ctx cont
 
 // GetDndSettingsWithResponse Get DND settings template
 //
+// Get DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `GetDndSettings` operationId).
@@ -23049,6 +23129,8 @@ func (c *ClientWithResponses) GetDndSettingsWithResponse(ctx context.Context, om
 }
 
 // ModifyDndSettingsWithBodyWithResponse Modify DND settings template
+//
+// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23063,6 +23145,8 @@ func (c *ClientWithResponses) ModifyDndSettingsWithBodyWithResponse(ctx context.
 
 // ModifyDndSettingsWithResponse Modify DND settings template
 //
+// Modify DND settings template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/dnd/settings (the `ModifyDndSettings` operationId).
@@ -23076,7 +23160,7 @@ func (c *ClientWithResponses) ModifyDndSettingsWithResponse(ctx context.Context,
 
 // GetVoipEmergencyWithResponse Get Voip Emergency Number Info Template
 //
-// Get Voip Emergency Number Info Template.
+// Get Voip Emergency Number Info Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23091,7 +23175,7 @@ func (c *ClientWithResponses) GetVoipEmergencyWithResponse(ctx context.Context, 
 
 // ModifyVoipEmergencyWithBodyWithResponse Modify Voip Emergency Number Setting Template
 //
-// Modify Voip Emergency Number Setting Template.
+// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23106,7 +23190,7 @@ func (c *ClientWithResponses) ModifyVoipEmergencyWithBodyWithResponse(ctx contex
 
 // ModifyVoipEmergencyWithResponse Modify Voip Emergency Number Setting Template
 //
-// Modify Voip Emergency Number Setting Template.
+// Modify Voip Emergency Number Setting Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23121,7 +23205,7 @@ func (c *ClientWithResponses) ModifyVoipEmergencyWithResponse(ctx context.Contex
 
 // GetGridProviderProfileListWithResponse Get the grid of provider profile list template
 //
-// Get the grid of provider profile list template.
+// Get the grid of provider profile list template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23136,7 +23220,7 @@ func (c *ClientWithResponses) GetGridProviderProfileListWithResponse(ctx context
 
 // CreateProviderProfileWithBodyWithResponse Create new provider profile template
 //
-// Create new provider profile template.
+// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23151,7 +23235,7 @@ func (c *ClientWithResponses) CreateProviderProfileWithBodyWithResponse(ctx cont
 
 // CreateProviderProfileWithResponse Create new provider profile template
 //
-// Create new provider profile template.
+// Create new provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23166,7 +23250,7 @@ func (c *ClientWithResponses) CreateProviderProfileWithResponse(ctx context.Cont
 
 // DeleteProviderProfiles1WithBodyWithResponse Delete provider profile(s) template
 //
-// Delete provider profile(s) template.
+// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23181,7 +23265,7 @@ func (c *ClientWithResponses) DeleteProviderProfiles1WithBodyWithResponse(ctx co
 
 // DeleteProviderProfiles1WithResponse Delete provider profile(s) template
 //
-// Delete provider profile(s) template.
+// Delete provider profile(s) template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23196,7 +23280,7 @@ func (c *ClientWithResponses) DeleteProviderProfiles1WithResponse(ctx context.Co
 
 // ModifyProviderProfileWithBodyWithResponse Modify a provider profile template
 //
-// Modify a provider profile template.
+// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23211,7 +23295,7 @@ func (c *ClientWithResponses) ModifyProviderProfileWithBodyWithResponse(ctx cont
 
 // ModifyProviderProfileWithResponse Modify a provider profile template
 //
-// Modify a provider profile template.
+// Modify a provider profile template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23226,7 +23310,7 @@ func (c *ClientWithResponses) ModifyProviderProfileWithResponse(ctx context.Cont
 
 // DeleteCallForwardingRuleWithBodyWithResponse Batch delete existing Call Forwarding in siteTemplate
 //
-// Batch delete existing Call Forwarding in siteTemplate.
+// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23241,7 +23325,7 @@ func (c *ClientWithResponses) DeleteCallForwardingRuleWithBodyWithResponse(ctx c
 
 // DeleteCallForwardingRuleWithResponse Batch delete existing Call Forwarding in siteTemplate
 //
-// Batch delete existing Call Forwarding in siteTemplate.
+// Batch delete existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23256,7 +23340,7 @@ func (c *ClientWithResponses) DeleteCallForwardingRuleWithResponse(ctx context.C
 
 // AddCallForwardingRuleWithBodyWithResponse Create new siteTemplate's Call Forwarding
 //
-// Create new siteTemplate's Call Forwarding.
+// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23271,7 +23355,7 @@ func (c *ClientWithResponses) AddCallForwardingRuleWithBodyWithResponse(ctx cont
 
 // AddCallForwardingRuleWithResponse Create new siteTemplate's Call Forwarding
 //
-// Create new siteTemplate's Call Forwarding.
+// Create new siteTemplate's Call Forwarding.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23286,7 +23370,7 @@ func (c *ClientWithResponses) AddCallForwardingRuleWithResponse(ctx context.Cont
 
 // GetCallForwardingRulesGridTemplateWithResponse Get siteTemplate's Call Forwarding list
 //
-// Get siteTemplate's Call Forwarding list.
+// Get siteTemplate's Call Forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23301,7 +23385,7 @@ func (c *ClientWithResponses) GetCallForwardingRulesGridTemplateWithResponse(ctx
 
 // ModifyCallForwardingRuleWithBodyWithResponse Modify an existing Call Forwarding in siteTemplate
 //
-// Modify an existing Call Forwarding in siteTemplate.
+// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23316,7 +23400,7 @@ func (c *ClientWithResponses) ModifyCallForwardingRuleWithBodyWithResponse(ctx c
 
 // ModifyCallForwardingRuleWithResponse Modify an existing Call Forwarding in siteTemplate
 //
-// Modify an existing Call Forwarding in siteTemplate.
+// Modify an existing Call Forwarding in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23331,7 +23415,7 @@ func (c *ClientWithResponses) ModifyCallForwardingRuleWithResponse(ctx context.C
 
 // GetVoipCallLogEnableWithResponse Get siteTemplate's Voip CallLog Setting
 //
-// Get siteTemplate's Voip CallLog Setting.
+// Get siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23346,7 +23430,7 @@ func (c *ClientWithResponses) GetVoipCallLogEnableWithResponse(ctx context.Conte
 
 // ModifyVoipCallLogEnableWithBodyWithResponse Modify siteTemplate's Voip CallLog Setting
 //
-// Modify siteTemplate's Voip CallLog Setting.
+// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23361,7 +23445,7 @@ func (c *ClientWithResponses) ModifyVoipCallLogEnableWithBodyWithResponse(ctx co
 
 // ModifyVoipCallLogEnableWithResponse Modify siteTemplate's Voip CallLog Setting
 //
-// Modify siteTemplate's Voip CallLog Setting.
+// Modify siteTemplate's Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23376,7 +23460,7 @@ func (c *ClientWithResponses) ModifyVoipCallLogEnableWithResponse(ctx context.Co
 
 // GetVoipTelephoneBookTemplateWithResponse Get siteTemplate's Voip Contact Person list
 //
-// Get siteTemplate's Voip Contact Person list.
+// Get siteTemplate's Voip Contact Person list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23391,7 +23475,7 @@ func (c *ClientWithResponses) GetVoipTelephoneBookTemplateWithResponse(ctx conte
 
 // CreateVoipTelephoneBookTemplateWithBodyWithResponse Create new siteTemplate's Contact Person
 //
-// Create new siteTemplate's Contact Person.
+// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23406,7 +23490,7 @@ func (c *ClientWithResponses) CreateVoipTelephoneBookTemplateWithBodyWithRespons
 
 // CreateVoipTelephoneBookTemplateWithResponse Create new siteTemplate's Contact Person
 //
-// Create new siteTemplate's Contact Person.
+// Create new siteTemplate's Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23421,7 +23505,7 @@ func (c *ClientWithResponses) CreateVoipTelephoneBookTemplateWithResponse(ctx co
 
 // BatchDeleteVoipTelephoneBookTemplateWithBodyWithResponse Batch delete existing Contact Person in siteTemplate
 //
-// Batch delete existing Contact Person in siteTemplate.
+// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23436,7 +23520,7 @@ func (c *ClientWithResponses) BatchDeleteVoipTelephoneBookTemplateWithBodyWithRe
 
 // BatchDeleteVoipTelephoneBookTemplateWithResponse Batch delete existing Contact Person in siteTemplate
 //
-// Batch delete existing Contact Person in siteTemplate.
+// Batch delete existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23451,7 +23535,7 @@ func (c *ClientWithResponses) BatchDeleteVoipTelephoneBookTemplateWithResponse(c
 
 // DeleteVoipTelephoneBookTemplateWithBodyWithResponse Delete an existing Contact Person in siteTemplate
 //
-// Delete an existing Contact Person in siteTemplate.
+// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23466,7 +23550,7 @@ func (c *ClientWithResponses) DeleteVoipTelephoneBookTemplateWithBodyWithRespons
 
 // DeleteVoipTelephoneBookTemplateWithResponse Delete an existing Contact Person in siteTemplate
 //
-// Delete an existing Contact Person in siteTemplate.
+// Delete an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23481,7 +23565,7 @@ func (c *ClientWithResponses) DeleteVoipTelephoneBookTemplateWithResponse(ctx co
 
 // ModifyVoipTelephoneBookTemplateWithBodyWithResponse Modify an existing Contact Person in siteTemplate
 //
-// Modify an existing Contact Person in siteTemplate.
+// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23496,7 +23580,7 @@ func (c *ClientWithResponses) ModifyVoipTelephoneBookTemplateWithBodyWithRespons
 
 // ModifyVoipTelephoneBookTemplateWithResponse Modify an existing Contact Person in siteTemplate
 //
-// Modify an existing Contact Person in siteTemplate.
+// Modify an existing Contact Person in siteTemplate.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23511,7 +23595,7 @@ func (c *ClientWithResponses) ModifyVoipTelephoneBookTemplateWithResponse(ctx co
 
 // GetGridBtIbeaconListV2WithResponse Get Bluetooth Advertising v2
 //
-// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23526,7 +23610,7 @@ func (c *ClientWithResponses) GetGridBtIbeaconListV2WithResponse(ctx context.Con
 
 // CreateBtIbeaconConfigV2WithBodyWithResponse Create Bluetooth Advertising v2
 //
-// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23541,7 +23625,7 @@ func (c *ClientWithResponses) CreateBtIbeaconConfigV2WithBodyWithResponse(ctx co
 
 // CreateBtIbeaconConfigV2WithResponse Create Bluetooth Advertising v2
 //
-// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23556,7 +23640,7 @@ func (c *ClientWithResponses) CreateBtIbeaconConfigV2WithResponse(ctx context.Co
 
 // BatchDeleteBtIbeaconConfigV2WithBodyWithResponse Batch delete Bluetooth Advertising v2
 //
-// Batch delete Bluetooth Advertising v2.
+// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23571,7 +23655,7 @@ func (c *ClientWithResponses) BatchDeleteBtIbeaconConfigV2WithBodyWithResponse(c
 
 // BatchDeleteBtIbeaconConfigV2WithResponse Batch delete Bluetooth Advertising v2
 //
-// Batch delete Bluetooth Advertising v2.
+// Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23586,7 +23670,7 @@ func (c *ClientWithResponses) BatchDeleteBtIbeaconConfigV2WithResponse(ctx conte
 
 // BatchModifyBtIbeaconConfigV2WithBodyWithResponse Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23601,7 +23685,7 @@ func (c *ClientWithResponses) BatchModifyBtIbeaconConfigV2WithBodyWithResponse(c
 
 // BatchModifyBtIbeaconConfigV2WithResponse Batch modify Bluetooth Advertising
 //
-// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.
+// Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23616,7 +23700,7 @@ func (c *ClientWithResponses) BatchModifyBtIbeaconConfigV2WithResponse(ctx conte
 
 // DeleteBtIbeaconConfigV2WithResponse Delete Bluetooth Advertising v2
 //
-// Delete Bluetooth Advertising v2.
+// Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23631,7 +23715,7 @@ func (c *ClientWithResponses) DeleteBtIbeaconConfigV2WithResponse(ctx context.Co
 
 // ModifyBtIbeaconConfigV2WithBodyWithResponse Modify Bluetooth Advertising v2
 //
-// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23646,7 +23730,7 @@ func (c *ClientWithResponses) ModifyBtIbeaconConfigV2WithBodyWithResponse(ctx co
 
 // ModifyBtIbeaconConfigV2WithResponse Modify Bluetooth Advertising v2
 //
-// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.
+// Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

@@ -865,7 +865,7 @@ type DisasterModeOpenApiVO struct {
 	Status *int32 `json:"status,omitempty"`
 }
 
-// DstDTO defines model for DstDTO.
+// DstDTO Daylight Saving Time config of the site
 type DstDTO struct {
 	// Enable DST config status; If false, other parameters are not required.
 	Enable *bool `json:"enable,omitempty"`
@@ -3044,7 +3044,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -3353,45 +3353,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -3822,7 +3783,9 @@ type SiteCopyResultVO struct {
 type SiteEntity struct {
 	// Address Address of the site
 	Address *string `json:"address,omitempty"`
-	Dst     *DstDTO `json:"dst,omitempty"`
+
+	// Dst Daylight Saving Time config of the site
+	Dst *DstDTO `json:"dst,omitempty"`
 
 	// Latitude Latitude of the site should be within the range of -90 - 90.
 	Latitude *float64 `json:"latitude,omitempty"`
@@ -4435,69 +4398,6 @@ type SpecificationOpenApiVO struct {
 
 	// UrlFilteringNum The number of urlFilteringNum supported by the sitey.
 	UrlFilteringNum *int32 `json:"urlFilteringNum,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyFilterClientCountDTO Each Connection Type Client Count
@@ -5741,7 +5641,7 @@ type ClientInterface interface {
 
 	// MspBatchControllerWithBody Batch Processing MSP OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5750,7 +5650,7 @@ type ClientInterface interface {
 
 	// MspBatchController Batch Processing MSP OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5759,17 +5659,21 @@ type ClientInterface interface {
 
 	// GetMspClusterNodesInfo Get msp cluster nodes information.
 	//
+	// Get msp cluster nodes information.<br/><br/>The interface requires one of the permissions: <br/>MSP Cluster View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/cluster/nodes/info (the `GetMspClusterNodesInfo` operationId).
 	GetMspClusterNodesInfo(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCustomerList Get customer list
+	//
+	// Get customer list<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers (the `GetCustomerList` operationId).
 	GetCustomerList(ctx context.Context, mspId string, params *GetCustomerListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCustomerWithBody Create new customer
 	//
-	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5778,7 +5682,7 @@ type ClientInterface interface {
 
 	// CreateCustomer Create new customer
 	//
-	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5801,17 +5705,21 @@ type ClientInterface interface {
 
 	// DeleteCustomer Delete an existing customer
 	//
-	// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+	// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34707  -  Need to delete all sites of this customer before deleting this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/customers/{customerId} (the `DeleteCustomer` operationId).
 	DeleteCustomer(ctx context.Context, mspId string, customerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCustomerDetail Get customer info
 	//
+	// Get customer info<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId} (the `GetCustomerDetail` operationId).
 	GetCustomerDetail(ctx context.Context, mspId string, customerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCustomerWithBody Modify an existing customer
+	//
+	// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5819,6 +5727,8 @@ type ClientInterface interface {
 	ModifyCustomerWithBody(ctx context.Context, mspId string, customerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCustomer Modify an existing customer
+	//
+	// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5842,19 +5752,21 @@ type ClientInterface interface {
 
 	// GetSiteList1 Get msp site list
 	//
+	// Get msp site list<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/sites (the `GetSiteList1` operationId).
 	GetSiteList1(ctx context.Context, mspId string, params *GetSiteList1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTags2 Get msp site tag list
 	//
-	// Get msp site tag list.
+	// Get msp site tag list.<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/sites/tags (the `GetTags2` operationId).
 	GetTags2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchControllerWithBody Batch Processing OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5863,7 +5775,7 @@ type ClientInterface interface {
 
 	// BatchController Batch Processing OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5872,14 +5784,14 @@ type ClientInterface interface {
 
 	// GetCustomersInGlobalHaveSiteTemplateModify Obtain the customer ID with permission to modify site templates
 	//
-	// Obtain the IDs of customers whose site templates the current user has permission to modify.
+	// Obtain the IDs of customers whose site templates the current user has permission to modify.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/copy/site/template/batch/customers (the `GetCustomersInGlobalHaveSiteTemplateModify` operationId).
 	GetCustomersInGlobalHaveSiteTemplateModify(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPlacedSitePositions Obtain the geographic location information of Placed Sites
 	//
-	// Obtain the geographic location information of Placed Sites in batches.
+	// Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/placed-site-position (the `GetPlacedSitePositions` operationId).
 	GetPlacedSitePositions(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5891,12 +5803,16 @@ type ClientInterface interface {
 
 	// DeleteScenarioWithBody Delete site scenario
 	//
+	// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/scenarios (the `DeleteScenario` operationId).
 	DeleteScenarioWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteScenario Delete site scenario
+	//
+	// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5910,12 +5826,16 @@ type ClientInterface interface {
 
 	// AddScenarioWithBody Create new scenario
 	//
+	// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/scenarios (the `AddScenario` operationId).
 	AddScenarioWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddScenario Create new scenario
+	//
+	// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5931,6 +5851,8 @@ type ClientInterface interface {
 
 	// GetSitesOverrides get site overrides
 	//
+	// get site overrides<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/site-overrides (the `GetSitesOverrides` operationId).
 	GetSitesOverrides(ctx context.Context, omadacId string, params *GetSitesOverridesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -5941,12 +5863,16 @@ type ClientInterface interface {
 
 	// CreateNewSiteWithBody Create new site
 	//
+	// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites (the `CreateNewSite` operationId).
 	CreateNewSiteWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateNewSite Create new site
+	//
+	// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5955,12 +5881,16 @@ type ClientInterface interface {
 
 	// BatchSiteCopyWithBody Batch create sites by copying from existing site
 	//
+	// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/copy (the `BatchSiteCopy` operationId).
 	BatchSiteCopyWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchSiteCopy Batch create sites by copying from existing site
+	//
+	// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5969,7 +5899,7 @@ type ClientInterface interface {
 
 	// BatchSiteImportWithBody Batch create sites by importing site backup files from file server
 	//
-	// Batch create sites by importing site backup files from file server.
+	// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5978,7 +5908,7 @@ type ClientInterface interface {
 
 	// BatchSiteImport Batch create sites by importing site backup files from file server
 	//
-	// Batch create sites by importing site backup files from file server.
+	// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6001,7 +5931,7 @@ type ClientInterface interface {
 
 	// DeleteTag1WithBody Delete an existing site tag
 	//
-	// Delete an existing site tag.
+	// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6010,7 +5940,7 @@ type ClientInterface interface {
 
 	// DeleteTag1 Delete an existing site tag
 	//
-	// Delete an existing site tag.
+	// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6019,14 +5949,14 @@ type ClientInterface interface {
 
 	// GetTags1 Get site tag list
 	//
-	// Get site tag list.
+	// Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/tags (the `GetTags1` operationId).
 	GetTags1(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTag1WithBody Modify an existing site tag
 	//
-	// Modify an existing site tag.
+	// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6035,7 +5965,7 @@ type ClientInterface interface {
 
 	// ModifyTag1 Modify an existing site tag
 	//
-	// Modify an existing site tag.
+	// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6044,7 +5974,7 @@ type ClientInterface interface {
 
 	// AddTag1WithBody Create new site tag
 	//
-	// Create new site tag.
+	// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6053,7 +5983,7 @@ type ClientInterface interface {
 
 	// AddTag1 Create new site tag
 	//
-	// Create new site tag.
+	// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6062,12 +5992,16 @@ type ClientInterface interface {
 
 	// CreateNewSiteByTemplateWithBody Create new site from site template
 	//
+	// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/template (the `CreateNewSiteByTemplate` operationId).
 	CreateNewSiteByTemplateWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateNewSiteByTemplate Create new site from site template
+	//
+	// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6076,15 +6010,21 @@ type ClientInterface interface {
 
 	// DeleteSite Delete an existing site
 	//
+	// Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId} (the `DeleteSite` operationId).
 	DeleteSite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteEntity Get site info
 	//
+	// Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId} (the `GetSiteEntity` operationId).
 	GetSiteEntity(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteEntityWithBody Modify an existing site
+	//
+	// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6093,6 +6033,8 @@ type ClientInterface interface {
 
 	// UpdateSiteEntity Modify an existing site
 	//
+	// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId} (the `UpdateSiteEntity` operationId).
@@ -6100,10 +6042,14 @@ type ClientInterface interface {
 
 	// GetBandSteeringSetting Get site band steering setting
 	//
+	// Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `GetBandSteeringSetting` operationId).
 	GetBandSteeringSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateBandSteeringSettingWithBody Modify site band steering setting
+	//
+	// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6112,6 +6058,8 @@ type ClientInterface interface {
 
 	// UpdateBandSteeringSetting Modify site band steering setting
 	//
+	// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `UpdateBandSteeringSetting` operationId).
@@ -6119,10 +6067,14 @@ type ClientInterface interface {
 
 	// GetBeaconControlSetting Get site beacon control setting
 	//
+	// Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/beacon-control (the `GetBeaconControlSetting` operationId).
 	GetBeaconControlSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateBeaconControlSettingWithBody Modify site beacon control setting
+	//
+	// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6130,6 +6082,8 @@ type ClientInterface interface {
 	UpdateBeaconControlSettingWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateBeaconControlSetting Modify site beacon control setting
+	//
+	// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6143,7 +6097,7 @@ type ClientInterface interface {
 
 	// GetChannelLimitSetting Get site channel limit setting
 	//
-	// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config
+	// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/channel-limit (the `GetChannelLimitSetting` operationId).
 	//
@@ -6152,7 +6106,7 @@ type ClientInterface interface {
 
 	// UpdateChannelLimitSettingWithBody Modify site channel limit setting
 	//
-	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6163,7 +6117,7 @@ type ClientInterface interface {
 
 	// UpdateChannelLimitSetting Modify site channel limit setting
 	//
-	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6174,12 +6128,14 @@ type ClientInterface interface {
 
 	// GetSiteDeviceAccountSetting Get site device account setting
 	//
+	// Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/device-account (the `GetSiteDeviceAccountSetting` operationId).
 	GetSiteDeviceAccountSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteDeviceAccountSettingWithBody Update site device account setting
 	//
-	// Update site device account settin.
+	// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6188,7 +6144,7 @@ type ClientInterface interface {
 
 	// UpdateSiteDeviceAccountSetting Update site device account setting
 	//
-	// Update site device account settin.
+	// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6202,17 +6158,21 @@ type ClientInterface interface {
 
 	// GetSiteInfoForAbnormal Get the details of a site
 	//
-	// Get the details of a site in the Dashboard - site map.
+	// Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/global-dashboard/site-map/abnormal (the `GetSiteInfoForAbnormal` operationId).
 	GetSiteInfoForAbnormal(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetJumboSetting Get site jumbo setting
 	//
+	// Get site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `GetJumboSetting` operationId).
 	GetJumboSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteJumboSettingWithBody Modify site jumbo setting
+	//
+	// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6221,6 +6181,8 @@ type ClientInterface interface {
 
 	// UpdateSiteJumboSetting Modify site jumbo setting
 	//
+	// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `UpdateSiteJumboSetting` operationId).
@@ -6228,10 +6190,14 @@ type ClientInterface interface {
 
 	// GetLagHashAlgSetting Get site lag hash algorithm setting
 	//
+	// Get site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg (the `GetLagHashAlgSetting` operationId).
 	GetLagHashAlgSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteLagHashAlgSettingWithBody Modify site lag hash algorithm setting
+	//
+	// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6240,6 +6206,8 @@ type ClientInterface interface {
 
 	// UpdateSiteLagHashAlgSetting Modify site lag hash algorithm setting
 	//
+	// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg (the `UpdateSiteLagHashAlgSetting` operationId).
@@ -6247,10 +6215,14 @@ type ClientInterface interface {
 
 	// GetSiteLedSetting Get site led setting
 	//
+	// Get site led setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/led (the `GetSiteLedSetting` operationId).
 	GetSiteLedSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteLedSettingWithBody Modify site led setting
+	//
+	// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6259,6 +6231,8 @@ type ClientInterface interface {
 
 	// UpdateSiteLedSetting Modify site led setting
 	//
+	// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/led (the `UpdateSiteLedSetting` operationId).
@@ -6266,10 +6240,14 @@ type ClientInterface interface {
 
 	// GetLldpSetting Get site lldp setting
 	//
+	// Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/lldp (the `GetLldpSetting` operationId).
 	GetLldpSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateLldpSettingWithBody Modify site lldp setting
+	//
+	// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6278,6 +6256,8 @@ type ClientInterface interface {
 
 	// UpdateLldpSetting Modify site lldp setting
 	//
+	// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/lldp (the `UpdateLldpSetting` operationId).
@@ -6285,10 +6265,14 @@ type ClientInterface interface {
 
 	// GetMeshSetting Get site mesh setting
 	//
+	// Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `GetMeshSetting` operationId).
 	GetMeshSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMeshSettingWithBody Modify site mesh setting
+	//
+	// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6297,6 +6281,8 @@ type ClientInterface interface {
 
 	// UpdateMeshSetting Modify site mesh setting
 	//
+	// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `UpdateMeshSetting` operationId).
@@ -6304,10 +6290,14 @@ type ClientInterface interface {
 
 	// GetMulticastRateLimitByOpenApi Get site multicast rate limit setting
 	//
+	// Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit (the `GetMulticastRateLimitByOpenApi` operationId).
 	GetMulticastRateLimitByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMcastRateLimitSettingByOpenApiWithBody Modify site multicast rate limit setting
+	//
+	// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6316,6 +6306,8 @@ type ClientInterface interface {
 
 	// UpdateMcastRateLimitSettingByOpenApi Modify site multicast rate limit setting
 	//
+	// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingByOpenApi` operationId).
@@ -6323,10 +6315,14 @@ type ClientInterface interface {
 
 	// GetPortalLogoutDomainSetting Get portal logout domain setting
 	//
+	// Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `GetPortalLogoutDomainSetting` operationId).
 	GetPortalLogoutDomainSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdatePortalLogoutDomainSettingWithBody Modify portal logout domain setting
+	//
+	// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6335,6 +6331,8 @@ type ClientInterface interface {
 
 	// UpdatePortalLogoutDomainSetting Modify portal logout domain setting
 	//
+	// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `UpdatePortalLogoutDomainSetting` operationId).
@@ -6342,17 +6340,21 @@ type ClientInterface interface {
 
 	// GetNetworkWizardDefaultNetwork Get default network of the network wizard
 	//
-	// Get default network of the network wizard.
+	// Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/default-network (the `GetNetworkWizardDefaultNetwork` operationId).
 	GetNetworkWizardDefaultNetwork(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteRememberSettingByOpenApi Get site remember device setting
 	//
+	// Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `GetSiteRememberSettingByOpenApi` operationId).
 	GetSiteRememberSettingByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySiteRememberSettingByOpenApiWithBody Modify site remember device setting
+	//
+	// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6361,6 +6363,8 @@ type ClientInterface interface {
 
 	// ModifySiteRememberSettingByOpenApi Modify site remember device setting
 	//
+	// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `ModifySiteRememberSettingByOpenApi` operationId).
@@ -6368,10 +6372,14 @@ type ClientInterface interface {
 
 	// GetRemoteLoggingSetting Get site remote logging setting
 	//
+	// Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remote-logging (the `GetRemoteLoggingSetting` operationId).
 	GetRemoteLoggingSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateRemoteLoggingSettingWithBody Modify site remote logging setting
+	//
+	// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6380,6 +6388,8 @@ type ClientInterface interface {
 
 	// UpdateRemoteLoggingSetting Modify site remote logging setting
 	//
+	// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remote-logging (the `UpdateRemoteLoggingSetting` operationId).
@@ -6387,10 +6397,14 @@ type ClientInterface interface {
 
 	// GetRoamingSetting Get site roaming setting
 	//
+	// Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `GetRoamingSetting` operationId).
 	GetRoamingSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateRoamingSettingWithBody Modify site roaming setting
+	//
+	// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6399,6 +6413,8 @@ type ClientInterface interface {
 
 	// UpdateRoamingSetting Modify site roaming setting
 	//
+	// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `UpdateRoamingSetting` operationId).
@@ -6406,17 +6422,21 @@ type ClientInterface interface {
 
 	// ExportSiteRogueApZipFile Export site Rogue AP scan results
 	//
-	// Export site Rogue AP scan results.
+	// Export site Rogue AP scan results.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rogue-ap/export/{format} (the `ExportSiteRogueApZipFile` operationId).
 	ExportSiteRogueApZipFile(ctx context.Context, omadacId string, siteId string, format string, params *ExportSiteRogueApZipFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDisasterModeStatus Get the status of disaster modes in Japan
 	//
+	// Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `GetDisasterModeStatus` operationId).
 	GetDisasterModeStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDisasterModeStatusWithBody Modify the status of disaster modes in Japan
+	//
+	// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6425,6 +6445,8 @@ type ClientInterface interface {
 
 	// ModifyDisasterModeStatus Modify the status of disaster modes in Japan
 	//
+	// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `ModifyDisasterModeStatus` operationId).
@@ -6432,24 +6454,28 @@ type ClientInterface interface {
 
 	// GetExistSiteSettingByOpenApi Query site setting exist or not
 	//
+	// Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/exist (the `GetExistSiteSettingByOpenApi` operationId).
 	GetExistSiteSettingByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetNtpServerStatus Get ntp server status
 	//
-	// Get ntp server status.
+	// Get ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/ntp (the `GetNtpServerStatus` operationId).
 	GetNtpServerStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySiteWirelessFeaturePingPangEnable enable the site setting of ping pang suppression
 	//
+	// enable the site setting of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/>Network Config Page Modify
+	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable (the `ModifySiteWirelessFeaturePingPangEnable` operationId).
 	ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteSpecification Get site functional specifications
 	//
-	// Get site functional specifications(Return value only after adopting low-specification equipment).
+	// Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/specification (the `GetSiteSpecification` operationId).
 	GetSiteSpecification(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6463,15 +6489,21 @@ type ClientInterface interface {
 
 	// GetSiteUrlByOpenApi Get site url
 	//
+	// Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url (the `GetSiteUrlByOpenApi` operationId).
 	GetSiteUrlByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateList Get site template list
 	//
+	// Get site template list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates (the `GetSiteTemplateList` operationId).
 	GetSiteTemplateList(ctx context.Context, omadacId string, params *GetSiteTemplateListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateNewSiteTemplateWithBody Create new site template
+	//
+	// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6480,6 +6512,8 @@ type ClientInterface interface {
 
 	// CreateNewSiteTemplate Create new site template
 	//
+	// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates (the `CreateNewSiteTemplate` operationId).
@@ -6487,14 +6521,14 @@ type ClientInterface interface {
 
 	// GetSiteTemplateAllModules Get all function modules which can be selected when creating site template
 	//
-	// Get all function modules which can be selected when creating site template.
+	// Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/all-modules (the `GetSiteTemplateAllModules` operationId).
 	GetSiteTemplateAllModules(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateModules Get function modules which can be selected when creating site template
 	//
-	// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.
+	// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/modules (the `GetSiteTemplateModules` operationId).
 	//
@@ -6503,15 +6537,21 @@ type ClientInterface interface {
 
 	// DeleteSiteTemplate Delete an existing site template
 	//
+	// Delete an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `DeleteSiteTemplate` operationId).
 	DeleteSiteTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateEntity Get site template info
 	//
+	// Get site template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `GetSiteTemplateEntity` operationId).
 	GetSiteTemplateEntity(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteTemplateEntityWithBody Modify an existing site template
+	//
+	// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6520,6 +6560,8 @@ type ClientInterface interface {
 
 	// UpdateSiteTemplateEntity Modify an existing site template
 	//
+	// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `UpdateSiteTemplateEntity` operationId).
@@ -6527,17 +6569,21 @@ type ClientInterface interface {
 
 	// GetAvailableSiteToBind Get available site to bind template
 	//
-	// Get available site to bind template.
+	// Get available site to bind template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-bind (the `GetAvailableSiteToBind` operationId).
 	GetAvailableSiteToBind(ctx context.Context, omadacId string, siteTemplateId string, params *GetAvailableSiteToBindParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetValidDeviceModel get valid device template
 	//
+	// get valid device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-devicemodels (the `GetValidDeviceModel` operationId).
 	GetValidDeviceModel(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateBandSteeringTemplateSettingWithBody Modify site template band steering setting
+	//
+	// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6546,6 +6592,8 @@ type ClientInterface interface {
 
 	// UpdateBandSteeringTemplateSetting Modify site template band steering setting
 	//
+	// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/band-steering (the `UpdateBandSteeringTemplateSetting` operationId).
@@ -6553,7 +6601,7 @@ type ClientInterface interface {
 
 	// UnbindSiteWithBody Batch unbind sites from a site template
 	//
-	// Batch unbind sites from a site template.
+	// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6562,7 +6610,7 @@ type ClientInterface interface {
 
 	// UnbindSite Batch unbind sites from a site template
 	//
-	// Batch unbind sites from a site template.
+	// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6571,12 +6619,16 @@ type ClientInterface interface {
 
 	// UpdateBeaconControlTemplateSettingWithBody Modify site template beacon control setting
 	//
+	// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/beacon-control (the `UpdateBeaconControlTemplateSetting` operationId).
 	UpdateBeaconControlTemplateSettingWithBody(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateBeaconControlTemplateSetting Modify site template beacon control setting
+	//
+	// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6585,7 +6637,7 @@ type ClientInterface interface {
 
 	// BindSiteTemplateWithBody Bind site with a site template
 	//
-	// Bind site with a site template.
+	// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6594,7 +6646,7 @@ type ClientInterface interface {
 
 	// BindSiteTemplate Bind site with a site template
 	//
-	// Bind site with a site template.
+	// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6603,19 +6655,21 @@ type ClientInterface interface {
 
 	// GetBoundSites Get sites info which bound to the site template
 	//
-	// Get sites info which bound to the site template.
+	// Get sites info which bound to the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/binding-sites (the `GetBoundSites` operationId).
 	GetBoundSites(ctx context.Context, omadacId string, siteTemplateId string, params *GetBoundSitesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateSettingCap Get siteTemplate capabilities.
 	//
+	// Get siteTemplate capabilities.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/capacity (the `GetSiteTemplateSettingCap` operationId).
 	GetSiteTemplateSettingCap(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetChannelLimitTemplateSetting Get site template channel limit setting
 	//
-	// Get site template channel limit settingThis interface has been deprecated.
+	// Get site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/channel-limit (the `GetChannelLimitTemplateSetting` operationId).
 	//
@@ -6624,7 +6678,7 @@ type ClientInterface interface {
 
 	// UpdateChannelLimitTemplateSettingWithBody Modify site template channel limit setting
 	//
-	// Modify site template channel limit settingThis interface has been deprecated.
+	// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6633,7 +6687,7 @@ type ClientInterface interface {
 
 	// UpdateChannelLimitTemplateSetting Modify site template channel limit setting
 	//
-	// Modify site template channel limit settingThis interface has been deprecated.
+	// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6642,7 +6696,7 @@ type ClientInterface interface {
 
 	// CopySiteTemplateWithBody Create Site Template by copying exist site template
 	//
-	// Create Site Template by copying exist site template.
+	// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6651,7 +6705,7 @@ type ClientInterface interface {
 
 	// CopySiteTemplate Create Site Template by copying exist site template
 	//
-	// Create Site Template by copying exist site template.
+	// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6660,7 +6714,7 @@ type ClientInterface interface {
 
 	// CopySiteTemplateToCustomersWithBody Copy site template to customers
 	//
-	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6669,7 +6723,7 @@ type ClientInterface interface {
 
 	// CopySiteTemplateToCustomers Copy site template to customers
 	//
-	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6678,19 +6732,21 @@ type ClientInterface interface {
 
 	// BoundSiteExistUnSupportRadSecDevice Check for unsupported RadSec devices in the bound sites.
 	//
-	// Get the result of detecting devices in the bound sites that do not support the RadSec feature.
+	// Get the result of detecting devices in the bound sites that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devices/un-support-radsec (the `BoundSiteExistUnSupportRadSecDevice` operationId).
 	BoundSiteExistUnSupportRadSecDevice(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDeviceTemplate Get deviceTemplate info list
 	//
-	// Get deviceTemplate info list.
+	// Get deviceTemplate info list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates (the `GetGridDeviceTemplate` operationId).
 	GetGridDeviceTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridDeviceTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDeviceTemplateWithBody create device template
+	//
+	// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6699,6 +6755,8 @@ type ClientInterface interface {
 
 	// CreateDeviceTemplate create device template
 	//
+	// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates (the `CreateDeviceTemplate` operationId).
@@ -6706,20 +6764,28 @@ type ClientInterface interface {
 
 	// GetGridDevicesAvailableTemplate get the devices on the site and the templates that can be bound
 	//
+	// get the devices on the site and the templates that can be bound<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/available-devices/{siteId} (the `GetGridDevicesAvailableTemplate` operationId).
 	GetGridDevicesAvailableTemplate(ctx context.Context, omadacId string, siteTemplateId string, siteId string, params *GetGridDevicesAvailableTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDeviceTemplateDetail get device template
+	//
+	// get device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/detail (the `GetGridDeviceTemplateDetail` operationId).
 	GetGridDeviceTemplateDetail(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridDeviceTemplateDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDeviceTemplate delete device template
 	//
+	// delete device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `DeleteDeviceTemplate` operationId).
 	DeleteDeviceTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDeviceTemplateWithBody modify device template
+	//
+	// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6728,6 +6794,8 @@ type ClientInterface interface {
 
 	// ModifyDeviceTemplate modify device template
 	//
+	// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `ModifyDeviceTemplate` operationId).
@@ -6735,14 +6803,14 @@ type ClientInterface interface {
 
 	// GetGridDeviceTemplateAvailableDevices Get deviceTemplate's available devices
 	//
-	// Get deviceTemplate's available devices.
+	// Get deviceTemplate's available devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId}/available-bind-devices (the `GetGridDeviceTemplateAvailableDevices` operationId).
 	GetGridDeviceTemplateAvailableDevices(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *GetGridDeviceTemplateAvailableDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeviceTemplateBindDeviceBatchWithBody Device template batch bind devices
 	//
-	// Device template batch bind devices.
+	// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6751,7 +6819,7 @@ type ClientInterface interface {
 
 	// DeviceTemplateBindDeviceBatch Device template batch bind devices
 	//
-	// Device template batch bind devices.
+	// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6760,7 +6828,7 @@ type ClientInterface interface {
 
 	// DeviceTemplateSyncConfigBatchWithBody Device template batch sync config to devices
 	//
-	// Device template batch sync config to devices.
+	// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6769,7 +6837,7 @@ type ClientInterface interface {
 
 	// DeviceTemplateSyncConfigBatch Device template batch sync config to devices
 	//
-	// Device template batch sync config to devices.
+	// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6778,7 +6846,7 @@ type ClientInterface interface {
 
 	// DeviceTemplateUnbindDeviceBatchWithBody Device template batch unbind devices
 	//
-	// Device template batch unbind devices.
+	// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6787,7 +6855,7 @@ type ClientInterface interface {
 
 	// DeviceTemplateUnbindDeviceBatch Device template batch unbind devices
 	//
-	// Device template batch unbind devices.
+	// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6796,19 +6864,21 @@ type ClientInterface interface {
 
 	// GetGridDeviceTemplateBoundDevices Get deviceTemplate's bound devices
 	//
-	// Get deviceTemplate's bound devices.
+	// Get deviceTemplate's bound devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId}/bound-devices (the `GetGridDeviceTemplateBoundDevices` operationId).
 	GetGridDeviceTemplateBoundDevices(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *GetGridDeviceTemplateBoundDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateDstInfo Get daylight saving time information for the Site template configuration
 	//
+	// Get daylight saving time information for the Site template configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/dst-info (the `GetSiteTemplateDstInfo` operationId).
 	GetSiteTemplateDstInfo(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySiteTemplateGeneralConfigWithBody Modify the general configuration settings of the Site template
 	//
-	// Modify the general configuration settings of the Site template.
+	// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6819,7 +6889,7 @@ type ClientInterface interface {
 
 	// ModifySiteTemplateGeneralConfig Modify the general configuration settings of the Site template
 	//
-	// Modify the general configuration settings of the Site template.
+	// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6830,10 +6900,14 @@ type ClientInterface interface {
 
 	// GetSiteTemplateJumboSetting Get site template jumbo setting
 	//
+	// Get site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `GetSiteTemplateJumboSetting` operationId).
 	GetSiteTemplateJumboSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteTemplateJumboSettingWithBody Modify site template jumbo setting
+	//
+	// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6842,6 +6916,8 @@ type ClientInterface interface {
 
 	// UpdateSiteTemplateJumboSetting Modify site template jumbo setting
 	//
+	// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `UpdateSiteTemplateJumboSetting` operationId).
@@ -6849,10 +6925,14 @@ type ClientInterface interface {
 
 	// GetSiteTemplateLagHashAlgSetting Get site template lag hash alg setting
 	//
+	// Get site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lag-hash-alg (the `GetSiteTemplateLagHashAlgSetting` operationId).
 	GetSiteTemplateLagHashAlgSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteTemplateLagHashAlgSettingWithBody Modify site template lag hash alg setting
+	//
+	// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6861,6 +6941,8 @@ type ClientInterface interface {
 
 	// UpdateSiteTemplateLagHashAlgSetting Modify site template lag hash alg setting
 	//
+	// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lag-hash-alg (the `UpdateSiteTemplateLagHashAlgSetting` operationId).
@@ -6868,10 +6950,14 @@ type ClientInterface interface {
 
 	// GetSiteTemplateLedSetting Get site template led setting
 	//
+	// Get site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `GetSiteTemplateLedSetting` operationId).
 	GetSiteTemplateLedSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSiteTemplateLedSettingWithBody Modify site template led setting
+	//
+	// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6880,6 +6966,8 @@ type ClientInterface interface {
 
 	// UpdateSiteTemplateLedSetting Modify site template led setting
 	//
+	// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `UpdateSiteTemplateLedSetting` operationId).
@@ -6887,10 +6975,14 @@ type ClientInterface interface {
 
 	// GetLldpTemplateSetting Get site template lldp setting
 	//
+	// Get site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lldp (the `GetLldpTemplateSetting` operationId).
 	GetLldpTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateLldpTemplateSettingWithBody Modify site template lldp setting
+	//
+	// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6899,6 +6991,8 @@ type ClientInterface interface {
 
 	// UpdateLldpTemplateSetting Modify site template lldp setting
 	//
+	// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lldp (the `UpdateLldpTemplateSetting` operationId).
@@ -6906,12 +7000,14 @@ type ClientInterface interface {
 
 	// GetMeshTemplateSetting Get site template mesh setting
 	//
+	// Get site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mesh (the `GetMeshTemplateSetting` operationId).
 	GetMeshTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMeshTemplateSettingWithBody Modify site template mesh setmesh setting
 	//
-	// Modify site template mesh setting.
+	// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6920,7 +7016,7 @@ type ClientInterface interface {
 
 	// UpdateMeshTemplateSetting Modify site template mesh setmesh setting
 	//
-	// Modify site template mesh setting.
+	// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6929,7 +7025,7 @@ type ClientInterface interface {
 
 	// BatchSyncSiteWithTemplateWithBody Batch sync site settings with the site template
 	//
-	// Batch sync site settings with the site template.
+	// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6938,7 +7034,7 @@ type ClientInterface interface {
 
 	// BatchSyncSiteWithTemplate Batch sync site settings with the site template
 	//
-	// Batch sync site settings with the site template.
+	// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6947,10 +7043,14 @@ type ClientInterface interface {
 
 	// GetMulticastRateLimitTemplateByOpenApi Get site template multicast rate limit setting
 	//
+	// Get site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `GetMulticastRateLimitTemplateByOpenApi` operationId).
 	GetMulticastRateLimitTemplateByOpenApi(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMcastRateLimitSettingTemplateByOpenApiWithBody Modify site template multicast rate limit setting
+	//
+	// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6959,6 +7059,8 @@ type ClientInterface interface {
 
 	// UpdateMcastRateLimitSettingTemplateByOpenApi Modify site template multicast rate limit setting
 	//
+	// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingTemplateByOpenApi` operationId).
@@ -6966,10 +7068,14 @@ type ClientInterface interface {
 
 	// GetSiteTemplateRememberSettingByOpenApi Query site template setting exist or not
 	//
+	// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remember-device (the `GetSiteTemplateRememberSettingByOpenApi` operationId).
 	GetSiteTemplateRememberSettingByOpenApi(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySiteTemplateRememberSettingByOpenApiWithBody Modify site template remember device setting
+	//
+	// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6978,6 +7084,8 @@ type ClientInterface interface {
 
 	// ModifySiteTemplateRememberSettingByOpenApi Modify site template remember device setting
 	//
+	// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remember-device (the `ModifySiteTemplateRememberSettingByOpenApi` operationId).
@@ -6985,10 +7093,14 @@ type ClientInterface interface {
 
 	// GetRemoteLoggingTemplateSetting Get site template remote logging setting
 	//
+	// Get site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `GetRemoteLoggingTemplateSetting` operationId).
 	GetRemoteLoggingTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateRemoteLoggingTemplateSettingWithBody Modify site template remote logging setting
+	//
+	// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6997,6 +7109,8 @@ type ClientInterface interface {
 
 	// UpdateRemoteLoggingTemplateSetting Modify site template remote logging setting
 	//
+	// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `UpdateRemoteLoggingTemplateSetting` operationId).
@@ -7004,10 +7118,14 @@ type ClientInterface interface {
 
 	// GetRoamingTemplateSetting Get site template roaming setting
 	//
+	// Get site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/roaming (the `GetRoamingTemplateSetting` operationId).
 	GetRoamingTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateRoamingTemplateSettingWithBody Modify site template roaming setting
+	//
+	// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7016,6 +7134,8 @@ type ClientInterface interface {
 
 	// UpdateRoamingTemplateSetting Modify site template roaming setting
 	//
+	// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/roaming (the `UpdateRoamingTemplateSetting` operationId).
@@ -7023,7 +7143,7 @@ type ClientInterface interface {
 
 	// ModifySiteServiceTemplateWithBody Modify Site template service settings
 	//
-	// Modify Site template service settings.
+	// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7034,7 +7154,7 @@ type ClientInterface interface {
 
 	// ModifySiteServiceTemplate Modify Site template service settings
 	//
-	// Modify Site template service settings.
+	// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7045,7 +7165,7 @@ type ClientInterface interface {
 
 	// ModifySiteTemplateSettingWithBody Modify Site template settings
 	//
-	// Modify Site template settings.
+	// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7056,7 +7176,7 @@ type ClientInterface interface {
 
 	// ModifySiteTemplateSetting Modify Site template settings
 	//
-	// Modify Site template settings.
+	// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7067,50 +7187,56 @@ type ClientInterface interface {
 
 	// GetSiteTemplateConfiguration get site template settings
 	//
-	// get site template settings.
+	// get site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/configuration (the `GetSiteTemplateConfiguration` operationId).
 	GetSiteTemplateConfiguration(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetExistSiteTemplateSettingByOpenApi Query site template setting exist or not
 	//
+	// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/exist (the `GetExistSiteTemplateSettingByOpenApi` operationId).
 	GetExistSiteTemplateSettingByOpenApi(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateGeneralConfig get site template general config
+	//
+	// get site template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/general/config (the `GetSiteTemplateGeneralConfig` operationId).
 	GetSiteTemplateGeneralConfig(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetNtpServerStatusTemplate Get template ntp server status
 	//
-	// Get template ntp server status.
+	// Get template ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/ntp (the `GetNtpServerStatusTemplate` operationId).
 	GetNtpServerStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateService get site template service
 	//
+	// get site template service<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service (the `GetSiteTemplateService` operationId).
 	GetSiteTemplateService(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateWirelessFeature get site template WirelessFeature
 	//
-	// get site template WirelessFeature.
+	// get site template WirelessFeature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/wireless/feature (the `GetSiteTemplateWirelessFeature` operationId).
 	GetSiteTemplateWirelessFeature(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSiteTemplateSpecification Get siteTemplate functional specifications
 	//
-	// Get siteTemplate functional specifications(Return value only after adding a low-specification device).
+	// Get siteTemplate functional specifications(Return value only after adding a low-specification device).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/specification (the `GetSiteTemplateSpecification` operationId).
 	GetSiteTemplateSpecification(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUnplacedSitePositions Obtain the geographic location information of unplaced Sites
 	//
-	// Obtain the geographic location information of unplaced Sites.
+	// Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/unplaced-site-position (the `GetUnplacedSitePositions` operationId).
 	GetUnplacedSitePositions(ctx context.Context, omadacId string, params *GetUnplacedSitePositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7118,7 +7244,7 @@ type ClientInterface interface {
 
 // MspBatchControllerWithBody Batch Processing MSP OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7137,7 +7263,7 @@ func (c *Client) MspBatchControllerWithBody(ctx context.Context, mspId string, c
 
 // MspBatchController Batch Processing MSP OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7156,6 +7282,8 @@ func (c *Client) MspBatchController(ctx context.Context, mspId string, body MspB
 
 // GetMspClusterNodesInfo Get msp cluster nodes information.
 //
+// Get msp cluster nodes information.<br/><br/>The interface requires one of the permissions: <br/>MSP Cluster View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/cluster/nodes/info (the `GetMspClusterNodesInfo` operationId).
 func (c *Client) GetMspClusterNodesInfo(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspClusterNodesInfoRequest(c.Server, mspId)
@@ -7170,6 +7298,8 @@ func (c *Client) GetMspClusterNodesInfo(ctx context.Context, mspId string, reqEd
 }
 
 // GetCustomerList Get customer list
+//
+// Get customer list<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers (the `GetCustomerList` operationId).
 func (c *Client) GetCustomerList(ctx context.Context, mspId string, params *GetCustomerListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7186,7 +7316,7 @@ func (c *Client) GetCustomerList(ctx context.Context, mspId string, params *GetC
 
 // CreateCustomerWithBody Create new customer
 //
-// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7205,7 +7335,7 @@ func (c *Client) CreateCustomerWithBody(ctx context.Context, mspId string, conte
 
 // CreateCustomer Create new customer
 //
-// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7258,7 +7388,7 @@ func (c *Client) CopyCustomer(ctx context.Context, mspId string, body CopyCustom
 
 // DeleteCustomer Delete an existing customer
 //
-// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34707  -  Need to delete all sites of this customer before deleting this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/customers/{customerId} (the `DeleteCustomer` operationId).
 func (c *Client) DeleteCustomer(ctx context.Context, mspId string, customerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7275,6 +7405,8 @@ func (c *Client) DeleteCustomer(ctx context.Context, mspId string, customerId st
 
 // GetCustomerDetail Get customer info
 //
+// Get customer info<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId} (the `GetCustomerDetail` operationId).
 func (c *Client) GetCustomerDetail(ctx context.Context, mspId string, customerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCustomerDetailRequest(c.Server, mspId, customerId)
@@ -7289,6 +7421,8 @@ func (c *Client) GetCustomerDetail(ctx context.Context, mspId string, customerId
 }
 
 // ModifyCustomerWithBody Modify an existing customer
+//
+// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7306,6 +7440,8 @@ func (c *Client) ModifyCustomerWithBody(ctx context.Context, mspId string, custo
 }
 
 // ModifyCustomer Modify an existing customer
+//
+// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7369,6 +7505,8 @@ func (c *Client) GetMspOswPortLayoutVO(ctx context.Context, mspId string, reqEdi
 
 // GetSiteList1 Get msp site list
 //
+// Get msp site list<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/sites (the `GetSiteList1` operationId).
 func (c *Client) GetSiteList1(ctx context.Context, mspId string, params *GetSiteList1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteList1Request(c.Server, mspId, params)
@@ -7384,7 +7522,7 @@ func (c *Client) GetSiteList1(ctx context.Context, mspId string, params *GetSite
 
 // GetTags2 Get msp site tag list
 //
-// Get msp site tag list.
+// Get msp site tag list.<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/sites/tags (the `GetTags2` operationId).
 func (c *Client) GetTags2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7401,7 +7539,7 @@ func (c *Client) GetTags2(ctx context.Context, mspId string, reqEditors ...Reque
 
 // BatchControllerWithBody Batch Processing OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7420,7 +7558,7 @@ func (c *Client) BatchControllerWithBody(ctx context.Context, omadacId string, c
 
 // BatchController Batch Processing OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7439,7 +7577,7 @@ func (c *Client) BatchController(ctx context.Context, omadacId string, body Batc
 
 // GetCustomersInGlobalHaveSiteTemplateModify Obtain the customer ID with permission to modify site templates
 //
-// Obtain the IDs of customers whose site templates the current user has permission to modify.
+// Obtain the IDs of customers whose site templates the current user has permission to modify.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/copy/site/template/batch/customers (the `GetCustomersInGlobalHaveSiteTemplateModify` operationId).
 func (c *Client) GetCustomersInGlobalHaveSiteTemplateModify(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7456,7 +7594,7 @@ func (c *Client) GetCustomersInGlobalHaveSiteTemplateModify(ctx context.Context,
 
 // GetPlacedSitePositions Obtain the geographic location information of Placed Sites
 //
-// Obtain the geographic location information of Placed Sites in batches.
+// Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/placed-site-position (the `GetPlacedSitePositions` operationId).
 func (c *Client) GetPlacedSitePositions(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7488,6 +7626,8 @@ func (c *Client) GetOswPortLayoutVO(ctx context.Context, omadacId string, reqEdi
 
 // DeleteScenarioWithBody Delete site scenario
 //
+// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/scenarios (the `DeleteScenario` operationId).
@@ -7504,6 +7644,8 @@ func (c *Client) DeleteScenarioWithBody(ctx context.Context, omadacId string, co
 }
 
 // DeleteScenario Delete site scenario
+//
+// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7537,6 +7679,8 @@ func (c *Client) GetScenarioList(ctx context.Context, omadacId string, reqEditor
 
 // AddScenarioWithBody Create new scenario
 //
+// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/scenarios (the `AddScenario` operationId).
@@ -7553,6 +7697,8 @@ func (c *Client) AddScenarioWithBody(ctx context.Context, omadacId string, conte
 }
 
 // AddScenario Create new scenario
+//
+// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7588,6 +7734,8 @@ func (c *Client) GetScenarioListDifference(ctx context.Context, omadacId string,
 
 // GetSitesOverrides get site overrides
 //
+// get site overrides<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/site-overrides (the `GetSitesOverrides` operationId).
 func (c *Client) GetSitesOverrides(ctx context.Context, omadacId string, params *GetSitesOverridesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSitesOverridesRequest(c.Server, omadacId, params)
@@ -7618,6 +7766,8 @@ func (c *Client) GetSiteList(ctx context.Context, omadacId string, params *GetSi
 
 // CreateNewSiteWithBody Create new site
 //
+// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites (the `CreateNewSite` operationId).
@@ -7634,6 +7784,8 @@ func (c *Client) CreateNewSiteWithBody(ctx context.Context, omadacId string, con
 }
 
 // CreateNewSite Create new site
+//
+// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7652,6 +7804,8 @@ func (c *Client) CreateNewSite(ctx context.Context, omadacId string, body Create
 
 // BatchSiteCopyWithBody Batch create sites by copying from existing site
 //
+// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/copy (the `BatchSiteCopy` operationId).
@@ -7668,6 +7822,8 @@ func (c *Client) BatchSiteCopyWithBody(ctx context.Context, omadacId string, con
 }
 
 // BatchSiteCopy Batch create sites by copying from existing site
+//
+// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7686,7 +7842,7 @@ func (c *Client) BatchSiteCopy(ctx context.Context, omadacId string, body BatchS
 
 // BatchSiteImportWithBody Batch create sites by importing site backup files from file server
 //
-// Batch create sites by importing site backup files from file server.
+// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7705,7 +7861,7 @@ func (c *Client) BatchSiteImportWithBody(ctx context.Context, omadacId string, c
 
 // BatchSiteImport Batch create sites by importing site backup files from file server
 //
-// Batch create sites by importing site backup files from file server.
+// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7758,7 +7914,7 @@ func (c *Client) GetSiteSummaryStatisticByOpenApi(ctx context.Context, omadacId 
 
 // DeleteTag1WithBody Delete an existing site tag
 //
-// Delete an existing site tag.
+// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7777,7 +7933,7 @@ func (c *Client) DeleteTag1WithBody(ctx context.Context, omadacId string, conten
 
 // DeleteTag1 Delete an existing site tag
 //
-// Delete an existing site tag.
+// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7796,7 +7952,7 @@ func (c *Client) DeleteTag1(ctx context.Context, omadacId string, body DeleteTag
 
 // GetTags1 Get site tag list
 //
-// Get site tag list.
+// Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/tags (the `GetTags1` operationId).
 func (c *Client) GetTags1(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7813,7 +7969,7 @@ func (c *Client) GetTags1(ctx context.Context, omadacId string, reqEditors ...Re
 
 // ModifyTag1WithBody Modify an existing site tag
 //
-// Modify an existing site tag.
+// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7832,7 +7988,7 @@ func (c *Client) ModifyTag1WithBody(ctx context.Context, omadacId string, conten
 
 // ModifyTag1 Modify an existing site tag
 //
-// Modify an existing site tag.
+// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7851,7 +8007,7 @@ func (c *Client) ModifyTag1(ctx context.Context, omadacId string, body ModifyTag
 
 // AddTag1WithBody Create new site tag
 //
-// Create new site tag.
+// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7870,7 +8026,7 @@ func (c *Client) AddTag1WithBody(ctx context.Context, omadacId string, contentTy
 
 // AddTag1 Create new site tag
 //
-// Create new site tag.
+// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7889,6 +8045,8 @@ func (c *Client) AddTag1(ctx context.Context, omadacId string, body AddTag1JSONR
 
 // CreateNewSiteByTemplateWithBody Create new site from site template
 //
+// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/template (the `CreateNewSiteByTemplate` operationId).
@@ -7905,6 +8063,8 @@ func (c *Client) CreateNewSiteByTemplateWithBody(ctx context.Context, omadacId s
 }
 
 // CreateNewSiteByTemplate Create new site from site template
+//
+// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7923,6 +8083,8 @@ func (c *Client) CreateNewSiteByTemplate(ctx context.Context, omadacId string, b
 
 // DeleteSite Delete an existing site
 //
+// Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId} (the `DeleteSite` operationId).
 func (c *Client) DeleteSite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteSiteRequest(c.Server, omadacId, siteId)
@@ -7938,6 +8100,8 @@ func (c *Client) DeleteSite(ctx context.Context, omadacId string, siteId string,
 
 // GetSiteEntity Get site info
 //
+// Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId} (the `GetSiteEntity` operationId).
 func (c *Client) GetSiteEntity(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteEntityRequest(c.Server, omadacId, siteId)
@@ -7952,6 +8116,8 @@ func (c *Client) GetSiteEntity(ctx context.Context, omadacId string, siteId stri
 }
 
 // UpdateSiteEntityWithBody Modify an existing site
+//
+// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7970,6 +8136,8 @@ func (c *Client) UpdateSiteEntityWithBody(ctx context.Context, omadacId string, 
 
 // UpdateSiteEntity Modify an existing site
 //
+// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId} (the `UpdateSiteEntity` operationId).
@@ -7987,6 +8155,8 @@ func (c *Client) UpdateSiteEntity(ctx context.Context, omadacId string, siteId s
 
 // GetBandSteeringSetting Get site band steering setting
 //
+// Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `GetBandSteeringSetting` operationId).
 func (c *Client) GetBandSteeringSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBandSteeringSettingRequest(c.Server, omadacId, siteId)
@@ -8001,6 +8171,8 @@ func (c *Client) GetBandSteeringSetting(ctx context.Context, omadacId string, si
 }
 
 // UpdateBandSteeringSettingWithBody Modify site band steering setting
+//
+// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8019,6 +8191,8 @@ func (c *Client) UpdateBandSteeringSettingWithBody(ctx context.Context, omadacId
 
 // UpdateBandSteeringSetting Modify site band steering setting
 //
+// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `UpdateBandSteeringSetting` operationId).
@@ -8036,6 +8210,8 @@ func (c *Client) UpdateBandSteeringSetting(ctx context.Context, omadacId string,
 
 // GetBeaconControlSetting Get site beacon control setting
 //
+// Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/beacon-control (the `GetBeaconControlSetting` operationId).
 func (c *Client) GetBeaconControlSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBeaconControlSettingRequest(c.Server, omadacId, siteId)
@@ -8050,6 +8226,8 @@ func (c *Client) GetBeaconControlSetting(ctx context.Context, omadacId string, s
 }
 
 // UpdateBeaconControlSettingWithBody Modify site beacon control setting
+//
+// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8067,6 +8245,8 @@ func (c *Client) UpdateBeaconControlSettingWithBody(ctx context.Context, omadacI
 }
 
 // UpdateBeaconControlSetting Modify site beacon control setting
+//
+// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8100,7 +8280,7 @@ func (c *Client) GetSiteSettingCap(ctx context.Context, omadacId string, siteId 
 
 // GetChannelLimitSetting Get site channel limit setting
 //
-// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config
+// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/channel-limit (the `GetChannelLimitSetting` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8118,7 +8298,7 @@ func (c *Client) GetChannelLimitSetting(ctx context.Context, omadacId string, si
 
 // UpdateChannelLimitSettingWithBody Modify site channel limit setting
 //
-// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8138,7 +8318,7 @@ func (c *Client) UpdateChannelLimitSettingWithBody(ctx context.Context, omadacId
 
 // UpdateChannelLimitSetting Modify site channel limit setting
 //
-// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8158,6 +8338,8 @@ func (c *Client) UpdateChannelLimitSetting(ctx context.Context, omadacId string,
 
 // GetSiteDeviceAccountSetting Get site device account setting
 //
+// Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/device-account (the `GetSiteDeviceAccountSetting` operationId).
 func (c *Client) GetSiteDeviceAccountSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteDeviceAccountSettingRequest(c.Server, omadacId, siteId)
@@ -8173,7 +8355,7 @@ func (c *Client) GetSiteDeviceAccountSetting(ctx context.Context, omadacId strin
 
 // UpdateSiteDeviceAccountSettingWithBody Update site device account setting
 //
-// Update site device account settin.
+// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8192,7 +8374,7 @@ func (c *Client) UpdateSiteDeviceAccountSettingWithBody(ctx context.Context, oma
 
 // UpdateSiteDeviceAccountSetting Update site device account setting
 //
-// Update site device account settin.
+// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8226,7 +8408,7 @@ func (c *Client) GetOmadacDstInfo(ctx context.Context, omadacId string, siteId s
 
 // GetSiteInfoForAbnormal Get the details of a site
 //
-// Get the details of a site in the Dashboard - site map.
+// Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/global-dashboard/site-map/abnormal (the `GetSiteInfoForAbnormal` operationId).
 func (c *Client) GetSiteInfoForAbnormal(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8243,6 +8425,8 @@ func (c *Client) GetSiteInfoForAbnormal(ctx context.Context, omadacId string, si
 
 // GetJumboSetting Get site jumbo setting
 //
+// Get site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `GetJumboSetting` operationId).
 func (c *Client) GetJumboSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetJumboSettingRequest(c.Server, omadacId, siteId)
@@ -8257,6 +8441,8 @@ func (c *Client) GetJumboSetting(ctx context.Context, omadacId string, siteId st
 }
 
 // UpdateSiteJumboSettingWithBody Modify site jumbo setting
+//
+// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8275,6 +8461,8 @@ func (c *Client) UpdateSiteJumboSettingWithBody(ctx context.Context, omadacId st
 
 // UpdateSiteJumboSetting Modify site jumbo setting
 //
+// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `UpdateSiteJumboSetting` operationId).
@@ -8292,6 +8480,8 @@ func (c *Client) UpdateSiteJumboSetting(ctx context.Context, omadacId string, si
 
 // GetLagHashAlgSetting Get site lag hash algorithm setting
 //
+// Get site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg (the `GetLagHashAlgSetting` operationId).
 func (c *Client) GetLagHashAlgSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLagHashAlgSettingRequest(c.Server, omadacId, siteId)
@@ -8306,6 +8496,8 @@ func (c *Client) GetLagHashAlgSetting(ctx context.Context, omadacId string, site
 }
 
 // UpdateSiteLagHashAlgSettingWithBody Modify site lag hash algorithm setting
+//
+// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8324,6 +8516,8 @@ func (c *Client) UpdateSiteLagHashAlgSettingWithBody(ctx context.Context, omadac
 
 // UpdateSiteLagHashAlgSetting Modify site lag hash algorithm setting
 //
+// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg (the `UpdateSiteLagHashAlgSetting` operationId).
@@ -8341,6 +8535,8 @@ func (c *Client) UpdateSiteLagHashAlgSetting(ctx context.Context, omadacId strin
 
 // GetSiteLedSetting Get site led setting
 //
+// Get site led setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/led (the `GetSiteLedSetting` operationId).
 func (c *Client) GetSiteLedSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteLedSettingRequest(c.Server, omadacId, siteId)
@@ -8355,6 +8551,8 @@ func (c *Client) GetSiteLedSetting(ctx context.Context, omadacId string, siteId 
 }
 
 // UpdateSiteLedSettingWithBody Modify site led setting
+//
+// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8373,6 +8571,8 @@ func (c *Client) UpdateSiteLedSettingWithBody(ctx context.Context, omadacId stri
 
 // UpdateSiteLedSetting Modify site led setting
 //
+// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/led (the `UpdateSiteLedSetting` operationId).
@@ -8390,6 +8590,8 @@ func (c *Client) UpdateSiteLedSetting(ctx context.Context, omadacId string, site
 
 // GetLldpSetting Get site lldp setting
 //
+// Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/lldp (the `GetLldpSetting` operationId).
 func (c *Client) GetLldpSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLldpSettingRequest(c.Server, omadacId, siteId)
@@ -8404,6 +8606,8 @@ func (c *Client) GetLldpSetting(ctx context.Context, omadacId string, siteId str
 }
 
 // UpdateLldpSettingWithBody Modify site lldp setting
+//
+// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8422,6 +8626,8 @@ func (c *Client) UpdateLldpSettingWithBody(ctx context.Context, omadacId string,
 
 // UpdateLldpSetting Modify site lldp setting
 //
+// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/lldp (the `UpdateLldpSetting` operationId).
@@ -8439,6 +8645,8 @@ func (c *Client) UpdateLldpSetting(ctx context.Context, omadacId string, siteId 
 
 // GetMeshSetting Get site mesh setting
 //
+// Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `GetMeshSetting` operationId).
 func (c *Client) GetMeshSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMeshSettingRequest(c.Server, omadacId, siteId)
@@ -8453,6 +8661,8 @@ func (c *Client) GetMeshSetting(ctx context.Context, omadacId string, siteId str
 }
 
 // UpdateMeshSettingWithBody Modify site mesh setting
+//
+// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8471,6 +8681,8 @@ func (c *Client) UpdateMeshSettingWithBody(ctx context.Context, omadacId string,
 
 // UpdateMeshSetting Modify site mesh setting
 //
+// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `UpdateMeshSetting` operationId).
@@ -8488,6 +8700,8 @@ func (c *Client) UpdateMeshSetting(ctx context.Context, omadacId string, siteId 
 
 // GetMulticastRateLimitByOpenApi Get site multicast rate limit setting
 //
+// Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit (the `GetMulticastRateLimitByOpenApi` operationId).
 func (c *Client) GetMulticastRateLimitByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMulticastRateLimitByOpenApiRequest(c.Server, omadacId, siteId)
@@ -8502,6 +8716,8 @@ func (c *Client) GetMulticastRateLimitByOpenApi(ctx context.Context, omadacId st
 }
 
 // UpdateMcastRateLimitSettingByOpenApiWithBody Modify site multicast rate limit setting
+//
+// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8520,6 +8736,8 @@ func (c *Client) UpdateMcastRateLimitSettingByOpenApiWithBody(ctx context.Contex
 
 // UpdateMcastRateLimitSettingByOpenApi Modify site multicast rate limit setting
 //
+// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingByOpenApi` operationId).
@@ -8537,6 +8755,8 @@ func (c *Client) UpdateMcastRateLimitSettingByOpenApi(ctx context.Context, omada
 
 // GetPortalLogoutDomainSetting Get portal logout domain setting
 //
+// Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `GetPortalLogoutDomainSetting` operationId).
 func (c *Client) GetPortalLogoutDomainSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPortalLogoutDomainSettingRequest(c.Server, omadacId, siteId)
@@ -8551,6 +8771,8 @@ func (c *Client) GetPortalLogoutDomainSetting(ctx context.Context, omadacId stri
 }
 
 // UpdatePortalLogoutDomainSettingWithBody Modify portal logout domain setting
+//
+// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8569,6 +8791,8 @@ func (c *Client) UpdatePortalLogoutDomainSettingWithBody(ctx context.Context, om
 
 // UpdatePortalLogoutDomainSetting Modify portal logout domain setting
 //
+// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `UpdatePortalLogoutDomainSetting` operationId).
@@ -8586,7 +8810,7 @@ func (c *Client) UpdatePortalLogoutDomainSetting(ctx context.Context, omadacId s
 
 // GetNetworkWizardDefaultNetwork Get default network of the network wizard
 //
-// Get default network of the network wizard.
+// Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/default-network (the `GetNetworkWizardDefaultNetwork` operationId).
 func (c *Client) GetNetworkWizardDefaultNetwork(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8603,6 +8827,8 @@ func (c *Client) GetNetworkWizardDefaultNetwork(ctx context.Context, omadacId st
 
 // GetSiteRememberSettingByOpenApi Get site remember device setting
 //
+// Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `GetSiteRememberSettingByOpenApi` operationId).
 func (c *Client) GetSiteRememberSettingByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteRememberSettingByOpenApiRequest(c.Server, omadacId, siteId)
@@ -8617,6 +8843,8 @@ func (c *Client) GetSiteRememberSettingByOpenApi(ctx context.Context, omadacId s
 }
 
 // ModifySiteRememberSettingByOpenApiWithBody Modify site remember device setting
+//
+// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8635,6 +8863,8 @@ func (c *Client) ModifySiteRememberSettingByOpenApiWithBody(ctx context.Context,
 
 // ModifySiteRememberSettingByOpenApi Modify site remember device setting
 //
+// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `ModifySiteRememberSettingByOpenApi` operationId).
@@ -8652,6 +8882,8 @@ func (c *Client) ModifySiteRememberSettingByOpenApi(ctx context.Context, omadacI
 
 // GetRemoteLoggingSetting Get site remote logging setting
 //
+// Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remote-logging (the `GetRemoteLoggingSetting` operationId).
 func (c *Client) GetRemoteLoggingSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRemoteLoggingSettingRequest(c.Server, omadacId, siteId)
@@ -8666,6 +8898,8 @@ func (c *Client) GetRemoteLoggingSetting(ctx context.Context, omadacId string, s
 }
 
 // UpdateRemoteLoggingSettingWithBody Modify site remote logging setting
+//
+// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8684,6 +8918,8 @@ func (c *Client) UpdateRemoteLoggingSettingWithBody(ctx context.Context, omadacI
 
 // UpdateRemoteLoggingSetting Modify site remote logging setting
 //
+// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remote-logging (the `UpdateRemoteLoggingSetting` operationId).
@@ -8701,6 +8937,8 @@ func (c *Client) UpdateRemoteLoggingSetting(ctx context.Context, omadacId string
 
 // GetRoamingSetting Get site roaming setting
 //
+// Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `GetRoamingSetting` operationId).
 func (c *Client) GetRoamingSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRoamingSettingRequest(c.Server, omadacId, siteId)
@@ -8715,6 +8953,8 @@ func (c *Client) GetRoamingSetting(ctx context.Context, omadacId string, siteId 
 }
 
 // UpdateRoamingSettingWithBody Modify site roaming setting
+//
+// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8733,6 +8973,8 @@ func (c *Client) UpdateRoamingSettingWithBody(ctx context.Context, omadacId stri
 
 // UpdateRoamingSetting Modify site roaming setting
 //
+// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `UpdateRoamingSetting` operationId).
@@ -8750,7 +8992,7 @@ func (c *Client) UpdateRoamingSetting(ctx context.Context, omadacId string, site
 
 // ExportSiteRogueApZipFile Export site Rogue AP scan results
 //
-// Export site Rogue AP scan results.
+// Export site Rogue AP scan results.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/rogue-ap/export/{format} (the `ExportSiteRogueApZipFile` operationId).
 func (c *Client) ExportSiteRogueApZipFile(ctx context.Context, omadacId string, siteId string, format string, params *ExportSiteRogueApZipFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8767,6 +9009,8 @@ func (c *Client) ExportSiteRogueApZipFile(ctx context.Context, omadacId string, 
 
 // GetDisasterModeStatus Get the status of disaster modes in Japan
 //
+// Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `GetDisasterModeStatus` operationId).
 func (c *Client) GetDisasterModeStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDisasterModeStatusRequest(c.Server, omadacId, siteId)
@@ -8781,6 +9025,8 @@ func (c *Client) GetDisasterModeStatus(ctx context.Context, omadacId string, sit
 }
 
 // ModifyDisasterModeStatusWithBody Modify the status of disaster modes in Japan
+//
+// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8799,6 +9045,8 @@ func (c *Client) ModifyDisasterModeStatusWithBody(ctx context.Context, omadacId 
 
 // ModifyDisasterModeStatus Modify the status of disaster modes in Japan
 //
+// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `ModifyDisasterModeStatus` operationId).
@@ -8816,6 +9064,8 @@ func (c *Client) ModifyDisasterModeStatus(ctx context.Context, omadacId string, 
 
 // GetExistSiteSettingByOpenApi Query site setting exist or not
 //
+// Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/exist (the `GetExistSiteSettingByOpenApi` operationId).
 func (c *Client) GetExistSiteSettingByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetExistSiteSettingByOpenApiRequest(c.Server, omadacId, siteId)
@@ -8831,7 +9081,7 @@ func (c *Client) GetExistSiteSettingByOpenApi(ctx context.Context, omadacId stri
 
 // GetNtpServerStatus Get ntp server status
 //
-// Get ntp server status.
+// Get ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/ntp (the `GetNtpServerStatus` operationId).
 func (c *Client) GetNtpServerStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8848,6 +9098,8 @@ func (c *Client) GetNtpServerStatus(ctx context.Context, omadacId string, siteId
 
 // ModifySiteWirelessFeaturePingPangEnable enable the site setting of ping pang suppression
 //
+// enable the site setting of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/>Network Config Page Modify
+//
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable (the `ModifySiteWirelessFeaturePingPangEnable` operationId).
 func (c *Client) ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewModifySiteWirelessFeaturePingPangEnableRequest(c.Server, omadacId, siteId)
@@ -8863,7 +9115,7 @@ func (c *Client) ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, om
 
 // GetSiteSpecification Get site functional specifications
 //
-// Get site functional specifications(Return value only after adopting low-specification equipment).
+// Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/specification (the `GetSiteSpecification` operationId).
 func (c *Client) GetSiteSpecification(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8897,6 +9149,8 @@ func (c *Client) GetSiteSupportSwitchInfo(ctx context.Context, omadacId string, 
 
 // GetSiteUrlByOpenApi Get site url
 //
+// Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url (the `GetSiteUrlByOpenApi` operationId).
 func (c *Client) GetSiteUrlByOpenApi(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteUrlByOpenApiRequest(c.Server, omadacId, siteId)
@@ -8912,6 +9166,8 @@ func (c *Client) GetSiteUrlByOpenApi(ctx context.Context, omadacId string, siteI
 
 // GetSiteTemplateList Get site template list
 //
+// Get site template list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates (the `GetSiteTemplateList` operationId).
 func (c *Client) GetSiteTemplateList(ctx context.Context, omadacId string, params *GetSiteTemplateListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateListRequest(c.Server, omadacId, params)
@@ -8926,6 +9182,8 @@ func (c *Client) GetSiteTemplateList(ctx context.Context, omadacId string, param
 }
 
 // CreateNewSiteTemplateWithBody Create new site template
+//
+// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8944,6 +9202,8 @@ func (c *Client) CreateNewSiteTemplateWithBody(ctx context.Context, omadacId str
 
 // CreateNewSiteTemplate Create new site template
 //
+// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates (the `CreateNewSiteTemplate` operationId).
@@ -8961,7 +9221,7 @@ func (c *Client) CreateNewSiteTemplate(ctx context.Context, omadacId string, bod
 
 // GetSiteTemplateAllModules Get all function modules which can be selected when creating site template
 //
-// Get all function modules which can be selected when creating site template.
+// Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/all-modules (the `GetSiteTemplateAllModules` operationId).
 func (c *Client) GetSiteTemplateAllModules(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8978,7 +9238,7 @@ func (c *Client) GetSiteTemplateAllModules(ctx context.Context, omadacId string,
 
 // GetSiteTemplateModules Get function modules which can be selected when creating site template
 //
-// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.
+// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/modules (the `GetSiteTemplateModules` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8996,6 +9256,8 @@ func (c *Client) GetSiteTemplateModules(ctx context.Context, omadacId string, re
 
 // DeleteSiteTemplate Delete an existing site template
 //
+// Delete an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `DeleteSiteTemplate` operationId).
 func (c *Client) DeleteSiteTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteSiteTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -9011,6 +9273,8 @@ func (c *Client) DeleteSiteTemplate(ctx context.Context, omadacId string, siteTe
 
 // GetSiteTemplateEntity Get site template info
 //
+// Get site template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `GetSiteTemplateEntity` operationId).
 func (c *Client) GetSiteTemplateEntity(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateEntityRequest(c.Server, omadacId, siteTemplateId)
@@ -9025,6 +9289,8 @@ func (c *Client) GetSiteTemplateEntity(ctx context.Context, omadacId string, sit
 }
 
 // UpdateSiteTemplateEntityWithBody Modify an existing site template
+//
+// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9043,6 +9309,8 @@ func (c *Client) UpdateSiteTemplateEntityWithBody(ctx context.Context, omadacId 
 
 // UpdateSiteTemplateEntity Modify an existing site template
 //
+// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `UpdateSiteTemplateEntity` operationId).
@@ -9060,7 +9328,7 @@ func (c *Client) UpdateSiteTemplateEntity(ctx context.Context, omadacId string, 
 
 // GetAvailableSiteToBind Get available site to bind template
 //
-// Get available site to bind template.
+// Get available site to bind template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-bind (the `GetAvailableSiteToBind` operationId).
 func (c *Client) GetAvailableSiteToBind(ctx context.Context, omadacId string, siteTemplateId string, params *GetAvailableSiteToBindParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9077,6 +9345,8 @@ func (c *Client) GetAvailableSiteToBind(ctx context.Context, omadacId string, si
 
 // GetValidDeviceModel get valid device template
 //
+// get valid device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-devicemodels (the `GetValidDeviceModel` operationId).
 func (c *Client) GetValidDeviceModel(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetValidDeviceModelRequest(c.Server, omadacId, siteTemplateId)
@@ -9091,6 +9361,8 @@ func (c *Client) GetValidDeviceModel(ctx context.Context, omadacId string, siteT
 }
 
 // UpdateBandSteeringTemplateSettingWithBody Modify site template band steering setting
+//
+// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9109,6 +9381,8 @@ func (c *Client) UpdateBandSteeringTemplateSettingWithBody(ctx context.Context, 
 
 // UpdateBandSteeringTemplateSetting Modify site template band steering setting
 //
+// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/band-steering (the `UpdateBandSteeringTemplateSetting` operationId).
@@ -9126,7 +9400,7 @@ func (c *Client) UpdateBandSteeringTemplateSetting(ctx context.Context, omadacId
 
 // UnbindSiteWithBody Batch unbind sites from a site template
 //
-// Batch unbind sites from a site template.
+// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9145,7 +9419,7 @@ func (c *Client) UnbindSiteWithBody(ctx context.Context, omadacId string, siteTe
 
 // UnbindSite Batch unbind sites from a site template
 //
-// Batch unbind sites from a site template.
+// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9164,6 +9438,8 @@ func (c *Client) UnbindSite(ctx context.Context, omadacId string, siteTemplateId
 
 // UpdateBeaconControlTemplateSettingWithBody Modify site template beacon control setting
 //
+// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/beacon-control (the `UpdateBeaconControlTemplateSetting` operationId).
@@ -9180,6 +9456,8 @@ func (c *Client) UpdateBeaconControlTemplateSettingWithBody(ctx context.Context,
 }
 
 // UpdateBeaconControlTemplateSetting Modify site template beacon control setting
+//
+// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9198,7 +9476,7 @@ func (c *Client) UpdateBeaconControlTemplateSetting(ctx context.Context, omadacI
 
 // BindSiteTemplateWithBody Bind site with a site template
 //
-// Bind site with a site template.
+// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9217,7 +9495,7 @@ func (c *Client) BindSiteTemplateWithBody(ctx context.Context, omadacId string, 
 
 // BindSiteTemplate Bind site with a site template
 //
-// Bind site with a site template.
+// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9236,7 +9514,7 @@ func (c *Client) BindSiteTemplate(ctx context.Context, omadacId string, siteTemp
 
 // GetBoundSites Get sites info which bound to the site template
 //
-// Get sites info which bound to the site template.
+// Get sites info which bound to the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/binding-sites (the `GetBoundSites` operationId).
 func (c *Client) GetBoundSites(ctx context.Context, omadacId string, siteTemplateId string, params *GetBoundSitesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9253,6 +9531,8 @@ func (c *Client) GetBoundSites(ctx context.Context, omadacId string, siteTemplat
 
 // GetSiteTemplateSettingCap Get siteTemplate capabilities.
 //
+// Get siteTemplate capabilities.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/capacity (the `GetSiteTemplateSettingCap` operationId).
 func (c *Client) GetSiteTemplateSettingCap(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateSettingCapRequest(c.Server, omadacId, siteTemplateId)
@@ -9268,7 +9548,7 @@ func (c *Client) GetSiteTemplateSettingCap(ctx context.Context, omadacId string,
 
 // GetChannelLimitTemplateSetting Get site template channel limit setting
 //
-// Get site template channel limit settingThis interface has been deprecated.
+// Get site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/channel-limit (the `GetChannelLimitTemplateSetting` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -9286,7 +9566,7 @@ func (c *Client) GetChannelLimitTemplateSetting(ctx context.Context, omadacId st
 
 // UpdateChannelLimitTemplateSettingWithBody Modify site template channel limit setting
 //
-// Modify site template channel limit settingThis interface has been deprecated.
+// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9305,7 +9585,7 @@ func (c *Client) UpdateChannelLimitTemplateSettingWithBody(ctx context.Context, 
 
 // UpdateChannelLimitTemplateSetting Modify site template channel limit setting
 //
-// Modify site template channel limit settingThis interface has been deprecated.
+// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9324,7 +9604,7 @@ func (c *Client) UpdateChannelLimitTemplateSetting(ctx context.Context, omadacId
 
 // CopySiteTemplateWithBody Create Site Template by copying exist site template
 //
-// Create Site Template by copying exist site template.
+// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9343,7 +9623,7 @@ func (c *Client) CopySiteTemplateWithBody(ctx context.Context, omadacId string, 
 
 // CopySiteTemplate Create Site Template by copying exist site template
 //
-// Create Site Template by copying exist site template.
+// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9362,7 +9642,7 @@ func (c *Client) CopySiteTemplate(ctx context.Context, omadacId string, siteTemp
 
 // CopySiteTemplateToCustomersWithBody Copy site template to customers
 //
-// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9381,7 +9661,7 @@ func (c *Client) CopySiteTemplateToCustomersWithBody(ctx context.Context, omadac
 
 // CopySiteTemplateToCustomers Copy site template to customers
 //
-// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9400,7 +9680,7 @@ func (c *Client) CopySiteTemplateToCustomers(ctx context.Context, omadacId strin
 
 // BoundSiteExistUnSupportRadSecDevice Check for unsupported RadSec devices in the bound sites.
 //
-// Get the result of detecting devices in the bound sites that do not support the RadSec feature.
+// Get the result of detecting devices in the bound sites that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devices/un-support-radsec (the `BoundSiteExistUnSupportRadSecDevice` operationId).
 func (c *Client) BoundSiteExistUnSupportRadSecDevice(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9417,7 +9697,7 @@ func (c *Client) BoundSiteExistUnSupportRadSecDevice(ctx context.Context, omadac
 
 // GetGridDeviceTemplate Get deviceTemplate info list
 //
-// Get deviceTemplate info list.
+// Get deviceTemplate info list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates (the `GetGridDeviceTemplate` operationId).
 func (c *Client) GetGridDeviceTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridDeviceTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9433,6 +9713,8 @@ func (c *Client) GetGridDeviceTemplate(ctx context.Context, omadacId string, sit
 }
 
 // CreateDeviceTemplateWithBody create device template
+//
+// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9451,6 +9733,8 @@ func (c *Client) CreateDeviceTemplateWithBody(ctx context.Context, omadacId stri
 
 // CreateDeviceTemplate create device template
 //
+// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates (the `CreateDeviceTemplate` operationId).
@@ -9468,6 +9752,8 @@ func (c *Client) CreateDeviceTemplate(ctx context.Context, omadacId string, site
 
 // GetGridDevicesAvailableTemplate get the devices on the site and the templates that can be bound
 //
+// get the devices on the site and the templates that can be bound<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/available-devices/{siteId} (the `GetGridDevicesAvailableTemplate` operationId).
 func (c *Client) GetGridDevicesAvailableTemplate(ctx context.Context, omadacId string, siteTemplateId string, siteId string, params *GetGridDevicesAvailableTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridDevicesAvailableTemplateRequest(c.Server, omadacId, siteTemplateId, siteId, params)
@@ -9482,6 +9768,8 @@ func (c *Client) GetGridDevicesAvailableTemplate(ctx context.Context, omadacId s
 }
 
 // GetGridDeviceTemplateDetail get device template
+//
+// get device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/detail (the `GetGridDeviceTemplateDetail` operationId).
 func (c *Client) GetGridDeviceTemplateDetail(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridDeviceTemplateDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9498,6 +9786,8 @@ func (c *Client) GetGridDeviceTemplateDetail(ctx context.Context, omadacId strin
 
 // DeleteDeviceTemplate delete device template
 //
+// delete device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `DeleteDeviceTemplate` operationId).
 func (c *Client) DeleteDeviceTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteDeviceTemplateRequest(c.Server, omadacId, siteTemplateId, deviceTemplateId)
@@ -9512,6 +9802,8 @@ func (c *Client) DeleteDeviceTemplate(ctx context.Context, omadacId string, site
 }
 
 // ModifyDeviceTemplateWithBody modify device template
+//
+// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9530,6 +9822,8 @@ func (c *Client) ModifyDeviceTemplateWithBody(ctx context.Context, omadacId stri
 
 // ModifyDeviceTemplate modify device template
 //
+// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `ModifyDeviceTemplate` operationId).
@@ -9547,7 +9841,7 @@ func (c *Client) ModifyDeviceTemplate(ctx context.Context, omadacId string, site
 
 // GetGridDeviceTemplateAvailableDevices Get deviceTemplate's available devices
 //
-// Get deviceTemplate's available devices.
+// Get deviceTemplate's available devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId}/available-bind-devices (the `GetGridDeviceTemplateAvailableDevices` operationId).
 func (c *Client) GetGridDeviceTemplateAvailableDevices(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *GetGridDeviceTemplateAvailableDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9564,7 +9858,7 @@ func (c *Client) GetGridDeviceTemplateAvailableDevices(ctx context.Context, omad
 
 // DeviceTemplateBindDeviceBatchWithBody Device template batch bind devices
 //
-// Device template batch bind devices.
+// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9583,7 +9877,7 @@ func (c *Client) DeviceTemplateBindDeviceBatchWithBody(ctx context.Context, omad
 
 // DeviceTemplateBindDeviceBatch Device template batch bind devices
 //
-// Device template batch bind devices.
+// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9602,7 +9896,7 @@ func (c *Client) DeviceTemplateBindDeviceBatch(ctx context.Context, omadacId str
 
 // DeviceTemplateSyncConfigBatchWithBody Device template batch sync config to devices
 //
-// Device template batch sync config to devices.
+// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9621,7 +9915,7 @@ func (c *Client) DeviceTemplateSyncConfigBatchWithBody(ctx context.Context, omad
 
 // DeviceTemplateSyncConfigBatch Device template batch sync config to devices
 //
-// Device template batch sync config to devices.
+// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9640,7 +9934,7 @@ func (c *Client) DeviceTemplateSyncConfigBatch(ctx context.Context, omadacId str
 
 // DeviceTemplateUnbindDeviceBatchWithBody Device template batch unbind devices
 //
-// Device template batch unbind devices.
+// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9659,7 +9953,7 @@ func (c *Client) DeviceTemplateUnbindDeviceBatchWithBody(ctx context.Context, om
 
 // DeviceTemplateUnbindDeviceBatch Device template batch unbind devices
 //
-// Device template batch unbind devices.
+// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9678,7 +9972,7 @@ func (c *Client) DeviceTemplateUnbindDeviceBatch(ctx context.Context, omadacId s
 
 // GetGridDeviceTemplateBoundDevices Get deviceTemplate's bound devices
 //
-// Get deviceTemplate's bound devices.
+// Get deviceTemplate's bound devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId}/bound-devices (the `GetGridDeviceTemplateBoundDevices` operationId).
 func (c *Client) GetGridDeviceTemplateBoundDevices(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *GetGridDeviceTemplateBoundDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9695,6 +9989,8 @@ func (c *Client) GetGridDeviceTemplateBoundDevices(ctx context.Context, omadacId
 
 // GetSiteTemplateDstInfo Get daylight saving time information for the Site template configuration
 //
+// Get daylight saving time information for the Site template configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/dst-info (the `GetSiteTemplateDstInfo` operationId).
 func (c *Client) GetSiteTemplateDstInfo(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateDstInfoRequest(c.Server, omadacId, siteTemplateId)
@@ -9710,7 +10006,7 @@ func (c *Client) GetSiteTemplateDstInfo(ctx context.Context, omadacId string, si
 
 // ModifySiteTemplateGeneralConfigWithBody Modify the general configuration settings of the Site template
 //
-// Modify the general configuration settings of the Site template.
+// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9730,7 +10026,7 @@ func (c *Client) ModifySiteTemplateGeneralConfigWithBody(ctx context.Context, om
 
 // ModifySiteTemplateGeneralConfig Modify the general configuration settings of the Site template
 //
-// Modify the general configuration settings of the Site template.
+// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9750,6 +10046,8 @@ func (c *Client) ModifySiteTemplateGeneralConfig(ctx context.Context, omadacId s
 
 // GetSiteTemplateJumboSetting Get site template jumbo setting
 //
+// Get site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `GetSiteTemplateJumboSetting` operationId).
 func (c *Client) GetSiteTemplateJumboSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateJumboSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -9764,6 +10062,8 @@ func (c *Client) GetSiteTemplateJumboSetting(ctx context.Context, omadacId strin
 }
 
 // UpdateSiteTemplateJumboSettingWithBody Modify site template jumbo setting
+//
+// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9782,6 +10082,8 @@ func (c *Client) UpdateSiteTemplateJumboSettingWithBody(ctx context.Context, oma
 
 // UpdateSiteTemplateJumboSetting Modify site template jumbo setting
 //
+// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `UpdateSiteTemplateJumboSetting` operationId).
@@ -9799,6 +10101,8 @@ func (c *Client) UpdateSiteTemplateJumboSetting(ctx context.Context, omadacId st
 
 // GetSiteTemplateLagHashAlgSetting Get site template lag hash alg setting
 //
+// Get site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lag-hash-alg (the `GetSiteTemplateLagHashAlgSetting` operationId).
 func (c *Client) GetSiteTemplateLagHashAlgSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateLagHashAlgSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -9813,6 +10117,8 @@ func (c *Client) GetSiteTemplateLagHashAlgSetting(ctx context.Context, omadacId 
 }
 
 // UpdateSiteTemplateLagHashAlgSettingWithBody Modify site template lag hash alg setting
+//
+// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9831,6 +10137,8 @@ func (c *Client) UpdateSiteTemplateLagHashAlgSettingWithBody(ctx context.Context
 
 // UpdateSiteTemplateLagHashAlgSetting Modify site template lag hash alg setting
 //
+// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lag-hash-alg (the `UpdateSiteTemplateLagHashAlgSetting` operationId).
@@ -9848,6 +10156,8 @@ func (c *Client) UpdateSiteTemplateLagHashAlgSetting(ctx context.Context, omadac
 
 // GetSiteTemplateLedSetting Get site template led setting
 //
+// Get site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `GetSiteTemplateLedSetting` operationId).
 func (c *Client) GetSiteTemplateLedSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateLedSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -9862,6 +10172,8 @@ func (c *Client) GetSiteTemplateLedSetting(ctx context.Context, omadacId string,
 }
 
 // UpdateSiteTemplateLedSettingWithBody Modify site template led setting
+//
+// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9880,6 +10192,8 @@ func (c *Client) UpdateSiteTemplateLedSettingWithBody(ctx context.Context, omada
 
 // UpdateSiteTemplateLedSetting Modify site template led setting
 //
+// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `UpdateSiteTemplateLedSetting` operationId).
@@ -9897,6 +10211,8 @@ func (c *Client) UpdateSiteTemplateLedSetting(ctx context.Context, omadacId stri
 
 // GetLldpTemplateSetting Get site template lldp setting
 //
+// Get site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lldp (the `GetLldpTemplateSetting` operationId).
 func (c *Client) GetLldpTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLldpTemplateSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -9911,6 +10227,8 @@ func (c *Client) GetLldpTemplateSetting(ctx context.Context, omadacId string, si
 }
 
 // UpdateLldpTemplateSettingWithBody Modify site template lldp setting
+//
+// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9929,6 +10247,8 @@ func (c *Client) UpdateLldpTemplateSettingWithBody(ctx context.Context, omadacId
 
 // UpdateLldpTemplateSetting Modify site template lldp setting
 //
+// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lldp (the `UpdateLldpTemplateSetting` operationId).
@@ -9946,6 +10266,8 @@ func (c *Client) UpdateLldpTemplateSetting(ctx context.Context, omadacId string,
 
 // GetMeshTemplateSetting Get site template mesh setting
 //
+// Get site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mesh (the `GetMeshTemplateSetting` operationId).
 func (c *Client) GetMeshTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMeshTemplateSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -9961,7 +10283,7 @@ func (c *Client) GetMeshTemplateSetting(ctx context.Context, omadacId string, si
 
 // UpdateMeshTemplateSettingWithBody Modify site template mesh setmesh setting
 //
-// Modify site template mesh setting.
+// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9980,7 +10302,7 @@ func (c *Client) UpdateMeshTemplateSettingWithBody(ctx context.Context, omadacId
 
 // UpdateMeshTemplateSetting Modify site template mesh setmesh setting
 //
-// Modify site template mesh setting.
+// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9999,7 +10321,7 @@ func (c *Client) UpdateMeshTemplateSetting(ctx context.Context, omadacId string,
 
 // BatchSyncSiteWithTemplateWithBody Batch sync site settings with the site template
 //
-// Batch sync site settings with the site template.
+// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10018,7 +10340,7 @@ func (c *Client) BatchSyncSiteWithTemplateWithBody(ctx context.Context, omadacId
 
 // BatchSyncSiteWithTemplate Batch sync site settings with the site template
 //
-// Batch sync site settings with the site template.
+// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10037,6 +10359,8 @@ func (c *Client) BatchSyncSiteWithTemplate(ctx context.Context, omadacId string,
 
 // GetMulticastRateLimitTemplateByOpenApi Get site template multicast rate limit setting
 //
+// Get site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `GetMulticastRateLimitTemplateByOpenApi` operationId).
 func (c *Client) GetMulticastRateLimitTemplateByOpenApi(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMulticastRateLimitTemplateByOpenApiRequest(c.Server, omadacId, siteTemplateId)
@@ -10051,6 +10375,8 @@ func (c *Client) GetMulticastRateLimitTemplateByOpenApi(ctx context.Context, oma
 }
 
 // UpdateMcastRateLimitSettingTemplateByOpenApiWithBody Modify site template multicast rate limit setting
+//
+// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10069,6 +10395,8 @@ func (c *Client) UpdateMcastRateLimitSettingTemplateByOpenApiWithBody(ctx contex
 
 // UpdateMcastRateLimitSettingTemplateByOpenApi Modify site template multicast rate limit setting
 //
+// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingTemplateByOpenApi` operationId).
@@ -10086,6 +10414,8 @@ func (c *Client) UpdateMcastRateLimitSettingTemplateByOpenApi(ctx context.Contex
 
 // GetSiteTemplateRememberSettingByOpenApi Query site template setting exist or not
 //
+// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remember-device (the `GetSiteTemplateRememberSettingByOpenApi` operationId).
 func (c *Client) GetSiteTemplateRememberSettingByOpenApi(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateRememberSettingByOpenApiRequest(c.Server, omadacId, siteTemplateId)
@@ -10100,6 +10430,8 @@ func (c *Client) GetSiteTemplateRememberSettingByOpenApi(ctx context.Context, om
 }
 
 // ModifySiteTemplateRememberSettingByOpenApiWithBody Modify site template remember device setting
+//
+// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10118,6 +10450,8 @@ func (c *Client) ModifySiteTemplateRememberSettingByOpenApiWithBody(ctx context.
 
 // ModifySiteTemplateRememberSettingByOpenApi Modify site template remember device setting
 //
+// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remember-device (the `ModifySiteTemplateRememberSettingByOpenApi` operationId).
@@ -10135,6 +10469,8 @@ func (c *Client) ModifySiteTemplateRememberSettingByOpenApi(ctx context.Context,
 
 // GetRemoteLoggingTemplateSetting Get site template remote logging setting
 //
+// Get site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `GetRemoteLoggingTemplateSetting` operationId).
 func (c *Client) GetRemoteLoggingTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRemoteLoggingTemplateSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -10149,6 +10485,8 @@ func (c *Client) GetRemoteLoggingTemplateSetting(ctx context.Context, omadacId s
 }
 
 // UpdateRemoteLoggingTemplateSettingWithBody Modify site template remote logging setting
+//
+// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10167,6 +10505,8 @@ func (c *Client) UpdateRemoteLoggingTemplateSettingWithBody(ctx context.Context,
 
 // UpdateRemoteLoggingTemplateSetting Modify site template remote logging setting
 //
+// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `UpdateRemoteLoggingTemplateSetting` operationId).
@@ -10184,6 +10524,8 @@ func (c *Client) UpdateRemoteLoggingTemplateSetting(ctx context.Context, omadacI
 
 // GetRoamingTemplateSetting Get site template roaming setting
 //
+// Get site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/roaming (the `GetRoamingTemplateSetting` operationId).
 func (c *Client) GetRoamingTemplateSetting(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRoamingTemplateSettingRequest(c.Server, omadacId, siteTemplateId)
@@ -10198,6 +10540,8 @@ func (c *Client) GetRoamingTemplateSetting(ctx context.Context, omadacId string,
 }
 
 // UpdateRoamingTemplateSettingWithBody Modify site template roaming setting
+//
+// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10216,6 +10560,8 @@ func (c *Client) UpdateRoamingTemplateSettingWithBody(ctx context.Context, omada
 
 // UpdateRoamingTemplateSetting Modify site template roaming setting
 //
+// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/roaming (the `UpdateRoamingTemplateSetting` operationId).
@@ -10233,7 +10579,7 @@ func (c *Client) UpdateRoamingTemplateSetting(ctx context.Context, omadacId stri
 
 // ModifySiteServiceTemplateWithBody Modify Site template service settings
 //
-// Modify Site template service settings.
+// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10253,7 +10599,7 @@ func (c *Client) ModifySiteServiceTemplateWithBody(ctx context.Context, omadacId
 
 // ModifySiteServiceTemplate Modify Site template service settings
 //
-// Modify Site template service settings.
+// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10273,7 +10619,7 @@ func (c *Client) ModifySiteServiceTemplate(ctx context.Context, omadacId string,
 
 // ModifySiteTemplateSettingWithBody Modify Site template settings
 //
-// Modify Site template settings.
+// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10293,7 +10639,7 @@ func (c *Client) ModifySiteTemplateSettingWithBody(ctx context.Context, omadacId
 
 // ModifySiteTemplateSetting Modify Site template settings
 //
-// Modify Site template settings.
+// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10313,7 +10659,7 @@ func (c *Client) ModifySiteTemplateSetting(ctx context.Context, omadacId string,
 
 // GetSiteTemplateConfiguration get site template settings
 //
-// get site template settings.
+// get site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/configuration (the `GetSiteTemplateConfiguration` operationId).
 func (c *Client) GetSiteTemplateConfiguration(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10330,6 +10676,8 @@ func (c *Client) GetSiteTemplateConfiguration(ctx context.Context, omadacId stri
 
 // GetExistSiteTemplateSettingByOpenApi Query site template setting exist or not
 //
+// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/exist (the `GetExistSiteTemplateSettingByOpenApi` operationId).
 func (c *Client) GetExistSiteTemplateSettingByOpenApi(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetExistSiteTemplateSettingByOpenApiRequest(c.Server, omadacId, siteTemplateId)
@@ -10344,6 +10692,8 @@ func (c *Client) GetExistSiteTemplateSettingByOpenApi(ctx context.Context, omada
 }
 
 // GetSiteTemplateGeneralConfig get site template general config
+//
+// get site template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/general/config (the `GetSiteTemplateGeneralConfig` operationId).
 func (c *Client) GetSiteTemplateGeneralConfig(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10360,7 +10710,7 @@ func (c *Client) GetSiteTemplateGeneralConfig(ctx context.Context, omadacId stri
 
 // GetNtpServerStatusTemplate Get template ntp server status
 //
-// Get template ntp server status.
+// Get template ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/ntp (the `GetNtpServerStatusTemplate` operationId).
 func (c *Client) GetNtpServerStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10377,6 +10727,8 @@ func (c *Client) GetNtpServerStatusTemplate(ctx context.Context, omadacId string
 
 // GetSiteTemplateService get site template service
 //
+// get site template service<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service (the `GetSiteTemplateService` operationId).
 func (c *Client) GetSiteTemplateService(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSiteTemplateServiceRequest(c.Server, omadacId, siteTemplateId)
@@ -10392,7 +10744,7 @@ func (c *Client) GetSiteTemplateService(ctx context.Context, omadacId string, si
 
 // GetSiteTemplateWirelessFeature get site template WirelessFeature
 //
-// get site template WirelessFeature.
+// get site template WirelessFeature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/wireless/feature (the `GetSiteTemplateWirelessFeature` operationId).
 func (c *Client) GetSiteTemplateWirelessFeature(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10409,7 +10761,7 @@ func (c *Client) GetSiteTemplateWirelessFeature(ctx context.Context, omadacId st
 
 // GetSiteTemplateSpecification Get siteTemplate functional specifications
 //
-// Get siteTemplate functional specifications(Return value only after adding a low-specification device).
+// Get siteTemplate functional specifications(Return value only after adding a low-specification device).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/specification (the `GetSiteTemplateSpecification` operationId).
 func (c *Client) GetSiteTemplateSpecification(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10426,7 +10778,7 @@ func (c *Client) GetSiteTemplateSpecification(ctx context.Context, omadacId stri
 
 // GetUnplacedSitePositions Obtain the geographic location information of unplaced Sites
 //
-// Obtain the geographic location information of unplaced Sites.
+// Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/unplaced-site-position (the `GetUnplacedSitePositions` operationId).
 func (c *Client) GetUnplacedSitePositions(ctx context.Context, omadacId string, params *GetUnplacedSitePositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17336,7 +17688,7 @@ type ClientWithResponsesInterface interface {
 
 	// MspBatchControllerWithBodyWithResponse Batch Processing MSP OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17345,7 +17697,7 @@ type ClientWithResponsesInterface interface {
 
 	// MspBatchControllerWithResponse Batch Processing MSP OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17354,12 +17706,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspClusterNodesInfoWithResponse Get msp cluster nodes information.
 	//
+	// Get msp cluster nodes information.<br/><br/>The interface requires one of the permissions: <br/>MSP Cluster View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/cluster/nodes/info (the `GetMspClusterNodesInfo` operationId).
 	GetMspClusterNodesInfoWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetMspClusterNodesInfoResponse, error)
 
 	// GetCustomerListWithResponse Get customer list
+	//
+	// Get customer list<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17368,7 +17724,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCustomerWithBodyWithResponse Create new customer
 	//
-	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17377,7 +17733,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCustomerWithResponse Create new customer
 	//
-	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+	// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17400,7 +17756,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCustomerWithResponse Delete an existing customer
 	//
-	// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+	// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34707  -  Need to delete all sites of this customer before deleting this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17409,6 +17765,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetCustomerDetailWithResponse Get customer info
 	//
+	// Get customer info<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId} (the `GetCustomerDetail` operationId).
@@ -17416,12 +17774,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCustomerWithBodyWithResponse Modify an existing customer
 	//
+	// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId} (the `ModifyCustomer` operationId).
 	ModifyCustomerWithBodyWithResponse(ctx context.Context, mspId string, customerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyCustomerResponse, error)
 
 	// ModifyCustomerWithResponse Modify an existing customer
+	//
+	// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17451,6 +17813,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteList1WithResponse Get msp site list
 	//
+	// Get msp site list<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/sites (the `GetSiteList1` operationId).
@@ -17458,7 +17822,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTags2WithResponse Get msp site tag list
 	//
-	// Get msp site tag list.
+	// Get msp site tag list.<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17467,7 +17831,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchControllerWithBodyWithResponse Batch Processing OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17476,7 +17840,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchControllerWithResponse Batch Processing OpenAPIs
 	//
-	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+	// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17485,7 +17849,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCustomersInGlobalHaveSiteTemplateModifyWithResponse Obtain the customer ID with permission to modify site templates
 	//
-	// Obtain the IDs of customers whose site templates the current user has permission to modify.
+	// Obtain the IDs of customers whose site templates the current user has permission to modify.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17494,7 +17858,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPlacedSitePositionsWithResponse Obtain the geographic location information of Placed Sites
 	//
-	// Obtain the geographic location information of Placed Sites in batches.
+	// Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17510,12 +17874,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteScenarioWithBodyWithResponse Delete site scenario
 	//
+	// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/scenarios (the `DeleteScenario` operationId).
 	DeleteScenarioWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteScenarioResponse, error)
 
 	// DeleteScenarioWithResponse Delete site scenario
+	//
+	// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17531,12 +17899,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddScenarioWithBodyWithResponse Create new scenario
 	//
+	// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/scenarios (the `AddScenario` operationId).
 	AddScenarioWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddScenarioResponse, error)
 
 	// AddScenarioWithResponse Create new scenario
+	//
+	// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17554,6 +17926,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSitesOverridesWithResponse get site overrides
 	//
+	// get site overrides<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/site-overrides (the `GetSitesOverrides` operationId).
@@ -17568,12 +17942,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateNewSiteWithBodyWithResponse Create new site
 	//
+	// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites (the `CreateNewSite` operationId).
 	CreateNewSiteWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateNewSiteResponse, error)
 
 	// CreateNewSiteWithResponse Create new site
+	//
+	// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17582,12 +17960,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSiteCopyWithBodyWithResponse Batch create sites by copying from existing site
 	//
+	// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/copy (the `BatchSiteCopy` operationId).
 	BatchSiteCopyWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchSiteCopyResponse, error)
 
 	// BatchSiteCopyWithResponse Batch create sites by copying from existing site
+	//
+	// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17596,7 +17978,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSiteImportWithBodyWithResponse Batch create sites by importing site backup files from file server
 	//
-	// Batch create sites by importing site backup files from file server.
+	// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17605,7 +17987,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSiteImportWithResponse Batch create sites by importing site backup files from file server
 	//
-	// Batch create sites by importing site backup files from file server.
+	// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17628,7 +18010,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTag1WithBodyWithResponse Delete an existing site tag
 	//
-	// Delete an existing site tag.
+	// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17637,7 +18019,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTag1WithResponse Delete an existing site tag
 	//
-	// Delete an existing site tag.
+	// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17646,7 +18028,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTags1WithResponse Get site tag list
 	//
-	// Get site tag list.
+	// Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17655,7 +18037,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTag1WithBodyWithResponse Modify an existing site tag
 	//
-	// Modify an existing site tag.
+	// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17664,7 +18046,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTag1WithResponse Modify an existing site tag
 	//
-	// Modify an existing site tag.
+	// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17673,7 +18055,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddTag1WithBodyWithResponse Create new site tag
 	//
-	// Create new site tag.
+	// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17682,7 +18064,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddTag1WithResponse Create new site tag
 	//
-	// Create new site tag.
+	// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17691,12 +18073,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateNewSiteByTemplateWithBodyWithResponse Create new site from site template
 	//
+	// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/template (the `CreateNewSiteByTemplate` operationId).
 	CreateNewSiteByTemplateWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateNewSiteByTemplateResponse, error)
 
 	// CreateNewSiteByTemplateWithResponse Create new site from site template
+	//
+	// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17705,12 +18091,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSiteWithResponse Delete an existing site
 	//
+	// Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId} (the `DeleteSite` operationId).
 	DeleteSiteWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*DeleteSiteResponse, error)
 
 	// GetSiteEntityWithResponse Get site info
+	//
+	// Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17719,12 +18109,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteEntityWithBodyWithResponse Modify an existing site
 	//
+	// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId} (the `UpdateSiteEntity` operationId).
 	UpdateSiteEntityWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSiteEntityResponse, error)
 
 	// UpdateSiteEntityWithResponse Modify an existing site
+	//
+	// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17733,12 +18127,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetBandSteeringSettingWithResponse Get site band steering setting
 	//
+	// Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `GetBandSteeringSetting` operationId).
 	GetBandSteeringSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetBandSteeringSettingResponse, error)
 
 	// UpdateBandSteeringSettingWithBodyWithResponse Modify site band steering setting
+	//
+	// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17747,12 +18145,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateBandSteeringSettingWithResponse Modify site band steering setting
 	//
+	// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `UpdateBandSteeringSetting` operationId).
 	UpdateBandSteeringSettingWithResponse(ctx context.Context, omadacId string, siteId string, body UpdateBandSteeringSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBandSteeringSettingResponse, error)
 
 	// GetBeaconControlSettingWithResponse Get site beacon control setting
+	//
+	// Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17761,12 +18163,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateBeaconControlSettingWithBodyWithResponse Modify site beacon control setting
 	//
+	// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/beacon-control (the `UpdateBeaconControlSetting` operationId).
 	UpdateBeaconControlSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateBeaconControlSettingResponse, error)
 
 	// UpdateBeaconControlSettingWithResponse Modify site beacon control setting
+	//
+	// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17782,7 +18188,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetChannelLimitSettingWithResponse Get site channel limit setting
 	//
-	// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config
+	// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17793,7 +18199,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateChannelLimitSettingWithBodyWithResponse Modify site channel limit setting
 	//
-	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17804,7 +18210,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateChannelLimitSettingWithResponse Modify site channel limit setting
 	//
-	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+	// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17815,6 +18221,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteDeviceAccountSettingWithResponse Get site device account setting
 	//
+	// Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/device-account (the `GetSiteDeviceAccountSetting` operationId).
@@ -17822,7 +18230,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteDeviceAccountSettingWithBodyWithResponse Update site device account setting
 	//
-	// Update site device account settin.
+	// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17831,7 +18239,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteDeviceAccountSettingWithResponse Update site device account setting
 	//
-	// Update site device account settin.
+	// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17847,7 +18255,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteInfoForAbnormalWithResponse Get the details of a site
 	//
-	// Get the details of a site in the Dashboard - site map.
+	// Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17856,12 +18264,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetJumboSettingWithResponse Get site jumbo setting
 	//
+	// Get site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `GetJumboSetting` operationId).
 	GetJumboSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetJumboSettingResponse, error)
 
 	// UpdateSiteJumboSettingWithBodyWithResponse Modify site jumbo setting
+	//
+	// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17870,12 +18282,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteJumboSettingWithResponse Modify site jumbo setting
 	//
+	// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `UpdateSiteJumboSetting` operationId).
 	UpdateSiteJumboSettingWithResponse(ctx context.Context, omadacId string, siteId string, body UpdateSiteJumboSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSiteJumboSettingResponse, error)
 
 	// GetLagHashAlgSettingWithResponse Get site lag hash algorithm setting
+	//
+	// Get site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17884,12 +18300,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteLagHashAlgSettingWithBodyWithResponse Modify site lag hash algorithm setting
 	//
+	// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg (the `UpdateSiteLagHashAlgSetting` operationId).
 	UpdateSiteLagHashAlgSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSiteLagHashAlgSettingResponse, error)
 
 	// UpdateSiteLagHashAlgSettingWithResponse Modify site lag hash algorithm setting
+	//
+	// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17898,12 +18318,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteLedSettingWithResponse Get site led setting
 	//
+	// Get site led setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/led (the `GetSiteLedSetting` operationId).
 	GetSiteLedSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetSiteLedSettingResponse, error)
 
 	// UpdateSiteLedSettingWithBodyWithResponse Modify site led setting
+	//
+	// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17912,12 +18336,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteLedSettingWithResponse Modify site led setting
 	//
+	// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/led (the `UpdateSiteLedSetting` operationId).
 	UpdateSiteLedSettingWithResponse(ctx context.Context, omadacId string, siteId string, body UpdateSiteLedSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSiteLedSettingResponse, error)
 
 	// GetLldpSettingWithResponse Get site lldp setting
+	//
+	// Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17926,12 +18354,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateLldpSettingWithBodyWithResponse Modify site lldp setting
 	//
+	// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/lldp (the `UpdateLldpSetting` operationId).
 	UpdateLldpSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLldpSettingResponse, error)
 
 	// UpdateLldpSettingWithResponse Modify site lldp setting
+	//
+	// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17940,12 +18372,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMeshSettingWithResponse Get site mesh setting
 	//
+	// Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `GetMeshSetting` operationId).
 	GetMeshSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetMeshSettingResponse, error)
 
 	// UpdateMeshSettingWithBodyWithResponse Modify site mesh setting
+	//
+	// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17954,12 +18390,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMeshSettingWithResponse Modify site mesh setting
 	//
+	// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `UpdateMeshSetting` operationId).
 	UpdateMeshSettingWithResponse(ctx context.Context, omadacId string, siteId string, body UpdateMeshSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMeshSettingResponse, error)
 
 	// GetMulticastRateLimitByOpenApiWithResponse Get site multicast rate limit setting
+	//
+	// Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17968,12 +18408,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMcastRateLimitSettingByOpenApiWithBodyWithResponse Modify site multicast rate limit setting
 	//
+	// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingByOpenApi` operationId).
 	UpdateMcastRateLimitSettingByOpenApiWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMcastRateLimitSettingByOpenApiResponse, error)
 
 	// UpdateMcastRateLimitSettingByOpenApiWithResponse Modify site multicast rate limit setting
+	//
+	// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17982,12 +18426,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortalLogoutDomainSettingWithResponse Get portal logout domain setting
 	//
+	// Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `GetPortalLogoutDomainSetting` operationId).
 	GetPortalLogoutDomainSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetPortalLogoutDomainSettingResponse, error)
 
 	// UpdatePortalLogoutDomainSettingWithBodyWithResponse Modify portal logout domain setting
+	//
+	// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17996,6 +18444,8 @@ type ClientWithResponsesInterface interface {
 
 	// UpdatePortalLogoutDomainSettingWithResponse Modify portal logout domain setting
 	//
+	// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `UpdatePortalLogoutDomainSetting` operationId).
@@ -18003,7 +18453,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNetworkWizardDefaultNetworkWithResponse Get default network of the network wizard
 	//
-	// Get default network of the network wizard.
+	// Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18012,12 +18462,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteRememberSettingByOpenApiWithResponse Get site remember device setting
 	//
+	// Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `GetSiteRememberSettingByOpenApi` operationId).
 	GetSiteRememberSettingByOpenApiWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetSiteRememberSettingByOpenApiResponse, error)
 
 	// ModifySiteRememberSettingByOpenApiWithBodyWithResponse Modify site remember device setting
+	//
+	// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18026,12 +18480,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteRememberSettingByOpenApiWithResponse Modify site remember device setting
 	//
+	// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `ModifySiteRememberSettingByOpenApi` operationId).
 	ModifySiteRememberSettingByOpenApiWithResponse(ctx context.Context, omadacId string, siteId string, body ModifySiteRememberSettingByOpenApiJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifySiteRememberSettingByOpenApiResponse, error)
 
 	// GetRemoteLoggingSettingWithResponse Get site remote logging setting
+	//
+	// Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18040,12 +18498,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateRemoteLoggingSettingWithBodyWithResponse Modify site remote logging setting
 	//
+	// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remote-logging (the `UpdateRemoteLoggingSetting` operationId).
 	UpdateRemoteLoggingSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRemoteLoggingSettingResponse, error)
 
 	// UpdateRemoteLoggingSettingWithResponse Modify site remote logging setting
+	//
+	// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18054,12 +18516,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRoamingSettingWithResponse Get site roaming setting
 	//
+	// Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `GetRoamingSetting` operationId).
 	GetRoamingSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetRoamingSettingResponse, error)
 
 	// UpdateRoamingSettingWithBodyWithResponse Modify site roaming setting
+	//
+	// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18068,6 +18534,8 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateRoamingSettingWithResponse Modify site roaming setting
 	//
+	// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `UpdateRoamingSetting` operationId).
@@ -18075,7 +18543,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportSiteRogueApZipFileWithResponse Export site Rogue AP scan results
 	//
-	// Export site Rogue AP scan results.
+	// Export site Rogue AP scan results.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18084,12 +18552,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDisasterModeStatusWithResponse Get the status of disaster modes in Japan
 	//
+	// Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `GetDisasterModeStatus` operationId).
 	GetDisasterModeStatusWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetDisasterModeStatusResponse, error)
 
 	// ModifyDisasterModeStatusWithBodyWithResponse Modify the status of disaster modes in Japan
+	//
+	// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18098,12 +18570,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDisasterModeStatusWithResponse Modify the status of disaster modes in Japan
 	//
+	// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `ModifyDisasterModeStatus` operationId).
 	ModifyDisasterModeStatusWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyDisasterModeStatusJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyDisasterModeStatusResponse, error)
 
 	// GetExistSiteSettingByOpenApiWithResponse Query site setting exist or not
+	//
+	// Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18112,7 +18588,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNtpServerStatusWithResponse Get ntp server status
 	//
-	// Get ntp server status.
+	// Get ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18121,6 +18597,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteWirelessFeaturePingPangEnableWithResponse enable the site setting of ping pang suppression
 	//
+	// enable the site setting of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/>Network Config Page Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable (the `ModifySiteWirelessFeaturePingPangEnable` operationId).
@@ -18128,7 +18606,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteSpecificationWithResponse Get site functional specifications
 	//
-	// Get site functional specifications(Return value only after adopting low-specification equipment).
+	// Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18146,12 +18624,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteUrlByOpenApiWithResponse Get site url
 	//
+	// Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url (the `GetSiteUrlByOpenApi` operationId).
 	GetSiteUrlByOpenApiWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetSiteUrlByOpenApiResponse, error)
 
 	// GetSiteTemplateListWithResponse Get site template list
+	//
+	// Get site template list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18160,12 +18642,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateNewSiteTemplateWithBodyWithResponse Create new site template
 	//
+	// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates (the `CreateNewSiteTemplate` operationId).
 	CreateNewSiteTemplateWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateNewSiteTemplateResponse, error)
 
 	// CreateNewSiteTemplateWithResponse Create new site template
+	//
+	// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18174,7 +18660,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateAllModulesWithResponse Get all function modules which can be selected when creating site template
 	//
-	// Get all function modules which can be selected when creating site template.
+	// Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18183,7 +18669,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateModulesWithResponse Get function modules which can be selected when creating site template
 	//
-	// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.
+	// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18194,12 +18680,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSiteTemplateWithResponse Delete an existing site template
 	//
+	// Delete an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `DeleteSiteTemplate` operationId).
 	DeleteSiteTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*DeleteSiteTemplateResponse, error)
 
 	// GetSiteTemplateEntityWithResponse Get site template info
+	//
+	// Get site template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18208,12 +18698,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteTemplateEntityWithBodyWithResponse Modify an existing site template
 	//
+	// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `UpdateSiteTemplateEntity` operationId).
 	UpdateSiteTemplateEntityWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSiteTemplateEntityResponse, error)
 
 	// UpdateSiteTemplateEntityWithResponse Modify an existing site template
+	//
+	// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18222,7 +18716,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAvailableSiteToBindWithResponse Get available site to bind template
 	//
-	// Get available site to bind template.
+	// Get available site to bind template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18231,12 +18725,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetValidDeviceModelWithResponse get valid device template
 	//
+	// get valid device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-devicemodels (the `GetValidDeviceModel` operationId).
 	GetValidDeviceModelWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetValidDeviceModelResponse, error)
 
 	// UpdateBandSteeringTemplateSettingWithBodyWithResponse Modify site template band steering setting
+	//
+	// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18245,6 +18743,8 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateBandSteeringTemplateSettingWithResponse Modify site template band steering setting
 	//
+	// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/band-steering (the `UpdateBandSteeringTemplateSetting` operationId).
@@ -18252,7 +18752,7 @@ type ClientWithResponsesInterface interface {
 
 	// UnbindSiteWithBodyWithResponse Batch unbind sites from a site template
 	//
-	// Batch unbind sites from a site template.
+	// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18261,7 +18761,7 @@ type ClientWithResponsesInterface interface {
 
 	// UnbindSiteWithResponse Batch unbind sites from a site template
 	//
-	// Batch unbind sites from a site template.
+	// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18270,12 +18770,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateBeaconControlTemplateSettingWithBodyWithResponse Modify site template beacon control setting
 	//
+	// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/beacon-control (the `UpdateBeaconControlTemplateSetting` operationId).
 	UpdateBeaconControlTemplateSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateBeaconControlTemplateSettingResponse, error)
 
 	// UpdateBeaconControlTemplateSettingWithResponse Modify site template beacon control setting
+	//
+	// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18284,7 +18788,7 @@ type ClientWithResponsesInterface interface {
 
 	// BindSiteTemplateWithBodyWithResponse Bind site with a site template
 	//
-	// Bind site with a site template.
+	// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18293,7 +18797,7 @@ type ClientWithResponsesInterface interface {
 
 	// BindSiteTemplateWithResponse Bind site with a site template
 	//
-	// Bind site with a site template.
+	// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18302,7 +18806,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBoundSitesWithResponse Get sites info which bound to the site template
 	//
-	// Get sites info which bound to the site template.
+	// Get sites info which bound to the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18311,6 +18815,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateSettingCapWithResponse Get siteTemplate capabilities.
 	//
+	// Get siteTemplate capabilities.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/capacity (the `GetSiteTemplateSettingCap` operationId).
@@ -18318,7 +18824,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetChannelLimitTemplateSettingWithResponse Get site template channel limit setting
 	//
-	// Get site template channel limit settingThis interface has been deprecated.
+	// Get site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18329,7 +18835,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateChannelLimitTemplateSettingWithBodyWithResponse Modify site template channel limit setting
 	//
-	// Modify site template channel limit settingThis interface has been deprecated.
+	// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18338,7 +18844,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateChannelLimitTemplateSettingWithResponse Modify site template channel limit setting
 	//
-	// Modify site template channel limit settingThis interface has been deprecated.
+	// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18347,7 +18853,7 @@ type ClientWithResponsesInterface interface {
 
 	// CopySiteTemplateWithBodyWithResponse Create Site Template by copying exist site template
 	//
-	// Create Site Template by copying exist site template.
+	// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18356,7 +18862,7 @@ type ClientWithResponsesInterface interface {
 
 	// CopySiteTemplateWithResponse Create Site Template by copying exist site template
 	//
-	// Create Site Template by copying exist site template.
+	// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18365,7 +18871,7 @@ type ClientWithResponsesInterface interface {
 
 	// CopySiteTemplateToCustomersWithBodyWithResponse Copy site template to customers
 	//
-	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18374,7 +18880,7 @@ type ClientWithResponsesInterface interface {
 
 	// CopySiteTemplateToCustomersWithResponse Copy site template to customers
 	//
-	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+	// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18383,7 +18889,7 @@ type ClientWithResponsesInterface interface {
 
 	// BoundSiteExistUnSupportRadSecDeviceWithResponse Check for unsupported RadSec devices in the bound sites.
 	//
-	// Get the result of detecting devices in the bound sites that do not support the RadSec feature.
+	// Get the result of detecting devices in the bound sites that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18392,7 +18898,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDeviceTemplateWithResponse Get deviceTemplate info list
 	//
-	// Get deviceTemplate info list.
+	// Get deviceTemplate info list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18401,12 +18907,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDeviceTemplateWithBodyWithResponse create device template
 	//
+	// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates (the `CreateDeviceTemplate` operationId).
 	CreateDeviceTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDeviceTemplateResponse, error)
 
 	// CreateDeviceTemplateWithResponse create device template
+	//
+	// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18415,12 +18925,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDevicesAvailableTemplateWithResponse get the devices on the site and the templates that can be bound
 	//
+	// get the devices on the site and the templates that can be bound<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/available-devices/{siteId} (the `GetGridDevicesAvailableTemplate` operationId).
 	GetGridDevicesAvailableTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, siteId string, params *GetGridDevicesAvailableTemplateParams, reqEditors ...RequestEditorFn) (*GetGridDevicesAvailableTemplateResponse, error)
 
 	// GetGridDeviceTemplateDetailWithResponse get device template
+	//
+	// get device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18429,12 +18943,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDeviceTemplateWithResponse delete device template
 	//
+	// delete device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `DeleteDeviceTemplate` operationId).
 	DeleteDeviceTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*DeleteDeviceTemplateResponse, error)
 
 	// ModifyDeviceTemplateWithBodyWithResponse modify device template
+	//
+	// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18443,6 +18961,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDeviceTemplateWithResponse modify device template
 	//
+	// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `ModifyDeviceTemplate` operationId).
@@ -18450,7 +18970,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDeviceTemplateAvailableDevicesWithResponse Get deviceTemplate's available devices
 	//
-	// Get deviceTemplate's available devices.
+	// Get deviceTemplate's available devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18459,7 +18979,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeviceTemplateBindDeviceBatchWithBodyWithResponse Device template batch bind devices
 	//
-	// Device template batch bind devices.
+	// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18468,7 +18988,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeviceTemplateBindDeviceBatchWithResponse Device template batch bind devices
 	//
-	// Device template batch bind devices.
+	// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18477,7 +18997,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeviceTemplateSyncConfigBatchWithBodyWithResponse Device template batch sync config to devices
 	//
-	// Device template batch sync config to devices.
+	// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18486,7 +19006,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeviceTemplateSyncConfigBatchWithResponse Device template batch sync config to devices
 	//
-	// Device template batch sync config to devices.
+	// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18495,7 +19015,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeviceTemplateUnbindDeviceBatchWithBodyWithResponse Device template batch unbind devices
 	//
-	// Device template batch unbind devices.
+	// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18504,7 +19024,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeviceTemplateUnbindDeviceBatchWithResponse Device template batch unbind devices
 	//
-	// Device template batch unbind devices.
+	// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18513,7 +19033,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDeviceTemplateBoundDevicesWithResponse Get deviceTemplate's bound devices
 	//
-	// Get deviceTemplate's bound devices.
+	// Get deviceTemplate's bound devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18522,6 +19042,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateDstInfoWithResponse Get daylight saving time information for the Site template configuration
 	//
+	// Get daylight saving time information for the Site template configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/dst-info (the `GetSiteTemplateDstInfo` operationId).
@@ -18529,7 +19051,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteTemplateGeneralConfigWithBodyWithResponse Modify the general configuration settings of the Site template
 	//
-	// Modify the general configuration settings of the Site template.
+	// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18540,7 +19062,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteTemplateGeneralConfigWithResponse Modify the general configuration settings of the Site template
 	//
-	// Modify the general configuration settings of the Site template.
+	// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18551,12 +19073,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateJumboSettingWithResponse Get site template jumbo setting
 	//
+	// Get site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `GetSiteTemplateJumboSetting` operationId).
 	GetSiteTemplateJumboSettingWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetSiteTemplateJumboSettingResponse, error)
 
 	// UpdateSiteTemplateJumboSettingWithBodyWithResponse Modify site template jumbo setting
+	//
+	// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18565,12 +19091,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteTemplateJumboSettingWithResponse Modify site template jumbo setting
 	//
+	// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `UpdateSiteTemplateJumboSetting` operationId).
 	UpdateSiteTemplateJumboSettingWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body UpdateSiteTemplateJumboSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSiteTemplateJumboSettingResponse, error)
 
 	// GetSiteTemplateLagHashAlgSettingWithResponse Get site template lag hash alg setting
+	//
+	// Get site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18579,12 +19109,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteTemplateLagHashAlgSettingWithBodyWithResponse Modify site template lag hash alg setting
 	//
+	// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lag-hash-alg (the `UpdateSiteTemplateLagHashAlgSetting` operationId).
 	UpdateSiteTemplateLagHashAlgSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSiteTemplateLagHashAlgSettingResponse, error)
 
 	// UpdateSiteTemplateLagHashAlgSettingWithResponse Modify site template lag hash alg setting
+	//
+	// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18593,12 +19127,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateLedSettingWithResponse Get site template led setting
 	//
+	// Get site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `GetSiteTemplateLedSetting` operationId).
 	GetSiteTemplateLedSettingWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetSiteTemplateLedSettingResponse, error)
 
 	// UpdateSiteTemplateLedSettingWithBodyWithResponse Modify site template led setting
+	//
+	// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18607,12 +19145,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSiteTemplateLedSettingWithResponse Modify site template led setting
 	//
+	// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `UpdateSiteTemplateLedSetting` operationId).
 	UpdateSiteTemplateLedSettingWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body UpdateSiteTemplateLedSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSiteTemplateLedSettingResponse, error)
 
 	// GetLldpTemplateSettingWithResponse Get site template lldp setting
+	//
+	// Get site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18621,12 +19163,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateLldpTemplateSettingWithBodyWithResponse Modify site template lldp setting
 	//
+	// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lldp (the `UpdateLldpTemplateSetting` operationId).
 	UpdateLldpTemplateSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLldpTemplateSettingResponse, error)
 
 	// UpdateLldpTemplateSettingWithResponse Modify site template lldp setting
+	//
+	// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18635,6 +19181,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetMeshTemplateSettingWithResponse Get site template mesh setting
 	//
+	// Get site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mesh (the `GetMeshTemplateSetting` operationId).
@@ -18642,7 +19190,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMeshTemplateSettingWithBodyWithResponse Modify site template mesh setmesh setting
 	//
-	// Modify site template mesh setting.
+	// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18651,7 +19199,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMeshTemplateSettingWithResponse Modify site template mesh setmesh setting
 	//
-	// Modify site template mesh setting.
+	// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18660,7 +19208,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSyncSiteWithTemplateWithBodyWithResponse Batch sync site settings with the site template
 	//
-	// Batch sync site settings with the site template.
+	// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18669,7 +19217,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSyncSiteWithTemplateWithResponse Batch sync site settings with the site template
 	//
-	// Batch sync site settings with the site template.
+	// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18678,12 +19226,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetMulticastRateLimitTemplateByOpenApiWithResponse Get site template multicast rate limit setting
 	//
+	// Get site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `GetMulticastRateLimitTemplateByOpenApi` operationId).
 	GetMulticastRateLimitTemplateByOpenApiWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetMulticastRateLimitTemplateByOpenApiResponse, error)
 
 	// UpdateMcastRateLimitSettingTemplateByOpenApiWithBodyWithResponse Modify site template multicast rate limit setting
+	//
+	// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18692,12 +19244,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMcastRateLimitSettingTemplateByOpenApiWithResponse Modify site template multicast rate limit setting
 	//
+	// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingTemplateByOpenApi` operationId).
 	UpdateMcastRateLimitSettingTemplateByOpenApiWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body UpdateMcastRateLimitSettingTemplateByOpenApiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMcastRateLimitSettingTemplateByOpenApiResponse, error)
 
 	// GetSiteTemplateRememberSettingByOpenApiWithResponse Query site template setting exist or not
+	//
+	// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18706,12 +19262,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteTemplateRememberSettingByOpenApiWithBodyWithResponse Modify site template remember device setting
 	//
+	// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remember-device (the `ModifySiteTemplateRememberSettingByOpenApi` operationId).
 	ModifySiteTemplateRememberSettingByOpenApiWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySiteTemplateRememberSettingByOpenApiResponse, error)
 
 	// ModifySiteTemplateRememberSettingByOpenApiWithResponse Modify site template remember device setting
+	//
+	// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18720,12 +19280,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetRemoteLoggingTemplateSettingWithResponse Get site template remote logging setting
 	//
+	// Get site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `GetRemoteLoggingTemplateSetting` operationId).
 	GetRemoteLoggingTemplateSettingWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetRemoteLoggingTemplateSettingResponse, error)
 
 	// UpdateRemoteLoggingTemplateSettingWithBodyWithResponse Modify site template remote logging setting
+	//
+	// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18734,12 +19298,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateRemoteLoggingTemplateSettingWithResponse Modify site template remote logging setting
 	//
+	// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `UpdateRemoteLoggingTemplateSetting` operationId).
 	UpdateRemoteLoggingTemplateSettingWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body UpdateRemoteLoggingTemplateSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRemoteLoggingTemplateSettingResponse, error)
 
 	// GetRoamingTemplateSettingWithResponse Get site template roaming setting
+	//
+	// Get site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18748,12 +19316,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateRoamingTemplateSettingWithBodyWithResponse Modify site template roaming setting
 	//
+	// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/roaming (the `UpdateRoamingTemplateSetting` operationId).
 	UpdateRoamingTemplateSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoamingTemplateSettingResponse, error)
 
 	// UpdateRoamingTemplateSettingWithResponse Modify site template roaming setting
+	//
+	// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18762,7 +19334,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteServiceTemplateWithBodyWithResponse Modify Site template service settings
 	//
-	// Modify Site template service settings.
+	// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18773,7 +19345,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteServiceTemplateWithResponse Modify Site template service settings
 	//
-	// Modify Site template service settings.
+	// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18784,7 +19356,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteTemplateSettingWithBodyWithResponse Modify Site template settings
 	//
-	// Modify Site template settings.
+	// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18795,7 +19367,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySiteTemplateSettingWithResponse Modify Site template settings
 	//
-	// Modify Site template settings.
+	// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18806,7 +19378,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateConfigurationWithResponse get site template settings
 	//
-	// get site template settings.
+	// get site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18815,12 +19387,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetExistSiteTemplateSettingByOpenApiWithResponse Query site template setting exist or not
 	//
+	// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/exist (the `GetExistSiteTemplateSettingByOpenApi` operationId).
 	GetExistSiteTemplateSettingByOpenApiWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetExistSiteTemplateSettingByOpenApiResponse, error)
 
 	// GetSiteTemplateGeneralConfigWithResponse get site template general config
+	//
+	// get site template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18829,7 +19405,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNtpServerStatusTemplateWithResponse Get template ntp server status
 	//
-	// Get template ntp server status.
+	// Get template ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18838,6 +19414,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateServiceWithResponse get site template service
 	//
+	// get site template service<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service (the `GetSiteTemplateService` operationId).
@@ -18845,7 +19423,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateWirelessFeatureWithResponse get site template WirelessFeature
 	//
-	// get site template WirelessFeature.
+	// get site template WirelessFeature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18854,7 +19432,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSiteTemplateSpecificationWithResponse Get siteTemplate functional specifications
 	//
-	// Get siteTemplate functional specifications(Return value only after adding a low-specification device).
+	// Get siteTemplate functional specifications(Return value only after adding a low-specification device).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18863,7 +19441,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUnplacedSitePositionsWithResponse Obtain the geographic location information of unplaced Sites
 	//
-	// Obtain the geographic location information of unplaced Sites.
+	// Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23565,7 +24143,7 @@ func (r GetUnplacedSitePositionsResponse) ContentType() string {
 
 // MspBatchControllerWithBodyWithResponse Batch Processing MSP OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23580,7 +24158,7 @@ func (c *ClientWithResponses) MspBatchControllerWithBodyWithResponse(ctx context
 
 // MspBatchControllerWithResponse Batch Processing MSP OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same MSP controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23595,6 +24173,8 @@ func (c *ClientWithResponses) MspBatchControllerWithResponse(ctx context.Context
 
 // GetMspClusterNodesInfoWithResponse Get msp cluster nodes information.
 //
+// Get msp cluster nodes information.<br/><br/>The interface requires one of the permissions: <br/>MSP Cluster View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/cluster/nodes/info (the `GetMspClusterNodesInfo` operationId).
@@ -23607,6 +24187,8 @@ func (c *ClientWithResponses) GetMspClusterNodesInfoWithResponse(ctx context.Con
 }
 
 // GetCustomerListWithResponse Get customer list
+//
+// Get customer list<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23621,7 +24203,7 @@ func (c *ClientWithResponses) GetCustomerListWithResponse(ctx context.Context, m
 
 // CreateCustomerWithBodyWithResponse Create new customer
 //
-// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23636,7 +24218,7 @@ func (c *ClientWithResponses) CreateCustomerWithBodyWithResponse(ctx context.Con
 
 // CreateCustomerWithResponse Create new customer
 //
-// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+// Create new customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30145  -  The number of omadacs has reached the limit.<br/>-34706  -  This name already exists. Please enter another name for this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23677,7 +24259,7 @@ func (c *ClientWithResponses) CopyCustomerWithResponse(ctx context.Context, mspI
 
 // DeleteCustomerWithResponse Delete an existing customer
 //
-// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)
+// Delete an existing customer(This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.)<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34707  -  Need to delete all sites of this customer before deleting this customer.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23692,6 +24274,8 @@ func (c *ClientWithResponses) DeleteCustomerWithResponse(ctx context.Context, ms
 
 // GetCustomerDetailWithResponse Get customer info
 //
+// Get customer info<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId} (the `GetCustomerDetail` operationId).
@@ -23705,6 +24289,8 @@ func (c *ClientWithResponses) GetCustomerDetailWithResponse(ctx context.Context,
 
 // ModifyCustomerWithBodyWithResponse Modify an existing customer
 //
+// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/customers/{customerId} (the `ModifyCustomer` operationId).
@@ -23717,6 +24303,8 @@ func (c *ClientWithResponses) ModifyCustomerWithBodyWithResponse(ctx context.Con
 }
 
 // ModifyCustomerWithResponse Modify an existing customer
+//
+// Modify an existing customer<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34706  -  This name already exists. Please enter another name for this customer.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23770,6 +24358,8 @@ func (c *ClientWithResponses) GetMspOswPortLayoutVOWithResponse(ctx context.Cont
 
 // GetSiteList1WithResponse Get msp site list
 //
+// Get msp site list<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/sites (the `GetSiteList1` operationId).
@@ -23783,7 +24373,7 @@ func (c *ClientWithResponses) GetSiteList1WithResponse(ctx context.Context, mspI
 
 // GetTags2WithResponse Get msp site tag list
 //
-// Get msp site tag list.
+// Get msp site tag list.<br/><br/>The interface requires one of the permissions: <br/>MSP Site Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23798,7 +24388,7 @@ func (c *ClientWithResponses) GetTags2WithResponse(ctx context.Context, mspId st
 
 // BatchControllerWithBodyWithResponse Batch Processing OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23813,7 +24403,7 @@ func (c *ClientWithResponses) BatchControllerWithBodyWithResponse(ctx context.Co
 
 // BatchControllerWithResponse Batch Processing OpenAPIs
 //
-// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.
+// Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported request path.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23828,7 +24418,7 @@ func (c *ClientWithResponses) BatchControllerWithResponse(ctx context.Context, o
 
 // GetCustomersInGlobalHaveSiteTemplateModifyWithResponse Obtain the customer ID with permission to modify site templates
 //
-// Obtain the IDs of customers whose site templates the current user has permission to modify.
+// Obtain the IDs of customers whose site templates the current user has permission to modify.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23843,7 +24433,7 @@ func (c *ClientWithResponses) GetCustomersInGlobalHaveSiteTemplateModifyWithResp
 
 // GetPlacedSitePositionsWithResponse Obtain the geographic location information of Placed Sites
 //
-// Obtain the geographic location information of Placed Sites in batches.
+// Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23871,6 +24461,8 @@ func (c *ClientWithResponses) GetOswPortLayoutVOWithResponse(ctx context.Context
 
 // DeleteScenarioWithBodyWithResponse Delete site scenario
 //
+// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/scenarios (the `DeleteScenario` operationId).
@@ -23883,6 +24475,8 @@ func (c *ClientWithResponses) DeleteScenarioWithBodyWithResponse(ctx context.Con
 }
 
 // DeleteScenarioWithResponse Delete site scenario
+//
+// Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23910,6 +24504,8 @@ func (c *ClientWithResponses) GetScenarioListWithResponse(ctx context.Context, o
 
 // AddScenarioWithBodyWithResponse Create new scenario
 //
+// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/scenarios (the `AddScenario` operationId).
@@ -23922,6 +24518,8 @@ func (c *ClientWithResponses) AddScenarioWithBodyWithResponse(ctx context.Contex
 }
 
 // AddScenarioWithResponse Create new scenario
+//
+// Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23951,6 +24549,8 @@ func (c *ClientWithResponses) GetScenarioListDifferenceWithResponse(ctx context.
 
 // GetSitesOverridesWithResponse get site overrides
 //
+// get site overrides<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/site-overrides (the `GetSitesOverrides` operationId).
@@ -23977,6 +24577,8 @@ func (c *ClientWithResponses) GetSiteListWithResponse(ctx context.Context, omada
 
 // CreateNewSiteWithBodyWithResponse Create new site
 //
+// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites (the `CreateNewSite` operationId).
@@ -23989,6 +24591,8 @@ func (c *ClientWithResponses) CreateNewSiteWithBodyWithResponse(ctx context.Cont
 }
 
 // CreateNewSiteWithResponse Create new site
+//
+// Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24003,6 +24607,8 @@ func (c *ClientWithResponses) CreateNewSiteWithResponse(ctx context.Context, oma
 
 // BatchSiteCopyWithBodyWithResponse Batch create sites by copying from existing site
 //
+// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/copy (the `BatchSiteCopy` operationId).
@@ -24015,6 +24621,8 @@ func (c *ClientWithResponses) BatchSiteCopyWithBodyWithResponse(ctx context.Cont
 }
 
 // BatchSiteCopyWithResponse Batch create sites by copying from existing site
+//
+// Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24029,7 +24637,7 @@ func (c *ClientWithResponses) BatchSiteCopyWithResponse(ctx context.Context, oma
 
 // BatchSiteImportWithBodyWithResponse Batch create sites by importing site backup files from file server
 //
-// Batch create sites by importing site backup files from file server.
+// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24044,7 +24652,7 @@ func (c *ClientWithResponses) BatchSiteImportWithBodyWithResponse(ctx context.Co
 
 // BatchSiteImportWithResponse Batch create sites by importing site backup files from file server
 //
-// Batch create sites by importing site backup files from file server.
+// Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24085,7 +24693,7 @@ func (c *ClientWithResponses) GetSiteSummaryStatisticByOpenApiWithResponse(ctx c
 
 // DeleteTag1WithBodyWithResponse Delete an existing site tag
 //
-// Delete an existing site tag.
+// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24100,7 +24708,7 @@ func (c *ClientWithResponses) DeleteTag1WithBodyWithResponse(ctx context.Context
 
 // DeleteTag1WithResponse Delete an existing site tag
 //
-// Delete an existing site tag.
+// Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24115,7 +24723,7 @@ func (c *ClientWithResponses) DeleteTag1WithResponse(ctx context.Context, omadac
 
 // GetTags1WithResponse Get site tag list
 //
-// Get site tag list.
+// Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24130,7 +24738,7 @@ func (c *ClientWithResponses) GetTags1WithResponse(ctx context.Context, omadacId
 
 // ModifyTag1WithBodyWithResponse Modify an existing site tag
 //
-// Modify an existing site tag.
+// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24145,7 +24753,7 @@ func (c *ClientWithResponses) ModifyTag1WithBodyWithResponse(ctx context.Context
 
 // ModifyTag1WithResponse Modify an existing site tag
 //
-// Modify an existing site tag.
+// Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24160,7 +24768,7 @@ func (c *ClientWithResponses) ModifyTag1WithResponse(ctx context.Context, omadac
 
 // AddTag1WithBodyWithResponse Create new site tag
 //
-// Create new site tag.
+// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24175,7 +24783,7 @@ func (c *ClientWithResponses) AddTag1WithBodyWithResponse(ctx context.Context, o
 
 // AddTag1WithResponse Create new site tag
 //
-// Create new site tag.
+// Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24190,6 +24798,8 @@ func (c *ClientWithResponses) AddTag1WithResponse(ctx context.Context, omadacId 
 
 // CreateNewSiteByTemplateWithBodyWithResponse Create new site from site template
 //
+// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/template (the `CreateNewSiteByTemplate` operationId).
@@ -24202,6 +24812,8 @@ func (c *ClientWithResponses) CreateNewSiteByTemplateWithBodyWithResponse(ctx co
 }
 
 // CreateNewSiteByTemplateWithResponse Create new site from site template
+//
+// Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24216,6 +24828,8 @@ func (c *ClientWithResponses) CreateNewSiteByTemplateWithResponse(ctx context.Co
 
 // DeleteSiteWithResponse Delete an existing site
 //
+// Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId} (the `DeleteSite` operationId).
@@ -24228,6 +24842,8 @@ func (c *ClientWithResponses) DeleteSiteWithResponse(ctx context.Context, omadac
 }
 
 // GetSiteEntityWithResponse Get site info
+//
+// Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24242,6 +24858,8 @@ func (c *ClientWithResponses) GetSiteEntityWithResponse(ctx context.Context, oma
 
 // UpdateSiteEntityWithBodyWithResponse Modify an existing site
 //
+// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId} (the `UpdateSiteEntity` operationId).
@@ -24254,6 +24872,8 @@ func (c *ClientWithResponses) UpdateSiteEntityWithBodyWithResponse(ctx context.C
 }
 
 // UpdateSiteEntityWithResponse Modify an existing site
+//
+// Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24268,6 +24888,8 @@ func (c *ClientWithResponses) UpdateSiteEntityWithResponse(ctx context.Context, 
 
 // GetBandSteeringSettingWithResponse Get site band steering setting
 //
+// Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `GetBandSteeringSetting` operationId).
@@ -24280,6 +24902,8 @@ func (c *ClientWithResponses) GetBandSteeringSettingWithResponse(ctx context.Con
 }
 
 // UpdateBandSteeringSettingWithBodyWithResponse Modify site band steering setting
+//
+// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24294,6 +24918,8 @@ func (c *ClientWithResponses) UpdateBandSteeringSettingWithBodyWithResponse(ctx 
 
 // UpdateBandSteeringSettingWithResponse Modify site band steering setting
 //
+// Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/band-steering (the `UpdateBandSteeringSetting` operationId).
@@ -24306,6 +24932,8 @@ func (c *ClientWithResponses) UpdateBandSteeringSettingWithResponse(ctx context.
 }
 
 // GetBeaconControlSettingWithResponse Get site beacon control setting
+//
+// Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24320,6 +24948,8 @@ func (c *ClientWithResponses) GetBeaconControlSettingWithResponse(ctx context.Co
 
 // UpdateBeaconControlSettingWithBodyWithResponse Modify site beacon control setting
 //
+// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/beacon-control (the `UpdateBeaconControlSetting` operationId).
@@ -24332,6 +24962,8 @@ func (c *ClientWithResponses) UpdateBeaconControlSettingWithBodyWithResponse(ctx
 }
 
 // UpdateBeaconControlSettingWithResponse Modify site beacon control setting
+//
+// Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24359,7 +24991,7 @@ func (c *ClientWithResponses) GetSiteSettingCapWithResponse(ctx context.Context,
 
 // GetChannelLimitSettingWithResponse Get site channel limit setting
 //
-// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config
+// Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24376,7 +25008,7 @@ func (c *ClientWithResponses) GetChannelLimitSettingWithResponse(ctx context.Con
 
 // UpdateChannelLimitSettingWithBodyWithResponse Modify site channel limit setting
 //
-// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24393,7 +25025,7 @@ func (c *ClientWithResponses) UpdateChannelLimitSettingWithBodyWithResponse(ctx 
 
 // UpdateChannelLimitSettingWithResponse Modify site channel limit setting
 //
-// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config
+// Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24409,6 +25041,8 @@ func (c *ClientWithResponses) UpdateChannelLimitSettingWithResponse(ctx context.
 
 // GetSiteDeviceAccountSettingWithResponse Get site device account setting
 //
+// Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/device-account (the `GetSiteDeviceAccountSetting` operationId).
@@ -24422,7 +25056,7 @@ func (c *ClientWithResponses) GetSiteDeviceAccountSettingWithResponse(ctx contex
 
 // UpdateSiteDeviceAccountSettingWithBodyWithResponse Update site device account setting
 //
-// Update site device account settin.
+// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24437,7 +25071,7 @@ func (c *ClientWithResponses) UpdateSiteDeviceAccountSettingWithBodyWithResponse
 
 // UpdateSiteDeviceAccountSettingWithResponse Update site device account setting
 //
-// Update site device account settin.
+// Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24465,7 +25099,7 @@ func (c *ClientWithResponses) GetOmadacDstInfoWithResponse(ctx context.Context, 
 
 // GetSiteInfoForAbnormalWithResponse Get the details of a site
 //
-// Get the details of a site in the Dashboard - site map.
+// Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24480,6 +25114,8 @@ func (c *ClientWithResponses) GetSiteInfoForAbnormalWithResponse(ctx context.Con
 
 // GetJumboSettingWithResponse Get site jumbo setting
 //
+// Get site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `GetJumboSetting` operationId).
@@ -24492,6 +25128,8 @@ func (c *ClientWithResponses) GetJumboSettingWithResponse(ctx context.Context, o
 }
 
 // UpdateSiteJumboSettingWithBodyWithResponse Modify site jumbo setting
+//
+// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24506,6 +25144,8 @@ func (c *ClientWithResponses) UpdateSiteJumboSettingWithBodyWithResponse(ctx con
 
 // UpdateSiteJumboSettingWithResponse Modify site jumbo setting
 //
+// Modify site jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/jumbo (the `UpdateSiteJumboSetting` operationId).
@@ -24518,6 +25158,8 @@ func (c *ClientWithResponses) UpdateSiteJumboSettingWithResponse(ctx context.Con
 }
 
 // GetLagHashAlgSettingWithResponse Get site lag hash algorithm setting
+//
+// Get site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24532,6 +25174,8 @@ func (c *ClientWithResponses) GetLagHashAlgSettingWithResponse(ctx context.Conte
 
 // UpdateSiteLagHashAlgSettingWithBodyWithResponse Modify site lag hash algorithm setting
 //
+// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg (the `UpdateSiteLagHashAlgSetting` operationId).
@@ -24544,6 +25188,8 @@ func (c *ClientWithResponses) UpdateSiteLagHashAlgSettingWithBodyWithResponse(ct
 }
 
 // UpdateSiteLagHashAlgSettingWithResponse Modify site lag hash algorithm setting
+//
+// Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24558,6 +25204,8 @@ func (c *ClientWithResponses) UpdateSiteLagHashAlgSettingWithResponse(ctx contex
 
 // GetSiteLedSettingWithResponse Get site led setting
 //
+// Get site led setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/led (the `GetSiteLedSetting` operationId).
@@ -24570,6 +25218,8 @@ func (c *ClientWithResponses) GetSiteLedSettingWithResponse(ctx context.Context,
 }
 
 // UpdateSiteLedSettingWithBodyWithResponse Modify site led setting
+//
+// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24584,6 +25234,8 @@ func (c *ClientWithResponses) UpdateSiteLedSettingWithBodyWithResponse(ctx conte
 
 // UpdateSiteLedSettingWithResponse Modify site led setting
 //
+// Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/led (the `UpdateSiteLedSetting` operationId).
@@ -24596,6 +25248,8 @@ func (c *ClientWithResponses) UpdateSiteLedSettingWithResponse(ctx context.Conte
 }
 
 // GetLldpSettingWithResponse Get site lldp setting
+//
+// Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24610,6 +25264,8 @@ func (c *ClientWithResponses) GetLldpSettingWithResponse(ctx context.Context, om
 
 // UpdateLldpSettingWithBodyWithResponse Modify site lldp setting
 //
+// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/lldp (the `UpdateLldpSetting` operationId).
@@ -24622,6 +25278,8 @@ func (c *ClientWithResponses) UpdateLldpSettingWithBodyWithResponse(ctx context.
 }
 
 // UpdateLldpSettingWithResponse Modify site lldp setting
+//
+// Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24636,6 +25294,8 @@ func (c *ClientWithResponses) UpdateLldpSettingWithResponse(ctx context.Context,
 
 // GetMeshSettingWithResponse Get site mesh setting
 //
+// Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `GetMeshSetting` operationId).
@@ -24648,6 +25308,8 @@ func (c *ClientWithResponses) GetMeshSettingWithResponse(ctx context.Context, om
 }
 
 // UpdateMeshSettingWithBodyWithResponse Modify site mesh setting
+//
+// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24662,6 +25324,8 @@ func (c *ClientWithResponses) UpdateMeshSettingWithBodyWithResponse(ctx context.
 
 // UpdateMeshSettingWithResponse Modify site mesh setting
 //
+// Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/mesh (the `UpdateMeshSetting` operationId).
@@ -24674,6 +25338,8 @@ func (c *ClientWithResponses) UpdateMeshSettingWithResponse(ctx context.Context,
 }
 
 // GetMulticastRateLimitByOpenApiWithResponse Get site multicast rate limit setting
+//
+// Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24688,6 +25354,8 @@ func (c *ClientWithResponses) GetMulticastRateLimitByOpenApiWithResponse(ctx con
 
 // UpdateMcastRateLimitSettingByOpenApiWithBodyWithResponse Modify site multicast rate limit setting
 //
+// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingByOpenApi` operationId).
@@ -24700,6 +25368,8 @@ func (c *ClientWithResponses) UpdateMcastRateLimitSettingByOpenApiWithBodyWithRe
 }
 
 // UpdateMcastRateLimitSettingByOpenApiWithResponse Modify site multicast rate limit setting
+//
+// Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24714,6 +25384,8 @@ func (c *ClientWithResponses) UpdateMcastRateLimitSettingByOpenApiWithResponse(c
 
 // GetPortalLogoutDomainSettingWithResponse Get portal logout domain setting
 //
+// Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `GetPortalLogoutDomainSetting` operationId).
@@ -24726,6 +25398,8 @@ func (c *ClientWithResponses) GetPortalLogoutDomainSettingWithResponse(ctx conte
 }
 
 // UpdatePortalLogoutDomainSettingWithBodyWithResponse Modify portal logout domain setting
+//
+// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24740,6 +25414,8 @@ func (c *ClientWithResponses) UpdatePortalLogoutDomainSettingWithBodyWithRespons
 
 // UpdatePortalLogoutDomainSettingWithResponse Modify portal logout domain setting
 //
+// Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/portal-logout (the `UpdatePortalLogoutDomainSetting` operationId).
@@ -24753,7 +25429,7 @@ func (c *ClientWithResponses) UpdatePortalLogoutDomainSettingWithResponse(ctx co
 
 // GetNetworkWizardDefaultNetworkWithResponse Get default network of the network wizard
 //
-// Get default network of the network wizard.
+// Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24768,6 +25444,8 @@ func (c *ClientWithResponses) GetNetworkWizardDefaultNetworkWithResponse(ctx con
 
 // GetSiteRememberSettingByOpenApiWithResponse Get site remember device setting
 //
+// Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `GetSiteRememberSettingByOpenApi` operationId).
@@ -24780,6 +25458,8 @@ func (c *ClientWithResponses) GetSiteRememberSettingByOpenApiWithResponse(ctx co
 }
 
 // ModifySiteRememberSettingByOpenApiWithBodyWithResponse Modify site remember device setting
+//
+// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24794,6 +25474,8 @@ func (c *ClientWithResponses) ModifySiteRememberSettingByOpenApiWithBodyWithResp
 
 // ModifySiteRememberSettingByOpenApiWithResponse Modify site remember device setting
 //
+// Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remember-device (the `ModifySiteRememberSettingByOpenApi` operationId).
@@ -24806,6 +25488,8 @@ func (c *ClientWithResponses) ModifySiteRememberSettingByOpenApiWithResponse(ctx
 }
 
 // GetRemoteLoggingSettingWithResponse Get site remote logging setting
+//
+// Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24820,6 +25504,8 @@ func (c *ClientWithResponses) GetRemoteLoggingSettingWithResponse(ctx context.Co
 
 // UpdateRemoteLoggingSettingWithBodyWithResponse Modify site remote logging setting
 //
+// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remote-logging (the `UpdateRemoteLoggingSetting` operationId).
@@ -24832,6 +25518,8 @@ func (c *ClientWithResponses) UpdateRemoteLoggingSettingWithBodyWithResponse(ctx
 }
 
 // UpdateRemoteLoggingSettingWithResponse Modify site remote logging setting
+//
+// Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24846,6 +25534,8 @@ func (c *ClientWithResponses) UpdateRemoteLoggingSettingWithResponse(ctx context
 
 // GetRoamingSettingWithResponse Get site roaming setting
 //
+// Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `GetRoamingSetting` operationId).
@@ -24858,6 +25548,8 @@ func (c *ClientWithResponses) GetRoamingSettingWithResponse(ctx context.Context,
 }
 
 // UpdateRoamingSettingWithBodyWithResponse Modify site roaming setting
+//
+// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24872,6 +25564,8 @@ func (c *ClientWithResponses) UpdateRoamingSettingWithBodyWithResponse(ctx conte
 
 // UpdateRoamingSettingWithResponse Modify site roaming setting
 //
+// Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/roaming (the `UpdateRoamingSetting` operationId).
@@ -24885,7 +25579,7 @@ func (c *ClientWithResponses) UpdateRoamingSettingWithResponse(ctx context.Conte
 
 // ExportSiteRogueApZipFileWithResponse Export site Rogue AP scan results
 //
-// Export site Rogue AP scan results.
+// Export site Rogue AP scan results.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24900,6 +25594,8 @@ func (c *ClientWithResponses) ExportSiteRogueApZipFileWithResponse(ctx context.C
 
 // GetDisasterModeStatusWithResponse Get the status of disaster modes in Japan
 //
+// Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `GetDisasterModeStatus` operationId).
@@ -24912,6 +25608,8 @@ func (c *ClientWithResponses) GetDisasterModeStatusWithResponse(ctx context.Cont
 }
 
 // ModifyDisasterModeStatusWithBodyWithResponse Modify the status of disaster modes in Japan
+//
+// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24926,6 +25624,8 @@ func (c *ClientWithResponses) ModifyDisasterModeStatusWithBodyWithResponse(ctx c
 
 // ModifyDisasterModeStatusWithResponse Modify the status of disaster modes in Japan
 //
+// Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster (the `ModifyDisasterModeStatus` operationId).
@@ -24938,6 +25638,8 @@ func (c *ClientWithResponses) ModifyDisasterModeStatusWithResponse(ctx context.C
 }
 
 // GetExistSiteSettingByOpenApiWithResponse Query site setting exist or not
+//
+// Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24952,7 +25654,7 @@ func (c *ClientWithResponses) GetExistSiteSettingByOpenApiWithResponse(ctx conte
 
 // GetNtpServerStatusWithResponse Get ntp server status
 //
-// Get ntp server status.
+// Get ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24967,6 +25669,8 @@ func (c *ClientWithResponses) GetNtpServerStatusWithResponse(ctx context.Context
 
 // ModifySiteWirelessFeaturePingPangEnableWithResponse enable the site setting of ping pang suppression
 //
+// enable the site setting of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/>Network Config Page Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable (the `ModifySiteWirelessFeaturePingPangEnable` operationId).
@@ -24980,7 +25684,7 @@ func (c *ClientWithResponses) ModifySiteWirelessFeaturePingPangEnableWithRespons
 
 // GetSiteSpecificationWithResponse Get site functional specifications
 //
-// Get site functional specifications(Return value only after adopting low-specification equipment).
+// Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25010,6 +25714,8 @@ func (c *ClientWithResponses) GetSiteSupportSwitchInfoWithResponse(ctx context.C
 
 // GetSiteUrlByOpenApiWithResponse Get site url
 //
+// Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url (the `GetSiteUrlByOpenApi` operationId).
@@ -25022,6 +25728,8 @@ func (c *ClientWithResponses) GetSiteUrlByOpenApiWithResponse(ctx context.Contex
 }
 
 // GetSiteTemplateListWithResponse Get site template list
+//
+// Get site template list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25036,6 +25744,8 @@ func (c *ClientWithResponses) GetSiteTemplateListWithResponse(ctx context.Contex
 
 // CreateNewSiteTemplateWithBodyWithResponse Create new site template
 //
+// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates (the `CreateNewSiteTemplate` operationId).
@@ -25048,6 +25758,8 @@ func (c *ClientWithResponses) CreateNewSiteTemplateWithBodyWithResponse(ctx cont
 }
 
 // CreateNewSiteTemplateWithResponse Create new site template
+//
+// Create new site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33108  -  The number of site templates has reached the limit.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25062,7 +25774,7 @@ func (c *ClientWithResponses) CreateNewSiteTemplateWithResponse(ctx context.Cont
 
 // GetSiteTemplateAllModulesWithResponse Get all function modules which can be selected when creating site template
 //
-// Get all function modules which can be selected when creating site template.
+// Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25077,7 +25789,7 @@ func (c *ClientWithResponses) GetSiteTemplateAllModulesWithResponse(ctx context.
 
 // GetSiteTemplateModulesWithResponse Get function modules which can be selected when creating site template
 //
-// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.
+// Get function modules which can be selected when creating site template. This interface has been deprecated. Please use the following interface instead: Get all function modules which can be selected when creating site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25094,6 +25806,8 @@ func (c *ClientWithResponses) GetSiteTemplateModulesWithResponse(ctx context.Con
 
 // DeleteSiteTemplateWithResponse Delete an existing site template
 //
+// Delete an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `DeleteSiteTemplate` operationId).
@@ -25106,6 +25820,8 @@ func (c *ClientWithResponses) DeleteSiteTemplateWithResponse(ctx context.Context
 }
 
 // GetSiteTemplateEntityWithResponse Get site template info
+//
+// Get site template info<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25120,6 +25836,8 @@ func (c *ClientWithResponses) GetSiteTemplateEntityWithResponse(ctx context.Cont
 
 // UpdateSiteTemplateEntityWithBodyWithResponse Modify an existing site template
 //
+// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId} (the `UpdateSiteTemplateEntity` operationId).
@@ -25132,6 +25850,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateEntityWithBodyWithResponse(ctx c
 }
 
 // UpdateSiteTemplateEntityWithResponse Modify an existing site template
+//
+// Modify an existing site template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44430  -  This name already exists. Please enter another name for this site template.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25146,7 +25866,7 @@ func (c *ClientWithResponses) UpdateSiteTemplateEntityWithResponse(ctx context.C
 
 // GetAvailableSiteToBindWithResponse Get available site to bind template
 //
-// Get available site to bind template.
+// Get available site to bind template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25161,6 +25881,8 @@ func (c *ClientWithResponses) GetAvailableSiteToBindWithResponse(ctx context.Con
 
 // GetValidDeviceModelWithResponse get valid device template
 //
+// get valid device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-devicemodels (the `GetValidDeviceModel` operationId).
@@ -25173,6 +25895,8 @@ func (c *ClientWithResponses) GetValidDeviceModelWithResponse(ctx context.Contex
 }
 
 // UpdateBandSteeringTemplateSettingWithBodyWithResponse Modify site template band steering setting
+//
+// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25187,6 +25911,8 @@ func (c *ClientWithResponses) UpdateBandSteeringTemplateSettingWithBodyWithRespo
 
 // UpdateBandSteeringTemplateSettingWithResponse Modify site template band steering setting
 //
+// Modify site template band steering setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/band-steering (the `UpdateBandSteeringTemplateSetting` operationId).
@@ -25200,7 +25926,7 @@ func (c *ClientWithResponses) UpdateBandSteeringTemplateSettingWithResponse(ctx 
 
 // UnbindSiteWithBodyWithResponse Batch unbind sites from a site template
 //
-// Batch unbind sites from a site template.
+// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25215,7 +25941,7 @@ func (c *ClientWithResponses) UnbindSiteWithBodyWithResponse(ctx context.Context
 
 // UnbindSiteWithResponse Batch unbind sites from a site template
 //
-// Batch unbind sites from a site template.
+// Batch unbind sites from a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25230,6 +25956,8 @@ func (c *ClientWithResponses) UnbindSiteWithResponse(ctx context.Context, omadac
 
 // UpdateBeaconControlTemplateSettingWithBodyWithResponse Modify site template beacon control setting
 //
+// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/beacon-control (the `UpdateBeaconControlTemplateSetting` operationId).
@@ -25242,6 +25970,8 @@ func (c *ClientWithResponses) UpdateBeaconControlTemplateSettingWithBodyWithResp
 }
 
 // UpdateBeaconControlTemplateSettingWithResponse Modify site template beacon control setting
+//
+// Modify site template beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25256,7 +25986,7 @@ func (c *ClientWithResponses) UpdateBeaconControlTemplateSettingWithResponse(ctx
 
 // BindSiteTemplateWithBodyWithResponse Bind site with a site template
 //
-// Bind site with a site template.
+// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25271,7 +26001,7 @@ func (c *ClientWithResponses) BindSiteTemplateWithBodyWithResponse(ctx context.C
 
 // BindSiteTemplateWithResponse Bind site with a site template
 //
-// Bind site with a site template.
+// Bind site with a site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25286,7 +26016,7 @@ func (c *ClientWithResponses) BindSiteTemplateWithResponse(ctx context.Context, 
 
 // GetBoundSitesWithResponse Get sites info which bound to the site template
 //
-// Get sites info which bound to the site template.
+// Get sites info which bound to the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25301,6 +26031,8 @@ func (c *ClientWithResponses) GetBoundSitesWithResponse(ctx context.Context, oma
 
 // GetSiteTemplateSettingCapWithResponse Get siteTemplate capabilities.
 //
+// Get siteTemplate capabilities.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/capacity (the `GetSiteTemplateSettingCap` operationId).
@@ -25314,7 +26046,7 @@ func (c *ClientWithResponses) GetSiteTemplateSettingCapWithResponse(ctx context.
 
 // GetChannelLimitTemplateSettingWithResponse Get site template channel limit setting
 //
-// Get site template channel limit settingThis interface has been deprecated.
+// Get site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25331,7 +26063,7 @@ func (c *ClientWithResponses) GetChannelLimitTemplateSettingWithResponse(ctx con
 
 // UpdateChannelLimitTemplateSettingWithBodyWithResponse Modify site template channel limit setting
 //
-// Modify site template channel limit settingThis interface has been deprecated.
+// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25346,7 +26078,7 @@ func (c *ClientWithResponses) UpdateChannelLimitTemplateSettingWithBodyWithRespo
 
 // UpdateChannelLimitTemplateSettingWithResponse Modify site template channel limit setting
 //
-// Modify site template channel limit settingThis interface has been deprecated.
+// Modify site template channel limit settingThis interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25361,7 +26093,7 @@ func (c *ClientWithResponses) UpdateChannelLimitTemplateSettingWithResponse(ctx 
 
 // CopySiteTemplateWithBodyWithResponse Create Site Template by copying exist site template
 //
-// Create Site Template by copying exist site template.
+// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25376,7 +26108,7 @@ func (c *ClientWithResponses) CopySiteTemplateWithBodyWithResponse(ctx context.C
 
 // CopySiteTemplateWithResponse Create Site Template by copying exist site template
 //
-// Create Site Template by copying exist site template.
+// Create Site Template by copying exist site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25391,7 +26123,7 @@ func (c *ClientWithResponses) CopySiteTemplateWithResponse(ctx context.Context, 
 
 // CopySiteTemplateToCustomersWithBodyWithResponse Copy site template to customers
 //
-// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25406,7 +26138,7 @@ func (c *ClientWithResponses) CopySiteTemplateToCustomersWithBodyWithResponse(ct
 
 // CopySiteTemplateToCustomersWithResponse Copy site template to customers
 //
-// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.
+// Copy the site template to one or more customers (whose site templates the current user has permission to modify). Up to 10 customers can be operated at the same time.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25421,7 +26153,7 @@ func (c *ClientWithResponses) CopySiteTemplateToCustomersWithResponse(ctx contex
 
 // BoundSiteExistUnSupportRadSecDeviceWithResponse Check for unsupported RadSec devices in the bound sites.
 //
-// Get the result of detecting devices in the bound sites that do not support the RadSec feature.
+// Get the result of detecting devices in the bound sites that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25436,7 +26168,7 @@ func (c *ClientWithResponses) BoundSiteExistUnSupportRadSecDeviceWithResponse(ct
 
 // GetGridDeviceTemplateWithResponse Get deviceTemplate info list
 //
-// Get deviceTemplate info list.
+// Get deviceTemplate info list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25451,6 +26183,8 @@ func (c *ClientWithResponses) GetGridDeviceTemplateWithResponse(ctx context.Cont
 
 // CreateDeviceTemplateWithBodyWithResponse create device template
 //
+// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates (the `CreateDeviceTemplate` operationId).
@@ -25463,6 +26197,8 @@ func (c *ClientWithResponses) CreateDeviceTemplateWithBodyWithResponse(ctx conte
 }
 
 // CreateDeviceTemplateWithResponse create device template
+//
+// create device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33012  -  This name already exists in the device template.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25477,6 +26213,8 @@ func (c *ClientWithResponses) CreateDeviceTemplateWithResponse(ctx context.Conte
 
 // GetGridDevicesAvailableTemplateWithResponse get the devices on the site and the templates that can be bound
 //
+// get the devices on the site and the templates that can be bound<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/available-devices/{siteId} (the `GetGridDevicesAvailableTemplate` operationId).
@@ -25489,6 +26227,8 @@ func (c *ClientWithResponses) GetGridDevicesAvailableTemplateWithResponse(ctx co
 }
 
 // GetGridDeviceTemplateDetailWithResponse get device template
+//
+// get device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25503,6 +26243,8 @@ func (c *ClientWithResponses) GetGridDeviceTemplateDetailWithResponse(ctx contex
 
 // DeleteDeviceTemplateWithResponse delete device template
 //
+// delete device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `DeleteDeviceTemplate` operationId).
@@ -25515,6 +26257,8 @@ func (c *ClientWithResponses) DeleteDeviceTemplateWithResponse(ctx context.Conte
 }
 
 // ModifyDeviceTemplateWithBodyWithResponse modify device template
+//
+// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25529,6 +26273,8 @@ func (c *ClientWithResponses) ModifyDeviceTemplateWithBodyWithResponse(ctx conte
 
 // ModifyDeviceTemplateWithResponse modify device template
 //
+// modify device template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/devicetemplates/{deviceTemplateId} (the `ModifyDeviceTemplate` operationId).
@@ -25542,7 +26288,7 @@ func (c *ClientWithResponses) ModifyDeviceTemplateWithResponse(ctx context.Conte
 
 // GetGridDeviceTemplateAvailableDevicesWithResponse Get deviceTemplate's available devices
 //
-// Get deviceTemplate's available devices.
+// Get deviceTemplate's available devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25557,7 +26303,7 @@ func (c *ClientWithResponses) GetGridDeviceTemplateAvailableDevicesWithResponse(
 
 // DeviceTemplateBindDeviceBatchWithBodyWithResponse Device template batch bind devices
 //
-// Device template batch bind devices.
+// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25572,7 +26318,7 @@ func (c *ClientWithResponses) DeviceTemplateBindDeviceBatchWithBodyWithResponse(
 
 // DeviceTemplateBindDeviceBatchWithResponse Device template batch bind devices
 //
-// Device template batch bind devices.
+// Device template batch bind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25587,7 +26333,7 @@ func (c *ClientWithResponses) DeviceTemplateBindDeviceBatchWithResponse(ctx cont
 
 // DeviceTemplateSyncConfigBatchWithBodyWithResponse Device template batch sync config to devices
 //
-// Device template batch sync config to devices.
+// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25602,7 +26348,7 @@ func (c *ClientWithResponses) DeviceTemplateSyncConfigBatchWithBodyWithResponse(
 
 // DeviceTemplateSyncConfigBatchWithResponse Device template batch sync config to devices
 //
-// Device template batch sync config to devices.
+// Device template batch sync config to devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25617,7 +26363,7 @@ func (c *ClientWithResponses) DeviceTemplateSyncConfigBatchWithResponse(ctx cont
 
 // DeviceTemplateUnbindDeviceBatchWithBodyWithResponse Device template batch unbind devices
 //
-// Device template batch unbind devices.
+// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25632,7 +26378,7 @@ func (c *ClientWithResponses) DeviceTemplateUnbindDeviceBatchWithBodyWithRespons
 
 // DeviceTemplateUnbindDeviceBatchWithResponse Device template batch unbind devices
 //
-// Device template batch unbind devices.
+// Device template batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25647,7 +26393,7 @@ func (c *ClientWithResponses) DeviceTemplateUnbindDeviceBatchWithResponse(ctx co
 
 // GetGridDeviceTemplateBoundDevicesWithResponse Get deviceTemplate's bound devices
 //
-// Get deviceTemplate's bound devices.
+// Get deviceTemplate's bound devices.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25662,6 +26408,8 @@ func (c *ClientWithResponses) GetGridDeviceTemplateBoundDevicesWithResponse(ctx 
 
 // GetSiteTemplateDstInfoWithResponse Get daylight saving time information for the Site template configuration
 //
+// Get daylight saving time information for the Site template configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/dst-info (the `GetSiteTemplateDstInfo` operationId).
@@ -25675,7 +26423,7 @@ func (c *ClientWithResponses) GetSiteTemplateDstInfoWithResponse(ctx context.Con
 
 // ModifySiteTemplateGeneralConfigWithBodyWithResponse Modify the general configuration settings of the Site template
 //
-// Modify the general configuration settings of the Site template.
+// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25692,7 +26440,7 @@ func (c *ClientWithResponses) ModifySiteTemplateGeneralConfigWithBodyWithRespons
 
 // ModifySiteTemplateGeneralConfigWithResponse Modify the general configuration settings of the Site template
 //
-// Modify the general configuration settings of the Site template.
+// Modify the general configuration settings of the Site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25708,6 +26456,8 @@ func (c *ClientWithResponses) ModifySiteTemplateGeneralConfigWithResponse(ctx co
 
 // GetSiteTemplateJumboSettingWithResponse Get site template jumbo setting
 //
+// Get site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `GetSiteTemplateJumboSetting` operationId).
@@ -25720,6 +26470,8 @@ func (c *ClientWithResponses) GetSiteTemplateJumboSettingWithResponse(ctx contex
 }
 
 // UpdateSiteTemplateJumboSettingWithBodyWithResponse Modify site template jumbo setting
+//
+// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25734,6 +26486,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateJumboSettingWithBodyWithResponse
 
 // UpdateSiteTemplateJumboSettingWithResponse Modify site template jumbo setting
 //
+// Modify site template jumbo setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/jumbo (the `UpdateSiteTemplateJumboSetting` operationId).
@@ -25746,6 +26500,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateJumboSettingWithResponse(ctx con
 }
 
 // GetSiteTemplateLagHashAlgSettingWithResponse Get site template lag hash alg setting
+//
+// Get site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25760,6 +26516,8 @@ func (c *ClientWithResponses) GetSiteTemplateLagHashAlgSettingWithResponse(ctx c
 
 // UpdateSiteTemplateLagHashAlgSettingWithBodyWithResponse Modify site template lag hash alg setting
 //
+// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lag-hash-alg (the `UpdateSiteTemplateLagHashAlgSetting` operationId).
@@ -25772,6 +26530,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateLagHashAlgSettingWithBodyWithRes
 }
 
 // UpdateSiteTemplateLagHashAlgSettingWithResponse Modify site template lag hash alg setting
+//
+// Modify site template lag hash alg setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25786,6 +26546,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateLagHashAlgSettingWithResponse(ct
 
 // GetSiteTemplateLedSettingWithResponse Get site template led setting
 //
+// Get site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `GetSiteTemplateLedSetting` operationId).
@@ -25798,6 +26560,8 @@ func (c *ClientWithResponses) GetSiteTemplateLedSettingWithResponse(ctx context.
 }
 
 // UpdateSiteTemplateLedSettingWithBodyWithResponse Modify site template led setting
+//
+// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25812,6 +26576,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateLedSettingWithBodyWithResponse(c
 
 // UpdateSiteTemplateLedSettingWithResponse Modify site template led setting
 //
+// Modify site template led setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/led (the `UpdateSiteTemplateLedSetting` operationId).
@@ -25824,6 +26590,8 @@ func (c *ClientWithResponses) UpdateSiteTemplateLedSettingWithResponse(ctx conte
 }
 
 // GetLldpTemplateSettingWithResponse Get site template lldp setting
+//
+// Get site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25838,6 +26606,8 @@ func (c *ClientWithResponses) GetLldpTemplateSettingWithResponse(ctx context.Con
 
 // UpdateLldpTemplateSettingWithBodyWithResponse Modify site template lldp setting
 //
+// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/lldp (the `UpdateLldpTemplateSetting` operationId).
@@ -25850,6 +26620,8 @@ func (c *ClientWithResponses) UpdateLldpTemplateSettingWithBodyWithResponse(ctx 
 }
 
 // UpdateLldpTemplateSettingWithResponse Modify site template lldp setting
+//
+// Modify site template lldp setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25864,6 +26636,8 @@ func (c *ClientWithResponses) UpdateLldpTemplateSettingWithResponse(ctx context.
 
 // GetMeshTemplateSettingWithResponse Get site template mesh setting
 //
+// Get site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mesh (the `GetMeshTemplateSetting` operationId).
@@ -25877,7 +26651,7 @@ func (c *ClientWithResponses) GetMeshTemplateSettingWithResponse(ctx context.Con
 
 // UpdateMeshTemplateSettingWithBodyWithResponse Modify site template mesh setmesh setting
 //
-// Modify site template mesh setting.
+// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25892,7 +26666,7 @@ func (c *ClientWithResponses) UpdateMeshTemplateSettingWithBodyWithResponse(ctx 
 
 // UpdateMeshTemplateSettingWithResponse Modify site template mesh setmesh setting
 //
-// Modify site template mesh setting.
+// Modify site template mesh setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25907,7 +26681,7 @@ func (c *ClientWithResponses) UpdateMeshTemplateSettingWithResponse(ctx context.
 
 // BatchSyncSiteWithTemplateWithBodyWithResponse Batch sync site settings with the site template
 //
-// Batch sync site settings with the site template.
+// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25922,7 +26696,7 @@ func (c *ClientWithResponses) BatchSyncSiteWithTemplateWithBodyWithResponse(ctx 
 
 // BatchSyncSiteWithTemplateWithResponse Batch sync site settings with the site template
 //
-// Batch sync site settings with the site template.
+// Batch sync site settings with the site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-44418  -  Failed to sync this site with the site template due to unexpected errors.<br/>-44423  -  You can sync site configurations with the site template for up to 30 sites at a time.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25937,6 +26711,8 @@ func (c *ClientWithResponses) BatchSyncSiteWithTemplateWithResponse(ctx context.
 
 // GetMulticastRateLimitTemplateByOpenApiWithResponse Get site template multicast rate limit setting
 //
+// Get site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `GetMulticastRateLimitTemplateByOpenApi` operationId).
@@ -25949,6 +26725,8 @@ func (c *ClientWithResponses) GetMulticastRateLimitTemplateByOpenApiWithResponse
 }
 
 // UpdateMcastRateLimitSettingTemplateByOpenApiWithBodyWithResponse Modify site template multicast rate limit setting
+//
+// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -25963,6 +26741,8 @@ func (c *ClientWithResponses) UpdateMcastRateLimitSettingTemplateByOpenApiWithBo
 
 // UpdateMcastRateLimitSettingTemplateByOpenApiWithResponse Modify site template multicast rate limit setting
 //
+// Modify site template multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/multicast-rate-limit (the `UpdateMcastRateLimitSettingTemplateByOpenApi` operationId).
@@ -25975,6 +26755,8 @@ func (c *ClientWithResponses) UpdateMcastRateLimitSettingTemplateByOpenApiWithRe
 }
 
 // GetSiteTemplateRememberSettingByOpenApiWithResponse Query site template setting exist or not
+//
+// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -25989,6 +26771,8 @@ func (c *ClientWithResponses) GetSiteTemplateRememberSettingByOpenApiWithRespons
 
 // ModifySiteTemplateRememberSettingByOpenApiWithBodyWithResponse Modify site template remember device setting
 //
+// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remember-device (the `ModifySiteTemplateRememberSettingByOpenApi` operationId).
@@ -26001,6 +26785,8 @@ func (c *ClientWithResponses) ModifySiteTemplateRememberSettingByOpenApiWithBody
 }
 
 // ModifySiteTemplateRememberSettingByOpenApiWithResponse Modify site template remember device setting
+//
+// Modify site template remember device setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26015,6 +26801,8 @@ func (c *ClientWithResponses) ModifySiteTemplateRememberSettingByOpenApiWithResp
 
 // GetRemoteLoggingTemplateSettingWithResponse Get site template remote logging setting
 //
+// Get site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `GetRemoteLoggingTemplateSetting` operationId).
@@ -26027,6 +26815,8 @@ func (c *ClientWithResponses) GetRemoteLoggingTemplateSettingWithResponse(ctx co
 }
 
 // UpdateRemoteLoggingTemplateSettingWithBodyWithResponse Modify site template remote logging setting
+//
+// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26041,6 +26831,8 @@ func (c *ClientWithResponses) UpdateRemoteLoggingTemplateSettingWithBodyWithResp
 
 // UpdateRemoteLoggingTemplateSettingWithResponse Modify site template remote logging setting
 //
+// Modify site template remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/remote-logging (the `UpdateRemoteLoggingTemplateSetting` operationId).
@@ -26053,6 +26845,8 @@ func (c *ClientWithResponses) UpdateRemoteLoggingTemplateSettingWithResponse(ctx
 }
 
 // GetRoamingTemplateSettingWithResponse Get site template roaming setting
+//
+// Get site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26067,6 +26861,8 @@ func (c *ClientWithResponses) GetRoamingTemplateSettingWithResponse(ctx context.
 
 // UpdateRoamingTemplateSettingWithBodyWithResponse Modify site template roaming setting
 //
+// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/roaming (the `UpdateRoamingTemplateSetting` operationId).
@@ -26079,6 +26875,8 @@ func (c *ClientWithResponses) UpdateRoamingTemplateSettingWithBodyWithResponse(c
 }
 
 // UpdateRoamingTemplateSettingWithResponse Modify site template roaming setting
+//
+// Modify site template roaming setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26093,7 +26891,7 @@ func (c *ClientWithResponses) UpdateRoamingTemplateSettingWithResponse(ctx conte
 
 // ModifySiteServiceTemplateWithBodyWithResponse Modify Site template service settings
 //
-// Modify Site template service settings.
+// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26110,7 +26908,7 @@ func (c *ClientWithResponses) ModifySiteServiceTemplateWithBodyWithResponse(ctx 
 
 // ModifySiteServiceTemplateWithResponse Modify Site template service settings
 //
-// Modify Site template service settings.
+// Modify Site template service settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26126,7 +26924,7 @@ func (c *ClientWithResponses) ModifySiteServiceTemplateWithResponse(ctx context.
 
 // ModifySiteTemplateSettingWithBodyWithResponse Modify Site template settings
 //
-// Modify Site template settings.
+// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26143,7 +26941,7 @@ func (c *ClientWithResponses) ModifySiteTemplateSettingWithBodyWithResponse(ctx 
 
 // ModifySiteTemplateSettingWithResponse Modify Site template settings
 //
-// Modify Site template settings.
+// Modify Site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26159,7 +26957,7 @@ func (c *ClientWithResponses) ModifySiteTemplateSettingWithResponse(ctx context.
 
 // GetSiteTemplateConfigurationWithResponse get site template settings
 //
-// get site template settings.
+// get site template settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26174,6 +26972,8 @@ func (c *ClientWithResponses) GetSiteTemplateConfigurationWithResponse(ctx conte
 
 // GetExistSiteTemplateSettingByOpenApiWithResponse Query site template setting exist or not
 //
+// Query site template setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/exist (the `GetExistSiteTemplateSettingByOpenApi` operationId).
@@ -26186,6 +26986,8 @@ func (c *ClientWithResponses) GetExistSiteTemplateSettingByOpenApiWithResponse(c
 }
 
 // GetSiteTemplateGeneralConfigWithResponse get site template general config
+//
+// get site template general config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26200,7 +27002,7 @@ func (c *ClientWithResponses) GetSiteTemplateGeneralConfigWithResponse(ctx conte
 
 // GetNtpServerStatusTemplateWithResponse Get template ntp server status
 //
-// Get template ntp server status.
+// Get template ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26215,6 +27017,8 @@ func (c *ClientWithResponses) GetNtpServerStatusTemplateWithResponse(ctx context
 
 // GetSiteTemplateServiceWithResponse get site template service
 //
+// get site template service<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service (the `GetSiteTemplateService` operationId).
@@ -26228,7 +27032,7 @@ func (c *ClientWithResponses) GetSiteTemplateServiceWithResponse(ctx context.Con
 
 // GetSiteTemplateWirelessFeatureWithResponse get site template WirelessFeature
 //
-// get site template WirelessFeature.
+// get site template WirelessFeature.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26243,7 +27047,7 @@ func (c *ClientWithResponses) GetSiteTemplateWirelessFeatureWithResponse(ctx con
 
 // GetSiteTemplateSpecificationWithResponse Get siteTemplate functional specifications
 //
-// Get siteTemplate functional specifications(Return value only after adding a low-specification device).
+// Get siteTemplate functional specifications(Return value only after adding a low-specification device).<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26258,7 +27062,7 @@ func (c *ClientWithResponses) GetSiteTemplateSpecificationWithResponse(ctx conte
 
 // GetUnplacedSitePositionsWithResponse Obtain the geographic location information of unplaced Sites
 //
-// Obtain the geographic location information of unplaced Sites.
+// Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //

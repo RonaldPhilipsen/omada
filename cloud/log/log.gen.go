@@ -2231,7 +2231,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -2540,45 +2540,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -2940,69 +2901,6 @@ type SupportCliDeviceVO struct {
 
 	// Type Type of device should be a value as follows: switch
 	Type *string `json:"type,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyFilterClientCountDTO Each Connection Type Client Count
@@ -3886,21 +3784,21 @@ type ClientInterface interface {
 
 	// GetAuditLogsForGlobal Get global audit log list
 	//
-	// Get audit logs in global audit page.
+	// Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/audit-logs (the `GetAuditLogsForGlobal` operationId).
 	GetAuditLogsForGlobal(ctx context.Context, omadacId string, params *GetAuditLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuditLogSettingForGlobal Get global audit log notification
 	//
-	// Get global audit log notification.
+	// Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/audit-notification (the `GetAuditLogSettingForGlobal` operationId).
 	GetAuditLogSettingForGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAuditLogSettingGlobalWithBody Modify global audit log notification
 	//
-	// Modify global audit log notification.
+	// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3909,7 +3807,7 @@ type ClientInterface interface {
 
 	// ModifyAuditLogSettingGlobal Modify global audit log notification
 	//
-	// Modify global audit log notification.
+	// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3918,14 +3816,14 @@ type ClientInterface interface {
 
 	// GetRemoteLoggingTip Get customer remote logging tip
 	//
-	// Get customer remote logging tip.
+	// Get customer remote logging tip.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/global/controller/setting/syslog/tip (the `GetRemoteLoggingTip` operationId).
 	GetRemoteLoggingTip(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLogSettingForGlobal Get global log notification
 	//
-	// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2
+	// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/log-notification (the `GetLogSettingForGlobal` operationId).
 	//
@@ -3934,7 +3832,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingGlobalWithBody Modify global log notification
 	//
-	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3945,7 +3843,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingGlobal Modify global log notification
 	//
-	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3956,14 +3854,14 @@ type ClientInterface interface {
 
 	// GetAlertLogsForGlobal Get global alert log list
 	//
-	// Get logs in global alert log page.
+	// Get logs in global alert log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/logs/alerts (the `GetAlertLogsForGlobal` operationId).
 	GetAlertLogsForGlobal(ctx context.Context, omadacId string, params *GetAlertLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAlertLogsForGlobalWithBody Delete global alert log
 	//
-	// Delete global alert log.
+	// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3972,7 +3870,7 @@ type ClientInterface interface {
 
 	// DeleteAlertLogsForGlobal Delete global alert log
 	//
-	// Delete global alert log.
+	// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3981,7 +3879,7 @@ type ClientInterface interface {
 
 	// ExportAuditLogListForGlobalWithBody Export audit log list in global view
 	//
-	// Export audit log list in global view.
+	// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3990,7 +3888,7 @@ type ClientInterface interface {
 
 	// ExportAuditLogListForGlobal Export audit log list in global view
 	//
-	// Export audit log list in global view.
+	// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3999,14 +3897,14 @@ type ClientInterface interface {
 
 	// GetEventLogsForGlobal Get global event log list
 	//
-	// Get logs in global event log page.
+	// Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/logs/events (the `GetEventLogsForGlobal` operationId).
 	GetEventLogsForGlobal(ctx context.Context, omadacId string, params *GetEventLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteEventLogsForGlobalWithBody Delete global event log
 	//
-	// Delete global event log.
+	// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4015,7 +3913,7 @@ type ClientInterface interface {
 
 	// DeleteEventLogsForGlobal Delete global event log
 	//
-	// Delete global event log.
+	// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4024,7 +3922,7 @@ type ClientInterface interface {
 
 	// ExportLogListForGlobalWithBody Export log list in global view
 	//
-	// Export log list in global view.
+	// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4033,7 +3931,7 @@ type ClientInterface interface {
 
 	// ExportLogListForGlobal Export log list in global view
 	//
-	// Export log list in global view.
+	// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4042,31 +3940,35 @@ type ClientInterface interface {
 
 	// ResetLogSettingGlobal Reset global log notification
 	//
-	// Reset global log notification.
+	// Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/reset/log-notification (the `ResetLogSettingGlobal` operationId).
 	ResetLogSettingGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuditLogsForSite Get site audit log list
 	//
-	// Get audit logs in site audit page.
+	// Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/audit-logs (the `GetAuditLogsForSite` operationId).
 	GetAuditLogsForSite(ctx context.Context, omadacId string, siteId string, params *GetAuditLogsForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApSsidOverridesAuditLogs Get ap ssidoverride audit log list
 	//
-	// Get ap ssidoverride audit logs in site audit page.
+	// Get ap ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/audit-logs/{apMac}/ssid-overrides (the `GetApSsidOverridesAuditLogs` operationId).
 	GetApSsidOverridesAuditLogs(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApSsidOverridesAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCliConfig Get the CLI configuration content
 	//
+	// Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfig` operationId).
 	GetCliConfig(ctx context.Context, omadacId string, siteId string, cliType string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCliConfigWithBody Modify the CLI configuration content
+	//
+	// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4075,12 +3977,16 @@ type ClientInterface interface {
 
 	// ModifyCliConfig Modify the CLI configuration content
 	//
+	// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfig` operationId).
 	ModifyCliConfig(ctx context.Context, omadacId string, siteId string, cliType string, configId string, body ModifyCliConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCliConfigWithBody Create a new CLI configuration
+	//
+	// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4089,6 +3995,8 @@ type ClientInterface interface {
 
 	// CreateCliConfig Create a new CLI configuration
 	//
+	// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfig` operationId).
@@ -4096,15 +4004,21 @@ type ClientInterface interface {
 
 	// GetCliDevice Get device list when importing device configuration
 	//
+	// Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices (the `GetCliDevice` operationId).
 	GetCliDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCliDeviceByType Get device list when creating CLI
 	//
+	// Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices/device-type/{deviceType} (the `GetCliDeviceByType` operationId).
 	GetCliDeviceByType(ctx context.Context, omadacId string, siteId string, deviceType string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCliConfigWithBody Delete the CLI configuration
+	//
+	// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4113,6 +4027,8 @@ type ClientInterface interface {
 
 	// DeleteCliConfig Delete the CLI configuration
 	//
+	// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfig` operationId).
@@ -4120,17 +4036,21 @@ type ClientInterface interface {
 
 	// GetCliList Get the CLI configuration list
 	//
+	// Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/device-type/{deviceType} (the `GetCliList` operationId).
 	GetCliList(ctx context.Context, omadacId string, siteId string, cliType string, deviceType string, params *GetCliListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyCliConfig Apply the CLI configuration
+	//
+	// Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfig` operationId).
 	ApplyCliConfig(ctx context.Context, omadacId string, siteId string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportCliVariableToFileWithBody Export CLI variable
 	//
-	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4139,7 +4059,7 @@ type ClientInterface interface {
 
 	// ExportCliVariableToFile Export CLI variable
 	//
-	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4148,12 +4068,16 @@ type ClientInterface interface {
 
 	// ImportCliVariableToFileWithBody Import CLI variable
 	//
+	// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/import/variable (the `ImportCliVariableToFile` operationId).
 	ImportCliVariableToFileWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ImportCliVariableToFile Import CLI variable
+	//
+	// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4162,19 +4086,21 @@ type ClientInterface interface {
 
 	// GetModelAndVersionListByType Get model and version for model CLI.
 	//
+	// Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/models/device-type/{deviceType} (the `GetModelAndVersionListByType` operationId).
 	GetModelAndVersionListByType(ctx context.Context, omadacId string, siteId string, deviceType string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAlertLogsForSite Get site alert log list
 	//
-	// Get logs in site alert log page.
+	// Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/logs/alerts (the `GetAlertLogsForSite` operationId).
 	GetAlertLogsForSite(ctx context.Context, omadacId string, siteId string, params *GetAlertLogsForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAlertLogsForSiteWithBody Delete site alert log
 	//
-	// Delete site alert log.
+	// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4183,7 +4109,7 @@ type ClientInterface interface {
 
 	// DeleteAlertLogsForSite Delete site alert log
 	//
-	// Delete site alert log.
+	// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4192,7 +4118,7 @@ type ClientInterface interface {
 
 	// ResolveAlertForSiteWithBody Resolve site alert log
 	//
-	// Resolve site alert log.
+	// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4201,7 +4127,7 @@ type ClientInterface interface {
 
 	// ResolveAlertForSite Resolve site alert log
 	//
-	// Resolve site alert log.
+	// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4210,14 +4136,14 @@ type ClientInterface interface {
 
 	// GetEventLogsForSite Get site event log list
 	//
-	// Get logs in site event log page.
+	// Get logs in site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/logs/events (the `GetEventLogsForSite` operationId).
 	GetEventLogsForSite(ctx context.Context, omadacId string, siteId string, params *GetEventLogsForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteEventLogsForSiteWithBody Delete site event log
 	//
-	// Delete site event log.
+	// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4226,7 +4152,7 @@ type ClientInterface interface {
 
 	// DeleteEventLogsForSite Delete site event log
 	//
-	// Delete site event log.
+	// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4235,21 +4161,21 @@ type ClientInterface interface {
 
 	// GetRemoteLoggingSettingTip Get site remote logging setting tip
 	//
-	// Get site remote logging setting tip.
+	// Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remote-logging/tip (the `GetRemoteLoggingSettingTip` operationId).
 	GetRemoteLoggingSettingTip(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuditLogSettingForMsp1 Get site audit log notification
 	//
-	// Get site audit log notification.
+	// Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/site/audit-notification (the `GetAuditLogSettingForMsp1` operationId).
 	GetAuditLogSettingForMsp1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAuditLogSettingSite1WithBody Modify site audit log notification
 	//
-	// Modify site audit log notification.
+	// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4258,7 +4184,7 @@ type ClientInterface interface {
 
 	// ModifyAuditLogSettingSite1 Modify site audit log notification
 	//
-	// Modify site audit log notification.
+	// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4267,7 +4193,7 @@ type ClientInterface interface {
 
 	// GetLogSettingForSite Get site log notification
 	//
-	// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2
+	// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/site/log-notification (the `GetLogSettingForSite` operationId).
 	//
@@ -4276,7 +4202,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingSiteWithBody Modify site log notification
 	//
-	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4287,7 +4213,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingSite Modify site log notification
 	//
-	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4298,17 +4224,21 @@ type ClientInterface interface {
 
 	// ResetLogSettingSite Reset site log notification
 	//
-	// Reset site log notification.
+	// Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/site/reset/log-notification (the `ResetLogSettingSite` operationId).
 	ResetLogSettingSite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCliConfigTemplate Get the CLI template configuration content
 	//
+	// Get the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfigTemplate` operationId).
 	GetCliConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, cliType string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCliConfigTemplateWithBody Modify the CLI template configuration content
+	//
+	// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4317,12 +4247,16 @@ type ClientInterface interface {
 
 	// ModifyCliConfigTemplate Modify the CLI template configuration content
 	//
+	// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfigTemplate` operationId).
 	ModifyCliConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, cliType string, configId string, body ModifyCliConfigTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCliConfigTemplateWithBody Create a new CLI template configuration
+	//
+	// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4331,12 +4265,16 @@ type ClientInterface interface {
 
 	// CreateCliConfigTemplate Create a new CLI template configuration
 	//
+	// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfigTemplate` operationId).
 	CreateCliConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, cliType string, body CreateCliConfigTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCliConfigTemplateWithBody Delete the CLI template configuration
+	//
+	// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4345,6 +4283,8 @@ type ClientInterface interface {
 
 	// DeleteCliConfigTemplate Delete the CLI template configuration
 	//
+	// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfigTemplate` operationId).
@@ -4352,24 +4292,28 @@ type ClientInterface interface {
 
 	// GetGridCliTemplate Get the CLI template configuration list
 	//
+	// Get the CLI template configuration list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/cli-type/{cliType}/device-type/{deviceType} (the `GetGridCliTemplate` operationId).
 	GetGridCliTemplate(ctx context.Context, omadacId string, siteTemplateId string, cliType string, deviceType string, params *GetGridCliTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyCliConfigTemplate Apply the CLI template configuration
+	//
+	// Apply the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfigTemplate` operationId).
 	ApplyCliConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuditLogSettingForMsp Get site template audit log notification
 	//
-	// Get site template audit log notification.
+	// Get site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/site/audit-notification (the `GetAuditLogSettingForMsp` operationId).
 	GetAuditLogSettingForMsp(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAuditLogSettingSiteWithBody Modify site template audit log notification
 	//
-	// Modify site template audit log notification.
+	// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4378,7 +4322,7 @@ type ClientInterface interface {
 
 	// ModifyAuditLogSettingSite Modify site template audit log notification
 	//
-	// Modify site template audit log notification.
+	// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4387,14 +4331,14 @@ type ClientInterface interface {
 
 	// GetLogSettingForSiteTemplate Get site template log notification
 	//
-	// Get site template log notification.
+	// Get site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/site/log-notification (the `GetLogSettingForSiteTemplate` operationId).
 	GetLogSettingForSiteTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLogSettingSiteTemplateWithBody Modify site template log notification
 	//
-	// Modify site template log notification.
+	// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4403,7 +4347,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingSiteTemplate Modify site template log notification
 	//
-	// Modify site template log notification.
+	// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4412,21 +4356,21 @@ type ClientInterface interface {
 
 	// ResetLogSettingSiteTemplate Reset site template log notification
 	//
-	// Reset site template log notification.
+	// Reset site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/site/reset/log-notification (the `ResetLogSettingSiteTemplate` operationId).
 	ResetLogSettingSiteTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWebhookForGlobal Get global webhook setting list.
 	//
-	// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/webhook/settings (the `GetWebhookForGlobal` operationId).
 	GetWebhookForGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateWebhookForGlobalWithBody Create global webhook setting
 	//
-	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4435,7 +4379,7 @@ type ClientInterface interface {
 
 	// CreateWebhookForGlobal Create global webhook setting
 	//
-	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4444,21 +4388,21 @@ type ClientInterface interface {
 
 	// GetWebhookLogsForGlobal Get global webhook dispatch log list
 	//
-	// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/webhook/settings/dispatch-logs (the `GetWebhookLogsForGlobal` operationId).
 	GetWebhookLogsForGlobal(ctx context.Context, omadacId string, params *GetWebhookLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteWebhookForGlobal Delete global webhook setting
 	//
-	// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/webhook/settings/{webhookId} (the `DeleteWebhookForGlobal` operationId).
 	DeleteWebhookForGlobal(ctx context.Context, omadacId string, webhookId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWebhookForGlobalWithBody Modify global webhook setting
 	//
-	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4467,7 +4411,7 @@ type ClientInterface interface {
 
 	// ModifyWebhookForGlobal Modify global webhook setting
 	//
-	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4476,7 +4420,7 @@ type ClientInterface interface {
 
 	// TestWebhookForGlobalWithBody Test global webhook setting
 	//
-	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4485,7 +4429,7 @@ type ClientInterface interface {
 
 	// TestWebhookForGlobal Test global webhook setting
 	//
-	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4494,14 +4438,14 @@ type ClientInterface interface {
 
 	// GetLogSettingForGlobalV2 Get global log notification v2
 	//
-	// Get global log notification.
+	// Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/log-notification (the `GetLogSettingForGlobalV2` operationId).
 	GetLogSettingForGlobalV2(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLogSettingGlobalV2WithBody Modify global log notification v2
 	//
-	// Modify global log notification.
+	// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4510,7 +4454,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingGlobalV2 Modify global log notification v2
 	//
-	// Modify global log notification.
+	// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4519,14 +4463,14 @@ type ClientInterface interface {
 
 	// GetLogSettingForSiteV2 Get site log notification v2
 	//
-	// Get site log notification.
+	// Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/site/log-notification (the `GetLogSettingForSiteV2` operationId).
 	GetLogSettingForSiteV2(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLogSettingSiteV2WithBody Modify site log notification v2
 	//
-	// Modify site log notification.
+	// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4535,7 +4479,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingSiteV2 Modify site log notification v2
 	//
-	// Modify site log notification.
+	// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4545,7 +4489,7 @@ type ClientInterface interface {
 
 // GetAuditLogsForGlobal Get global audit log list
 //
-// Get audit logs in global audit page.
+// Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/audit-logs (the `GetAuditLogsForGlobal` operationId).
 func (c *Client) GetAuditLogsForGlobal(ctx context.Context, omadacId string, params *GetAuditLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4562,7 +4506,7 @@ func (c *Client) GetAuditLogsForGlobal(ctx context.Context, omadacId string, par
 
 // GetAuditLogSettingForGlobal Get global audit log notification
 //
-// Get global audit log notification.
+// Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/audit-notification (the `GetAuditLogSettingForGlobal` operationId).
 func (c *Client) GetAuditLogSettingForGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4579,7 +4523,7 @@ func (c *Client) GetAuditLogSettingForGlobal(ctx context.Context, omadacId strin
 
 // ModifyAuditLogSettingGlobalWithBody Modify global audit log notification
 //
-// Modify global audit log notification.
+// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -4598,7 +4542,7 @@ func (c *Client) ModifyAuditLogSettingGlobalWithBody(ctx context.Context, omadac
 
 // ModifyAuditLogSettingGlobal Modify global audit log notification
 //
-// Modify global audit log notification.
+// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4617,7 +4561,7 @@ func (c *Client) ModifyAuditLogSettingGlobal(ctx context.Context, omadacId strin
 
 // GetRemoteLoggingTip Get customer remote logging tip
 //
-// Get customer remote logging tip.
+// Get customer remote logging tip.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/global/controller/setting/syslog/tip (the `GetRemoteLoggingTip` operationId).
 func (c *Client) GetRemoteLoggingTip(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4634,7 +4578,7 @@ func (c *Client) GetRemoteLoggingTip(ctx context.Context, omadacId string, reqEd
 
 // GetLogSettingForGlobal Get global log notification
 //
-// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2
+// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/log-notification (the `GetLogSettingForGlobal` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -4652,7 +4596,7 @@ func (c *Client) GetLogSettingForGlobal(ctx context.Context, omadacId string, re
 
 // ModifyLogSettingGlobalWithBody Modify global log notification
 //
-// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -4672,7 +4616,7 @@ func (c *Client) ModifyLogSettingGlobalWithBody(ctx context.Context, omadacId st
 
 // ModifyLogSettingGlobal Modify global log notification
 //
-// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4692,7 +4636,7 @@ func (c *Client) ModifyLogSettingGlobal(ctx context.Context, omadacId string, bo
 
 // GetAlertLogsForGlobal Get global alert log list
 //
-// Get logs in global alert log page.
+// Get logs in global alert log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/logs/alerts (the `GetAlertLogsForGlobal` operationId).
 func (c *Client) GetAlertLogsForGlobal(ctx context.Context, omadacId string, params *GetAlertLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4709,7 +4653,7 @@ func (c *Client) GetAlertLogsForGlobal(ctx context.Context, omadacId string, par
 
 // DeleteAlertLogsForGlobalWithBody Delete global alert log
 //
-// Delete global alert log.
+// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -4728,7 +4672,7 @@ func (c *Client) DeleteAlertLogsForGlobalWithBody(ctx context.Context, omadacId 
 
 // DeleteAlertLogsForGlobal Delete global alert log
 //
-// Delete global alert log.
+// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4747,7 +4691,7 @@ func (c *Client) DeleteAlertLogsForGlobal(ctx context.Context, omadacId string, 
 
 // ExportAuditLogListForGlobalWithBody Export audit log list in global view
 //
-// Export audit log list in global view.
+// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -4766,7 +4710,7 @@ func (c *Client) ExportAuditLogListForGlobalWithBody(ctx context.Context, omadac
 
 // ExportAuditLogListForGlobal Export audit log list in global view
 //
-// Export audit log list in global view.
+// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4785,7 +4729,7 @@ func (c *Client) ExportAuditLogListForGlobal(ctx context.Context, omadacId strin
 
 // GetEventLogsForGlobal Get global event log list
 //
-// Get logs in global event log page.
+// Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/logs/events (the `GetEventLogsForGlobal` operationId).
 func (c *Client) GetEventLogsForGlobal(ctx context.Context, omadacId string, params *GetEventLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4802,7 +4746,7 @@ func (c *Client) GetEventLogsForGlobal(ctx context.Context, omadacId string, par
 
 // DeleteEventLogsForGlobalWithBody Delete global event log
 //
-// Delete global event log.
+// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -4821,7 +4765,7 @@ func (c *Client) DeleteEventLogsForGlobalWithBody(ctx context.Context, omadacId 
 
 // DeleteEventLogsForGlobal Delete global event log
 //
-// Delete global event log.
+// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4840,7 +4784,7 @@ func (c *Client) DeleteEventLogsForGlobal(ctx context.Context, omadacId string, 
 
 // ExportLogListForGlobalWithBody Export log list in global view
 //
-// Export log list in global view.
+// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -4859,7 +4803,7 @@ func (c *Client) ExportLogListForGlobalWithBody(ctx context.Context, omadacId st
 
 // ExportLogListForGlobal Export log list in global view
 //
-// Export log list in global view.
+// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4878,7 +4822,7 @@ func (c *Client) ExportLogListForGlobal(ctx context.Context, omadacId string, bo
 
 // ResetLogSettingGlobal Reset global log notification
 //
-// Reset global log notification.
+// Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/reset/log-notification (the `ResetLogSettingGlobal` operationId).
 func (c *Client) ResetLogSettingGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4895,7 +4839,7 @@ func (c *Client) ResetLogSettingGlobal(ctx context.Context, omadacId string, req
 
 // GetAuditLogsForSite Get site audit log list
 //
-// Get audit logs in site audit page.
+// Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/audit-logs (the `GetAuditLogsForSite` operationId).
 func (c *Client) GetAuditLogsForSite(ctx context.Context, omadacId string, siteId string, params *GetAuditLogsForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4912,7 +4856,7 @@ func (c *Client) GetAuditLogsForSite(ctx context.Context, omadacId string, siteI
 
 // GetApSsidOverridesAuditLogs Get ap ssidoverride audit log list
 //
-// Get ap ssidoverride audit logs in site audit page.
+// Get ap ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/audit-logs/{apMac}/ssid-overrides (the `GetApSsidOverridesAuditLogs` operationId).
 func (c *Client) GetApSsidOverridesAuditLogs(ctx context.Context, omadacId string, siteId string, apMac string, params *GetApSsidOverridesAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4929,6 +4873,8 @@ func (c *Client) GetApSsidOverridesAuditLogs(ctx context.Context, omadacId strin
 
 // GetCliConfig Get the CLI configuration content
 //
+// Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfig` operationId).
 func (c *Client) GetCliConfig(ctx context.Context, omadacId string, siteId string, cliType string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCliConfigRequest(c.Server, omadacId, siteId, cliType, configId)
@@ -4943,6 +4889,8 @@ func (c *Client) GetCliConfig(ctx context.Context, omadacId string, siteId strin
 }
 
 // ModifyCliConfigWithBody Modify the CLI configuration content
+//
+// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4961,6 +4909,8 @@ func (c *Client) ModifyCliConfigWithBody(ctx context.Context, omadacId string, s
 
 // ModifyCliConfig Modify the CLI configuration content
 //
+// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfig` operationId).
@@ -4977,6 +4927,8 @@ func (c *Client) ModifyCliConfig(ctx context.Context, omadacId string, siteId st
 }
 
 // CreateCliConfigWithBody Create a new CLI configuration
+//
+// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -4995,6 +4947,8 @@ func (c *Client) CreateCliConfigWithBody(ctx context.Context, omadacId string, s
 
 // CreateCliConfig Create a new CLI configuration
 //
+// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfig` operationId).
@@ -5012,6 +4966,8 @@ func (c *Client) CreateCliConfig(ctx context.Context, omadacId string, siteId st
 
 // GetCliDevice Get device list when importing device configuration
 //
+// Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices (the `GetCliDevice` operationId).
 func (c *Client) GetCliDevice(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCliDeviceRequest(c.Server, omadacId, siteId)
@@ -5027,6 +4983,8 @@ func (c *Client) GetCliDevice(ctx context.Context, omadacId string, siteId strin
 
 // GetCliDeviceByType Get device list when creating CLI
 //
+// Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices/device-type/{deviceType} (the `GetCliDeviceByType` operationId).
 func (c *Client) GetCliDeviceByType(ctx context.Context, omadacId string, siteId string, deviceType string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCliDeviceByTypeRequest(c.Server, omadacId, siteId, deviceType)
@@ -5041,6 +4999,8 @@ func (c *Client) GetCliDeviceByType(ctx context.Context, omadacId string, siteId
 }
 
 // DeleteCliConfigWithBody Delete the CLI configuration
+//
+// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5059,6 +5019,8 @@ func (c *Client) DeleteCliConfigWithBody(ctx context.Context, omadacId string, s
 
 // DeleteCliConfig Delete the CLI configuration
 //
+// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfig` operationId).
@@ -5076,6 +5038,8 @@ func (c *Client) DeleteCliConfig(ctx context.Context, omadacId string, siteId st
 
 // GetCliList Get the CLI configuration list
 //
+// Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/device-type/{deviceType} (the `GetCliList` operationId).
 func (c *Client) GetCliList(ctx context.Context, omadacId string, siteId string, cliType string, deviceType string, params *GetCliListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCliListRequest(c.Server, omadacId, siteId, cliType, deviceType, params)
@@ -5090,6 +5054,8 @@ func (c *Client) GetCliList(ctx context.Context, omadacId string, siteId string,
 }
 
 // ApplyCliConfig Apply the CLI configuration
+//
+// Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfig` operationId).
 func (c *Client) ApplyCliConfig(ctx context.Context, omadacId string, siteId string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5106,7 +5072,7 @@ func (c *Client) ApplyCliConfig(ctx context.Context, omadacId string, siteId str
 
 // ExportCliVariableToFileWithBody Export CLI variable
 //
-// # Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5125,7 +5091,7 @@ func (c *Client) ExportCliVariableToFileWithBody(ctx context.Context, omadacId s
 
 // ExportCliVariableToFile Export CLI variable
 //
-// # Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5144,6 +5110,8 @@ func (c *Client) ExportCliVariableToFile(ctx context.Context, omadacId string, s
 
 // ImportCliVariableToFileWithBody Import CLI variable
 //
+// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/import/variable (the `ImportCliVariableToFile` operationId).
@@ -5160,6 +5128,8 @@ func (c *Client) ImportCliVariableToFileWithBody(ctx context.Context, omadacId s
 }
 
 // ImportCliVariableToFile Import CLI variable
+//
+// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5178,6 +5148,8 @@ func (c *Client) ImportCliVariableToFile(ctx context.Context, omadacId string, s
 
 // GetModelAndVersionListByType Get model and version for model CLI.
 //
+// Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/models/device-type/{deviceType} (the `GetModelAndVersionListByType` operationId).
 func (c *Client) GetModelAndVersionListByType(ctx context.Context, omadacId string, siteId string, deviceType string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetModelAndVersionListByTypeRequest(c.Server, omadacId, siteId, deviceType)
@@ -5193,7 +5165,7 @@ func (c *Client) GetModelAndVersionListByType(ctx context.Context, omadacId stri
 
 // GetAlertLogsForSite Get site alert log list
 //
-// Get logs in site alert log page.
+// Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/logs/alerts (the `GetAlertLogsForSite` operationId).
 func (c *Client) GetAlertLogsForSite(ctx context.Context, omadacId string, siteId string, params *GetAlertLogsForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5210,7 +5182,7 @@ func (c *Client) GetAlertLogsForSite(ctx context.Context, omadacId string, siteI
 
 // DeleteAlertLogsForSiteWithBody Delete site alert log
 //
-// Delete site alert log.
+// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5229,7 +5201,7 @@ func (c *Client) DeleteAlertLogsForSiteWithBody(ctx context.Context, omadacId st
 
 // DeleteAlertLogsForSite Delete site alert log
 //
-// Delete site alert log.
+// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5248,7 +5220,7 @@ func (c *Client) DeleteAlertLogsForSite(ctx context.Context, omadacId string, si
 
 // ResolveAlertForSiteWithBody Resolve site alert log
 //
-// Resolve site alert log.
+// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5267,7 +5239,7 @@ func (c *Client) ResolveAlertForSiteWithBody(ctx context.Context, omadacId strin
 
 // ResolveAlertForSite Resolve site alert log
 //
-// Resolve site alert log.
+// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5286,7 +5258,7 @@ func (c *Client) ResolveAlertForSite(ctx context.Context, omadacId string, siteI
 
 // GetEventLogsForSite Get site event log list
 //
-// Get logs in site event log page.
+// Get logs in site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/logs/events (the `GetEventLogsForSite` operationId).
 func (c *Client) GetEventLogsForSite(ctx context.Context, omadacId string, siteId string, params *GetEventLogsForSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5303,7 +5275,7 @@ func (c *Client) GetEventLogsForSite(ctx context.Context, omadacId string, siteI
 
 // DeleteEventLogsForSiteWithBody Delete site event log
 //
-// Delete site event log.
+// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5322,7 +5294,7 @@ func (c *Client) DeleteEventLogsForSiteWithBody(ctx context.Context, omadacId st
 
 // DeleteEventLogsForSite Delete site event log
 //
-// Delete site event log.
+// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5341,7 +5313,7 @@ func (c *Client) DeleteEventLogsForSite(ctx context.Context, omadacId string, si
 
 // GetRemoteLoggingSettingTip Get site remote logging setting tip
 //
-// Get site remote logging setting tip.
+// Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remote-logging/tip (the `GetRemoteLoggingSettingTip` operationId).
 func (c *Client) GetRemoteLoggingSettingTip(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5358,7 +5330,7 @@ func (c *Client) GetRemoteLoggingSettingTip(ctx context.Context, omadacId string
 
 // GetAuditLogSettingForMsp1 Get site audit log notification
 //
-// Get site audit log notification.
+// Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/site/audit-notification (the `GetAuditLogSettingForMsp1` operationId).
 func (c *Client) GetAuditLogSettingForMsp1(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5375,7 +5347,7 @@ func (c *Client) GetAuditLogSettingForMsp1(ctx context.Context, omadacId string,
 
 // ModifyAuditLogSettingSite1WithBody Modify site audit log notification
 //
-// Modify site audit log notification.
+// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5394,7 +5366,7 @@ func (c *Client) ModifyAuditLogSettingSite1WithBody(ctx context.Context, omadacI
 
 // ModifyAuditLogSettingSite1 Modify site audit log notification
 //
-// Modify site audit log notification.
+// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5413,7 +5385,7 @@ func (c *Client) ModifyAuditLogSettingSite1(ctx context.Context, omadacId string
 
 // GetLogSettingForSite Get site log notification
 //
-// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2
+// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/site/log-notification (the `GetLogSettingForSite` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -5431,7 +5403,7 @@ func (c *Client) GetLogSettingForSite(ctx context.Context, omadacId string, site
 
 // ModifyLogSettingSiteWithBody Modify site log notification
 //
-// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5451,7 +5423,7 @@ func (c *Client) ModifyLogSettingSiteWithBody(ctx context.Context, omadacId stri
 
 // ModifyLogSettingSite Modify site log notification
 //
-// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5471,7 +5443,7 @@ func (c *Client) ModifyLogSettingSite(ctx context.Context, omadacId string, site
 
 // ResetLogSettingSite Reset site log notification
 //
-// Reset site log notification.
+// Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/site/reset/log-notification (the `ResetLogSettingSite` operationId).
 func (c *Client) ResetLogSettingSite(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5488,6 +5460,8 @@ func (c *Client) ResetLogSettingSite(ctx context.Context, omadacId string, siteI
 
 // GetCliConfigTemplate Get the CLI template configuration content
 //
+// Get the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfigTemplate` operationId).
 func (c *Client) GetCliConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, cliType string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCliConfigTemplateRequest(c.Server, omadacId, siteTemplateId, cliType, configId)
@@ -5502,6 +5476,8 @@ func (c *Client) GetCliConfigTemplate(ctx context.Context, omadacId string, site
 }
 
 // ModifyCliConfigTemplateWithBody Modify the CLI template configuration content
+//
+// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5520,6 +5496,8 @@ func (c *Client) ModifyCliConfigTemplateWithBody(ctx context.Context, omadacId s
 
 // ModifyCliConfigTemplate Modify the CLI template configuration content
 //
+// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfigTemplate` operationId).
@@ -5536,6 +5514,8 @@ func (c *Client) ModifyCliConfigTemplate(ctx context.Context, omadacId string, s
 }
 
 // CreateCliConfigTemplateWithBody Create a new CLI template configuration
+//
+// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5554,6 +5534,8 @@ func (c *Client) CreateCliConfigTemplateWithBody(ctx context.Context, omadacId s
 
 // CreateCliConfigTemplate Create a new CLI template configuration
 //
+// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfigTemplate` operationId).
@@ -5570,6 +5552,8 @@ func (c *Client) CreateCliConfigTemplate(ctx context.Context, omadacId string, s
 }
 
 // DeleteCliConfigTemplateWithBody Delete the CLI template configuration
+//
+// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5588,6 +5572,8 @@ func (c *Client) DeleteCliConfigTemplateWithBody(ctx context.Context, omadacId s
 
 // DeleteCliConfigTemplate Delete the CLI template configuration
 //
+// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfigTemplate` operationId).
@@ -5605,6 +5591,8 @@ func (c *Client) DeleteCliConfigTemplate(ctx context.Context, omadacId string, s
 
 // GetGridCliTemplate Get the CLI template configuration list
 //
+// Get the CLI template configuration list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/cli-type/{cliType}/device-type/{deviceType} (the `GetGridCliTemplate` operationId).
 func (c *Client) GetGridCliTemplate(ctx context.Context, omadacId string, siteTemplateId string, cliType string, deviceType string, params *GetGridCliTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridCliTemplateRequest(c.Server, omadacId, siteTemplateId, cliType, deviceType, params)
@@ -5619,6 +5607,8 @@ func (c *Client) GetGridCliTemplate(ctx context.Context, omadacId string, siteTe
 }
 
 // ApplyCliConfigTemplate Apply the CLI template configuration
+//
+// Apply the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfigTemplate` operationId).
 func (c *Client) ApplyCliConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, configId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5635,7 +5625,7 @@ func (c *Client) ApplyCliConfigTemplate(ctx context.Context, omadacId string, si
 
 // GetAuditLogSettingForMsp Get site template audit log notification
 //
-// Get site template audit log notification.
+// Get site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/site/audit-notification (the `GetAuditLogSettingForMsp` operationId).
 func (c *Client) GetAuditLogSettingForMsp(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5652,7 +5642,7 @@ func (c *Client) GetAuditLogSettingForMsp(ctx context.Context, omadacId string, 
 
 // ModifyAuditLogSettingSiteWithBody Modify site template audit log notification
 //
-// Modify site template audit log notification.
+// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5671,7 +5661,7 @@ func (c *Client) ModifyAuditLogSettingSiteWithBody(ctx context.Context, omadacId
 
 // ModifyAuditLogSettingSite Modify site template audit log notification
 //
-// Modify site template audit log notification.
+// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5690,7 +5680,7 @@ func (c *Client) ModifyAuditLogSettingSite(ctx context.Context, omadacId string,
 
 // GetLogSettingForSiteTemplate Get site template log notification
 //
-// Get site template log notification.
+// Get site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/site/log-notification (the `GetLogSettingForSiteTemplate` operationId).
 func (c *Client) GetLogSettingForSiteTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5707,7 +5697,7 @@ func (c *Client) GetLogSettingForSiteTemplate(ctx context.Context, omadacId stri
 
 // ModifyLogSettingSiteTemplateWithBody Modify site template log notification
 //
-// Modify site template log notification.
+// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5726,7 +5716,7 @@ func (c *Client) ModifyLogSettingSiteTemplateWithBody(ctx context.Context, omada
 
 // ModifyLogSettingSiteTemplate Modify site template log notification
 //
-// Modify site template log notification.
+// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5745,7 +5735,7 @@ func (c *Client) ModifyLogSettingSiteTemplate(ctx context.Context, omadacId stri
 
 // ResetLogSettingSiteTemplate Reset site template log notification
 //
-// Reset site template log notification.
+// Reset site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/site/reset/log-notification (the `ResetLogSettingSiteTemplate` operationId).
 func (c *Client) ResetLogSettingSiteTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5762,7 +5752,7 @@ func (c *Client) ResetLogSettingSiteTemplate(ctx context.Context, omadacId strin
 
 // GetWebhookForGlobal Get global webhook setting list.
 //
-// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/webhook/settings (the `GetWebhookForGlobal` operationId).
 func (c *Client) GetWebhookForGlobal(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5779,7 +5769,7 @@ func (c *Client) GetWebhookForGlobal(ctx context.Context, omadacId string, reqEd
 
 // CreateWebhookForGlobalWithBody Create global webhook setting
 //
-// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5798,7 +5788,7 @@ func (c *Client) CreateWebhookForGlobalWithBody(ctx context.Context, omadacId st
 
 // CreateWebhookForGlobal Create global webhook setting
 //
-// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5817,7 +5807,7 @@ func (c *Client) CreateWebhookForGlobal(ctx context.Context, omadacId string, bo
 
 // GetWebhookLogsForGlobal Get global webhook dispatch log list
 //
-// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/webhook/settings/dispatch-logs (the `GetWebhookLogsForGlobal` operationId).
 func (c *Client) GetWebhookLogsForGlobal(ctx context.Context, omadacId string, params *GetWebhookLogsForGlobalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5834,7 +5824,7 @@ func (c *Client) GetWebhookLogsForGlobal(ctx context.Context, omadacId string, p
 
 // DeleteWebhookForGlobal Delete global webhook setting
 //
-// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/webhook/settings/{webhookId} (the `DeleteWebhookForGlobal` operationId).
 func (c *Client) DeleteWebhookForGlobal(ctx context.Context, omadacId string, webhookId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5851,7 +5841,7 @@ func (c *Client) DeleteWebhookForGlobal(ctx context.Context, omadacId string, we
 
 // ModifyWebhookForGlobalWithBody Modify global webhook setting
 //
-// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5870,7 +5860,7 @@ func (c *Client) ModifyWebhookForGlobalWithBody(ctx context.Context, omadacId st
 
 // ModifyWebhookForGlobal Modify global webhook setting
 //
-// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5889,7 +5879,7 @@ func (c *Client) ModifyWebhookForGlobal(ctx context.Context, omadacId string, we
 
 // TestWebhookForGlobalWithBody Test global webhook setting
 //
-// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5908,7 +5898,7 @@ func (c *Client) TestWebhookForGlobalWithBody(ctx context.Context, omadacId stri
 
 // TestWebhookForGlobal Test global webhook setting
 //
-// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5927,7 +5917,7 @@ func (c *Client) TestWebhookForGlobal(ctx context.Context, omadacId string, webh
 
 // GetLogSettingForGlobalV2 Get global log notification v2
 //
-// Get global log notification.
+// Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/log-notification (the `GetLogSettingForGlobalV2` operationId).
 func (c *Client) GetLogSettingForGlobalV2(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5944,7 +5934,7 @@ func (c *Client) GetLogSettingForGlobalV2(ctx context.Context, omadacId string, 
 
 // ModifyLogSettingGlobalV2WithBody Modify global log notification v2
 //
-// Modify global log notification.
+// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -5963,7 +5953,7 @@ func (c *Client) ModifyLogSettingGlobalV2WithBody(ctx context.Context, omadacId 
 
 // ModifyLogSettingGlobalV2 Modify global log notification v2
 //
-// Modify global log notification.
+// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -5982,7 +5972,7 @@ func (c *Client) ModifyLogSettingGlobalV2(ctx context.Context, omadacId string, 
 
 // GetLogSettingForSiteV2 Get site log notification v2
 //
-// Get site log notification.
+// Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Corresponds with GET /openapi/v2/{omadacId}/sites/{siteId}/site/log-notification (the `GetLogSettingForSiteV2` operationId).
 func (c *Client) GetLogSettingForSiteV2(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5999,7 +5989,7 @@ func (c *Client) GetLogSettingForSiteV2(ctx context.Context, omadacId string, si
 
 // ModifyLogSettingSiteV2WithBody Modify site log notification v2
 //
-// Modify site log notification.
+// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6018,7 +6008,7 @@ func (c *Client) ModifyLogSettingSiteV2WithBody(ctx context.Context, omadacId st
 
 // ModifyLogSettingSiteV2 Modify site log notification v2
 //
-// Modify site log notification.
+// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9456,7 +9446,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogsForGlobalWithResponse Get global audit log list
 	//
-	// Get audit logs in global audit page.
+	// Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9465,7 +9455,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogSettingForGlobalWithResponse Get global audit log notification
 	//
-	// Get global audit log notification.
+	// Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9474,7 +9464,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingGlobalWithBodyWithResponse Modify global audit log notification
 	//
-	// Modify global audit log notification.
+	// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9483,7 +9473,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingGlobalWithResponse Modify global audit log notification
 	//
-	// Modify global audit log notification.
+	// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9492,7 +9482,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRemoteLoggingTipWithResponse Get customer remote logging tip
 	//
-	// Get customer remote logging tip.
+	// Get customer remote logging tip.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9501,7 +9491,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForGlobalWithResponse Get global log notification
 	//
-	// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2
+	// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9512,7 +9502,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingGlobalWithBodyWithResponse Modify global log notification
 	//
-	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9523,7 +9513,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingGlobalWithResponse Modify global log notification
 	//
-	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+	// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9534,7 +9524,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAlertLogsForGlobalWithResponse Get global alert log list
 	//
-	// Get logs in global alert log page.
+	// Get logs in global alert log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9543,7 +9533,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAlertLogsForGlobalWithBodyWithResponse Delete global alert log
 	//
-	// Delete global alert log.
+	// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9552,7 +9542,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAlertLogsForGlobalWithResponse Delete global alert log
 	//
-	// Delete global alert log.
+	// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9561,7 +9551,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAuditLogListForGlobalWithBodyWithResponse Export audit log list in global view
 	//
-	// Export audit log list in global view.
+	// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9570,7 +9560,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAuditLogListForGlobalWithResponse Export audit log list in global view
 	//
-	// Export audit log list in global view.
+	// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9579,7 +9569,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEventLogsForGlobalWithResponse Get global event log list
 	//
-	// Get logs in global event log page.
+	// Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9588,7 +9578,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEventLogsForGlobalWithBodyWithResponse Delete global event log
 	//
-	// Delete global event log.
+	// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9597,7 +9587,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEventLogsForGlobalWithResponse Delete global event log
 	//
-	// Delete global event log.
+	// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9606,7 +9596,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportLogListForGlobalWithBodyWithResponse Export log list in global view
 	//
-	// Export log list in global view.
+	// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9615,7 +9605,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportLogListForGlobalWithResponse Export log list in global view
 	//
-	// Export log list in global view.
+	// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9624,7 +9614,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetLogSettingGlobalWithResponse Reset global log notification
 	//
-	// Reset global log notification.
+	// Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9633,7 +9623,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogsForSiteWithResponse Get site audit log list
 	//
-	// Get audit logs in site audit page.
+	// Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9642,7 +9632,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApSsidOverridesAuditLogsWithResponse Get ap ssidoverride audit log list
 	//
-	// Get ap ssidoverride audit logs in site audit page.
+	// Get ap ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9651,12 +9641,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetCliConfigWithResponse Get the CLI configuration content
 	//
+	// Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfig` operationId).
 	GetCliConfigWithResponse(ctx context.Context, omadacId string, siteId string, cliType string, configId string, reqEditors ...RequestEditorFn) (*GetCliConfigResponse, error)
 
 	// ModifyCliConfigWithBodyWithResponse Modify the CLI configuration content
+	//
+	// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9665,12 +9659,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCliConfigWithResponse Modify the CLI configuration content
 	//
+	// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfig` operationId).
 	ModifyCliConfigWithResponse(ctx context.Context, omadacId string, siteId string, cliType string, configId string, body ModifyCliConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyCliConfigResponse, error)
 
 	// CreateCliConfigWithBodyWithResponse Create a new CLI configuration
+	//
+	// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9679,12 +9677,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCliConfigWithResponse Create a new CLI configuration
 	//
+	// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfig` operationId).
 	CreateCliConfigWithResponse(ctx context.Context, omadacId string, siteId string, cliType string, body CreateCliConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCliConfigResponse, error)
 
 	// GetCliDeviceWithResponse Get device list when importing device configuration
+	//
+	// Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9693,12 +9695,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetCliDeviceByTypeWithResponse Get device list when creating CLI
 	//
+	// Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices/device-type/{deviceType} (the `GetCliDeviceByType` operationId).
 	GetCliDeviceByTypeWithResponse(ctx context.Context, omadacId string, siteId string, deviceType string, reqEditors ...RequestEditorFn) (*GetCliDeviceByTypeResponse, error)
 
 	// DeleteCliConfigWithBodyWithResponse Delete the CLI configuration
+	//
+	// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9707,12 +9713,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCliConfigWithResponse Delete the CLI configuration
 	//
+	// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfig` operationId).
 	DeleteCliConfigWithResponse(ctx context.Context, omadacId string, siteId string, cliType string, body DeleteCliConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteCliConfigResponse, error)
 
 	// GetCliListWithResponse Get the CLI configuration list
+	//
+	// Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9721,6 +9731,8 @@ type ClientWithResponsesInterface interface {
 
 	// ApplyCliConfigWithResponse Apply the CLI configuration
 	//
+	// Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfig` operationId).
@@ -9728,7 +9740,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportCliVariableToFileWithBodyWithResponse Export CLI variable
 	//
-	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9737,7 +9749,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportCliVariableToFileWithResponse Export CLI variable
 	//
-	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+	// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9746,12 +9758,16 @@ type ClientWithResponsesInterface interface {
 
 	// ImportCliVariableToFileWithBodyWithResponse Import CLI variable
 	//
+	// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/import/variable (the `ImportCliVariableToFile` operationId).
 	ImportCliVariableToFileWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportCliVariableToFileResponse, error)
 
 	// ImportCliVariableToFileWithResponse Import CLI variable
+	//
+	// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9760,6 +9776,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetModelAndVersionListByTypeWithResponse Get model and version for model CLI.
 	//
+	// Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/models/device-type/{deviceType} (the `GetModelAndVersionListByType` operationId).
@@ -9767,7 +9785,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAlertLogsForSiteWithResponse Get site alert log list
 	//
-	// Get logs in site alert log page.
+	// Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9776,7 +9794,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAlertLogsForSiteWithBodyWithResponse Delete site alert log
 	//
-	// Delete site alert log.
+	// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9785,7 +9803,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAlertLogsForSiteWithResponse Delete site alert log
 	//
-	// Delete site alert log.
+	// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9794,7 +9812,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResolveAlertForSiteWithBodyWithResponse Resolve site alert log
 	//
-	// Resolve site alert log.
+	// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9803,7 +9821,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResolveAlertForSiteWithResponse Resolve site alert log
 	//
-	// Resolve site alert log.
+	// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9812,7 +9830,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEventLogsForSiteWithResponse Get site event log list
 	//
-	// Get logs in site event log page.
+	// Get logs in site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9821,7 +9839,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEventLogsForSiteWithBodyWithResponse Delete site event log
 	//
-	// Delete site event log.
+	// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9830,7 +9848,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEventLogsForSiteWithResponse Delete site event log
 	//
-	// Delete site event log.
+	// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9839,7 +9857,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRemoteLoggingSettingTipWithResponse Get site remote logging setting tip
 	//
-	// Get site remote logging setting tip.
+	// Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9848,7 +9866,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogSettingForMsp1WithResponse Get site audit log notification
 	//
-	// Get site audit log notification.
+	// Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9857,7 +9875,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingSite1WithBodyWithResponse Modify site audit log notification
 	//
-	// Modify site audit log notification.
+	// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9866,7 +9884,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingSite1WithResponse Modify site audit log notification
 	//
-	// Modify site audit log notification.
+	// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9875,7 +9893,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForSiteWithResponse Get site log notification
 	//
-	// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2
+	// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9886,7 +9904,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingSiteWithBodyWithResponse Modify site log notification
 	//
-	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9897,7 +9915,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingSiteWithResponse Modify site log notification
 	//
-	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+	// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9908,7 +9926,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetLogSettingSiteWithResponse Reset site log notification
 	//
-	// Reset site log notification.
+	// Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9917,12 +9935,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetCliConfigTemplateWithResponse Get the CLI template configuration content
 	//
+	// Get the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfigTemplate` operationId).
 	GetCliConfigTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, cliType string, configId string, reqEditors ...RequestEditorFn) (*GetCliConfigTemplateResponse, error)
 
 	// ModifyCliConfigTemplateWithBodyWithResponse Modify the CLI template configuration content
+	//
+	// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9931,12 +9953,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCliConfigTemplateWithResponse Modify the CLI template configuration content
 	//
+	// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfigTemplate` operationId).
 	ModifyCliConfigTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, cliType string, configId string, body ModifyCliConfigTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyCliConfigTemplateResponse, error)
 
 	// CreateCliConfigTemplateWithBodyWithResponse Create a new CLI template configuration
+	//
+	// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9945,12 +9971,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCliConfigTemplateWithResponse Create a new CLI template configuration
 	//
+	// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfigTemplate` operationId).
 	CreateCliConfigTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, cliType string, body CreateCliConfigTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCliConfigTemplateResponse, error)
 
 	// DeleteCliConfigTemplateWithBodyWithResponse Delete the CLI template configuration
+	//
+	// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9959,12 +9989,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCliConfigTemplateWithResponse Delete the CLI template configuration
 	//
+	// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfigTemplate` operationId).
 	DeleteCliConfigTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, cliType string, body DeleteCliConfigTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteCliConfigTemplateResponse, error)
 
 	// GetGridCliTemplateWithResponse Get the CLI template configuration list
+	//
+	// Get the CLI template configuration list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9973,6 +10007,8 @@ type ClientWithResponsesInterface interface {
 
 	// ApplyCliConfigTemplateWithResponse Apply the CLI template configuration
 	//
+	// Apply the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfigTemplate` operationId).
@@ -9980,7 +10016,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogSettingForMspWithResponse Get site template audit log notification
 	//
-	// Get site template audit log notification.
+	// Get site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9989,7 +10025,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingSiteWithBodyWithResponse Modify site template audit log notification
 	//
-	// Modify site template audit log notification.
+	// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9998,7 +10034,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingSiteWithResponse Modify site template audit log notification
 	//
-	// Modify site template audit log notification.
+	// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10007,7 +10043,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForSiteTemplateWithResponse Get site template log notification
 	//
-	// Get site template log notification.
+	// Get site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10016,7 +10052,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingSiteTemplateWithBodyWithResponse Modify site template log notification
 	//
-	// Modify site template log notification.
+	// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10025,7 +10061,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingSiteTemplateWithResponse Modify site template log notification
 	//
-	// Modify site template log notification.
+	// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10034,7 +10070,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetLogSettingSiteTemplateWithResponse Reset site template log notification
 	//
-	// Reset site template log notification.
+	// Reset site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10043,7 +10079,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWebhookForGlobalWithResponse Get global webhook setting list.
 	//
-	// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10052,7 +10088,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWebhookForGlobalWithBodyWithResponse Create global webhook setting
 	//
-	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10061,7 +10097,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWebhookForGlobalWithResponse Create global webhook setting
 	//
-	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10070,7 +10106,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWebhookLogsForGlobalWithResponse Get global webhook dispatch log list
 	//
-	// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10079,7 +10115,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteWebhookForGlobalWithResponse Delete global webhook setting
 	//
-	// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10088,7 +10124,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWebhookForGlobalWithBodyWithResponse Modify global webhook setting
 	//
-	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10097,7 +10133,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWebhookForGlobalWithResponse Modify global webhook setting
 	//
-	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10106,7 +10142,7 @@ type ClientWithResponsesInterface interface {
 
 	// TestWebhookForGlobalWithBodyWithResponse Test global webhook setting
 	//
-	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10115,7 +10151,7 @@ type ClientWithResponsesInterface interface {
 
 	// TestWebhookForGlobalWithResponse Test global webhook setting
 	//
-	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+	// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10124,7 +10160,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForGlobalV2WithResponse Get global log notification v2
 	//
-	// Get global log notification.
+	// Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10133,7 +10169,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingGlobalV2WithBodyWithResponse Modify global log notification v2
 	//
-	// Modify global log notification.
+	// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10142,7 +10178,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingGlobalV2WithResponse Modify global log notification v2
 	//
-	// Modify global log notification.
+	// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10151,7 +10187,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForSiteV2WithResponse Get site log notification v2
 	//
-	// Get site log notification.
+	// Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10160,7 +10196,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingSiteV2WithBodyWithResponse Modify site log notification v2
 	//
-	// Modify site log notification.
+	// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10169,7 +10205,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingSiteV2WithResponse Modify site log notification v2
 	//
-	// Modify site log notification.
+	// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12151,7 +12187,7 @@ func (r ModifyLogSettingSiteV2Response) ContentType() string {
 
 // GetAuditLogsForGlobalWithResponse Get global audit log list
 //
-// Get audit logs in global audit page.
+// Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12166,7 +12202,7 @@ func (c *ClientWithResponses) GetAuditLogsForGlobalWithResponse(ctx context.Cont
 
 // GetAuditLogSettingForGlobalWithResponse Get global audit log notification
 //
-// Get global audit log notification.
+// Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12181,7 +12217,7 @@ func (c *ClientWithResponses) GetAuditLogSettingForGlobalWithResponse(ctx contex
 
 // ModifyAuditLogSettingGlobalWithBodyWithResponse Modify global audit log notification
 //
-// Modify global audit log notification.
+// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12196,7 +12232,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingGlobalWithBodyWithResponse(ct
 
 // ModifyAuditLogSettingGlobalWithResponse Modify global audit log notification
 //
-// Modify global audit log notification.
+// Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12211,7 +12247,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingGlobalWithResponse(ctx contex
 
 // GetRemoteLoggingTipWithResponse Get customer remote logging tip
 //
-// Get customer remote logging tip.
+// Get customer remote logging tip.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12226,7 +12262,7 @@ func (c *ClientWithResponses) GetRemoteLoggingTipWithResponse(ctx context.Contex
 
 // GetLogSettingForGlobalWithResponse Get global log notification
 //
-// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2
+// Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12243,7 +12279,7 @@ func (c *ClientWithResponses) GetLogSettingForGlobalWithResponse(ctx context.Con
 
 // ModifyLogSettingGlobalWithBodyWithResponse Modify global log notification
 //
-// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12260,7 +12296,7 @@ func (c *ClientWithResponses) ModifyLogSettingGlobalWithBodyWithResponse(ctx con
 
 // ModifyLogSettingGlobalWithResponse Modify global log notification
 //
-// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2
+// Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12276,7 +12312,7 @@ func (c *ClientWithResponses) ModifyLogSettingGlobalWithResponse(ctx context.Con
 
 // GetAlertLogsForGlobalWithResponse Get global alert log list
 //
-// Get logs in global alert log page.
+// Get logs in global alert log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12291,7 +12327,7 @@ func (c *ClientWithResponses) GetAlertLogsForGlobalWithResponse(ctx context.Cont
 
 // DeleteAlertLogsForGlobalWithBodyWithResponse Delete global alert log
 //
-// Delete global alert log.
+// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12306,7 +12342,7 @@ func (c *ClientWithResponses) DeleteAlertLogsForGlobalWithBodyWithResponse(ctx c
 
 // DeleteAlertLogsForGlobalWithResponse Delete global alert log
 //
-// Delete global alert log.
+// Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12321,7 +12357,7 @@ func (c *ClientWithResponses) DeleteAlertLogsForGlobalWithResponse(ctx context.C
 
 // ExportAuditLogListForGlobalWithBodyWithResponse Export audit log list in global view
 //
-// Export audit log list in global view.
+// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12336,7 +12372,7 @@ func (c *ClientWithResponses) ExportAuditLogListForGlobalWithBodyWithResponse(ct
 
 // ExportAuditLogListForGlobalWithResponse Export audit log list in global view
 //
-// Export audit log list in global view.
+// Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12351,7 +12387,7 @@ func (c *ClientWithResponses) ExportAuditLogListForGlobalWithResponse(ctx contex
 
 // GetEventLogsForGlobalWithResponse Get global event log list
 //
-// Get logs in global event log page.
+// Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12366,7 +12402,7 @@ func (c *ClientWithResponses) GetEventLogsForGlobalWithResponse(ctx context.Cont
 
 // DeleteEventLogsForGlobalWithBodyWithResponse Delete global event log
 //
-// Delete global event log.
+// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12381,7 +12417,7 @@ func (c *ClientWithResponses) DeleteEventLogsForGlobalWithBodyWithResponse(ctx c
 
 // DeleteEventLogsForGlobalWithResponse Delete global event log
 //
-// Delete global event log.
+// Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12396,7 +12432,7 @@ func (c *ClientWithResponses) DeleteEventLogsForGlobalWithResponse(ctx context.C
 
 // ExportLogListForGlobalWithBodyWithResponse Export log list in global view
 //
-// Export log list in global view.
+// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12411,7 +12447,7 @@ func (c *ClientWithResponses) ExportLogListForGlobalWithBodyWithResponse(ctx con
 
 // ExportLogListForGlobalWithResponse Export log list in global view
 //
-// Export log list in global view.
+// Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12426,7 +12462,7 @@ func (c *ClientWithResponses) ExportLogListForGlobalWithResponse(ctx context.Con
 
 // ResetLogSettingGlobalWithResponse Reset global log notification
 //
-// Reset global log notification.
+// Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12441,7 +12477,7 @@ func (c *ClientWithResponses) ResetLogSettingGlobalWithResponse(ctx context.Cont
 
 // GetAuditLogsForSiteWithResponse Get site audit log list
 //
-// Get audit logs in site audit page.
+// Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12456,7 +12492,7 @@ func (c *ClientWithResponses) GetAuditLogsForSiteWithResponse(ctx context.Contex
 
 // GetApSsidOverridesAuditLogsWithResponse Get ap ssidoverride audit log list
 //
-// Get ap ssidoverride audit logs in site audit page.
+// Get ap ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12471,6 +12507,8 @@ func (c *ClientWithResponses) GetApSsidOverridesAuditLogsWithResponse(ctx contex
 
 // GetCliConfigWithResponse Get the CLI configuration content
 //
+// Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfig` operationId).
@@ -12483,6 +12521,8 @@ func (c *ClientWithResponses) GetCliConfigWithResponse(ctx context.Context, omad
 }
 
 // ModifyCliConfigWithBodyWithResponse Modify the CLI configuration content
+//
+// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12497,6 +12537,8 @@ func (c *ClientWithResponses) ModifyCliConfigWithBodyWithResponse(ctx context.Co
 
 // ModifyCliConfigWithResponse Modify the CLI configuration content
 //
+// Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfig` operationId).
@@ -12509,6 +12551,8 @@ func (c *ClientWithResponses) ModifyCliConfigWithResponse(ctx context.Context, o
 }
 
 // CreateCliConfigWithBodyWithResponse Create a new CLI configuration
+//
+// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12523,6 +12567,8 @@ func (c *ClientWithResponses) CreateCliConfigWithBodyWithResponse(ctx context.Co
 
 // CreateCliConfigWithResponse Create a new CLI configuration
 //
+// Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfig` operationId).
@@ -12535,6 +12581,8 @@ func (c *ClientWithResponses) CreateCliConfigWithResponse(ctx context.Context, o
 }
 
 // GetCliDeviceWithResponse Get device list when importing device configuration
+//
+// Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12549,6 +12597,8 @@ func (c *ClientWithResponses) GetCliDeviceWithResponse(ctx context.Context, omad
 
 // GetCliDeviceByTypeWithResponse Get device list when creating CLI
 //
+// Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices/device-type/{deviceType} (the `GetCliDeviceByType` operationId).
@@ -12561,6 +12611,8 @@ func (c *ClientWithResponses) GetCliDeviceByTypeWithResponse(ctx context.Context
 }
 
 // DeleteCliConfigWithBodyWithResponse Delete the CLI configuration
+//
+// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12575,6 +12627,8 @@ func (c *ClientWithResponses) DeleteCliConfigWithBodyWithResponse(ctx context.Co
 
 // DeleteCliConfigWithResponse Delete the CLI configuration
 //
+// Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfig` operationId).
@@ -12587,6 +12641,8 @@ func (c *ClientWithResponses) DeleteCliConfigWithResponse(ctx context.Context, o
 }
 
 // GetCliListWithResponse Get the CLI configuration list
+//
+// Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12601,6 +12657,8 @@ func (c *ClientWithResponses) GetCliListWithResponse(ctx context.Context, omadac
 
 // ApplyCliConfigWithResponse Apply the CLI configuration
 //
+// Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfig` operationId).
@@ -12614,7 +12672,7 @@ func (c *ClientWithResponses) ApplyCliConfigWithResponse(ctx context.Context, om
 
 // ExportCliVariableToFileWithBodyWithResponse Export CLI variable
 //
-// # Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12629,7 +12687,7 @@ func (c *ClientWithResponses) ExportCliVariableToFileWithBodyWithResponse(ctx co
 
 // ExportCliVariableToFileWithResponse Export CLI variable
 //
-// # Export CLI variable,filename is a UTF-8 string encoded by URL Encoder
+// Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12644,6 +12702,8 @@ func (c *ClientWithResponses) ExportCliVariableToFileWithResponse(ctx context.Co
 
 // ImportCliVariableToFileWithBodyWithResponse Import CLI variable
 //
+// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cli/import/variable (the `ImportCliVariableToFile` operationId).
@@ -12656,6 +12716,8 @@ func (c *ClientWithResponses) ImportCliVariableToFileWithBodyWithResponse(ctx co
 }
 
 // ImportCliVariableToFileWithResponse Import CLI variable
+//
+// Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12670,6 +12732,8 @@ func (c *ClientWithResponses) ImportCliVariableToFileWithResponse(ctx context.Co
 
 // GetModelAndVersionListByTypeWithResponse Get model and version for model CLI.
 //
+// Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cli/models/device-type/{deviceType} (the `GetModelAndVersionListByType` operationId).
@@ -12683,7 +12747,7 @@ func (c *ClientWithResponses) GetModelAndVersionListByTypeWithResponse(ctx conte
 
 // GetAlertLogsForSiteWithResponse Get site alert log list
 //
-// Get logs in site alert log page.
+// Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12698,7 +12762,7 @@ func (c *ClientWithResponses) GetAlertLogsForSiteWithResponse(ctx context.Contex
 
 // DeleteAlertLogsForSiteWithBodyWithResponse Delete site alert log
 //
-// Delete site alert log.
+// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12713,7 +12777,7 @@ func (c *ClientWithResponses) DeleteAlertLogsForSiteWithBodyWithResponse(ctx con
 
 // DeleteAlertLogsForSiteWithResponse Delete site alert log
 //
-// Delete site alert log.
+// Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12728,7 +12792,7 @@ func (c *ClientWithResponses) DeleteAlertLogsForSiteWithResponse(ctx context.Con
 
 // ResolveAlertForSiteWithBodyWithResponse Resolve site alert log
 //
-// Resolve site alert log.
+// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12743,7 +12807,7 @@ func (c *ClientWithResponses) ResolveAlertForSiteWithBodyWithResponse(ctx contex
 
 // ResolveAlertForSiteWithResponse Resolve site alert log
 //
-// Resolve site alert log.
+// Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12758,7 +12822,7 @@ func (c *ClientWithResponses) ResolveAlertForSiteWithResponse(ctx context.Contex
 
 // GetEventLogsForSiteWithResponse Get site event log list
 //
-// Get logs in site event log page.
+// Get logs in site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12773,7 +12837,7 @@ func (c *ClientWithResponses) GetEventLogsForSiteWithResponse(ctx context.Contex
 
 // DeleteEventLogsForSiteWithBodyWithResponse Delete site event log
 //
-// Delete site event log.
+// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12788,7 +12852,7 @@ func (c *ClientWithResponses) DeleteEventLogsForSiteWithBodyWithResponse(ctx con
 
 // DeleteEventLogsForSiteWithResponse Delete site event log
 //
-// Delete site event log.
+// Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12803,7 +12867,7 @@ func (c *ClientWithResponses) DeleteEventLogsForSiteWithResponse(ctx context.Con
 
 // GetRemoteLoggingSettingTipWithResponse Get site remote logging setting tip
 //
-// Get site remote logging setting tip.
+// Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12818,7 +12882,7 @@ func (c *ClientWithResponses) GetRemoteLoggingSettingTipWithResponse(ctx context
 
 // GetAuditLogSettingForMsp1WithResponse Get site audit log notification
 //
-// Get site audit log notification.
+// Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12833,7 +12897,7 @@ func (c *ClientWithResponses) GetAuditLogSettingForMsp1WithResponse(ctx context.
 
 // ModifyAuditLogSettingSite1WithBodyWithResponse Modify site audit log notification
 //
-// Modify site audit log notification.
+// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12848,7 +12912,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingSite1WithBodyWithResponse(ctx
 
 // ModifyAuditLogSettingSite1WithResponse Modify site audit log notification
 //
-// Modify site audit log notification.
+// Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12863,7 +12927,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingSite1WithResponse(ctx context
 
 // GetLogSettingForSiteWithResponse Get site log notification
 //
-// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2
+// Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12880,7 +12944,7 @@ func (c *ClientWithResponses) GetLogSettingForSiteWithResponse(ctx context.Conte
 
 // ModifyLogSettingSiteWithBodyWithResponse Modify site log notification
 //
-// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12897,7 +12961,7 @@ func (c *ClientWithResponses) ModifyLogSettingSiteWithBodyWithResponse(ctx conte
 
 // ModifyLogSettingSiteWithResponse Modify site log notification
 //
-// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2
+// Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12913,7 +12977,7 @@ func (c *ClientWithResponses) ModifyLogSettingSiteWithResponse(ctx context.Conte
 
 // ResetLogSettingSiteWithResponse Reset site log notification
 //
-// Reset site log notification.
+// Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12928,6 +12992,8 @@ func (c *ClientWithResponses) ResetLogSettingSiteWithResponse(ctx context.Contex
 
 // GetCliConfigTemplateWithResponse Get the CLI template configuration content
 //
+// Get the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `GetCliConfigTemplate` operationId).
@@ -12940,6 +13006,8 @@ func (c *ClientWithResponses) GetCliConfigTemplateWithResponse(ctx context.Conte
 }
 
 // ModifyCliConfigTemplateWithBodyWithResponse Modify the CLI template configuration content
+//
+// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12954,6 +13022,8 @@ func (c *ClientWithResponses) ModifyCliConfigTemplateWithBodyWithResponse(ctx co
 
 // ModifyCliConfigTemplateWithResponse Modify the CLI template configuration content
 //
+// Modify the CLI template configuration content<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/config-id/{configId} (the `ModifyCliConfigTemplate` operationId).
@@ -12966,6 +13036,8 @@ func (c *ClientWithResponses) ModifyCliConfigTemplateWithResponse(ctx context.Co
 }
 
 // CreateCliConfigTemplateWithBodyWithResponse Create a new CLI template configuration
+//
+// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12980,6 +13052,8 @@ func (c *ClientWithResponses) CreateCliConfigTemplateWithBodyWithResponse(ctx co
 
 // CreateCliConfigTemplateWithResponse Create a new CLI template configuration
 //
+// Create a new CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/config/cli-type/{cliType}/save (the `CreateCliConfigTemplate` operationId).
@@ -12992,6 +13066,8 @@ func (c *ClientWithResponses) CreateCliConfigTemplateWithResponse(ctx context.Co
 }
 
 // DeleteCliConfigTemplateWithBodyWithResponse Delete the CLI template configuration
+//
+// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13006,6 +13082,8 @@ func (c *ClientWithResponses) DeleteCliConfigTemplateWithBodyWithResponse(ctx co
 
 // DeleteCliConfigTemplateWithResponse Delete the CLI template configuration
 //
+// Delete the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/cli-type/{cliType} (the `DeleteCliConfigTemplate` operationId).
@@ -13018,6 +13096,8 @@ func (c *ClientWithResponses) DeleteCliConfigTemplateWithResponse(ctx context.Co
 }
 
 // GetGridCliTemplateWithResponse Get the CLI template configuration list
+//
+// Get the CLI template configuration list<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13032,6 +13112,8 @@ func (c *ClientWithResponses) GetGridCliTemplateWithResponse(ctx context.Context
 
 // ApplyCliConfigTemplateWithResponse Apply the CLI template configuration
 //
+// Apply the CLI template configuration<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/cli/configs/config-id/{configId}/apply (the `ApplyCliConfigTemplate` operationId).
@@ -13045,7 +13127,7 @@ func (c *ClientWithResponses) ApplyCliConfigTemplateWithResponse(ctx context.Con
 
 // GetAuditLogSettingForMspWithResponse Get site template audit log notification
 //
-// Get site template audit log notification.
+// Get site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13060,7 +13142,7 @@ func (c *ClientWithResponses) GetAuditLogSettingForMspWithResponse(ctx context.C
 
 // ModifyAuditLogSettingSiteWithBodyWithResponse Modify site template audit log notification
 //
-// Modify site template audit log notification.
+// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13075,7 +13157,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingSiteWithBodyWithResponse(ctx 
 
 // ModifyAuditLogSettingSiteWithResponse Modify site template audit log notification
 //
-// Modify site template audit log notification.
+// Modify site template audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13090,7 +13172,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingSiteWithResponse(ctx context.
 
 // GetLogSettingForSiteTemplateWithResponse Get site template log notification
 //
-// Get site template log notification.
+// Get site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13105,7 +13187,7 @@ func (c *ClientWithResponses) GetLogSettingForSiteTemplateWithResponse(ctx conte
 
 // ModifyLogSettingSiteTemplateWithBodyWithResponse Modify site template log notification
 //
-// Modify site template log notification.
+// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13120,7 +13202,7 @@ func (c *ClientWithResponses) ModifyLogSettingSiteTemplateWithBodyWithResponse(c
 
 // ModifyLogSettingSiteTemplateWithResponse Modify site template log notification
 //
-// Modify site template log notification.
+// Modify site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13135,7 +13217,7 @@ func (c *ClientWithResponses) ModifyLogSettingSiteTemplateWithResponse(ctx conte
 
 // ResetLogSettingSiteTemplateWithResponse Reset site template log notification
 //
-// Reset site template log notification.
+// Reset site template log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13150,7 +13232,7 @@ func (c *ClientWithResponses) ResetLogSettingSiteTemplateWithResponse(ctx contex
 
 // GetWebhookForGlobalWithResponse Get global webhook setting list.
 //
-// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13165,7 +13247,7 @@ func (c *ClientWithResponses) GetWebhookForGlobalWithResponse(ctx context.Contex
 
 // CreateWebhookForGlobalWithBodyWithResponse Create global webhook setting
 //
-// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13180,7 +13262,7 @@ func (c *ClientWithResponses) CreateWebhookForGlobalWithBodyWithResponse(ctx con
 
 // CreateWebhookForGlobalWithResponse Create global webhook setting
 //
-// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13195,7 +13277,7 @@ func (c *ClientWithResponses) CreateWebhookForGlobalWithResponse(ctx context.Con
 
 // GetWebhookLogsForGlobalWithResponse Get global webhook dispatch log list
 //
-// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13210,7 +13292,7 @@ func (c *ClientWithResponses) GetWebhookLogsForGlobalWithResponse(ctx context.Co
 
 // DeleteWebhookForGlobalWithResponse Delete global webhook setting
 //
-// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13225,7 +13307,7 @@ func (c *ClientWithResponses) DeleteWebhookForGlobalWithResponse(ctx context.Con
 
 // ModifyWebhookForGlobalWithBodyWithResponse Modify global webhook setting
 //
-// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13240,7 +13322,7 @@ func (c *ClientWithResponses) ModifyWebhookForGlobalWithBodyWithResponse(ctx con
 
 // ModifyWebhookForGlobalWithResponse Modify global webhook setting
 //
-// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13255,7 +13337,7 @@ func (c *ClientWithResponses) ModifyWebhookForGlobalWithResponse(ctx context.Con
 
 // TestWebhookForGlobalWithBodyWithResponse Test global webhook setting
 //
-// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13270,7 +13352,7 @@ func (c *ClientWithResponses) TestWebhookForGlobalWithBodyWithResponse(ctx conte
 
 // TestWebhookForGlobalWithResponse Test global webhook setting
 //
-// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.
+// Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13285,7 +13367,7 @@ func (c *ClientWithResponses) TestWebhookForGlobalWithResponse(ctx context.Conte
 
 // GetLogSettingForGlobalV2WithResponse Get global log notification v2
 //
-// Get global log notification.
+// Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13300,7 +13382,7 @@ func (c *ClientWithResponses) GetLogSettingForGlobalV2WithResponse(ctx context.C
 
 // ModifyLogSettingGlobalV2WithBodyWithResponse Modify global log notification v2
 //
-// Modify global log notification.
+// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13315,7 +13397,7 @@ func (c *ClientWithResponses) ModifyLogSettingGlobalV2WithBodyWithResponse(ctx c
 
 // ModifyLogSettingGlobalV2WithResponse Modify global log notification v2
 //
-// Modify global log notification.
+// Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13330,7 +13412,7 @@ func (c *ClientWithResponses) ModifyLogSettingGlobalV2WithResponse(ctx context.C
 
 // GetLogSettingForSiteV2WithResponse Get site log notification v2
 //
-// Get site log notification.
+// Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13345,7 +13427,7 @@ func (c *ClientWithResponses) GetLogSettingForSiteV2WithResponse(ctx context.Con
 
 // ModifyLogSettingSiteV2WithBodyWithResponse Modify site log notification v2
 //
-// Modify site log notification.
+// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13360,7 +13442,7 @@ func (c *ClientWithResponses) ModifyLogSettingSiteV2WithBodyWithResponse(ctx con
 
 // ModifyLogSettingSiteV2WithResponse Modify site log notification v2
 //
-// Modify site log notification.
+// Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

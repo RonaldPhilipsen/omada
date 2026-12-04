@@ -301,9 +301,6 @@ type NatTraversalTunnelModifyOpenApiVO struct {
 	// AppType App type of the remote access tunnel for the local target device. HTTP, HTTPS, SSH, TELNET.
 	AppType string `json:"appType"`
 
-	// AutoLogin If the remote access tunnel enabled auto login. true: Auto login is enabled; false: Auto login is disabled.
-	AutoLogin *bool `json:"autoLogin,omitempty"`
-
 	// ClientDeviceType Client's type of the remote access tunnel for the client.
 	ClientDeviceType *string `json:"clientDeviceType,omitempty"`
 
@@ -342,9 +339,6 @@ type NatTraversalTunnelModifyOpenApiVO struct {
 type NatTraversalTunnelOpenApiVO struct {
 	// AppType App type of the remote access tunnel for the local target device. HTTP, HTTPS, SSH, TELNET.
 	AppType string `json:"appType"`
-
-	// AutoLogin If the remote access tunnel enabled auto login. true: Auto login is enabled; false: Auto login is disabled.
-	AutoLogin *bool `json:"autoLogin,omitempty"`
 
 	// ClientDeviceType Client's type of the remote access tunnel for the client.
 	ClientDeviceType *string `json:"clientDeviceType,omitempty"`
@@ -1481,7 +1475,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -1814,45 +1808,6 @@ type OswStackDataVOOswDataVO struct {
 	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
 }
 
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
 // OswStandPortVO Stack port aggregation group member port
 type OswStandPortVO struct {
 	// Port Port
@@ -2102,69 +2057,6 @@ type SpanningTreeSettingVO struct {
 
 	// TcGuard Indicates whether tcGuard is enabled
 	TcGuard *bool `json:"tcGuard,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TopologyFilterClientCountDTO Each Connection Type Client Count
@@ -2776,10 +2668,14 @@ type ClientInterface interface {
 
 	// GetTunnel Get remote access tunnel
 	//
+	// Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `GetTunnel` operationId).
 	GetTunnel(ctx context.Context, omadacId string, siteId string, params *GetTunnelParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddTunnelWithBody Create new remote access tunnel
+	//
+	// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2788,6 +2684,8 @@ type ClientInterface interface {
 
 	// AddTunnel Create new remote access tunnel
 	//
+	// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `AddTunnel` operationId).
@@ -2795,22 +2693,28 @@ type ClientInterface interface {
 
 	// GetSingleDeviceTunnel Get single device tunnel
 	//
+	// Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/deviceTunnel/{localMac} (the `GetSingleDeviceTunnel` operationId).
 	GetSingleDeviceTunnel(ctx context.Context, omadacId string, siteId string, localMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTunnelsStatus Get all remote access tunnel's status
+	//
+	// Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/status (the `GetTunnelsStatus` operationId).
 	GetTunnelsStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteTunnel Delete remote access tunnel information
 	//
-	// Delete new remote access tunnel information.
+	// Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId} (the `DeleteTunnel` operationId).
 	DeleteTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditTunnelWithBody Modify remote access tunnel information
+	//
+	// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2819,6 +2723,8 @@ type ClientInterface interface {
 
 	// EditTunnel Modify remote access tunnel information
 	//
+	// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId} (the `EditTunnel` operationId).
@@ -2826,15 +2732,21 @@ type ClientInterface interface {
 
 	// GetTunnelsEwebInfo Get tunnel eweb info
 	//
+	// Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/ewebInfo (the `GetTunnelsEwebInfo` operationId).
 	GetTunnelsEwebInfo(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTunnelStatus Get remote access tunnel's status
 	//
+	// Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status (the `GetTunnelStatus` operationId).
 	GetTunnelStatus(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTunnelWithBody Enable/Disable remote access tunnel
+	//
+	// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2843,6 +2755,8 @@ type ClientInterface interface {
 
 	// ModifyTunnel Enable/Disable remote access tunnel
 	//
+	// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status (the `ModifyTunnel` operationId).
@@ -2850,10 +2764,14 @@ type ClientInterface interface {
 
 	// GetSshSetting Get SSH setting
 	//
+	// Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `GetSshSetting` operationId).
 	GetSshSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSshSettingWithBody Modify SSH setting
+	//
+	// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2862,6 +2780,8 @@ type ClientInterface interface {
 
 	// UpdateSshSetting Modify SSH setting
 	//
+	// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `UpdateSshSetting` operationId).
@@ -2869,10 +2789,14 @@ type ClientInterface interface {
 
 	// GetUpnpSetting Get UPnP setting
 	//
+	// Get UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/upnp (the `GetUpnpSetting` operationId).
 	GetUpnpSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUpnpSettingWithBody Modify UPnP setting
+	//
+	// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2881,6 +2805,8 @@ type ClientInterface interface {
 
 	// UpdateUpnpSetting Modify UPnP setting
 	//
+	// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upnp (the `UpdateUpnpSetting` operationId).
@@ -2888,14 +2814,14 @@ type ClientInterface interface {
 
 	// GetIgmpTemplate Get IGMP template setting
 	//
-	// Get IGMP template setting of the site with the given omadacId and siteId.
+	// Get IGMP template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/iptv/igmp (the `GetIgmpTemplate` operationId).
 	GetIgmpTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIgmpTemplateWithBody Modify IGMP template setting
 	//
-	// Modify IGMP template setting info of the site with the given params.
+	// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2904,7 +2830,7 @@ type ClientInterface interface {
 
 	// ModifyIgmpTemplate Modify IGMP template setting
 	//
-	// Modify IGMP template setting info of the site with the given params.
+	// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2913,10 +2839,14 @@ type ClientInterface interface {
 
 	// GetSshSettingTemplate Get SSH template setting
 	//
+	// Get SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `GetSshSettingTemplate` operationId).
 	GetSshSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateSshSettingTemplateWithBody Modify SSH template setting
+	//
+	// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2925,6 +2855,8 @@ type ClientInterface interface {
 
 	// UpdateSshSettingTemplate Modify SSH template setting
 	//
+	// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `UpdateSshSettingTemplate` operationId).
@@ -2932,10 +2864,14 @@ type ClientInterface interface {
 
 	// GetUpnpSettingTemplate Get UPnP template setting
 	//
+	// Get UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/upnp (the `GetUpnpSettingTemplate` operationId).
 	GetUpnpSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUpnpSettingTemplateWithBody Modify UPnP template setting
+	//
+	// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2944,6 +2880,8 @@ type ClientInterface interface {
 
 	// UpdateUpnpSettingTemplate Modify UPnP template setting
 	//
+	// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/upnp (the `UpdateUpnpSettingTemplate` operationId).
@@ -2951,6 +2889,8 @@ type ClientInterface interface {
 }
 
 // GetTunnel Get remote access tunnel
+//
+// Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `GetTunnel` operationId).
 func (c *Client) GetTunnel(ctx context.Context, omadacId string, siteId string, params *GetTunnelParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2966,6 +2906,8 @@ func (c *Client) GetTunnel(ctx context.Context, omadacId string, siteId string, 
 }
 
 // AddTunnelWithBody Create new remote access tunnel
+//
+// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -2984,6 +2926,8 @@ func (c *Client) AddTunnelWithBody(ctx context.Context, omadacId string, siteId 
 
 // AddTunnel Create new remote access tunnel
 //
+// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `AddTunnel` operationId).
@@ -3001,6 +2945,8 @@ func (c *Client) AddTunnel(ctx context.Context, omadacId string, siteId string, 
 
 // GetSingleDeviceTunnel Get single device tunnel
 //
+// Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/deviceTunnel/{localMac} (the `GetSingleDeviceTunnel` operationId).
 func (c *Client) GetSingleDeviceTunnel(ctx context.Context, omadacId string, siteId string, localMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSingleDeviceTunnelRequest(c.Server, omadacId, siteId, localMac)
@@ -3015,6 +2961,8 @@ func (c *Client) GetSingleDeviceTunnel(ctx context.Context, omadacId string, sit
 }
 
 // GetTunnelsStatus Get all remote access tunnel's status
+//
+// Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/status (the `GetTunnelsStatus` operationId).
 func (c *Client) GetTunnelsStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3031,7 +2979,7 @@ func (c *Client) GetTunnelsStatus(ctx context.Context, omadacId string, siteId s
 
 // DeleteTunnel Delete remote access tunnel information
 //
-// Delete new remote access tunnel information.
+// Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId} (the `DeleteTunnel` operationId).
 func (c *Client) DeleteTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3047,6 +2995,8 @@ func (c *Client) DeleteTunnel(ctx context.Context, omadacId string, siteId strin
 }
 
 // EditTunnelWithBody Modify remote access tunnel information
+//
+// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -3065,6 +3015,8 @@ func (c *Client) EditTunnelWithBody(ctx context.Context, omadacId string, siteId
 
 // EditTunnel Modify remote access tunnel information
 //
+// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId} (the `EditTunnel` operationId).
@@ -3082,6 +3034,8 @@ func (c *Client) EditTunnel(ctx context.Context, omadacId string, siteId string,
 
 // GetTunnelsEwebInfo Get tunnel eweb info
 //
+// Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/ewebInfo (the `GetTunnelsEwebInfo` operationId).
 func (c *Client) GetTunnelsEwebInfo(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTunnelsEwebInfoRequest(c.Server, omadacId, siteId, tunnelId)
@@ -3097,6 +3051,8 @@ func (c *Client) GetTunnelsEwebInfo(ctx context.Context, omadacId string, siteId
 
 // GetTunnelStatus Get remote access tunnel's status
 //
+// Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status (the `GetTunnelStatus` operationId).
 func (c *Client) GetTunnelStatus(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTunnelStatusRequest(c.Server, omadacId, siteId, tunnelId)
@@ -3111,6 +3067,8 @@ func (c *Client) GetTunnelStatus(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyTunnelWithBody Enable/Disable remote access tunnel
+//
+// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -3129,6 +3087,8 @@ func (c *Client) ModifyTunnelWithBody(ctx context.Context, omadacId string, site
 
 // ModifyTunnel Enable/Disable remote access tunnel
 //
+// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status (the `ModifyTunnel` operationId).
@@ -3146,6 +3106,8 @@ func (c *Client) ModifyTunnel(ctx context.Context, omadacId string, siteId strin
 
 // GetSshSetting Get SSH setting
 //
+// Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `GetSshSetting` operationId).
 func (c *Client) GetSshSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSshSettingRequest(c.Server, omadacId, siteId)
@@ -3160,6 +3122,8 @@ func (c *Client) GetSshSetting(ctx context.Context, omadacId string, siteId stri
 }
 
 // UpdateSshSettingWithBody Modify SSH setting
+//
+// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -3178,6 +3142,8 @@ func (c *Client) UpdateSshSettingWithBody(ctx context.Context, omadacId string, 
 
 // UpdateSshSetting Modify SSH setting
 //
+// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `UpdateSshSetting` operationId).
@@ -3195,6 +3161,8 @@ func (c *Client) UpdateSshSetting(ctx context.Context, omadacId string, siteId s
 
 // GetUpnpSetting Get UPnP setting
 //
+// Get UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/upnp (the `GetUpnpSetting` operationId).
 func (c *Client) GetUpnpSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUpnpSettingRequest(c.Server, omadacId, siteId)
@@ -3209,6 +3177,8 @@ func (c *Client) GetUpnpSetting(ctx context.Context, omadacId string, siteId str
 }
 
 // UpdateUpnpSettingWithBody Modify UPnP setting
+//
+// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3227,6 +3197,8 @@ func (c *Client) UpdateUpnpSettingWithBody(ctx context.Context, omadacId string,
 
 // UpdateUpnpSetting Modify UPnP setting
 //
+// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upnp (the `UpdateUpnpSetting` operationId).
@@ -3244,7 +3216,7 @@ func (c *Client) UpdateUpnpSetting(ctx context.Context, omadacId string, siteId 
 
 // GetIgmpTemplate Get IGMP template setting
 //
-// Get IGMP template setting of the site with the given omadacId and siteId.
+// Get IGMP template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/service/iptv/igmp (the `GetIgmpTemplate` operationId).
 func (c *Client) GetIgmpTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3261,7 +3233,7 @@ func (c *Client) GetIgmpTemplate(ctx context.Context, omadacId string, siteTempl
 
 // ModifyIgmpTemplateWithBody Modify IGMP template setting
 //
-// Modify IGMP template setting info of the site with the given params.
+// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3280,7 +3252,7 @@ func (c *Client) ModifyIgmpTemplateWithBody(ctx context.Context, omadacId string
 
 // ModifyIgmpTemplate Modify IGMP template setting
 //
-// Modify IGMP template setting info of the site with the given params.
+// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3299,6 +3271,8 @@ func (c *Client) ModifyIgmpTemplate(ctx context.Context, omadacId string, siteTe
 
 // GetSshSettingTemplate Get SSH template setting
 //
+// Get SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `GetSshSettingTemplate` operationId).
 func (c *Client) GetSshSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSshSettingTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -3313,6 +3287,8 @@ func (c *Client) GetSshSettingTemplate(ctx context.Context, omadacId string, sit
 }
 
 // UpdateSshSettingTemplateWithBody Modify SSH template setting
+//
+// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -3331,6 +3307,8 @@ func (c *Client) UpdateSshSettingTemplateWithBody(ctx context.Context, omadacId 
 
 // UpdateSshSettingTemplate Modify SSH template setting
 //
+// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `UpdateSshSettingTemplate` operationId).
@@ -3348,6 +3326,8 @@ func (c *Client) UpdateSshSettingTemplate(ctx context.Context, omadacId string, 
 
 // GetUpnpSettingTemplate Get UPnP template setting
 //
+// Get UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/upnp (the `GetUpnpSettingTemplate` operationId).
 func (c *Client) GetUpnpSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUpnpSettingTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -3362,6 +3342,8 @@ func (c *Client) GetUpnpSettingTemplate(ctx context.Context, omadacId string, si
 }
 
 // UpdateUpnpSettingTemplateWithBody Modify UPnP template setting
+//
+// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -3379,6 +3361,8 @@ func (c *Client) UpdateUpnpSettingTemplateWithBody(ctx context.Context, omadacId
 }
 
 // UpdateUpnpSettingTemplate Modify UPnP template setting
+//
+// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4397,12 +4381,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetTunnelWithResponse Get remote access tunnel
 	//
+	// Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `GetTunnel` operationId).
 	GetTunnelWithResponse(ctx context.Context, omadacId string, siteId string, params *GetTunnelParams, reqEditors ...RequestEditorFn) (*GetTunnelResponse, error)
 
 	// AddTunnelWithBodyWithResponse Create new remote access tunnel
+	//
+	// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4411,12 +4399,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddTunnelWithResponse Create new remote access tunnel
 	//
+	// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `AddTunnel` operationId).
 	AddTunnelWithResponse(ctx context.Context, omadacId string, siteId string, body AddTunnelJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTunnelResponse, error)
 
 	// GetSingleDeviceTunnelWithResponse Get single device tunnel
+	//
+	// Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4425,6 +4417,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetTunnelsStatusWithResponse Get all remote access tunnel's status
 	//
+	// Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/status (the `GetTunnelsStatus` operationId).
@@ -4432,7 +4426,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTunnelWithResponse Delete remote access tunnel information
 	//
-	// Delete new remote access tunnel information.
+	// Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4441,12 +4435,16 @@ type ClientWithResponsesInterface interface {
 
 	// EditTunnelWithBodyWithResponse Modify remote access tunnel information
 	//
+	// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId} (the `EditTunnel` operationId).
 	EditTunnelWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, tunnelId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditTunnelResponse, error)
 
 	// EditTunnelWithResponse Modify remote access tunnel information
+	//
+	// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4455,12 +4453,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetTunnelsEwebInfoWithResponse Get tunnel eweb info
 	//
+	// Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/ewebInfo (the `GetTunnelsEwebInfo` operationId).
 	GetTunnelsEwebInfoWithResponse(ctx context.Context, omadacId string, siteId string, tunnelId string, reqEditors ...RequestEditorFn) (*GetTunnelsEwebInfoResponse, error)
 
 	// GetTunnelStatusWithResponse Get remote access tunnel's status
+	//
+	// Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4469,12 +4471,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTunnelWithBodyWithResponse Enable/Disable remote access tunnel
 	//
+	// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status (the `ModifyTunnel` operationId).
 	ModifyTunnelWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, tunnelId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyTunnelResponse, error)
 
 	// ModifyTunnelWithResponse Enable/Disable remote access tunnel
+	//
+	// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4483,12 +4489,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSshSettingWithResponse Get SSH setting
 	//
+	// Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `GetSshSetting` operationId).
 	GetSshSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetSshSettingResponse, error)
 
 	// UpdateSshSettingWithBodyWithResponse Modify SSH setting
+	//
+	// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4497,12 +4507,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSshSettingWithResponse Modify SSH setting
 	//
+	// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `UpdateSshSetting` operationId).
 	UpdateSshSettingWithResponse(ctx context.Context, omadacId string, siteId string, body UpdateSshSettingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSshSettingResponse, error)
 
 	// GetUpnpSettingWithResponse Get UPnP setting
+	//
+	// Get UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4511,12 +4525,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateUpnpSettingWithBodyWithResponse Modify UPnP setting
 	//
+	// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upnp (the `UpdateUpnpSetting` operationId).
 	UpdateUpnpSettingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUpnpSettingResponse, error)
 
 	// UpdateUpnpSettingWithResponse Modify UPnP setting
+	//
+	// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4525,7 +4543,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIgmpTemplateWithResponse Get IGMP template setting
 	//
-	// Get IGMP template setting of the site with the given omadacId and siteId.
+	// Get IGMP template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4534,7 +4552,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIgmpTemplateWithBodyWithResponse Modify IGMP template setting
 	//
-	// Modify IGMP template setting info of the site with the given params.
+	// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4543,7 +4561,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIgmpTemplateWithResponse Modify IGMP template setting
 	//
-	// Modify IGMP template setting info of the site with the given params.
+	// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4552,12 +4570,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSshSettingTemplateWithResponse Get SSH template setting
 	//
+	// Get SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `GetSshSettingTemplate` operationId).
 	GetSshSettingTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetSshSettingTemplateResponse, error)
 
 	// UpdateSshSettingTemplateWithBodyWithResponse Modify SSH template setting
+	//
+	// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -4566,12 +4588,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateSshSettingTemplateWithResponse Modify SSH template setting
 	//
+	// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `UpdateSshSettingTemplate` operationId).
 	UpdateSshSettingTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body UpdateSshSettingTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSshSettingTemplateResponse, error)
 
 	// GetUpnpSettingTemplateWithResponse Get UPnP template setting
+	//
+	// Get UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4580,12 +4606,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateUpnpSettingTemplateWithBodyWithResponse Modify UPnP template setting
 	//
+	// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/upnp (the `UpdateUpnpSettingTemplate` operationId).
 	UpdateUpnpSettingTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUpnpSettingTemplateResponse, error)
 
 	// UpdateUpnpSettingTemplateWithResponse Modify UPnP template setting
+	//
+	// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5241,6 +5271,8 @@ func (r UpdateUpnpSettingTemplateResponse) ContentType() string {
 
 // GetTunnelWithResponse Get remote access tunnel
 //
+// Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `GetTunnel` operationId).
@@ -5253,6 +5285,8 @@ func (c *ClientWithResponses) GetTunnelWithResponse(ctx context.Context, omadacI
 }
 
 // AddTunnelWithBodyWithResponse Create new remote access tunnel
+//
+// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5267,6 +5301,8 @@ func (c *ClientWithResponses) AddTunnelWithBodyWithResponse(ctx context.Context,
 
 // AddTunnelWithResponse Create new remote access tunnel
 //
+// Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel (the `AddTunnel` operationId).
@@ -5279,6 +5315,8 @@ func (c *ClientWithResponses) AddTunnelWithResponse(ctx context.Context, omadacI
 }
 
 // GetSingleDeviceTunnelWithResponse Get single device tunnel
+//
+// Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5293,6 +5331,8 @@ func (c *ClientWithResponses) GetSingleDeviceTunnelWithResponse(ctx context.Cont
 
 // GetTunnelsStatusWithResponse Get all remote access tunnel's status
 //
+// Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/status (the `GetTunnelsStatus` operationId).
@@ -5306,7 +5346,7 @@ func (c *ClientWithResponses) GetTunnelsStatusWithResponse(ctx context.Context, 
 
 // DeleteTunnelWithResponse Delete remote access tunnel information
 //
-// Delete new remote access tunnel information.
+// Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5321,6 +5361,8 @@ func (c *ClientWithResponses) DeleteTunnelWithResponse(ctx context.Context, omad
 
 // EditTunnelWithBodyWithResponse Modify remote access tunnel information
 //
+// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId} (the `EditTunnel` operationId).
@@ -5333,6 +5375,8 @@ func (c *ClientWithResponses) EditTunnelWithBodyWithResponse(ctx context.Context
 }
 
 // EditTunnelWithResponse Modify remote access tunnel information
+//
+// Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5347,6 +5391,8 @@ func (c *ClientWithResponses) EditTunnelWithResponse(ctx context.Context, omadac
 
 // GetTunnelsEwebInfoWithResponse Get tunnel eweb info
 //
+// Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/ewebInfo (the `GetTunnelsEwebInfo` operationId).
@@ -5359,6 +5405,8 @@ func (c *ClientWithResponses) GetTunnelsEwebInfoWithResponse(ctx context.Context
 }
 
 // GetTunnelStatusWithResponse Get remote access tunnel's status
+//
+// Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5373,6 +5421,8 @@ func (c *ClientWithResponses) GetTunnelStatusWithResponse(ctx context.Context, o
 
 // ModifyTunnelWithBodyWithResponse Enable/Disable remote access tunnel
 //
+// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status (the `ModifyTunnel` operationId).
@@ -5385,6 +5435,8 @@ func (c *ClientWithResponses) ModifyTunnelWithBodyWithResponse(ctx context.Conte
 }
 
 // ModifyTunnelWithResponse Enable/Disable remote access tunnel
+//
+// Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5399,6 +5451,8 @@ func (c *ClientWithResponses) ModifyTunnelWithResponse(ctx context.Context, omad
 
 // GetSshSettingWithResponse Get SSH setting
 //
+// Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `GetSshSetting` operationId).
@@ -5411,6 +5465,8 @@ func (c *ClientWithResponses) GetSshSettingWithResponse(ctx context.Context, oma
 }
 
 // UpdateSshSettingWithBodyWithResponse Modify SSH setting
+//
+// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5425,6 +5481,8 @@ func (c *ClientWithResponses) UpdateSshSettingWithBodyWithResponse(ctx context.C
 
 // UpdateSshSettingWithResponse Modify SSH setting
 //
+// Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/ssh (the `UpdateSshSetting` operationId).
@@ -5437,6 +5495,8 @@ func (c *ClientWithResponses) UpdateSshSettingWithResponse(ctx context.Context, 
 }
 
 // GetUpnpSettingWithResponse Get UPnP setting
+//
+// Get UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5451,6 +5511,8 @@ func (c *ClientWithResponses) GetUpnpSettingWithResponse(ctx context.Context, om
 
 // UpdateUpnpSettingWithBodyWithResponse Modify UPnP setting
 //
+// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/upnp (the `UpdateUpnpSetting` operationId).
@@ -5463,6 +5525,8 @@ func (c *ClientWithResponses) UpdateUpnpSettingWithBodyWithResponse(ctx context.
 }
 
 // UpdateUpnpSettingWithResponse Modify UPnP setting
+//
+// Modify UPnP setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5477,7 +5541,7 @@ func (c *ClientWithResponses) UpdateUpnpSettingWithResponse(ctx context.Context,
 
 // GetIgmpTemplateWithResponse Get IGMP template setting
 //
-// Get IGMP template setting of the site with the given omadacId and siteId.
+// Get IGMP template setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5492,7 +5556,7 @@ func (c *ClientWithResponses) GetIgmpTemplateWithResponse(ctx context.Context, o
 
 // ModifyIgmpTemplateWithBodyWithResponse Modify IGMP template setting
 //
-// Modify IGMP template setting info of the site with the given params.
+// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5507,7 +5571,7 @@ func (c *ClientWithResponses) ModifyIgmpTemplateWithBodyWithResponse(ctx context
 
 // ModifyIgmpTemplateWithResponse Modify IGMP template setting
 //
-// Modify IGMP template setting info of the site with the given params.
+// Modify IGMP template setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5522,6 +5586,8 @@ func (c *ClientWithResponses) ModifyIgmpTemplateWithResponse(ctx context.Context
 
 // GetSshSettingTemplateWithResponse Get SSH template setting
 //
+// Get SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `GetSshSettingTemplate` operationId).
@@ -5534,6 +5600,8 @@ func (c *ClientWithResponses) GetSshSettingTemplateWithResponse(ctx context.Cont
 }
 
 // UpdateSshSettingTemplateWithBodyWithResponse Modify SSH template setting
+//
+// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5548,6 +5616,8 @@ func (c *ClientWithResponses) UpdateSshSettingTemplateWithBodyWithResponse(ctx c
 
 // UpdateSshSettingTemplateWithResponse Modify SSH template setting
 //
+// Modify SSH template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ssh (the `UpdateSshSettingTemplate` operationId).
@@ -5560,6 +5630,8 @@ func (c *ClientWithResponses) UpdateSshSettingTemplateWithResponse(ctx context.C
 }
 
 // GetUpnpSettingTemplateWithResponse Get UPnP template setting
+//
+// Get UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5574,6 +5646,8 @@ func (c *ClientWithResponses) GetUpnpSettingTemplateWithResponse(ctx context.Con
 
 // UpdateUpnpSettingTemplateWithBodyWithResponse Modify UPnP template setting
 //
+// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/upnp (the `UpdateUpnpSettingTemplate` operationId).
@@ -5586,6 +5660,8 @@ func (c *ClientWithResponses) UpdateUpnpSettingTemplateWithBodyWithResponse(ctx 
 }
 
 // UpdateUpnpSettingTemplateWithResponse Modify UPnP template setting
+//
+// Modify UPnP template setting<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

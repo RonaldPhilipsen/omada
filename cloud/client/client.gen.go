@@ -3958,7 +3958,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -4267,45 +4267,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -4786,69 +4747,6 @@ type SwitchInfo struct {
 
 	// UpPort Downlink Port
 	UpPort *WiredPortV3DTO `json:"upPort,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // SwitchDistributionVO defines model for SwitchDistributionVO.
@@ -6650,7 +6548,7 @@ type ClientInterface interface {
 
 	// MspClientStatByDeviceWithBody Get msp client statistics by device.
 	//
-	// Get Msp level client statistics by device.
+	// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6659,7 +6557,7 @@ type ClientInterface interface {
 
 	// MspClientStatByDevice Get msp client statistics by device.
 	//
-	// Get Msp level client statistics by device.
+	// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6668,12 +6566,16 @@ type ClientInterface interface {
 
 	// GetClientNumberForCustomerListWithBody Get the Msp customers' client count.
 	//
+	// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/client-count (the `GetClientNumberForCustomerList` operationId).
 	GetClientNumberForCustomerListWithBody(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientNumberForCustomerList Get the Msp customers' client count.
+	//
+	// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6682,12 +6584,14 @@ type ClientInterface interface {
 
 	// GetMspDashboardOverall Get the msp overview diagram of client.
 	//
-	// Get the msp overview diagram of client.
+	// Get the msp overview diagram of client<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/dashboard/client/overview-diagram (the `GetMspDashboardOverall` operationId).
 	GetMspDashboardOverall(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GlobalClientStatByDeviceWithBody Get global client statistics by device.
+	//
+	// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6696,6 +6600,8 @@ type ClientInterface interface {
 
 	// GlobalClientStatByDevice Get global client statistics by device.
 	//
+	// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/clients/stat/devices (the `GlobalClientStatByDevice` operationId).
@@ -6703,19 +6609,21 @@ type ClientInterface interface {
 
 	// GetClientHistoryDataEnable Get History data retention config.
 	//
-	// Get history data retention config.
+	// Get history data retention config.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/controller/client/history-enable (the `GetClientHistoryDataEnable` operationId).
 	GetClientHistoryDataEnable(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientCorrectionList Get client correction options list
 	//
+	// Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/correction-list (the `GetClientCorrectionList` operationId).
 	GetClientCorrectionList(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GlobalExportAllClientListWithBody Export all client list in GLOBAL view
 	//
-	// Export all client list in GLOBAL view, .
+	// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6724,7 +6632,7 @@ type ClientInterface interface {
 
 	// GlobalExportAllClientList Export all client list in GLOBAL view
 	//
-	// Export all client list in GLOBAL view, .
+	// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6733,12 +6641,16 @@ type ClientInterface interface {
 
 	// ExportClientListGlobalByCloudAccessWithBody Export global client list.
 	//
+	// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/client-list (the `ExportClientListGlobalByCloudAccess` operationId).
 	ExportClientListGlobalByCloudAccessWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportClientListGlobalByCloudAccess Export global client list.
+	//
+	// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6747,7 +6659,7 @@ type ClientInterface interface {
 
 	// ExportVouchersWithSiteByCloudAccessWithBody Export voucher list to file
 	//
-	// Export voucher list to file.
+	// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6756,7 +6668,7 @@ type ClientInterface interface {
 
 	// ExportVouchersWithSiteByCloudAccess Export voucher list to file
 	//
-	// Export voucher list to file.
+	// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6765,7 +6677,7 @@ type ClientInterface interface {
 
 	// ExportClientWithBody Export client list
 	//
-	// Export client list.
+	// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6774,7 +6686,7 @@ type ClientInterface interface {
 
 	// ExportClient Export client list
 	//
-	// Export client list.
+	// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6783,7 +6695,7 @@ type ClientInterface interface {
 
 	// ModifyClientIpSettingWithBody Set ip setting for given client
 	//
-	// Set ip setting for given client.
+	// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6792,7 +6704,7 @@ type ClientInterface interface {
 
 	// ModifyClientIpSetting Set ip setting for given client
 	//
-	// Set ip setting for given client.
+	// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6801,12 +6713,16 @@ type ClientInterface interface {
 
 	// GetClientDetailStat5MinWithBody Get client statistical data details at a 5-minute interval.
 	//
+	// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/5Min (the `GetClientDetailStat5Min` operationId).
 	GetClientDetailStat5MinWithBody(ctx context.Context, omadacId string, siteId string, clientMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientDetailStat5Min Get client statistical data details at a 5-minute interval.
+	//
+	// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6815,12 +6731,16 @@ type ClientInterface interface {
 
 	// GetClientDetailStatDailyWithBody Get client statistical data details at a daily interval.
 	//
+	// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/daily (the `GetClientDetailStatDaily` operationId).
 	GetClientDetailStatDailyWithBody(ctx context.Context, omadacId string, siteId string, clientMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientDetailStatDaily Get client statistical data details at a daily interval.
+	//
+	// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6829,12 +6749,16 @@ type ClientInterface interface {
 
 	// GetClientDetailStatHourlyWithBody Get client statistical data details at a hourly interval.
 	//
+	// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/hourly (the `GetClientDetailStatHourly` operationId).
 	GetClientDetailStatHourlyWithBody(ctx context.Context, omadacId string, siteId string, clientMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientDetailStatHourly Get client statistical data details at a hourly interval.
+	//
+	// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6843,7 +6767,7 @@ type ClientInterface interface {
 
 	// GetRealTimeClientCardsWithBody Get real-time client cards.
 	//
-	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6852,7 +6776,7 @@ type ClientInterface interface {
 
 	// GetRealTimeClientCards Get real-time client cards.
 	//
-	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6861,19 +6785,21 @@ type ClientInterface interface {
 
 	// GetGridSsidClients Get clients list of ssid.
 	//
+	// Get clients list of ssid.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clientList/{ssidId} (the `GetGridSsidClients` operationId).
 	GetGridSsidClients(ctx context.Context, omadacId string, siteId string, ssidId string, params *GetGridSsidClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridActiveClients Get client list
 	//
-	// Get all clients.
+	// Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients (the `GetGridActiveClients` operationId).
 	GetGridActiveClients(ctx context.Context, omadacId string, siteId string, params *GetGridActiveClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchModifyClientSettingWithBody Batch config clients
 	//
-	// Batch config clients.
+	// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6882,7 +6808,7 @@ type ClientInterface interface {
 
 	// BatchModifyClientSetting Batch config clients
 	//
-	// Batch config clients.
+	// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6891,7 +6817,7 @@ type ClientInterface interface {
 
 	// DeleteClientsWithBody Batch delete clients
 	//
-	// Batch delete clients.
+	// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6900,7 +6826,7 @@ type ClientInterface interface {
 
 	// DeleteClients Batch delete clients
 	//
-	// Batch delete clients.
+	// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6909,7 +6835,7 @@ type ClientInterface interface {
 
 	// GetClientIncidentCountsWithBody Get site client incident counts
 	//
-	// Get incident counts for the specified clients in a site.
+	// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6918,7 +6844,7 @@ type ClientInterface interface {
 
 	// GetClientIncidentCounts Get site client incident counts
 	//
-	// Get incident counts for the specified clients in a site.
+	// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6927,70 +6853,70 @@ type ClientInterface interface {
 
 	// GetClientFilteringOptions Get client list filtering options
 	//
-	// Get client list filtering options.
+	// Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/search-fields-options (the `GetClientFilteringOptions` operationId).
 	GetClientFilteringOptions(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteClient Delete client
 	//
-	// Delete client.
+	// Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac} (the `DeleteClient` operationId).
 	DeleteClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientDetail Get client info
 	//
-	// Get client info.
+	// Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac} (the `GetClientDetail` operationId).
 	GetClientDetail(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BlockClient Block the client
 	//
-	// Block the client.
+	// Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/block (the `BlockClient` operationId).
 	BlockClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientJourney Get client connection histories
 	//
-	// Get client connection histories.
+	// Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-connection (the `GetClientJourney` operationId).
 	GetClientJourney(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientJourneyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridClientHistory  Get Client history.
 	//
-	// Get Client history.
+	// Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-history (the `GetGridClientHistory` operationId).
 	GetGridClientHistory(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetGridClientHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientTopology Get client link topology
 	//
-	// Get client link topology.
+	// Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-link-topology (the `GetClientTopology` operationId).
 	GetClientTopology(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientTimeline Get client timeline events
 	//
-	// Get client timeline events.
+	// Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-timeline (the `GetClientTimeline` operationId).
 	GetClientTimeline(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DisconnectClient Disconnect the client
 	//
-	// Disconnect the client.
+	// Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/disconnect (the `DisconnectClient` operationId).
 	DisconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateClientLockToApSettingWithBody Lock the given client to aps
 	//
-	// Lock the given client to aps.
+	// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6999,7 +6925,7 @@ type ClientInterface interface {
 
 	// UpdateClientLockToApSetting Lock the given client to aps
 	//
-	// Lock the given client to aps.
+	// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7008,7 +6934,7 @@ type ClientInterface interface {
 
 	// UpdateClientNameWithBody Set name for given client
 	//
-	// Set name for given client.
+	// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7017,7 +6943,7 @@ type ClientInterface interface {
 
 	// UpdateClientName Set name for given client
 	//
-	// Set name for given client.
+	// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7026,7 +6952,7 @@ type ClientInterface interface {
 
 	// UpdateClientRateLimitSettingWithBody Set ratelimit setting for given client
 	//
-	// Set ratelimit setting for given client.
+	// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7035,7 +6961,7 @@ type ClientInterface interface {
 
 	// UpdateClientRateLimitSetting Set ratelimit setting for given client
 	//
-	// Set ratelimit setting for given client.
+	// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7044,7 +6970,7 @@ type ClientInterface interface {
 
 	// RebootClientWithBody Reboot the client
 	//
-	// Reboot the client.
+	// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7053,7 +6979,7 @@ type ClientInterface interface {
 
 	// RebootClient Reboot the client
 	//
-	// Reboot the client.
+	// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7062,119 +6988,119 @@ type ClientInterface interface {
 
 	// ReconnectClient Reconnect the client
 	//
-	// Reconnect the client.
+	// Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/reconnect (the `ReconnectClient` operationId).
 	ReconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UnblockClient Unblock the client
 	//
-	// Unblock the client.
+	// Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/unblock (the `UnblockClient` operationId).
 	UnblockClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMostActiveClients Get most active client.
 	//
-	// Get most active clients with the given omadacId and siteId.
+	// Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/active-clients (the `GetMostActiveClients` operationId).
 	GetMostActiveClients(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApDensity Get ap density.
 	//
-	// Get ap density with the given omadacId and siteId.
+	// Get ap density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/ap-density (the `GetApDensity` operationId).
 	GetApDensity(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientActivity Get client activity
 	//
-	// Get client activity with the given omadacId and siteId.
+	// Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-activity (the `GetClientActivity` operationId).
 	GetClientActivity(ctx context.Context, omadacId string, siteId string, params *GetClientActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsAssociationActivities Get clients association activities.
 	//
-	// Get clients association activities with the given omadacId and siteId.
+	// Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-activities (the `GetClientsAssociationActivities` operationId).
 	GetClientsAssociationActivities(ctx context.Context, omadacId string, siteId string, params *GetClientsAssociationActivitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsAssociationTimeDistribution Get clients association time distribution.
 	//
-	// Get clients association time distribution with the given omadacId and siteId.
+	// Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-time-distribution (the `GetClientsAssociationTimeDistribution` operationId).
 	GetClientsAssociationTimeDistribution(ctx context.Context, omadacId string, siteId string, params *GetClientsAssociationTimeDistributionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsDistribution Get client distribution.
 	//
-	// Get client distribution with the given omadacId and siteId.
+	// Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-distribution (the `GetClientsDistribution` operationId).
 	GetClientsDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsFreqDistribution Get clients freq distribution.
 	//
-	// Get clients freq distribution with the given omadacId and siteId.
+	// Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-freq-distribution (the `GetClientsFreqDistribution` operationId).
 	GetClientsFreqDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsRssiDistribution Get clients rssi distribution.
 	//
-	// Get clients rssi distribution with the given omadacId and siteId.
+	// Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-rssi-distribution (the `GetClientsRssiDistribution` operationId).
 	GetClientsRssiDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsBandDistribution Get clients signal distribution.
 	//
-	// Get clients signal distribution with the given omadacId and siteId.
+	// Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-signal-distribution (the `GetClientsBandDistribution` operationId).
 	GetClientsBandDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsSsidDistribution Get clients ssid distribution.
 	//
-	// Get clients ssid distribution with the given omadacId and siteId.
+	// Get clients ssid distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-ssid-distribution (the `GetClientsSsidDistribution` operationId).
 	GetClientsSsidDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientsBubble Get clients bubble.
 	//
-	// Get clients bubble with the given omadacId and siteId.
+	// Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clients-bubble (the `GetClientsBubble` operationId).
 	GetClientsBubble(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCurrentClientNum Get current client number.
 	//
-	// Get current client number with the given omadacId and siteId.
+	// Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/current-client-num (the `GetCurrentClientNum` operationId).
 	GetCurrentClientNum(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLongestClientUptime Get longest client uptime.
 	//
-	// Get longest client uptime with the given omadacId and siteId.
+	// Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/longest-uptime (the `GetLongestClientUptime` operationId).
 	GetLongestClientUptime(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPastClientNum Get past client number.
 	//
-	// Get past client number with the given omadacId and siteId.
+	// Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/past-client-num (the `GetPastClientNum` operationId).
 	GetPastClientNum(ctx context.Context, omadacId string, siteId string, params *GetPastClientNumParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportAuthedClientListGlobalByCloudAccessWithBody Export global authed client list
 	//
-	// Export global authed client list with the given omadacId, siteId.
+	// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7183,7 +7109,7 @@ type ClientInterface interface {
 
 	// ExportAuthedClientListGlobalByCloudAccess Export global authed client list
 	//
-	// Export global authed client list with the given omadacId, siteId.
+	// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7192,14 +7118,14 @@ type ClientInterface interface {
 
 	// GetHotspotAuthedClients Get authentication record list
 	//
-	// Get all authentication records in a site with the given omadacId, siteId.
+	// Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records (the `GetHotspotAuthedClients` operationId).
 	GetHotspotAuthedClients(ctx context.Context, omadacId string, siteId string, params *GetHotspotAuthedClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAllInvalidAuthedClientsWithBody Delete all invalid authed record
 	//
-	// Delete all authentication record withs the given omadacId, siteId, authClientId.
+	// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7208,7 +7134,7 @@ type ClientInterface interface {
 
 	// DeleteAllInvalidAuthedClients Delete all invalid authed record
 	//
-	// Delete all authentication record withs the given omadacId, siteId, authClientId.
+	// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7217,21 +7143,21 @@ type ClientInterface interface {
 
 	// DeleteHotspotAuthedClient Delete given authed record
 	//
-	// Delete the authentication record with the given omadacId, siteId, authClientId.
+	// Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id} (the `DeleteHotspotAuthedClient` operationId).
 	DeleteHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DisconnectHotspotAuthedClient Disconnect authed client
 	//
-	// Disconnect the authentication record with the given omadacId, siteId, authClientId.
+	// Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}/disconnect (the `DisconnectHotspotAuthedClient` operationId).
 	DisconnectHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExtendHotspotAuthedClientWithBody Modify period for given authed record
 	//
-	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7240,7 +7166,7 @@ type ClientInterface interface {
 
 	// ExtendHotspotAuthedClient Modify period for given authed record
 	//
-	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7249,26 +7175,28 @@ type ClientInterface interface {
 
 	// AuthClient Authentication the given client
 	//
-	// Authentication this client with the given omadacId, siteId, clientMac
+	// Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/clients/{clientMac}/auth (the `AuthClient` operationId).
 	AuthClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CancelAuthClient Cancel authentication the given client
 	//
-	// Cancel the authentication of this client with the given omadacId, siteId, clientMac.
+	// Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/clients/{clientMac}/unauth (the `CancelAuthClient` operationId).
 	CancelAuthClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetHotspotStatistic Get hotspot statistic
 	//
-	// Get hotspot statistic with the given omadacId and siteId.
+	// Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/dashboard/statistics (the `GetHotspotStatistic` operationId).
 	GetHotspotStatistic(ctx context.Context, omadacId string, siteId string, params *GetHotspotStatisticParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadVoucherLogoWithBody Upload voucher logo
+	//
+	// Upload voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7277,19 +7205,21 @@ type ClientInterface interface {
 
 	// GetVoucherLogo Get voucher logo
 	//
+	// Get voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/files/voucher/logos/{picId} (the `GetVoucherLogo` operationId).
 	GetVoucherLogo(ctx context.Context, omadacId string, siteId string, picId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetHotspotOperatorList Get hotspot operators list
 	//
-	// Get hotspot operators list.
+	// Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators (the `GetHotspotOperatorList` operationId).
 	GetHotspotOperatorList(ctx context.Context, omadacId string, siteId string, params *GetHotspotOperatorListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateHotspotOperatorWithBody Create a new hotspot operator
 	//
-	// Create a new hotspot operator.
+	// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7298,7 +7228,7 @@ type ClientInterface interface {
 
 	// CreateHotspotOperator Create a new hotspot operator
 	//
-	// Create a new hotspot operator.
+	// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7307,21 +7237,21 @@ type ClientInterface interface {
 
 	// DeleteHotspotOperator Delete an existing hotspot operator
 	//
-	// Delete an existing hotspot operator.
+	// Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} (the `DeleteHotspotOperator` operationId).
 	DeleteHotspotOperator(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetHotspotOperatorDetail Get hotspot operator detail
 	//
-	// Get hotspot operator detail.
+	// Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} (the `GetHotspotOperatorDetail` operationId).
 	GetHotspotOperatorDetail(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyHotspotOperatorWithBody Modify an existing hotspot operator
 	//
-	// Modify an existing hotspot operator.
+	// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7330,7 +7260,7 @@ type ClientInterface interface {
 
 	// ModifyHotspotOperator Modify an existing hotspot operator
 	//
-	// Modify an existing hotspot operator.
+	// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7339,7 +7269,7 @@ type ClientInterface interface {
 
 	// ModifyHotspotSettingWithBody Modify voucher currency
 	//
-	// Modify voucher currency of the site.
+	// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7348,7 +7278,7 @@ type ClientInterface interface {
 
 	// ModifyHotspotSetting Modify voucher currency
 	//
-	// Modify voucher currency of the site.
+	// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7357,21 +7287,21 @@ type ClientInterface interface {
 
 	// GetVoucherGroupOptions Get voucher group options
 	//
-	// Get voucher group options.
+	// Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-group-options (the `GetVoucherGroupOptions` operationId).
 	GetVoucherGroupOptions(ctx context.Context, omadacId string, siteId string, params *GetVoucherGroupOptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridVoucherGroups Get Voucher Group List
 	//
-	// Get Voucher Group List with the given params.
+	// Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups (the `GetGridVoucherGroups` operationId).
 	GetGridVoucherGroups(ctx context.Context, omadacId string, siteId string, params *GetGridVoucherGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVoucherGroupWithBody Create a new Voucher Group
 	//
-	// Create a Voucher Group with the given params.
+	// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7380,7 +7310,7 @@ type ClientInterface interface {
 
 	// CreateVoucherGroup Create a new Voucher Group
 	//
-	// Create a Voucher Group with the given params.
+	// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7389,7 +7319,7 @@ type ClientInterface interface {
 
 	// ClearInvalidVouchersInSelectedGroupsWithBody Delete expired vouchers in voucher groups
 	//
-	// Delete expired vouchers in selected voucher group.
+	// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7398,7 +7328,7 @@ type ClientInterface interface {
 
 	// ClearInvalidVouchersInSelectedGroups Delete expired vouchers in voucher groups
 	//
-	// Delete expired vouchers in selected voucher group.
+	// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7407,7 +7337,7 @@ type ClientInterface interface {
 
 	// DeleteSelectedVoucherGroupsWithBody Delete selected Voucher Groups
 	//
-	// Delete selected Voucher Groups with the given params.
+	// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7416,7 +7346,7 @@ type ClientInterface interface {
 
 	// DeleteSelectedVoucherGroups Delete selected Voucher Groups
 	//
-	// Delete selected Voucher Groups with the given params.
+	// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7425,7 +7355,7 @@ type ClientInterface interface {
 
 	// PrintSelectedVoucherGroupsWithBody Get unused vouchers in selected voucher groups
 	//
-	// Get unused vouchers brief information in selected voucher groups.
+	// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7434,7 +7364,7 @@ type ClientInterface interface {
 
 	// PrintSelectedVoucherGroups Get unused vouchers in selected voucher groups
 	//
-	// Get unused vouchers brief information in selected voucher groups.
+	// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7443,42 +7373,42 @@ type ClientInterface interface {
 
 	// GetGroupConfigLimit Get voucher group config limit
 	//
-	// Get voucher group config limit.
+	// Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/config-limit (the `GetGroupConfigLimit` operationId).
 	GetGroupConfigLimit(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherCurrencyCandidates Get voucher currency candidates
 	//
-	// Get voucher currency candidates.
+	// Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/currency-list (the `GetVoucherCurrencyCandidates` operationId).
 	GetVoucherCurrencyCandidates(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteVoucherGroup Delete an existing Voucher Group
 	//
-	// Delete an existing Voucher Group with the given params.
+	// Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} (the `DeleteVoucherGroup` operationId).
 	DeleteVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherGroupDetail Get Voucher Group Detail
 	//
-	// Get Voucher Group Detail with the given params.
+	// Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} (the `GetVoucherGroupDetail` operationId).
 	GetVoucherGroupDetail(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherGroupDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ClearInvalidVouchersInaGroup Delete expired vouchers in a voucher group
 	//
-	// Delete expired vouchers in a voucher group.
+	// Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/clear-invalid (the `ClearInvalidVouchersInaGroup` operationId).
 	ClearInvalidVouchersInaGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditVoucherGroupPatternWithBody Edit voucher group pattern
 	//
-	// Edit vouvhcer group pattern.
+	// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7487,7 +7417,7 @@ type ClientInterface interface {
 
 	// EditVoucherGroupPattern Edit voucher group pattern
 	//
-	// Edit vouvhcer group pattern.
+	// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7496,14 +7426,14 @@ type ClientInterface interface {
 
 	// PrintVoucherGroup Get unused vouchers in voucher group
 	//
-	// Get unused vouchers brief information in a voucher group.
+	// Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/print-unused (the `PrintVoucherGroup` operationId).
 	PrintVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteVouchersWithBody Delete selected vouchers
 	//
-	// Delete selected vouchers with the given params.
+	// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7512,7 +7442,7 @@ type ClientInterface interface {
 
 	// DeleteVouchers Delete selected vouchers
 	//
-	// Delete selected vouchers with the given params.
+	// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7521,7 +7451,7 @@ type ClientInterface interface {
 
 	// PrintVouchersWithBody Get selected vouchers in a voucher group
 	//
-	// Get selected vouchers brief in a voucher group.
+	// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7530,7 +7460,7 @@ type ClientInterface interface {
 
 	// PrintVouchers Get selected vouchers in a voucher group
 	//
-	// Get selected vouchers brief in a voucher group.
+	// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7539,89 +7469,91 @@ type ClientInterface interface {
 
 	// GetVoucherHistoryStatistics Get voucher history statistics
 	//
-	// Get voucher history statistics.
+	// Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history (the `GetVoucherHistoryStatistics` operationId).
 	GetVoucherHistoryStatistics(ctx context.Context, omadacId string, siteId string, params *GetVoucherHistoryStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherDistributionByDuration Get voucher distribution by duration
 	//
-	// Get voucher distribution by duration.
+	// Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/duration (the `GetVoucherDistributionByDuration` operationId).
 	GetVoucherDistributionByDuration(ctx context.Context, omadacId string, siteId string, params *GetVoucherDistributionByDurationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherDistributionByDurationForGroup Get voucher distribution of voucher group by duration
 	//
-	// Get voucher distribution of voucher group by duration.
+	// Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/duration/voucher-groups/{groupId} (the `GetVoucherDistributionByDurationForGroup` operationId).
 	GetVoucherDistributionByDurationForGroup(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherDistributionByDurationForGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherDistributionByPrice Get voucher distribution by price
 	//
-	// Get voucher distribution by price.
+	// Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/unit-price (the `GetVoucherDistributionByPrice` operationId).
 	GetVoucherDistributionByPrice(ctx context.Context, omadacId string, siteId string, params *GetVoucherDistributionByPriceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherDistributionByPriceForGroup Get voucher distribution of voucher group by price
 	//
-	// Get voucher distribution of voucher group by price.
+	// Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/unit-price/voucher-groups/{groupId} (the `GetVoucherDistributionByPriceForGroup` operationId).
 	GetVoucherDistributionByPriceForGroup(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherDistributionByPriceForGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucherHistoryStatisticsForGroup Get voucher history statistics of voucher group
 	//
-	// Get voucher history statistics of voucher group.
+	// Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/voucher-groups/{groupId} (the `GetVoucherHistoryStatisticsForGroup` operationId).
 	GetVoucherHistoryStatisticsForGroup(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherHistoryStatisticsForGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllTimeVoucherSummary Get voucher summary
 	//
-	// Get voucher summary of all time in the site.
+	// Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/summary (the `GetAllTimeVoucherSummary` operationId).
 	GetAllTimeVoucherSummary(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllTimeVoucherSummaryForGroup Get voucher summary for voucher group
 	//
-	// Get voucher summary of all time in the voucher group.
+	// Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/summary/voucher-groups/{groupId} (the `GetAllTimeVoucherSummaryForGroup` operationId).
 	GetAllTimeVoucherSummaryForGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteVoucher Delete an existing voucher
 	//
-	// Delete an existing voucher with the given params.
+	// Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id} (the `DeleteVoucher` operationId).
 	DeleteVoucher(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoucher Get a voucher
 	//
-	// Get a voucher with the given params.
+	// Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id} (the `GetVoucher` operationId).
 	GetVoucher(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridKnownClients Get known clients list
 	//
-	// Get known clients list.
+	// Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/clients (the `GetGridKnownClients` operationId).
 	GetGridKnownClients(ctx context.Context, omadacId string, siteId string, params *GetGridKnownClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridPastConnections Get client past connection list
 	//
-	// Get client past connection list.
+	// Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/past-connection (the `GetGridPastConnections` operationId).
 	GetGridPastConnections(ctx context.Context, omadacId string, siteId string, params *GetGridPastConnectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddMonitorClientsWithBody Add client into intelli recover client list
+	//
+	// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7630,12 +7562,16 @@ type ClientInterface interface {
 
 	// AddMonitorClients Add client into intelli recover client list
 	//
+	// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/add (the `AddMonitorClients` operationId).
 	AddMonitorClients(ctx context.Context, omadacId string, siteId string, body AddMonitorClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMonitorClientsWithBody Delete the intelli recover client
+	//
+	// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7644,6 +7580,8 @@ type ClientInterface interface {
 
 	// DeleteMonitorClients Delete the intelli recover client
 	//
+	// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/delete (the `DeleteMonitorClients` operationId).
@@ -7651,15 +7589,21 @@ type ClientInterface interface {
 
 	// GetEligibleClientList Obtain the list of clients that can be monitored
 	//
+	// Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/eligible-client-grids (the `GetEligibleClientList` operationId).
 	GetEligibleClientList(ctx context.Context, omadacId string, siteId string, params *GetEligibleClientListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridMonitorClient Get the intelli recover client list
 	//
+	// Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/grids (the `GetGridMonitorClient` operationId).
 	GetGridMonitorClient(ctx context.Context, omadacId string, siteId string, params *GetGridMonitorClientParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RebootClientUplinkPoeWithBody Reboot the client uplinkDevice poe
+	//
+	// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7668,12 +7612,16 @@ type ClientInterface interface {
 
 	// RebootClientUplinkPoe Reboot the client uplinkDevice poe
 	//
+	// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/reboot-uplink-poe (the `RebootClientUplinkPoe` operationId).
 	RebootClientUplinkPoe(ctx context.Context, omadacId string, siteId string, body RebootClientUplinkPoeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VerifyMonitorClientWithBody Verify if the client is allowed to be monitored
+	//
+	// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7682,6 +7630,8 @@ type ClientInterface interface {
 
 	// VerifyMonitorClient Verify if the client is allowed to be monitored
 	//
+	// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/verify (the `VerifyMonitorClient` operationId).
@@ -7689,7 +7639,7 @@ type ClientInterface interface {
 
 	// GetStackClientStatWithBody Get stack client stat.
 	//
-	// Obtain the sampling statistics of the clients.
+	// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7698,7 +7648,7 @@ type ClientInterface interface {
 
 	// GetStackClientStat Get stack client stat.
 	//
-	// Obtain the sampling statistics of the clients.
+	// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7707,7 +7657,7 @@ type ClientInterface interface {
 
 	// GetDeviceClient5MinStatWithBody Get device client 5 min stat.
 	//
-	// Obtain the 5-minute sampling statistics of the clients.
+	// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7716,7 +7666,7 @@ type ClientInterface interface {
 
 	// GetDeviceClient5MinStat Get device client 5 min stat.
 	//
-	// Obtain the 5-minute sampling statistics of the clients.
+	// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7725,12 +7675,16 @@ type ClientInterface interface {
 
 	// GetVigiDetailStat5MinWithBody Get VIGI device statistical data details at a 5-minute interval.
 	//
+	// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/5Min (the `GetVigiDetailStat5Min` operationId).
 	GetVigiDetailStat5MinWithBody(ctx context.Context, omadacId string, siteId string, vigiMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVigiDetailStat5Min Get VIGI device statistical data details at a 5-minute interval.
+	//
+	// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7739,12 +7693,16 @@ type ClientInterface interface {
 
 	// GetVigiDetailStatDailyWithBody Get VIGI device statistical data details at a daily interval.
 	//
+	// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/daily (the `GetVigiDetailStatDaily` operationId).
 	GetVigiDetailStatDailyWithBody(ctx context.Context, omadacId string, siteId string, vigiMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVigiDetailStatDaily Get VIGI device statistical data details at a daily interval.
+	//
+	// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7753,12 +7711,16 @@ type ClientInterface interface {
 
 	// GetVigiDetailStatHourlyWithBody Get VIGI device statistical data details at a hourly interval.
 	//
+	// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/hourly (the `GetVigiDetailStatHourly` operationId).
 	GetVigiDetailStatHourlyWithBody(ctx context.Context, omadacId string, siteId string, vigiMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVigiDetailStatHourly Get VIGI device statistical data details at a hourly interval.
+	//
+	// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7767,28 +7729,28 @@ type ClientInterface interface {
 
 	// GetVigiJourney Get VIGI device connection histories
 	//
-	// Get VIGI device connection histories.
+	// Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-connection (the `GetVigiJourney` operationId).
 	GetVigiJourney(ctx context.Context, omadacId string, siteId string, vigiMac string, params *GetVigiJourneyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVigiTopology Get VIGI device link topology
 	//
-	// Get VIGI device link topology.
+	// Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-link-topology (the `GetVigiTopology` operationId).
 	GetVigiTopology(ctx context.Context, omadacId string, siteId string, vigiMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVigiTimeline Get VIGI device timeline events
 	//
-	// Get VIGI device timeline events.
+	// Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-timeline (the `GetVigiTimeline` operationId).
 	GetVigiTimeline(ctx context.Context, omadacId string, siteId string, vigiMac string, params *GetVigiTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridAllClientsWithBody Get all client list
 	//
-	// Get all clients, including online offline blocked and all list.
+	// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7797,7 +7759,7 @@ type ClientInterface interface {
 
 	// GetGridAllClients Get all client list
 	//
-	// Get all clients, including online offline blocked and all list.
+	// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7807,7 +7769,7 @@ type ClientInterface interface {
 
 // MspClientStatByDeviceWithBody Get msp client statistics by device.
 //
-// Get Msp level client statistics by device.
+// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -7826,7 +7788,7 @@ func (c *Client) MspClientStatByDeviceWithBody(ctx context.Context, mspId string
 
 // MspClientStatByDevice Get msp client statistics by device.
 //
-// Get Msp level client statistics by device.
+// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7845,6 +7807,8 @@ func (c *Client) MspClientStatByDevice(ctx context.Context, mspId string, body M
 
 // GetClientNumberForCustomerListWithBody Get the Msp customers' client count.
 //
+// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/client-count (the `GetClientNumberForCustomerList` operationId).
@@ -7861,6 +7825,8 @@ func (c *Client) GetClientNumberForCustomerListWithBody(ctx context.Context, msp
 }
 
 // GetClientNumberForCustomerList Get the Msp customers' client count.
+//
+// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7879,7 +7845,7 @@ func (c *Client) GetClientNumberForCustomerList(ctx context.Context, mspId strin
 
 // GetMspDashboardOverall Get the msp overview diagram of client.
 //
-// Get the msp overview diagram of client.
+// Get the msp overview diagram of client<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/dashboard/client/overview-diagram (the `GetMspDashboardOverall` operationId).
 func (c *Client) GetMspDashboardOverall(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7895,6 +7861,8 @@ func (c *Client) GetMspDashboardOverall(ctx context.Context, mspId string, reqEd
 }
 
 // GlobalClientStatByDeviceWithBody Get global client statistics by device.
+//
+// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -7913,6 +7881,8 @@ func (c *Client) GlobalClientStatByDeviceWithBody(ctx context.Context, omadacId 
 
 // GlobalClientStatByDevice Get global client statistics by device.
 //
+// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/clients/stat/devices (the `GlobalClientStatByDevice` operationId).
@@ -7930,7 +7900,7 @@ func (c *Client) GlobalClientStatByDevice(ctx context.Context, omadacId string, 
 
 // GetClientHistoryDataEnable Get History data retention config.
 //
-// Get history data retention config.
+// Get history data retention config.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/controller/client/history-enable (the `GetClientHistoryDataEnable` operationId).
 func (c *Client) GetClientHistoryDataEnable(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7947,6 +7917,8 @@ func (c *Client) GetClientHistoryDataEnable(ctx context.Context, omadacId string
 
 // GetClientCorrectionList Get client correction options list
 //
+// Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/correction-list (the `GetClientCorrectionList` operationId).
 func (c *Client) GetClientCorrectionList(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetClientCorrectionListRequest(c.Server, omadacId)
@@ -7962,7 +7934,7 @@ func (c *Client) GetClientCorrectionList(ctx context.Context, omadacId string, r
 
 // GlobalExportAllClientListWithBody Export all client list in GLOBAL view
 //
-// Export all client list in GLOBAL view, .
+// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7981,7 +7953,7 @@ func (c *Client) GlobalExportAllClientListWithBody(ctx context.Context, omadacId
 
 // GlobalExportAllClientList Export all client list in GLOBAL view
 //
-// Export all client list in GLOBAL view, .
+// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8000,6 +7972,8 @@ func (c *Client) GlobalExportAllClientList(ctx context.Context, omadacId string,
 
 // ExportClientListGlobalByCloudAccessWithBody Export global client list.
 //
+// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/client-list (the `ExportClientListGlobalByCloudAccess` operationId).
@@ -8016,6 +7990,8 @@ func (c *Client) ExportClientListGlobalByCloudAccessWithBody(ctx context.Context
 }
 
 // ExportClientListGlobalByCloudAccess Export global client list.
+//
+// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8034,7 +8010,7 @@ func (c *Client) ExportClientListGlobalByCloudAccess(ctx context.Context, omadac
 
 // ExportVouchersWithSiteByCloudAccessWithBody Export voucher list to file
 //
-// Export voucher list to file.
+// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8053,7 +8029,7 @@ func (c *Client) ExportVouchersWithSiteByCloudAccessWithBody(ctx context.Context
 
 // ExportVouchersWithSiteByCloudAccess Export voucher list to file
 //
-// Export voucher list to file.
+// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8072,7 +8048,7 @@ func (c *Client) ExportVouchersWithSiteByCloudAccess(ctx context.Context, omadac
 
 // ExportClientWithBody Export client list
 //
-// Export client list.
+// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8091,7 +8067,7 @@ func (c *Client) ExportClientWithBody(ctx context.Context, omadacId string, site
 
 // ExportClient Export client list
 //
-// Export client list.
+// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8110,7 +8086,7 @@ func (c *Client) ExportClient(ctx context.Context, omadacId string, siteId strin
 
 // ModifyClientIpSettingWithBody Set ip setting for given client
 //
-// Set ip setting for given client.
+// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8129,7 +8105,7 @@ func (c *Client) ModifyClientIpSettingWithBody(ctx context.Context, omadacId str
 
 // ModifyClientIpSetting Set ip setting for given client
 //
-// Set ip setting for given client.
+// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8148,6 +8124,8 @@ func (c *Client) ModifyClientIpSetting(ctx context.Context, omadacId string, sit
 
 // GetClientDetailStat5MinWithBody Get client statistical data details at a 5-minute interval.
 //
+// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/5Min (the `GetClientDetailStat5Min` operationId).
@@ -8164,6 +8142,8 @@ func (c *Client) GetClientDetailStat5MinWithBody(ctx context.Context, omadacId s
 }
 
 // GetClientDetailStat5Min Get client statistical data details at a 5-minute interval.
+//
+// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8182,6 +8162,8 @@ func (c *Client) GetClientDetailStat5Min(ctx context.Context, omadacId string, s
 
 // GetClientDetailStatDailyWithBody Get client statistical data details at a daily interval.
 //
+// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/daily (the `GetClientDetailStatDaily` operationId).
@@ -8198,6 +8180,8 @@ func (c *Client) GetClientDetailStatDailyWithBody(ctx context.Context, omadacId 
 }
 
 // GetClientDetailStatDaily Get client statistical data details at a daily interval.
+//
+// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8216,6 +8200,8 @@ func (c *Client) GetClientDetailStatDaily(ctx context.Context, omadacId string, 
 
 // GetClientDetailStatHourlyWithBody Get client statistical data details at a hourly interval.
 //
+// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/hourly (the `GetClientDetailStatHourly` operationId).
@@ -8232,6 +8218,8 @@ func (c *Client) GetClientDetailStatHourlyWithBody(ctx context.Context, omadacId
 }
 
 // GetClientDetailStatHourly Get client statistical data details at a hourly interval.
+//
+// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8250,7 +8238,7 @@ func (c *Client) GetClientDetailStatHourly(ctx context.Context, omadacId string,
 
 // GetRealTimeClientCardsWithBody Get real-time client cards.
 //
-// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8269,7 +8257,7 @@ func (c *Client) GetRealTimeClientCardsWithBody(ctx context.Context, omadacId st
 
 // GetRealTimeClientCards Get real-time client cards.
 //
-// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8288,6 +8276,8 @@ func (c *Client) GetRealTimeClientCards(ctx context.Context, omadacId string, si
 
 // GetGridSsidClients Get clients list of ssid.
 //
+// Get clients list of ssid.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clientList/{ssidId} (the `GetGridSsidClients` operationId).
 func (c *Client) GetGridSsidClients(ctx context.Context, omadacId string, siteId string, ssidId string, params *GetGridSsidClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridSsidClientsRequest(c.Server, omadacId, siteId, ssidId, params)
@@ -8303,7 +8293,7 @@ func (c *Client) GetGridSsidClients(ctx context.Context, omadacId string, siteId
 
 // GetGridActiveClients Get client list
 //
-// Get all clients.
+// Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients (the `GetGridActiveClients` operationId).
 func (c *Client) GetGridActiveClients(ctx context.Context, omadacId string, siteId string, params *GetGridActiveClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8320,7 +8310,7 @@ func (c *Client) GetGridActiveClients(ctx context.Context, omadacId string, site
 
 // BatchModifyClientSettingWithBody Batch config clients
 //
-// Batch config clients.
+// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8339,7 +8329,7 @@ func (c *Client) BatchModifyClientSettingWithBody(ctx context.Context, omadacId 
 
 // BatchModifyClientSetting Batch config clients
 //
-// Batch config clients.
+// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8358,7 +8348,7 @@ func (c *Client) BatchModifyClientSetting(ctx context.Context, omadacId string, 
 
 // DeleteClientsWithBody Batch delete clients
 //
-// Batch delete clients.
+// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8377,7 +8367,7 @@ func (c *Client) DeleteClientsWithBody(ctx context.Context, omadacId string, sit
 
 // DeleteClients Batch delete clients
 //
-// Batch delete clients.
+// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8396,7 +8386,7 @@ func (c *Client) DeleteClients(ctx context.Context, omadacId string, siteId stri
 
 // GetClientIncidentCountsWithBody Get site client incident counts
 //
-// Get incident counts for the specified clients in a site.
+// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -8415,7 +8405,7 @@ func (c *Client) GetClientIncidentCountsWithBody(ctx context.Context, omadacId s
 
 // GetClientIncidentCounts Get site client incident counts
 //
-// Get incident counts for the specified clients in a site.
+// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8434,7 +8424,7 @@ func (c *Client) GetClientIncidentCounts(ctx context.Context, omadacId string, s
 
 // GetClientFilteringOptions Get client list filtering options
 //
-// Get client list filtering options.
+// Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/search-fields-options (the `GetClientFilteringOptions` operationId).
 func (c *Client) GetClientFilteringOptions(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8451,7 +8441,7 @@ func (c *Client) GetClientFilteringOptions(ctx context.Context, omadacId string,
 
 // DeleteClient Delete client
 //
-// Delete client.
+// Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac} (the `DeleteClient` operationId).
 func (c *Client) DeleteClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8468,7 +8458,7 @@ func (c *Client) DeleteClient(ctx context.Context, omadacId string, siteId strin
 
 // GetClientDetail Get client info
 //
-// Get client info.
+// Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac} (the `GetClientDetail` operationId).
 func (c *Client) GetClientDetail(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8485,7 +8475,7 @@ func (c *Client) GetClientDetail(ctx context.Context, omadacId string, siteId st
 
 // BlockClient Block the client
 //
-// Block the client.
+// Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/block (the `BlockClient` operationId).
 func (c *Client) BlockClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8502,7 +8492,7 @@ func (c *Client) BlockClient(ctx context.Context, omadacId string, siteId string
 
 // GetClientJourney Get client connection histories
 //
-// Get client connection histories.
+// Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-connection (the `GetClientJourney` operationId).
 func (c *Client) GetClientJourney(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientJourneyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8519,7 +8509,7 @@ func (c *Client) GetClientJourney(ctx context.Context, omadacId string, siteId s
 
 // GetGridClientHistory  Get Client history.
 //
-// Get Client history.
+// Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-history (the `GetGridClientHistory` operationId).
 func (c *Client) GetGridClientHistory(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetGridClientHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8536,7 +8526,7 @@ func (c *Client) GetGridClientHistory(ctx context.Context, omadacId string, site
 
 // GetClientTopology Get client link topology
 //
-// Get client link topology.
+// Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-link-topology (the `GetClientTopology` operationId).
 func (c *Client) GetClientTopology(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8553,7 +8543,7 @@ func (c *Client) GetClientTopology(ctx context.Context, omadacId string, siteId 
 
 // GetClientTimeline Get client timeline events
 //
-// Get client timeline events.
+// Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-timeline (the `GetClientTimeline` operationId).
 func (c *Client) GetClientTimeline(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetClientTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8570,7 +8560,7 @@ func (c *Client) GetClientTimeline(ctx context.Context, omadacId string, siteId 
 
 // DisconnectClient Disconnect the client
 //
-// Disconnect the client.
+// Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/disconnect (the `DisconnectClient` operationId).
 func (c *Client) DisconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8587,7 +8577,7 @@ func (c *Client) DisconnectClient(ctx context.Context, omadacId string, siteId s
 
 // UpdateClientLockToApSettingWithBody Lock the given client to aps
 //
-// Lock the given client to aps.
+// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8606,7 +8596,7 @@ func (c *Client) UpdateClientLockToApSettingWithBody(ctx context.Context, omadac
 
 // UpdateClientLockToApSetting Lock the given client to aps
 //
-// Lock the given client to aps.
+// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8625,7 +8615,7 @@ func (c *Client) UpdateClientLockToApSetting(ctx context.Context, omadacId strin
 
 // UpdateClientNameWithBody Set name for given client
 //
-// Set name for given client.
+// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8644,7 +8634,7 @@ func (c *Client) UpdateClientNameWithBody(ctx context.Context, omadacId string, 
 
 // UpdateClientName Set name for given client
 //
-// Set name for given client.
+// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8663,7 +8653,7 @@ func (c *Client) UpdateClientName(ctx context.Context, omadacId string, siteId s
 
 // UpdateClientRateLimitSettingWithBody Set ratelimit setting for given client
 //
-// Set ratelimit setting for given client.
+// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8682,7 +8672,7 @@ func (c *Client) UpdateClientRateLimitSettingWithBody(ctx context.Context, omada
 
 // UpdateClientRateLimitSetting Set ratelimit setting for given client
 //
-// Set ratelimit setting for given client.
+// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8701,7 +8691,7 @@ func (c *Client) UpdateClientRateLimitSetting(ctx context.Context, omadacId stri
 
 // RebootClientWithBody Reboot the client
 //
-// Reboot the client.
+// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8720,7 +8710,7 @@ func (c *Client) RebootClientWithBody(ctx context.Context, omadacId string, site
 
 // RebootClient Reboot the client
 //
-// Reboot the client.
+// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8739,7 +8729,7 @@ func (c *Client) RebootClient(ctx context.Context, omadacId string, siteId strin
 
 // ReconnectClient Reconnect the client
 //
-// Reconnect the client.
+// Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/reconnect (the `ReconnectClient` operationId).
 func (c *Client) ReconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8756,7 +8746,7 @@ func (c *Client) ReconnectClient(ctx context.Context, omadacId string, siteId st
 
 // UnblockClient Unblock the client
 //
-// Unblock the client.
+// Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/unblock (the `UnblockClient` operationId).
 func (c *Client) UnblockClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8773,7 +8763,7 @@ func (c *Client) UnblockClient(ctx context.Context, omadacId string, siteId stri
 
 // GetMostActiveClients Get most active client.
 //
-// Get most active clients with the given omadacId and siteId.
+// Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/active-clients (the `GetMostActiveClients` operationId).
 func (c *Client) GetMostActiveClients(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8790,7 +8780,7 @@ func (c *Client) GetMostActiveClients(ctx context.Context, omadacId string, site
 
 // GetApDensity Get ap density.
 //
-// Get ap density with the given omadacId and siteId.
+// Get ap density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/ap-density (the `GetApDensity` operationId).
 func (c *Client) GetApDensity(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8807,7 +8797,7 @@ func (c *Client) GetApDensity(ctx context.Context, omadacId string, siteId strin
 
 // GetClientActivity Get client activity
 //
-// Get client activity with the given omadacId and siteId.
+// Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-activity (the `GetClientActivity` operationId).
 func (c *Client) GetClientActivity(ctx context.Context, omadacId string, siteId string, params *GetClientActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8824,7 +8814,7 @@ func (c *Client) GetClientActivity(ctx context.Context, omadacId string, siteId 
 
 // GetClientsAssociationActivities Get clients association activities.
 //
-// Get clients association activities with the given omadacId and siteId.
+// Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-activities (the `GetClientsAssociationActivities` operationId).
 func (c *Client) GetClientsAssociationActivities(ctx context.Context, omadacId string, siteId string, params *GetClientsAssociationActivitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8841,7 +8831,7 @@ func (c *Client) GetClientsAssociationActivities(ctx context.Context, omadacId s
 
 // GetClientsAssociationTimeDistribution Get clients association time distribution.
 //
-// Get clients association time distribution with the given omadacId and siteId.
+// Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-time-distribution (the `GetClientsAssociationTimeDistribution` operationId).
 func (c *Client) GetClientsAssociationTimeDistribution(ctx context.Context, omadacId string, siteId string, params *GetClientsAssociationTimeDistributionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8858,7 +8848,7 @@ func (c *Client) GetClientsAssociationTimeDistribution(ctx context.Context, omad
 
 // GetClientsDistribution Get client distribution.
 //
-// Get client distribution with the given omadacId and siteId.
+// Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-distribution (the `GetClientsDistribution` operationId).
 func (c *Client) GetClientsDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8875,7 +8865,7 @@ func (c *Client) GetClientsDistribution(ctx context.Context, omadacId string, si
 
 // GetClientsFreqDistribution Get clients freq distribution.
 //
-// Get clients freq distribution with the given omadacId and siteId.
+// Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-freq-distribution (the `GetClientsFreqDistribution` operationId).
 func (c *Client) GetClientsFreqDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8892,7 +8882,7 @@ func (c *Client) GetClientsFreqDistribution(ctx context.Context, omadacId string
 
 // GetClientsRssiDistribution Get clients rssi distribution.
 //
-// Get clients rssi distribution with the given omadacId and siteId.
+// Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-rssi-distribution (the `GetClientsRssiDistribution` operationId).
 func (c *Client) GetClientsRssiDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8909,7 +8899,7 @@ func (c *Client) GetClientsRssiDistribution(ctx context.Context, omadacId string
 
 // GetClientsBandDistribution Get clients signal distribution.
 //
-// Get clients signal distribution with the given omadacId and siteId.
+// Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-signal-distribution (the `GetClientsBandDistribution` operationId).
 func (c *Client) GetClientsBandDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8926,7 +8916,7 @@ func (c *Client) GetClientsBandDistribution(ctx context.Context, omadacId string
 
 // GetClientsSsidDistribution Get clients ssid distribution.
 //
-// Get clients ssid distribution with the given omadacId and siteId.
+// Get clients ssid distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-ssid-distribution (the `GetClientsSsidDistribution` operationId).
 func (c *Client) GetClientsSsidDistribution(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8943,7 +8933,7 @@ func (c *Client) GetClientsSsidDistribution(ctx context.Context, omadacId string
 
 // GetClientsBubble Get clients bubble.
 //
-// Get clients bubble with the given omadacId and siteId.
+// Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clients-bubble (the `GetClientsBubble` operationId).
 func (c *Client) GetClientsBubble(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8960,7 +8950,7 @@ func (c *Client) GetClientsBubble(ctx context.Context, omadacId string, siteId s
 
 // GetCurrentClientNum Get current client number.
 //
-// Get current client number with the given omadacId and siteId.
+// Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/current-client-num (the `GetCurrentClientNum` operationId).
 func (c *Client) GetCurrentClientNum(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8977,7 +8967,7 @@ func (c *Client) GetCurrentClientNum(ctx context.Context, omadacId string, siteI
 
 // GetLongestClientUptime Get longest client uptime.
 //
-// Get longest client uptime with the given omadacId and siteId.
+// Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/longest-uptime (the `GetLongestClientUptime` operationId).
 func (c *Client) GetLongestClientUptime(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8994,7 +8984,7 @@ func (c *Client) GetLongestClientUptime(ctx context.Context, omadacId string, si
 
 // GetPastClientNum Get past client number.
 //
-// Get past client number with the given omadacId and siteId.
+// Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/past-client-num (the `GetPastClientNum` operationId).
 func (c *Client) GetPastClientNum(ctx context.Context, omadacId string, siteId string, params *GetPastClientNumParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9011,7 +9001,7 @@ func (c *Client) GetPastClientNum(ctx context.Context, omadacId string, siteId s
 
 // ExportAuthedClientListGlobalByCloudAccessWithBody Export global authed client list
 //
-// Export global authed client list with the given omadacId, siteId.
+// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9030,7 +9020,7 @@ func (c *Client) ExportAuthedClientListGlobalByCloudAccessWithBody(ctx context.C
 
 // ExportAuthedClientListGlobalByCloudAccess Export global authed client list
 //
-// Export global authed client list with the given omadacId, siteId.
+// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9049,7 +9039,7 @@ func (c *Client) ExportAuthedClientListGlobalByCloudAccess(ctx context.Context, 
 
 // GetHotspotAuthedClients Get authentication record list
 //
-// Get all authentication records in a site with the given omadacId, siteId.
+// Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records (the `GetHotspotAuthedClients` operationId).
 func (c *Client) GetHotspotAuthedClients(ctx context.Context, omadacId string, siteId string, params *GetHotspotAuthedClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9066,7 +9056,7 @@ func (c *Client) GetHotspotAuthedClients(ctx context.Context, omadacId string, s
 
 // DeleteAllInvalidAuthedClientsWithBody Delete all invalid authed record
 //
-// Delete all authentication record withs the given omadacId, siteId, authClientId.
+// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9085,7 +9075,7 @@ func (c *Client) DeleteAllInvalidAuthedClientsWithBody(ctx context.Context, omad
 
 // DeleteAllInvalidAuthedClients Delete all invalid authed record
 //
-// Delete all authentication record withs the given omadacId, siteId, authClientId.
+// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9104,7 +9094,7 @@ func (c *Client) DeleteAllInvalidAuthedClients(ctx context.Context, omadacId str
 
 // DeleteHotspotAuthedClient Delete given authed record
 //
-// Delete the authentication record with the given omadacId, siteId, authClientId.
+// Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id} (the `DeleteHotspotAuthedClient` operationId).
 func (c *Client) DeleteHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9121,7 +9111,7 @@ func (c *Client) DeleteHotspotAuthedClient(ctx context.Context, omadacId string,
 
 // DisconnectHotspotAuthedClient Disconnect authed client
 //
-// Disconnect the authentication record with the given omadacId, siteId, authClientId.
+// Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}/disconnect (the `DisconnectHotspotAuthedClient` operationId).
 func (c *Client) DisconnectHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9138,7 +9128,7 @@ func (c *Client) DisconnectHotspotAuthedClient(ctx context.Context, omadacId str
 
 // ExtendHotspotAuthedClientWithBody Modify period for given authed record
 //
-// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9157,7 +9147,7 @@ func (c *Client) ExtendHotspotAuthedClientWithBody(ctx context.Context, omadacId
 
 // ExtendHotspotAuthedClient Modify period for given authed record
 //
-// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9176,7 +9166,7 @@ func (c *Client) ExtendHotspotAuthedClient(ctx context.Context, omadacId string,
 
 // AuthClient Authentication the given client
 //
-// # Authentication this client with the given omadacId, siteId, clientMac
+// Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/clients/{clientMac}/auth (the `AuthClient` operationId).
 func (c *Client) AuthClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9193,7 +9183,7 @@ func (c *Client) AuthClient(ctx context.Context, omadacId string, siteId string,
 
 // CancelAuthClient Cancel authentication the given client
 //
-// Cancel the authentication of this client with the given omadacId, siteId, clientMac.
+// Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/clients/{clientMac}/unauth (the `CancelAuthClient` operationId).
 func (c *Client) CancelAuthClient(ctx context.Context, omadacId string, siteId string, clientMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9210,7 +9200,7 @@ func (c *Client) CancelAuthClient(ctx context.Context, omadacId string, siteId s
 
 // GetHotspotStatistic Get hotspot statistic
 //
-// Get hotspot statistic with the given omadacId and siteId.
+// Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/dashboard/statistics (the `GetHotspotStatistic` operationId).
 func (c *Client) GetHotspotStatistic(ctx context.Context, omadacId string, siteId string, params *GetHotspotStatisticParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9226,6 +9216,8 @@ func (c *Client) GetHotspotStatistic(ctx context.Context, omadacId string, siteI
 }
 
 // UploadVoucherLogoWithBody Upload voucher logo
+//
+// Upload voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9244,6 +9236,8 @@ func (c *Client) UploadVoucherLogoWithBody(ctx context.Context, omadacId string,
 
 // GetVoucherLogo Get voucher logo
 //
+// Get voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/files/voucher/logos/{picId} (the `GetVoucherLogo` operationId).
 func (c *Client) GetVoucherLogo(ctx context.Context, omadacId string, siteId string, picId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetVoucherLogoRequest(c.Server, omadacId, siteId, picId)
@@ -9259,7 +9253,7 @@ func (c *Client) GetVoucherLogo(ctx context.Context, omadacId string, siteId str
 
 // GetHotspotOperatorList Get hotspot operators list
 //
-// Get hotspot operators list.
+// Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators (the `GetHotspotOperatorList` operationId).
 func (c *Client) GetHotspotOperatorList(ctx context.Context, omadacId string, siteId string, params *GetHotspotOperatorListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9276,7 +9270,7 @@ func (c *Client) GetHotspotOperatorList(ctx context.Context, omadacId string, si
 
 // CreateHotspotOperatorWithBody Create a new hotspot operator
 //
-// Create a new hotspot operator.
+// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9295,7 +9289,7 @@ func (c *Client) CreateHotspotOperatorWithBody(ctx context.Context, omadacId str
 
 // CreateHotspotOperator Create a new hotspot operator
 //
-// Create a new hotspot operator.
+// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9314,7 +9308,7 @@ func (c *Client) CreateHotspotOperator(ctx context.Context, omadacId string, sit
 
 // DeleteHotspotOperator Delete an existing hotspot operator
 //
-// Delete an existing hotspot operator.
+// Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} (the `DeleteHotspotOperator` operationId).
 func (c *Client) DeleteHotspotOperator(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9331,7 +9325,7 @@ func (c *Client) DeleteHotspotOperator(ctx context.Context, omadacId string, sit
 
 // GetHotspotOperatorDetail Get hotspot operator detail
 //
-// Get hotspot operator detail.
+// Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} (the `GetHotspotOperatorDetail` operationId).
 func (c *Client) GetHotspotOperatorDetail(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9348,7 +9342,7 @@ func (c *Client) GetHotspotOperatorDetail(ctx context.Context, omadacId string, 
 
 // ModifyHotspotOperatorWithBody Modify an existing hotspot operator
 //
-// Modify an existing hotspot operator.
+// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9367,7 +9361,7 @@ func (c *Client) ModifyHotspotOperatorWithBody(ctx context.Context, omadacId str
 
 // ModifyHotspotOperator Modify an existing hotspot operator
 //
-// Modify an existing hotspot operator.
+// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9386,7 +9380,7 @@ func (c *Client) ModifyHotspotOperator(ctx context.Context, omadacId string, sit
 
 // ModifyHotspotSettingWithBody Modify voucher currency
 //
-// Modify voucher currency of the site.
+// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9405,7 +9399,7 @@ func (c *Client) ModifyHotspotSettingWithBody(ctx context.Context, omadacId stri
 
 // ModifyHotspotSetting Modify voucher currency
 //
-// Modify voucher currency of the site.
+// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9424,7 +9418,7 @@ func (c *Client) ModifyHotspotSetting(ctx context.Context, omadacId string, site
 
 // GetVoucherGroupOptions Get voucher group options
 //
-// Get voucher group options.
+// Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-group-options (the `GetVoucherGroupOptions` operationId).
 func (c *Client) GetVoucherGroupOptions(ctx context.Context, omadacId string, siteId string, params *GetVoucherGroupOptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9441,7 +9435,7 @@ func (c *Client) GetVoucherGroupOptions(ctx context.Context, omadacId string, si
 
 // GetGridVoucherGroups Get Voucher Group List
 //
-// Get Voucher Group List with the given params.
+// Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups (the `GetGridVoucherGroups` operationId).
 func (c *Client) GetGridVoucherGroups(ctx context.Context, omadacId string, siteId string, params *GetGridVoucherGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9458,7 +9452,7 @@ func (c *Client) GetGridVoucherGroups(ctx context.Context, omadacId string, site
 
 // CreateVoucherGroupWithBody Create a new Voucher Group
 //
-// Create a Voucher Group with the given params.
+// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9477,7 +9471,7 @@ func (c *Client) CreateVoucherGroupWithBody(ctx context.Context, omadacId string
 
 // CreateVoucherGroup Create a new Voucher Group
 //
-// Create a Voucher Group with the given params.
+// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9496,7 +9490,7 @@ func (c *Client) CreateVoucherGroup(ctx context.Context, omadacId string, siteId
 
 // ClearInvalidVouchersInSelectedGroupsWithBody Delete expired vouchers in voucher groups
 //
-// Delete expired vouchers in selected voucher group.
+// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9515,7 +9509,7 @@ func (c *Client) ClearInvalidVouchersInSelectedGroupsWithBody(ctx context.Contex
 
 // ClearInvalidVouchersInSelectedGroups Delete expired vouchers in voucher groups
 //
-// Delete expired vouchers in selected voucher group.
+// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9534,7 +9528,7 @@ func (c *Client) ClearInvalidVouchersInSelectedGroups(ctx context.Context, omada
 
 // DeleteSelectedVoucherGroupsWithBody Delete selected Voucher Groups
 //
-// Delete selected Voucher Groups with the given params.
+// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9553,7 +9547,7 @@ func (c *Client) DeleteSelectedVoucherGroupsWithBody(ctx context.Context, omadac
 
 // DeleteSelectedVoucherGroups Delete selected Voucher Groups
 //
-// Delete selected Voucher Groups with the given params.
+// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9572,7 +9566,7 @@ func (c *Client) DeleteSelectedVoucherGroups(ctx context.Context, omadacId strin
 
 // PrintSelectedVoucherGroupsWithBody Get unused vouchers in selected voucher groups
 //
-// Get unused vouchers brief information in selected voucher groups.
+// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9591,7 +9585,7 @@ func (c *Client) PrintSelectedVoucherGroupsWithBody(ctx context.Context, omadacI
 
 // PrintSelectedVoucherGroups Get unused vouchers in selected voucher groups
 //
-// Get unused vouchers brief information in selected voucher groups.
+// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9610,7 +9604,7 @@ func (c *Client) PrintSelectedVoucherGroups(ctx context.Context, omadacId string
 
 // GetGroupConfigLimit Get voucher group config limit
 //
-// Get voucher group config limit.
+// Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/config-limit (the `GetGroupConfigLimit` operationId).
 func (c *Client) GetGroupConfigLimit(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9627,7 +9621,7 @@ func (c *Client) GetGroupConfigLimit(ctx context.Context, omadacId string, siteI
 
 // GetVoucherCurrencyCandidates Get voucher currency candidates
 //
-// Get voucher currency candidates.
+// Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/currency-list (the `GetVoucherCurrencyCandidates` operationId).
 func (c *Client) GetVoucherCurrencyCandidates(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9644,7 +9638,7 @@ func (c *Client) GetVoucherCurrencyCandidates(ctx context.Context, omadacId stri
 
 // DeleteVoucherGroup Delete an existing Voucher Group
 //
-// Delete an existing Voucher Group with the given params.
+// Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} (the `DeleteVoucherGroup` operationId).
 func (c *Client) DeleteVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9661,7 +9655,7 @@ func (c *Client) DeleteVoucherGroup(ctx context.Context, omadacId string, siteId
 
 // GetVoucherGroupDetail Get Voucher Group Detail
 //
-// Get Voucher Group Detail with the given params.
+// Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} (the `GetVoucherGroupDetail` operationId).
 func (c *Client) GetVoucherGroupDetail(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherGroupDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9678,7 +9672,7 @@ func (c *Client) GetVoucherGroupDetail(ctx context.Context, omadacId string, sit
 
 // ClearInvalidVouchersInaGroup Delete expired vouchers in a voucher group
 //
-// Delete expired vouchers in a voucher group.
+// Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/clear-invalid (the `ClearInvalidVouchersInaGroup` operationId).
 func (c *Client) ClearInvalidVouchersInaGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9695,7 +9689,7 @@ func (c *Client) ClearInvalidVouchersInaGroup(ctx context.Context, omadacId stri
 
 // EditVoucherGroupPatternWithBody Edit voucher group pattern
 //
-// Edit vouvhcer group pattern.
+// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9714,7 +9708,7 @@ func (c *Client) EditVoucherGroupPatternWithBody(ctx context.Context, omadacId s
 
 // EditVoucherGroupPattern Edit voucher group pattern
 //
-// Edit vouvhcer group pattern.
+// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9733,7 +9727,7 @@ func (c *Client) EditVoucherGroupPattern(ctx context.Context, omadacId string, s
 
 // PrintVoucherGroup Get unused vouchers in voucher group
 //
-// Get unused vouchers brief information in a voucher group.
+// Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/print-unused (the `PrintVoucherGroup` operationId).
 func (c *Client) PrintVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9750,7 +9744,7 @@ func (c *Client) PrintVoucherGroup(ctx context.Context, omadacId string, siteId 
 
 // DeleteVouchersWithBody Delete selected vouchers
 //
-// Delete selected vouchers with the given params.
+// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9769,7 +9763,7 @@ func (c *Client) DeleteVouchersWithBody(ctx context.Context, omadacId string, si
 
 // DeleteVouchers Delete selected vouchers
 //
-// Delete selected vouchers with the given params.
+// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9788,7 +9782,7 @@ func (c *Client) DeleteVouchers(ctx context.Context, omadacId string, siteId str
 
 // PrintVouchersWithBody Get selected vouchers in a voucher group
 //
-// Get selected vouchers brief in a voucher group.
+// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9807,7 +9801,7 @@ func (c *Client) PrintVouchersWithBody(ctx context.Context, omadacId string, sit
 
 // PrintVouchers Get selected vouchers in a voucher group
 //
-// Get selected vouchers brief in a voucher group.
+// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9826,7 +9820,7 @@ func (c *Client) PrintVouchers(ctx context.Context, omadacId string, siteId stri
 
 // GetVoucherHistoryStatistics Get voucher history statistics
 //
-// Get voucher history statistics.
+// Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history (the `GetVoucherHistoryStatistics` operationId).
 func (c *Client) GetVoucherHistoryStatistics(ctx context.Context, omadacId string, siteId string, params *GetVoucherHistoryStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9843,7 +9837,7 @@ func (c *Client) GetVoucherHistoryStatistics(ctx context.Context, omadacId strin
 
 // GetVoucherDistributionByDuration Get voucher distribution by duration
 //
-// Get voucher distribution by duration.
+// Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/duration (the `GetVoucherDistributionByDuration` operationId).
 func (c *Client) GetVoucherDistributionByDuration(ctx context.Context, omadacId string, siteId string, params *GetVoucherDistributionByDurationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9860,7 +9854,7 @@ func (c *Client) GetVoucherDistributionByDuration(ctx context.Context, omadacId 
 
 // GetVoucherDistributionByDurationForGroup Get voucher distribution of voucher group by duration
 //
-// Get voucher distribution of voucher group by duration.
+// Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/duration/voucher-groups/{groupId} (the `GetVoucherDistributionByDurationForGroup` operationId).
 func (c *Client) GetVoucherDistributionByDurationForGroup(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherDistributionByDurationForGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9877,7 +9871,7 @@ func (c *Client) GetVoucherDistributionByDurationForGroup(ctx context.Context, o
 
 // GetVoucherDistributionByPrice Get voucher distribution by price
 //
-// Get voucher distribution by price.
+// Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/unit-price (the `GetVoucherDistributionByPrice` operationId).
 func (c *Client) GetVoucherDistributionByPrice(ctx context.Context, omadacId string, siteId string, params *GetVoucherDistributionByPriceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9894,7 +9888,7 @@ func (c *Client) GetVoucherDistributionByPrice(ctx context.Context, omadacId str
 
 // GetVoucherDistributionByPriceForGroup Get voucher distribution of voucher group by price
 //
-// Get voucher distribution of voucher group by price.
+// Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/unit-price/voucher-groups/{groupId} (the `GetVoucherDistributionByPriceForGroup` operationId).
 func (c *Client) GetVoucherDistributionByPriceForGroup(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherDistributionByPriceForGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9911,7 +9905,7 @@ func (c *Client) GetVoucherDistributionByPriceForGroup(ctx context.Context, omad
 
 // GetVoucherHistoryStatisticsForGroup Get voucher history statistics of voucher group
 //
-// Get voucher history statistics of voucher group.
+// Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/voucher-groups/{groupId} (the `GetVoucherHistoryStatisticsForGroup` operationId).
 func (c *Client) GetVoucherHistoryStatisticsForGroup(ctx context.Context, omadacId string, siteId string, groupId string, params *GetVoucherHistoryStatisticsForGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9928,7 +9922,7 @@ func (c *Client) GetVoucherHistoryStatisticsForGroup(ctx context.Context, omadac
 
 // GetAllTimeVoucherSummary Get voucher summary
 //
-// Get voucher summary of all time in the site.
+// Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/summary (the `GetAllTimeVoucherSummary` operationId).
 func (c *Client) GetAllTimeVoucherSummary(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9945,7 +9939,7 @@ func (c *Client) GetAllTimeVoucherSummary(ctx context.Context, omadacId string, 
 
 // GetAllTimeVoucherSummaryForGroup Get voucher summary for voucher group
 //
-// Get voucher summary of all time in the voucher group.
+// Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/summary/voucher-groups/{groupId} (the `GetAllTimeVoucherSummaryForGroup` operationId).
 func (c *Client) GetAllTimeVoucherSummaryForGroup(ctx context.Context, omadacId string, siteId string, groupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9962,7 +9956,7 @@ func (c *Client) GetAllTimeVoucherSummaryForGroup(ctx context.Context, omadacId 
 
 // DeleteVoucher Delete an existing voucher
 //
-// Delete an existing voucher with the given params.
+// Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id} (the `DeleteVoucher` operationId).
 func (c *Client) DeleteVoucher(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9979,7 +9973,7 @@ func (c *Client) DeleteVoucher(ctx context.Context, omadacId string, siteId stri
 
 // GetVoucher Get a voucher
 //
-// Get a voucher with the given params.
+// Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id} (the `GetVoucher` operationId).
 func (c *Client) GetVoucher(ctx context.Context, omadacId string, siteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9996,7 +9990,7 @@ func (c *Client) GetVoucher(ctx context.Context, omadacId string, siteId string,
 
 // GetGridKnownClients Get known clients list
 //
-// Get known clients list.
+// Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/clients (the `GetGridKnownClients` operationId).
 func (c *Client) GetGridKnownClients(ctx context.Context, omadacId string, siteId string, params *GetGridKnownClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10013,7 +10007,7 @@ func (c *Client) GetGridKnownClients(ctx context.Context, omadacId string, siteI
 
 // GetGridPastConnections Get client past connection list
 //
-// Get client past connection list.
+// Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/insight/past-connection (the `GetGridPastConnections` operationId).
 func (c *Client) GetGridPastConnections(ctx context.Context, omadacId string, siteId string, params *GetGridPastConnectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10029,6 +10023,8 @@ func (c *Client) GetGridPastConnections(ctx context.Context, omadacId string, si
 }
 
 // AddMonitorClientsWithBody Add client into intelli recover client list
+//
+// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10047,6 +10043,8 @@ func (c *Client) AddMonitorClientsWithBody(ctx context.Context, omadacId string,
 
 // AddMonitorClients Add client into intelli recover client list
 //
+// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/add (the `AddMonitorClients` operationId).
@@ -10063,6 +10061,8 @@ func (c *Client) AddMonitorClients(ctx context.Context, omadacId string, siteId 
 }
 
 // DeleteMonitorClientsWithBody Delete the intelli recover client
+//
+// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10081,6 +10081,8 @@ func (c *Client) DeleteMonitorClientsWithBody(ctx context.Context, omadacId stri
 
 // DeleteMonitorClients Delete the intelli recover client
 //
+// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/delete (the `DeleteMonitorClients` operationId).
@@ -10098,6 +10100,8 @@ func (c *Client) DeleteMonitorClients(ctx context.Context, omadacId string, site
 
 // GetEligibleClientList Obtain the list of clients that can be monitored
 //
+// Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/eligible-client-grids (the `GetEligibleClientList` operationId).
 func (c *Client) GetEligibleClientList(ctx context.Context, omadacId string, siteId string, params *GetEligibleClientListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEligibleClientListRequest(c.Server, omadacId, siteId, params)
@@ -10113,6 +10117,8 @@ func (c *Client) GetEligibleClientList(ctx context.Context, omadacId string, sit
 
 // GetGridMonitorClient Get the intelli recover client list
 //
+// Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/grids (the `GetGridMonitorClient` operationId).
 func (c *Client) GetGridMonitorClient(ctx context.Context, omadacId string, siteId string, params *GetGridMonitorClientParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridMonitorClientRequest(c.Server, omadacId, siteId, params)
@@ -10127,6 +10133,8 @@ func (c *Client) GetGridMonitorClient(ctx context.Context, omadacId string, site
 }
 
 // RebootClientUplinkPoeWithBody Reboot the client uplinkDevice poe
+//
+// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10145,6 +10153,8 @@ func (c *Client) RebootClientUplinkPoeWithBody(ctx context.Context, omadacId str
 
 // RebootClientUplinkPoe Reboot the client uplinkDevice poe
 //
+// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/reboot-uplink-poe (the `RebootClientUplinkPoe` operationId).
@@ -10161,6 +10171,8 @@ func (c *Client) RebootClientUplinkPoe(ctx context.Context, omadacId string, sit
 }
 
 // VerifyMonitorClientWithBody Verify if the client is allowed to be monitored
+//
+// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10179,6 +10191,8 @@ func (c *Client) VerifyMonitorClientWithBody(ctx context.Context, omadacId strin
 
 // VerifyMonitorClient Verify if the client is allowed to be monitored
 //
+// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/verify (the `VerifyMonitorClient` operationId).
@@ -10196,7 +10210,7 @@ func (c *Client) VerifyMonitorClient(ctx context.Context, omadacId string, siteI
 
 // GetStackClientStatWithBody Get stack client stat.
 //
-// Obtain the sampling statistics of the clients.
+// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10215,7 +10229,7 @@ func (c *Client) GetStackClientStatWithBody(ctx context.Context, omadacId string
 
 // GetStackClientStat Get stack client stat.
 //
-// Obtain the sampling statistics of the clients.
+// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10234,7 +10248,7 @@ func (c *Client) GetStackClientStat(ctx context.Context, omadacId string, siteId
 
 // GetDeviceClient5MinStatWithBody Get device client 5 min stat.
 //
-// Obtain the 5-minute sampling statistics of the clients.
+// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10253,7 +10267,7 @@ func (c *Client) GetDeviceClient5MinStatWithBody(ctx context.Context, omadacId s
 
 // GetDeviceClient5MinStat Get device client 5 min stat.
 //
-// Obtain the 5-minute sampling statistics of the clients.
+// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10272,6 +10286,8 @@ func (c *Client) GetDeviceClient5MinStat(ctx context.Context, omadacId string, s
 
 // GetVigiDetailStat5MinWithBody Get VIGI device statistical data details at a 5-minute interval.
 //
+// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/5Min (the `GetVigiDetailStat5Min` operationId).
@@ -10288,6 +10304,8 @@ func (c *Client) GetVigiDetailStat5MinWithBody(ctx context.Context, omadacId str
 }
 
 // GetVigiDetailStat5Min Get VIGI device statistical data details at a 5-minute interval.
+//
+// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10306,6 +10324,8 @@ func (c *Client) GetVigiDetailStat5Min(ctx context.Context, omadacId string, sit
 
 // GetVigiDetailStatDailyWithBody Get VIGI device statistical data details at a daily interval.
 //
+// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/daily (the `GetVigiDetailStatDaily` operationId).
@@ -10322,6 +10342,8 @@ func (c *Client) GetVigiDetailStatDailyWithBody(ctx context.Context, omadacId st
 }
 
 // GetVigiDetailStatDaily Get VIGI device statistical data details at a daily interval.
+//
+// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10340,6 +10362,8 @@ func (c *Client) GetVigiDetailStatDaily(ctx context.Context, omadacId string, si
 
 // GetVigiDetailStatHourlyWithBody Get VIGI device statistical data details at a hourly interval.
 //
+// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/hourly (the `GetVigiDetailStatHourly` operationId).
@@ -10356,6 +10380,8 @@ func (c *Client) GetVigiDetailStatHourlyWithBody(ctx context.Context, omadacId s
 }
 
 // GetVigiDetailStatHourly Get VIGI device statistical data details at a hourly interval.
+//
+// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10374,7 +10400,7 @@ func (c *Client) GetVigiDetailStatHourly(ctx context.Context, omadacId string, s
 
 // GetVigiJourney Get VIGI device connection histories
 //
-// Get VIGI device connection histories.
+// Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-connection (the `GetVigiJourney` operationId).
 func (c *Client) GetVigiJourney(ctx context.Context, omadacId string, siteId string, vigiMac string, params *GetVigiJourneyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10391,7 +10417,7 @@ func (c *Client) GetVigiJourney(ctx context.Context, omadacId string, siteId str
 
 // GetVigiTopology Get VIGI device link topology
 //
-// Get VIGI device link topology.
+// Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-link-topology (the `GetVigiTopology` operationId).
 func (c *Client) GetVigiTopology(ctx context.Context, omadacId string, siteId string, vigiMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10408,7 +10434,7 @@ func (c *Client) GetVigiTopology(ctx context.Context, omadacId string, siteId st
 
 // GetVigiTimeline Get VIGI device timeline events
 //
-// Get VIGI device timeline events.
+// Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-timeline (the `GetVigiTimeline` operationId).
 func (c *Client) GetVigiTimeline(ctx context.Context, omadacId string, siteId string, vigiMac string, params *GetVigiTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10425,7 +10451,7 @@ func (c *Client) GetVigiTimeline(ctx context.Context, omadacId string, siteId st
 
 // GetGridAllClientsWithBody Get all client list
 //
-// Get all clients, including online offline blocked and all list.
+// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -10444,7 +10470,7 @@ func (c *Client) GetGridAllClientsWithBody(ctx context.Context, omadacId string,
 
 // GetGridAllClients Get all client list
 //
-// Get all clients, including online offline blocked and all list.
+// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17308,7 +17334,7 @@ type ClientWithResponsesInterface interface {
 
 	// MspClientStatByDeviceWithBodyWithResponse Get msp client statistics by device.
 	//
-	// Get Msp level client statistics by device.
+	// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17317,7 +17343,7 @@ type ClientWithResponsesInterface interface {
 
 	// MspClientStatByDeviceWithResponse Get msp client statistics by device.
 	//
-	// Get Msp level client statistics by device.
+	// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17326,12 +17352,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientNumberForCustomerListWithBodyWithResponse Get the Msp customers' client count.
 	//
+	// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/client-count (the `GetClientNumberForCustomerList` operationId).
 	GetClientNumberForCustomerListWithBodyWithResponse(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetClientNumberForCustomerListResponse, error)
 
 	// GetClientNumberForCustomerListWithResponse Get the Msp customers' client count.
+	//
+	// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17340,7 +17370,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspDashboardOverallWithResponse Get the msp overview diagram of client.
 	//
-	// Get the msp overview diagram of client.
+	// Get the msp overview diagram of client<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17349,12 +17379,16 @@ type ClientWithResponsesInterface interface {
 
 	// GlobalClientStatByDeviceWithBodyWithResponse Get global client statistics by device.
 	//
+	// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/clients/stat/devices (the `GlobalClientStatByDevice` operationId).
 	GlobalClientStatByDeviceWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GlobalClientStatByDeviceResponse, error)
 
 	// GlobalClientStatByDeviceWithResponse Get global client statistics by device.
+	//
+	// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17363,7 +17397,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientHistoryDataEnableWithResponse Get History data retention config.
 	//
-	// Get history data retention config.
+	// Get history data retention config.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17372,6 +17406,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientCorrectionListWithResponse Get client correction options list
 	//
+	// Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/correction-list (the `GetClientCorrectionList` operationId).
@@ -17379,7 +17415,7 @@ type ClientWithResponsesInterface interface {
 
 	// GlobalExportAllClientListWithBodyWithResponse Export all client list in GLOBAL view
 	//
-	// Export all client list in GLOBAL view, .
+	// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17388,7 +17424,7 @@ type ClientWithResponsesInterface interface {
 
 	// GlobalExportAllClientListWithResponse Export all client list in GLOBAL view
 	//
-	// Export all client list in GLOBAL view, .
+	// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17397,12 +17433,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportClientListGlobalByCloudAccessWithBodyWithResponse Export global client list.
 	//
+	// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/files/client-list (the `ExportClientListGlobalByCloudAccess` operationId).
 	ExportClientListGlobalByCloudAccessWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExportClientListGlobalByCloudAccessResponse, error)
 
 	// ExportClientListGlobalByCloudAccessWithResponse Export global client list.
+	//
+	// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17411,7 +17451,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportVouchersWithSiteByCloudAccessWithBodyWithResponse Export voucher list to file
 	//
-	// Export voucher list to file.
+	// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17420,7 +17460,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportVouchersWithSiteByCloudAccessWithResponse Export voucher list to file
 	//
-	// Export voucher list to file.
+	// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17429,7 +17469,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportClientWithBodyWithResponse Export client list
 	//
-	// Export client list.
+	// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17438,7 +17478,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportClientWithResponse Export client list
 	//
-	// Export client list.
+	// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17447,7 +17487,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientIpSettingWithBodyWithResponse Set ip setting for given client
 	//
-	// Set ip setting for given client.
+	// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17456,7 +17496,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyClientIpSettingWithResponse Set ip setting for given client
 	//
-	// Set ip setting for given client.
+	// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17465,12 +17505,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientDetailStat5MinWithBodyWithResponse Get client statistical data details at a 5-minute interval.
 	//
+	// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/5Min (the `GetClientDetailStat5Min` operationId).
 	GetClientDetailStat5MinWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, clientMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetClientDetailStat5MinResponse, error)
 
 	// GetClientDetailStat5MinWithResponse Get client statistical data details at a 5-minute interval.
+	//
+	// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17479,12 +17523,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientDetailStatDailyWithBodyWithResponse Get client statistical data details at a daily interval.
 	//
+	// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/daily (the `GetClientDetailStatDaily` operationId).
 	GetClientDetailStatDailyWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, clientMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetClientDetailStatDailyResponse, error)
 
 	// GetClientDetailStatDailyWithResponse Get client statistical data details at a daily interval.
+	//
+	// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17493,12 +17541,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientDetailStatHourlyWithBodyWithResponse Get client statistical data details at a hourly interval.
 	//
+	// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/hourly (the `GetClientDetailStatHourly` operationId).
 	GetClientDetailStatHourlyWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, clientMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetClientDetailStatHourlyResponse, error)
 
 	// GetClientDetailStatHourlyWithResponse Get client statistical data details at a hourly interval.
+	//
+	// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17507,7 +17559,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRealTimeClientCardsWithBodyWithResponse Get real-time client cards.
 	//
-	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17516,7 +17568,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRealTimeClientCardsWithResponse Get real-time client cards.
 	//
-	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+	// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17525,6 +17577,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSsidClientsWithResponse Get clients list of ssid.
 	//
+	// Get clients list of ssid.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clientList/{ssidId} (the `GetGridSsidClients` operationId).
@@ -17532,7 +17586,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridActiveClientsWithResponse Get client list
 	//
-	// Get all clients.
+	// Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17541,7 +17595,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyClientSettingWithBodyWithResponse Batch config clients
 	//
-	// Batch config clients.
+	// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17550,7 +17604,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyClientSettingWithResponse Batch config clients
 	//
-	// Batch config clients.
+	// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17559,7 +17613,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteClientsWithBodyWithResponse Batch delete clients
 	//
-	// Batch delete clients.
+	// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17568,7 +17622,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteClientsWithResponse Batch delete clients
 	//
-	// Batch delete clients.
+	// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17577,7 +17631,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientIncidentCountsWithBodyWithResponse Get site client incident counts
 	//
-	// Get incident counts for the specified clients in a site.
+	// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17586,7 +17640,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientIncidentCountsWithResponse Get site client incident counts
 	//
-	// Get incident counts for the specified clients in a site.
+	// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17595,7 +17649,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientFilteringOptionsWithResponse Get client list filtering options
 	//
-	// Get client list filtering options.
+	// Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17604,7 +17658,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteClientWithResponse Delete client
 	//
-	// Delete client.
+	// Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17613,7 +17667,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientDetailWithResponse Get client info
 	//
-	// Get client info.
+	// Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17622,7 +17676,7 @@ type ClientWithResponsesInterface interface {
 
 	// BlockClientWithResponse Block the client
 	//
-	// Block the client.
+	// Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17631,7 +17685,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientJourneyWithResponse Get client connection histories
 	//
-	// Get client connection histories.
+	// Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17640,7 +17694,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridClientHistoryWithResponse  Get Client history.
 	//
-	// Get Client history.
+	// Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17649,7 +17703,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTopologyWithResponse Get client link topology
 	//
-	// Get client link topology.
+	// Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17658,7 +17712,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTimelineWithResponse Get client timeline events
 	//
-	// Get client timeline events.
+	// Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17667,7 +17721,7 @@ type ClientWithResponsesInterface interface {
 
 	// DisconnectClientWithResponse Disconnect the client
 	//
-	// Disconnect the client.
+	// Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17676,7 +17730,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientLockToApSettingWithBodyWithResponse Lock the given client to aps
 	//
-	// Lock the given client to aps.
+	// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17685,7 +17739,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientLockToApSettingWithResponse Lock the given client to aps
 	//
-	// Lock the given client to aps.
+	// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17694,7 +17748,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientNameWithBodyWithResponse Set name for given client
 	//
-	// Set name for given client.
+	// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17703,7 +17757,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientNameWithResponse Set name for given client
 	//
-	// Set name for given client.
+	// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17712,7 +17766,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientRateLimitSettingWithBodyWithResponse Set ratelimit setting for given client
 	//
-	// Set ratelimit setting for given client.
+	// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17721,7 +17775,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientRateLimitSettingWithResponse Set ratelimit setting for given client
 	//
-	// Set ratelimit setting for given client.
+	// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17730,7 +17784,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootClientWithBodyWithResponse Reboot the client
 	//
-	// Reboot the client.
+	// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17739,7 +17793,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootClientWithResponse Reboot the client
 	//
-	// Reboot the client.
+	// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17748,7 +17802,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReconnectClientWithResponse Reconnect the client
 	//
-	// Reconnect the client.
+	// Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17757,7 +17811,7 @@ type ClientWithResponsesInterface interface {
 
 	// UnblockClientWithResponse Unblock the client
 	//
-	// Unblock the client.
+	// Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17766,7 +17820,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMostActiveClientsWithResponse Get most active client.
 	//
-	// Get most active clients with the given omadacId and siteId.
+	// Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17775,7 +17829,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApDensityWithResponse Get ap density.
 	//
-	// Get ap density with the given omadacId and siteId.
+	// Get ap density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17784,7 +17838,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientActivityWithResponse Get client activity
 	//
-	// Get client activity with the given omadacId and siteId.
+	// Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17793,7 +17847,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsAssociationActivitiesWithResponse Get clients association activities.
 	//
-	// Get clients association activities with the given omadacId and siteId.
+	// Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17802,7 +17856,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsAssociationTimeDistributionWithResponse Get clients association time distribution.
 	//
-	// Get clients association time distribution with the given omadacId and siteId.
+	// Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17811,7 +17865,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsDistributionWithResponse Get client distribution.
 	//
-	// Get client distribution with the given omadacId and siteId.
+	// Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17820,7 +17874,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsFreqDistributionWithResponse Get clients freq distribution.
 	//
-	// Get clients freq distribution with the given omadacId and siteId.
+	// Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17829,7 +17883,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsRssiDistributionWithResponse Get clients rssi distribution.
 	//
-	// Get clients rssi distribution with the given omadacId and siteId.
+	// Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17838,7 +17892,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsBandDistributionWithResponse Get clients signal distribution.
 	//
-	// Get clients signal distribution with the given omadacId and siteId.
+	// Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17847,7 +17901,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsSsidDistributionWithResponse Get clients ssid distribution.
 	//
-	// Get clients ssid distribution with the given omadacId and siteId.
+	// Get clients ssid distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17856,7 +17910,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientsBubbleWithResponse Get clients bubble.
 	//
-	// Get clients bubble with the given omadacId and siteId.
+	// Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17865,7 +17919,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCurrentClientNumWithResponse Get current client number.
 	//
-	// Get current client number with the given omadacId and siteId.
+	// Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17874,7 +17928,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLongestClientUptimeWithResponse Get longest client uptime.
 	//
-	// Get longest client uptime with the given omadacId and siteId.
+	// Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17883,7 +17937,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPastClientNumWithResponse Get past client number.
 	//
-	// Get past client number with the given omadacId and siteId.
+	// Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17892,7 +17946,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAuthedClientListGlobalByCloudAccessWithBodyWithResponse Export global authed client list
 	//
-	// Export global authed client list with the given omadacId, siteId.
+	// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17901,7 +17955,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAuthedClientListGlobalByCloudAccessWithResponse Export global authed client list
 	//
-	// Export global authed client list with the given omadacId, siteId.
+	// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17910,7 +17964,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetHotspotAuthedClientsWithResponse Get authentication record list
 	//
-	// Get all authentication records in a site with the given omadacId, siteId.
+	// Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17919,7 +17973,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAllInvalidAuthedClientsWithBodyWithResponse Delete all invalid authed record
 	//
-	// Delete all authentication record withs the given omadacId, siteId, authClientId.
+	// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17928,7 +17982,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAllInvalidAuthedClientsWithResponse Delete all invalid authed record
 	//
-	// Delete all authentication record withs the given omadacId, siteId, authClientId.
+	// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17937,7 +17991,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteHotspotAuthedClientWithResponse Delete given authed record
 	//
-	// Delete the authentication record with the given omadacId, siteId, authClientId.
+	// Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17946,7 +18000,7 @@ type ClientWithResponsesInterface interface {
 
 	// DisconnectHotspotAuthedClientWithResponse Disconnect authed client
 	//
-	// Disconnect the authentication record with the given omadacId, siteId, authClientId.
+	// Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17955,7 +18009,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExtendHotspotAuthedClientWithBodyWithResponse Modify period for given authed record
 	//
-	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17964,7 +18018,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExtendHotspotAuthedClientWithResponse Modify period for given authed record
 	//
-	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+	// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17973,7 +18027,7 @@ type ClientWithResponsesInterface interface {
 
 	// AuthClientWithResponse Authentication the given client
 	//
-	// Authentication this client with the given omadacId, siteId, clientMac
+	// Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17982,7 +18036,7 @@ type ClientWithResponsesInterface interface {
 
 	// CancelAuthClientWithResponse Cancel authentication the given client
 	//
-	// Cancel the authentication of this client with the given omadacId, siteId, clientMac.
+	// Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17991,7 +18045,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetHotspotStatisticWithResponse Get hotspot statistic
 	//
-	// Get hotspot statistic with the given omadacId and siteId.
+	// Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18000,12 +18054,16 @@ type ClientWithResponsesInterface interface {
 
 	// UploadVoucherLogoWithBodyWithResponse Upload voucher logo
 	//
+	// Upload voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/files/voucher/logos (the `UploadVoucherLogo` operationId).
 	UploadVoucherLogoWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadVoucherLogoResponse, error)
 
 	// GetVoucherLogoWithResponse Get voucher logo
+	//
+	// Get voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18014,7 +18072,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetHotspotOperatorListWithResponse Get hotspot operators list
 	//
-	// Get hotspot operators list.
+	// Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18023,7 +18081,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateHotspotOperatorWithBodyWithResponse Create a new hotspot operator
 	//
-	// Create a new hotspot operator.
+	// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18032,7 +18090,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateHotspotOperatorWithResponse Create a new hotspot operator
 	//
-	// Create a new hotspot operator.
+	// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18041,7 +18099,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteHotspotOperatorWithResponse Delete an existing hotspot operator
 	//
-	// Delete an existing hotspot operator.
+	// Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18050,7 +18108,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetHotspotOperatorDetailWithResponse Get hotspot operator detail
 	//
-	// Get hotspot operator detail.
+	// Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18059,7 +18117,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyHotspotOperatorWithBodyWithResponse Modify an existing hotspot operator
 	//
-	// Modify an existing hotspot operator.
+	// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18068,7 +18126,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyHotspotOperatorWithResponse Modify an existing hotspot operator
 	//
-	// Modify an existing hotspot operator.
+	// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18077,7 +18135,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyHotspotSettingWithBodyWithResponse Modify voucher currency
 	//
-	// Modify voucher currency of the site.
+	// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18086,7 +18144,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyHotspotSettingWithResponse Modify voucher currency
 	//
-	// Modify voucher currency of the site.
+	// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18095,7 +18153,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherGroupOptionsWithResponse Get voucher group options
 	//
-	// Get voucher group options.
+	// Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18104,7 +18162,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVoucherGroupsWithResponse Get Voucher Group List
 	//
-	// Get Voucher Group List with the given params.
+	// Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18113,7 +18171,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVoucherGroupWithBodyWithResponse Create a new Voucher Group
 	//
-	// Create a Voucher Group with the given params.
+	// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18122,7 +18180,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateVoucherGroupWithResponse Create a new Voucher Group
 	//
-	// Create a Voucher Group with the given params.
+	// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18131,7 +18189,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearInvalidVouchersInSelectedGroupsWithBodyWithResponse Delete expired vouchers in voucher groups
 	//
-	// Delete expired vouchers in selected voucher group.
+	// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18140,7 +18198,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearInvalidVouchersInSelectedGroupsWithResponse Delete expired vouchers in voucher groups
 	//
-	// Delete expired vouchers in selected voucher group.
+	// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18149,7 +18207,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSelectedVoucherGroupsWithBodyWithResponse Delete selected Voucher Groups
 	//
-	// Delete selected Voucher Groups with the given params.
+	// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18158,7 +18216,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSelectedVoucherGroupsWithResponse Delete selected Voucher Groups
 	//
-	// Delete selected Voucher Groups with the given params.
+	// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18167,7 +18225,7 @@ type ClientWithResponsesInterface interface {
 
 	// PrintSelectedVoucherGroupsWithBodyWithResponse Get unused vouchers in selected voucher groups
 	//
-	// Get unused vouchers brief information in selected voucher groups.
+	// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18176,7 +18234,7 @@ type ClientWithResponsesInterface interface {
 
 	// PrintSelectedVoucherGroupsWithResponse Get unused vouchers in selected voucher groups
 	//
-	// Get unused vouchers brief information in selected voucher groups.
+	// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18185,7 +18243,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGroupConfigLimitWithResponse Get voucher group config limit
 	//
-	// Get voucher group config limit.
+	// Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18194,7 +18252,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherCurrencyCandidatesWithResponse Get voucher currency candidates
 	//
-	// Get voucher currency candidates.
+	// Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18203,7 +18261,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoucherGroupWithResponse Delete an existing Voucher Group
 	//
-	// Delete an existing Voucher Group with the given params.
+	// Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18212,7 +18270,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherGroupDetailWithResponse Get Voucher Group Detail
 	//
-	// Get Voucher Group Detail with the given params.
+	// Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18221,7 +18279,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearInvalidVouchersInaGroupWithResponse Delete expired vouchers in a voucher group
 	//
-	// Delete expired vouchers in a voucher group.
+	// Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18230,7 +18288,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditVoucherGroupPatternWithBodyWithResponse Edit voucher group pattern
 	//
-	// Edit vouvhcer group pattern.
+	// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18239,7 +18297,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditVoucherGroupPatternWithResponse Edit voucher group pattern
 	//
-	// Edit vouvhcer group pattern.
+	// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18248,7 +18306,7 @@ type ClientWithResponsesInterface interface {
 
 	// PrintVoucherGroupWithResponse Get unused vouchers in voucher group
 	//
-	// Get unused vouchers brief information in a voucher group.
+	// Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18257,7 +18315,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVouchersWithBodyWithResponse Delete selected vouchers
 	//
-	// Delete selected vouchers with the given params.
+	// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18266,7 +18324,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVouchersWithResponse Delete selected vouchers
 	//
-	// Delete selected vouchers with the given params.
+	// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18275,7 +18333,7 @@ type ClientWithResponsesInterface interface {
 
 	// PrintVouchersWithBodyWithResponse Get selected vouchers in a voucher group
 	//
-	// Get selected vouchers brief in a voucher group.
+	// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18284,7 +18342,7 @@ type ClientWithResponsesInterface interface {
 
 	// PrintVouchersWithResponse Get selected vouchers in a voucher group
 	//
-	// Get selected vouchers brief in a voucher group.
+	// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18293,7 +18351,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherHistoryStatisticsWithResponse Get voucher history statistics
 	//
-	// Get voucher history statistics.
+	// Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18302,7 +18360,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherDistributionByDurationWithResponse Get voucher distribution by duration
 	//
-	// Get voucher distribution by duration.
+	// Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18311,7 +18369,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherDistributionByDurationForGroupWithResponse Get voucher distribution of voucher group by duration
 	//
-	// Get voucher distribution of voucher group by duration.
+	// Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18320,7 +18378,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherDistributionByPriceWithResponse Get voucher distribution by price
 	//
-	// Get voucher distribution by price.
+	// Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18329,7 +18387,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherDistributionByPriceForGroupWithResponse Get voucher distribution of voucher group by price
 	//
-	// Get voucher distribution of voucher group by price.
+	// Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18338,7 +18396,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherHistoryStatisticsForGroupWithResponse Get voucher history statistics of voucher group
 	//
-	// Get voucher history statistics of voucher group.
+	// Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18347,7 +18405,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllTimeVoucherSummaryWithResponse Get voucher summary
 	//
-	// Get voucher summary of all time in the site.
+	// Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18356,7 +18414,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllTimeVoucherSummaryForGroupWithResponse Get voucher summary for voucher group
 	//
-	// Get voucher summary of all time in the voucher group.
+	// Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18365,7 +18423,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteVoucherWithResponse Delete an existing voucher
 	//
-	// Delete an existing voucher with the given params.
+	// Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18374,7 +18432,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVoucherWithResponse Get a voucher
 	//
-	// Get a voucher with the given params.
+	// Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18383,7 +18441,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridKnownClientsWithResponse Get known clients list
 	//
-	// Get known clients list.
+	// Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18392,7 +18450,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPastConnectionsWithResponse Get client past connection list
 	//
-	// Get client past connection list.
+	// Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18401,12 +18459,16 @@ type ClientWithResponsesInterface interface {
 
 	// AddMonitorClientsWithBodyWithResponse Add client into intelli recover client list
 	//
+	// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/add (the `AddMonitorClients` operationId).
 	AddMonitorClientsWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddMonitorClientsResponse, error)
 
 	// AddMonitorClientsWithResponse Add client into intelli recover client list
+	//
+	// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18415,12 +18477,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMonitorClientsWithBodyWithResponse Delete the intelli recover client
 	//
+	// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/delete (the `DeleteMonitorClients` operationId).
 	DeleteMonitorClientsWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteMonitorClientsResponse, error)
 
 	// DeleteMonitorClientsWithResponse Delete the intelli recover client
+	//
+	// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18429,12 +18495,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetEligibleClientListWithResponse Obtain the list of clients that can be monitored
 	//
+	// Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/eligible-client-grids (the `GetEligibleClientList` operationId).
 	GetEligibleClientListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetEligibleClientListParams, reqEditors ...RequestEditorFn) (*GetEligibleClientListResponse, error)
 
 	// GetGridMonitorClientWithResponse Get the intelli recover client list
+	//
+	// Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18443,12 +18513,16 @@ type ClientWithResponsesInterface interface {
 
 	// RebootClientUplinkPoeWithBodyWithResponse Reboot the client uplinkDevice poe
 	//
+	// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/reboot-uplink-poe (the `RebootClientUplinkPoe` operationId).
 	RebootClientUplinkPoeWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RebootClientUplinkPoeResponse, error)
 
 	// RebootClientUplinkPoeWithResponse Reboot the client uplinkDevice poe
+	//
+	// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18457,12 +18531,16 @@ type ClientWithResponsesInterface interface {
 
 	// VerifyMonitorClientWithBodyWithResponse Verify if the client is allowed to be monitored
 	//
+	// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/verify (the `VerifyMonitorClient` operationId).
 	VerifyMonitorClientWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyMonitorClientResponse, error)
 
 	// VerifyMonitorClientWithResponse Verify if the client is allowed to be monitored
+	//
+	// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18471,7 +18549,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackClientStatWithBodyWithResponse Get stack client stat.
 	//
-	// Obtain the sampling statistics of the clients.
+	// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18480,7 +18558,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStackClientStatWithResponse Get stack client stat.
 	//
-	// Obtain the sampling statistics of the clients.
+	// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18489,7 +18567,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceClient5MinStatWithBodyWithResponse Get device client 5 min stat.
 	//
-	// Obtain the 5-minute sampling statistics of the clients.
+	// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18498,7 +18576,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeviceClient5MinStatWithResponse Get device client 5 min stat.
 	//
-	// Obtain the 5-minute sampling statistics of the clients.
+	// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18507,12 +18585,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetVigiDetailStat5MinWithBodyWithResponse Get VIGI device statistical data details at a 5-minute interval.
 	//
+	// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/5Min (the `GetVigiDetailStat5Min` operationId).
 	GetVigiDetailStat5MinWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, vigiMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetVigiDetailStat5MinResponse, error)
 
 	// GetVigiDetailStat5MinWithResponse Get VIGI device statistical data details at a 5-minute interval.
+	//
+	// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18521,12 +18603,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetVigiDetailStatDailyWithBodyWithResponse Get VIGI device statistical data details at a daily interval.
 	//
+	// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/daily (the `GetVigiDetailStatDaily` operationId).
 	GetVigiDetailStatDailyWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, vigiMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetVigiDetailStatDailyResponse, error)
 
 	// GetVigiDetailStatDailyWithResponse Get VIGI device statistical data details at a daily interval.
+	//
+	// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18535,12 +18621,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetVigiDetailStatHourlyWithBodyWithResponse Get VIGI device statistical data details at a hourly interval.
 	//
+	// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/hourly (the `GetVigiDetailStatHourly` operationId).
 	GetVigiDetailStatHourlyWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, vigiMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetVigiDetailStatHourlyResponse, error)
 
 	// GetVigiDetailStatHourlyWithResponse Get VIGI device statistical data details at a hourly interval.
+	//
+	// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18549,7 +18639,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVigiJourneyWithResponse Get VIGI device connection histories
 	//
-	// Get VIGI device connection histories.
+	// Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18558,7 +18648,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVigiTopologyWithResponse Get VIGI device link topology
 	//
-	// Get VIGI device link topology.
+	// Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18567,7 +18657,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetVigiTimelineWithResponse Get VIGI device timeline events
 	//
-	// Get VIGI device timeline events.
+	// Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18576,7 +18666,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAllClientsWithBodyWithResponse Get all client list
 	//
-	// Get all clients, including online offline blocked and all list.
+	// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18585,7 +18675,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAllClientsWithResponse Get all client list
 	//
-	// Get all clients, including online offline blocked and all list.
+	// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22267,7 +22357,7 @@ func (r GetGridAllClientsResponse) ContentType() string {
 
 // MspClientStatByDeviceWithBodyWithResponse Get msp client statistics by device.
 //
-// Get Msp level client statistics by device.
+// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22282,7 +22372,7 @@ func (c *ClientWithResponses) MspClientStatByDeviceWithBodyWithResponse(ctx cont
 
 // MspClientStatByDeviceWithResponse Get msp client statistics by device.
 //
-// Get Msp level client statistics by device.
+// Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22297,6 +22387,8 @@ func (c *ClientWithResponses) MspClientStatByDeviceWithResponse(ctx context.Cont
 
 // GetClientNumberForCustomerListWithBodyWithResponse Get the Msp customers' client count.
 //
+// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/client-count (the `GetClientNumberForCustomerList` operationId).
@@ -22309,6 +22401,8 @@ func (c *ClientWithResponses) GetClientNumberForCustomerListWithBodyWithResponse
 }
 
 // GetClientNumberForCustomerListWithResponse Get the Msp customers' client count.
+//
+// Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22323,7 +22417,7 @@ func (c *ClientWithResponses) GetClientNumberForCustomerListWithResponse(ctx con
 
 // GetMspDashboardOverallWithResponse Get the msp overview diagram of client.
 //
-// Get the msp overview diagram of client.
+// Get the msp overview diagram of client<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22338,6 +22432,8 @@ func (c *ClientWithResponses) GetMspDashboardOverallWithResponse(ctx context.Con
 
 // GlobalClientStatByDeviceWithBodyWithResponse Get global client statistics by device.
 //
+// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/clients/stat/devices (the `GlobalClientStatByDevice` operationId).
@@ -22350,6 +22446,8 @@ func (c *ClientWithResponses) GlobalClientStatByDeviceWithBodyWithResponse(ctx c
 }
 
 // GlobalClientStatByDeviceWithResponse Get global client statistics by device.
+//
+// Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22364,7 +22462,7 @@ func (c *ClientWithResponses) GlobalClientStatByDeviceWithResponse(ctx context.C
 
 // GetClientHistoryDataEnableWithResponse Get History data retention config.
 //
-// Get history data retention config.
+// Get history data retention config.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22379,6 +22477,8 @@ func (c *ClientWithResponses) GetClientHistoryDataEnableWithResponse(ctx context
 
 // GetClientCorrectionListWithResponse Get client correction options list
 //
+// Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/correction-list (the `GetClientCorrectionList` operationId).
@@ -22392,7 +22492,7 @@ func (c *ClientWithResponses) GetClientCorrectionListWithResponse(ctx context.Co
 
 // GlobalExportAllClientListWithBodyWithResponse Export all client list in GLOBAL view
 //
-// Export all client list in GLOBAL view, .
+// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22407,7 +22507,7 @@ func (c *ClientWithResponses) GlobalExportAllClientListWithBodyWithResponse(ctx 
 
 // GlobalExportAllClientListWithResponse Export all client list in GLOBAL view
 //
-// Export all client list in GLOBAL view, .
+// Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22422,6 +22522,8 @@ func (c *ClientWithResponses) GlobalExportAllClientListWithResponse(ctx context.
 
 // ExportClientListGlobalByCloudAccessWithBodyWithResponse Export global client list.
 //
+// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/files/client-list (the `ExportClientListGlobalByCloudAccess` operationId).
@@ -22434,6 +22536,8 @@ func (c *ClientWithResponses) ExportClientListGlobalByCloudAccessWithBodyWithRes
 }
 
 // ExportClientListGlobalByCloudAccessWithResponse Export global client list.
+//
+// Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22448,7 +22552,7 @@ func (c *ClientWithResponses) ExportClientListGlobalByCloudAccessWithResponse(ct
 
 // ExportVouchersWithSiteByCloudAccessWithBodyWithResponse Export voucher list to file
 //
-// Export voucher list to file.
+// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22463,7 +22567,7 @@ func (c *ClientWithResponses) ExportVouchersWithSiteByCloudAccessWithBodyWithRes
 
 // ExportVouchersWithSiteByCloudAccessWithResponse Export voucher list to file
 //
-// Export voucher list to file.
+// Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22478,7 +22582,7 @@ func (c *ClientWithResponses) ExportVouchersWithSiteByCloudAccessWithResponse(ct
 
 // ExportClientWithBodyWithResponse Export client list
 //
-// Export client list.
+// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22493,7 +22597,7 @@ func (c *ClientWithResponses) ExportClientWithBodyWithResponse(ctx context.Conte
 
 // ExportClientWithResponse Export client list
 //
-// Export client list.
+// Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22508,7 +22612,7 @@ func (c *ClientWithResponses) ExportClientWithResponse(ctx context.Context, omad
 
 // ModifyClientIpSettingWithBodyWithResponse Set ip setting for given client
 //
-// Set ip setting for given client.
+// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22523,7 +22627,7 @@ func (c *ClientWithResponses) ModifyClientIpSettingWithBodyWithResponse(ctx cont
 
 // ModifyClientIpSettingWithResponse Set ip setting for given client
 //
-// Set ip setting for given client.
+// Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22538,6 +22642,8 @@ func (c *ClientWithResponses) ModifyClientIpSettingWithResponse(ctx context.Cont
 
 // GetClientDetailStat5MinWithBodyWithResponse Get client statistical data details at a 5-minute interval.
 //
+// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/5Min (the `GetClientDetailStat5Min` operationId).
@@ -22550,6 +22656,8 @@ func (c *ClientWithResponses) GetClientDetailStat5MinWithBodyWithResponse(ctx co
 }
 
 // GetClientDetailStat5MinWithResponse Get client statistical data details at a 5-minute interval.
+//
+// Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22564,6 +22672,8 @@ func (c *ClientWithResponses) GetClientDetailStat5MinWithResponse(ctx context.Co
 
 // GetClientDetailStatDailyWithBodyWithResponse Get client statistical data details at a daily interval.
 //
+// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/daily (the `GetClientDetailStatDaily` operationId).
@@ -22576,6 +22686,8 @@ func (c *ClientWithResponses) GetClientDetailStatDailyWithBodyWithResponse(ctx c
 }
 
 // GetClientDetailStatDailyWithResponse Get client statistical data details at a daily interval.
+//
+// Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22590,6 +22702,8 @@ func (c *ClientWithResponses) GetClientDetailStatDailyWithResponse(ctx context.C
 
 // GetClientDetailStatHourlyWithBodyWithResponse Get client statistical data details at a hourly interval.
 //
+// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/hourly (the `GetClientDetailStatHourly` operationId).
@@ -22602,6 +22716,8 @@ func (c *ClientWithResponses) GetClientDetailStatHourlyWithBodyWithResponse(ctx 
 }
 
 // GetClientDetailStatHourlyWithResponse Get client statistical data details at a hourly interval.
+//
+// Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22616,7 +22732,7 @@ func (c *ClientWithResponses) GetClientDetailStatHourlyWithResponse(ctx context.
 
 // GetRealTimeClientCardsWithBodyWithResponse Get real-time client cards.
 //
-// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22631,7 +22747,7 @@ func (c *ClientWithResponses) GetRealTimeClientCardsWithBodyWithResponse(ctx con
 
 // GetRealTimeClientCardsWithResponse Get real-time client cards.
 //
-// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.
+// Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22646,6 +22762,8 @@ func (c *ClientWithResponses) GetRealTimeClientCardsWithResponse(ctx context.Con
 
 // GetGridSsidClientsWithResponse Get clients list of ssid.
 //
+// Get clients list of ssid.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/clientList/{ssidId} (the `GetGridSsidClients` operationId).
@@ -22659,7 +22777,7 @@ func (c *ClientWithResponses) GetGridSsidClientsWithResponse(ctx context.Context
 
 // GetGridActiveClientsWithResponse Get client list
 //
-// Get all clients.
+// Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22674,7 +22792,7 @@ func (c *ClientWithResponses) GetGridActiveClientsWithResponse(ctx context.Conte
 
 // BatchModifyClientSettingWithBodyWithResponse Batch config clients
 //
-// Batch config clients.
+// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22689,7 +22807,7 @@ func (c *ClientWithResponses) BatchModifyClientSettingWithBodyWithResponse(ctx c
 
 // BatchModifyClientSettingWithResponse Batch config clients
 //
-// Batch config clients.
+// Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22704,7 +22822,7 @@ func (c *ClientWithResponses) BatchModifyClientSettingWithResponse(ctx context.C
 
 // DeleteClientsWithBodyWithResponse Batch delete clients
 //
-// Batch delete clients.
+// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22719,7 +22837,7 @@ func (c *ClientWithResponses) DeleteClientsWithBodyWithResponse(ctx context.Cont
 
 // DeleteClientsWithResponse Batch delete clients
 //
-// Batch delete clients.
+// Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22734,7 +22852,7 @@ func (c *ClientWithResponses) DeleteClientsWithResponse(ctx context.Context, oma
 
 // GetClientIncidentCountsWithBodyWithResponse Get site client incident counts
 //
-// Get incident counts for the specified clients in a site.
+// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22749,7 +22867,7 @@ func (c *ClientWithResponses) GetClientIncidentCountsWithBodyWithResponse(ctx co
 
 // GetClientIncidentCountsWithResponse Get site client incident counts
 //
-// Get incident counts for the specified clients in a site.
+// Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22764,7 +22882,7 @@ func (c *ClientWithResponses) GetClientIncidentCountsWithResponse(ctx context.Co
 
 // GetClientFilteringOptionsWithResponse Get client list filtering options
 //
-// Get client list filtering options.
+// Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22779,7 +22897,7 @@ func (c *ClientWithResponses) GetClientFilteringOptionsWithResponse(ctx context.
 
 // DeleteClientWithResponse Delete client
 //
-// Delete client.
+// Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22794,7 +22912,7 @@ func (c *ClientWithResponses) DeleteClientWithResponse(ctx context.Context, omad
 
 // GetClientDetailWithResponse Get client info
 //
-// Get client info.
+// Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22809,7 +22927,7 @@ func (c *ClientWithResponses) GetClientDetailWithResponse(ctx context.Context, o
 
 // BlockClientWithResponse Block the client
 //
-// Block the client.
+// Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22824,7 +22942,7 @@ func (c *ClientWithResponses) BlockClientWithResponse(ctx context.Context, omada
 
 // GetClientJourneyWithResponse Get client connection histories
 //
-// Get client connection histories.
+// Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22839,7 +22957,7 @@ func (c *ClientWithResponses) GetClientJourneyWithResponse(ctx context.Context, 
 
 // GetGridClientHistoryWithResponse  Get Client history.
 //
-// Get Client history.
+// Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22854,7 +22972,7 @@ func (c *ClientWithResponses) GetGridClientHistoryWithResponse(ctx context.Conte
 
 // GetClientTopologyWithResponse Get client link topology
 //
-// Get client link topology.
+// Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22869,7 +22987,7 @@ func (c *ClientWithResponses) GetClientTopologyWithResponse(ctx context.Context,
 
 // GetClientTimelineWithResponse Get client timeline events
 //
-// Get client timeline events.
+// Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22884,7 +23002,7 @@ func (c *ClientWithResponses) GetClientTimelineWithResponse(ctx context.Context,
 
 // DisconnectClientWithResponse Disconnect the client
 //
-// Disconnect the client.
+// Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -22899,7 +23017,7 @@ func (c *ClientWithResponses) DisconnectClientWithResponse(ctx context.Context, 
 
 // UpdateClientLockToApSettingWithBodyWithResponse Lock the given client to aps
 //
-// Lock the given client to aps.
+// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22914,7 +23032,7 @@ func (c *ClientWithResponses) UpdateClientLockToApSettingWithBodyWithResponse(ct
 
 // UpdateClientLockToApSettingWithResponse Lock the given client to aps
 //
-// Lock the given client to aps.
+// Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22929,7 +23047,7 @@ func (c *ClientWithResponses) UpdateClientLockToApSettingWithResponse(ctx contex
 
 // UpdateClientNameWithBodyWithResponse Set name for given client
 //
-// Set name for given client.
+// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22944,7 +23062,7 @@ func (c *ClientWithResponses) UpdateClientNameWithBodyWithResponse(ctx context.C
 
 // UpdateClientNameWithResponse Set name for given client
 //
-// Set name for given client.
+// Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22959,7 +23077,7 @@ func (c *ClientWithResponses) UpdateClientNameWithResponse(ctx context.Context, 
 
 // UpdateClientRateLimitSettingWithBodyWithResponse Set ratelimit setting for given client
 //
-// Set ratelimit setting for given client.
+// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22974,7 +23092,7 @@ func (c *ClientWithResponses) UpdateClientRateLimitSettingWithBodyWithResponse(c
 
 // UpdateClientRateLimitSettingWithResponse Set ratelimit setting for given client
 //
-// Set ratelimit setting for given client.
+// Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22989,7 +23107,7 @@ func (c *ClientWithResponses) UpdateClientRateLimitSettingWithResponse(ctx conte
 
 // RebootClientWithBodyWithResponse Reboot the client
 //
-// Reboot the client.
+// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23004,7 +23122,7 @@ func (c *ClientWithResponses) RebootClientWithBodyWithResponse(ctx context.Conte
 
 // RebootClientWithResponse Reboot the client
 //
-// Reboot the client.
+// Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23019,7 +23137,7 @@ func (c *ClientWithResponses) RebootClientWithResponse(ctx context.Context, omad
 
 // ReconnectClientWithResponse Reconnect the client
 //
-// Reconnect the client.
+// Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23034,7 +23152,7 @@ func (c *ClientWithResponses) ReconnectClientWithResponse(ctx context.Context, o
 
 // UnblockClientWithResponse Unblock the client
 //
-// Unblock the client.
+// Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23049,7 +23167,7 @@ func (c *ClientWithResponses) UnblockClientWithResponse(ctx context.Context, oma
 
 // GetMostActiveClientsWithResponse Get most active client.
 //
-// Get most active clients with the given omadacId and siteId.
+// Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23064,7 +23182,7 @@ func (c *ClientWithResponses) GetMostActiveClientsWithResponse(ctx context.Conte
 
 // GetApDensityWithResponse Get ap density.
 //
-// Get ap density with the given omadacId and siteId.
+// Get ap density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23079,7 +23197,7 @@ func (c *ClientWithResponses) GetApDensityWithResponse(ctx context.Context, omad
 
 // GetClientActivityWithResponse Get client activity
 //
-// Get client activity with the given omadacId and siteId.
+// Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23094,7 +23212,7 @@ func (c *ClientWithResponses) GetClientActivityWithResponse(ctx context.Context,
 
 // GetClientsAssociationActivitiesWithResponse Get clients association activities.
 //
-// Get clients association activities with the given omadacId and siteId.
+// Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23109,7 +23227,7 @@ func (c *ClientWithResponses) GetClientsAssociationActivitiesWithResponse(ctx co
 
 // GetClientsAssociationTimeDistributionWithResponse Get clients association time distribution.
 //
-// Get clients association time distribution with the given omadacId and siteId.
+// Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23124,7 +23242,7 @@ func (c *ClientWithResponses) GetClientsAssociationTimeDistributionWithResponse(
 
 // GetClientsDistributionWithResponse Get client distribution.
 //
-// Get client distribution with the given omadacId and siteId.
+// Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23139,7 +23257,7 @@ func (c *ClientWithResponses) GetClientsDistributionWithResponse(ctx context.Con
 
 // GetClientsFreqDistributionWithResponse Get clients freq distribution.
 //
-// Get clients freq distribution with the given omadacId and siteId.
+// Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23154,7 +23272,7 @@ func (c *ClientWithResponses) GetClientsFreqDistributionWithResponse(ctx context
 
 // GetClientsRssiDistributionWithResponse Get clients rssi distribution.
 //
-// Get clients rssi distribution with the given omadacId and siteId.
+// Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23169,7 +23287,7 @@ func (c *ClientWithResponses) GetClientsRssiDistributionWithResponse(ctx context
 
 // GetClientsBandDistributionWithResponse Get clients signal distribution.
 //
-// Get clients signal distribution with the given omadacId and siteId.
+// Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23184,7 +23302,7 @@ func (c *ClientWithResponses) GetClientsBandDistributionWithResponse(ctx context
 
 // GetClientsSsidDistributionWithResponse Get clients ssid distribution.
 //
-// Get clients ssid distribution with the given omadacId and siteId.
+// Get clients ssid distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23199,7 +23317,7 @@ func (c *ClientWithResponses) GetClientsSsidDistributionWithResponse(ctx context
 
 // GetClientsBubbleWithResponse Get clients bubble.
 //
-// Get clients bubble with the given omadacId and siteId.
+// Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23214,7 +23332,7 @@ func (c *ClientWithResponses) GetClientsBubbleWithResponse(ctx context.Context, 
 
 // GetCurrentClientNumWithResponse Get current client number.
 //
-// Get current client number with the given omadacId and siteId.
+// Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23229,7 +23347,7 @@ func (c *ClientWithResponses) GetCurrentClientNumWithResponse(ctx context.Contex
 
 // GetLongestClientUptimeWithResponse Get longest client uptime.
 //
-// Get longest client uptime with the given omadacId and siteId.
+// Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23244,7 +23362,7 @@ func (c *ClientWithResponses) GetLongestClientUptimeWithResponse(ctx context.Con
 
 // GetPastClientNumWithResponse Get past client number.
 //
-// Get past client number with the given omadacId and siteId.
+// Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23259,7 +23377,7 @@ func (c *ClientWithResponses) GetPastClientNumWithResponse(ctx context.Context, 
 
 // ExportAuthedClientListGlobalByCloudAccessWithBodyWithResponse Export global authed client list
 //
-// Export global authed client list with the given omadacId, siteId.
+// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23274,7 +23392,7 @@ func (c *ClientWithResponses) ExportAuthedClientListGlobalByCloudAccessWithBodyW
 
 // ExportAuthedClientListGlobalByCloudAccessWithResponse Export global authed client list
 //
-// Export global authed client list with the given omadacId, siteId.
+// Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23289,7 +23407,7 @@ func (c *ClientWithResponses) ExportAuthedClientListGlobalByCloudAccessWithRespo
 
 // GetHotspotAuthedClientsWithResponse Get authentication record list
 //
-// Get all authentication records in a site with the given omadacId, siteId.
+// Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23304,7 +23422,7 @@ func (c *ClientWithResponses) GetHotspotAuthedClientsWithResponse(ctx context.Co
 
 // DeleteAllInvalidAuthedClientsWithBodyWithResponse Delete all invalid authed record
 //
-// Delete all authentication record withs the given omadacId, siteId, authClientId.
+// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23319,7 +23437,7 @@ func (c *ClientWithResponses) DeleteAllInvalidAuthedClientsWithBodyWithResponse(
 
 // DeleteAllInvalidAuthedClientsWithResponse Delete all invalid authed record
 //
-// Delete all authentication record withs the given omadacId, siteId, authClientId.
+// Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23334,7 +23452,7 @@ func (c *ClientWithResponses) DeleteAllInvalidAuthedClientsWithResponse(ctx cont
 
 // DeleteHotspotAuthedClientWithResponse Delete given authed record
 //
-// Delete the authentication record with the given omadacId, siteId, authClientId.
+// Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23349,7 +23467,7 @@ func (c *ClientWithResponses) DeleteHotspotAuthedClientWithResponse(ctx context.
 
 // DisconnectHotspotAuthedClientWithResponse Disconnect authed client
 //
-// Disconnect the authentication record with the given omadacId, siteId, authClientId.
+// Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23364,7 +23482,7 @@ func (c *ClientWithResponses) DisconnectHotspotAuthedClientWithResponse(ctx cont
 
 // ExtendHotspotAuthedClientWithBodyWithResponse Modify period for given authed record
 //
-// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23379,7 +23497,7 @@ func (c *ClientWithResponses) ExtendHotspotAuthedClientWithBodyWithResponse(ctx 
 
 // ExtendHotspotAuthedClientWithResponse Modify period for given authed record
 //
-// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.
+// Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23394,7 +23512,7 @@ func (c *ClientWithResponses) ExtendHotspotAuthedClientWithResponse(ctx context.
 
 // AuthClientWithResponse Authentication the given client
 //
-// # Authentication this client with the given omadacId, siteId, clientMac
+// Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23409,7 +23527,7 @@ func (c *ClientWithResponses) AuthClientWithResponse(ctx context.Context, omadac
 
 // CancelAuthClientWithResponse Cancel authentication the given client
 //
-// Cancel the authentication of this client with the given omadacId, siteId, clientMac.
+// Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23424,7 +23542,7 @@ func (c *ClientWithResponses) CancelAuthClientWithResponse(ctx context.Context, 
 
 // GetHotspotStatisticWithResponse Get hotspot statistic
 //
-// Get hotspot statistic with the given omadacId and siteId.
+// Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23439,6 +23557,8 @@ func (c *ClientWithResponses) GetHotspotStatisticWithResponse(ctx context.Contex
 
 // UploadVoucherLogoWithBodyWithResponse Upload voucher logo
 //
+// Upload voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/hotspot/files/voucher/logos (the `UploadVoucherLogo` operationId).
@@ -23451,6 +23571,8 @@ func (c *ClientWithResponses) UploadVoucherLogoWithBodyWithResponse(ctx context.
 }
 
 // GetVoucherLogoWithResponse Get voucher logo
+//
+// Get voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23465,7 +23587,7 @@ func (c *ClientWithResponses) GetVoucherLogoWithResponse(ctx context.Context, om
 
 // GetHotspotOperatorListWithResponse Get hotspot operators list
 //
-// Get hotspot operators list.
+// Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23480,7 +23602,7 @@ func (c *ClientWithResponses) GetHotspotOperatorListWithResponse(ctx context.Con
 
 // CreateHotspotOperatorWithBodyWithResponse Create a new hotspot operator
 //
-// Create a new hotspot operator.
+// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23495,7 +23617,7 @@ func (c *ClientWithResponses) CreateHotspotOperatorWithBodyWithResponse(ctx cont
 
 // CreateHotspotOperatorWithResponse Create a new hotspot operator
 //
-// Create a new hotspot operator.
+// Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23510,7 +23632,7 @@ func (c *ClientWithResponses) CreateHotspotOperatorWithResponse(ctx context.Cont
 
 // DeleteHotspotOperatorWithResponse Delete an existing hotspot operator
 //
-// Delete an existing hotspot operator.
+// Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23525,7 +23647,7 @@ func (c *ClientWithResponses) DeleteHotspotOperatorWithResponse(ctx context.Cont
 
 // GetHotspotOperatorDetailWithResponse Get hotspot operator detail
 //
-// Get hotspot operator detail.
+// Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23540,7 +23662,7 @@ func (c *ClientWithResponses) GetHotspotOperatorDetailWithResponse(ctx context.C
 
 // ModifyHotspotOperatorWithBodyWithResponse Modify an existing hotspot operator
 //
-// Modify an existing hotspot operator.
+// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23555,7 +23677,7 @@ func (c *ClientWithResponses) ModifyHotspotOperatorWithBodyWithResponse(ctx cont
 
 // ModifyHotspotOperatorWithResponse Modify an existing hotspot operator
 //
-// Modify an existing hotspot operator.
+// Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23570,7 +23692,7 @@ func (c *ClientWithResponses) ModifyHotspotOperatorWithResponse(ctx context.Cont
 
 // ModifyHotspotSettingWithBodyWithResponse Modify voucher currency
 //
-// Modify voucher currency of the site.
+// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23585,7 +23707,7 @@ func (c *ClientWithResponses) ModifyHotspotSettingWithBodyWithResponse(ctx conte
 
 // ModifyHotspotSettingWithResponse Modify voucher currency
 //
-// Modify voucher currency of the site.
+// Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23600,7 +23722,7 @@ func (c *ClientWithResponses) ModifyHotspotSettingWithResponse(ctx context.Conte
 
 // GetVoucherGroupOptionsWithResponse Get voucher group options
 //
-// Get voucher group options.
+// Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23615,7 +23737,7 @@ func (c *ClientWithResponses) GetVoucherGroupOptionsWithResponse(ctx context.Con
 
 // GetGridVoucherGroupsWithResponse Get Voucher Group List
 //
-// Get Voucher Group List with the given params.
+// Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23630,7 +23752,7 @@ func (c *ClientWithResponses) GetGridVoucherGroupsWithResponse(ctx context.Conte
 
 // CreateVoucherGroupWithBodyWithResponse Create a new Voucher Group
 //
-// Create a Voucher Group with the given params.
+// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23645,7 +23767,7 @@ func (c *ClientWithResponses) CreateVoucherGroupWithBodyWithResponse(ctx context
 
 // CreateVoucherGroupWithResponse Create a new Voucher Group
 //
-// Create a Voucher Group with the given params.
+// Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23660,7 +23782,7 @@ func (c *ClientWithResponses) CreateVoucherGroupWithResponse(ctx context.Context
 
 // ClearInvalidVouchersInSelectedGroupsWithBodyWithResponse Delete expired vouchers in voucher groups
 //
-// Delete expired vouchers in selected voucher group.
+// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23675,7 +23797,7 @@ func (c *ClientWithResponses) ClearInvalidVouchersInSelectedGroupsWithBodyWithRe
 
 // ClearInvalidVouchersInSelectedGroupsWithResponse Delete expired vouchers in voucher groups
 //
-// Delete expired vouchers in selected voucher group.
+// Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23690,7 +23812,7 @@ func (c *ClientWithResponses) ClearInvalidVouchersInSelectedGroupsWithResponse(c
 
 // DeleteSelectedVoucherGroupsWithBodyWithResponse Delete selected Voucher Groups
 //
-// Delete selected Voucher Groups with the given params.
+// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23705,7 +23827,7 @@ func (c *ClientWithResponses) DeleteSelectedVoucherGroupsWithBodyWithResponse(ct
 
 // DeleteSelectedVoucherGroupsWithResponse Delete selected Voucher Groups
 //
-// Delete selected Voucher Groups with the given params.
+// Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23720,7 +23842,7 @@ func (c *ClientWithResponses) DeleteSelectedVoucherGroupsWithResponse(ctx contex
 
 // PrintSelectedVoucherGroupsWithBodyWithResponse Get unused vouchers in selected voucher groups
 //
-// Get unused vouchers brief information in selected voucher groups.
+// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23735,7 +23857,7 @@ func (c *ClientWithResponses) PrintSelectedVoucherGroupsWithBodyWithResponse(ctx
 
 // PrintSelectedVoucherGroupsWithResponse Get unused vouchers in selected voucher groups
 //
-// Get unused vouchers brief information in selected voucher groups.
+// Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23750,7 +23872,7 @@ func (c *ClientWithResponses) PrintSelectedVoucherGroupsWithResponse(ctx context
 
 // GetGroupConfigLimitWithResponse Get voucher group config limit
 //
-// Get voucher group config limit.
+// Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23765,7 +23887,7 @@ func (c *ClientWithResponses) GetGroupConfigLimitWithResponse(ctx context.Contex
 
 // GetVoucherCurrencyCandidatesWithResponse Get voucher currency candidates
 //
-// Get voucher currency candidates.
+// Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23780,7 +23902,7 @@ func (c *ClientWithResponses) GetVoucherCurrencyCandidatesWithResponse(ctx conte
 
 // DeleteVoucherGroupWithResponse Delete an existing Voucher Group
 //
-// Delete an existing Voucher Group with the given params.
+// Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23795,7 +23917,7 @@ func (c *ClientWithResponses) DeleteVoucherGroupWithResponse(ctx context.Context
 
 // GetVoucherGroupDetailWithResponse Get Voucher Group Detail
 //
-// Get Voucher Group Detail with the given params.
+// Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23810,7 +23932,7 @@ func (c *ClientWithResponses) GetVoucherGroupDetailWithResponse(ctx context.Cont
 
 // ClearInvalidVouchersInaGroupWithResponse Delete expired vouchers in a voucher group
 //
-// Delete expired vouchers in a voucher group.
+// Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23825,7 +23947,7 @@ func (c *ClientWithResponses) ClearInvalidVouchersInaGroupWithResponse(ctx conte
 
 // EditVoucherGroupPatternWithBodyWithResponse Edit voucher group pattern
 //
-// Edit vouvhcer group pattern.
+// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23840,7 +23962,7 @@ func (c *ClientWithResponses) EditVoucherGroupPatternWithBodyWithResponse(ctx co
 
 // EditVoucherGroupPatternWithResponse Edit voucher group pattern
 //
-// Edit vouvhcer group pattern.
+// Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23855,7 +23977,7 @@ func (c *ClientWithResponses) EditVoucherGroupPatternWithResponse(ctx context.Co
 
 // PrintVoucherGroupWithResponse Get unused vouchers in voucher group
 //
-// Get unused vouchers brief information in a voucher group.
+// Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23870,7 +23992,7 @@ func (c *ClientWithResponses) PrintVoucherGroupWithResponse(ctx context.Context,
 
 // DeleteVouchersWithBodyWithResponse Delete selected vouchers
 //
-// Delete selected vouchers with the given params.
+// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23885,7 +24007,7 @@ func (c *ClientWithResponses) DeleteVouchersWithBodyWithResponse(ctx context.Con
 
 // DeleteVouchersWithResponse Delete selected vouchers
 //
-// Delete selected vouchers with the given params.
+// Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23900,7 +24022,7 @@ func (c *ClientWithResponses) DeleteVouchersWithResponse(ctx context.Context, om
 
 // PrintVouchersWithBodyWithResponse Get selected vouchers in a voucher group
 //
-// Get selected vouchers brief in a voucher group.
+// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23915,7 +24037,7 @@ func (c *ClientWithResponses) PrintVouchersWithBodyWithResponse(ctx context.Cont
 
 // PrintVouchersWithResponse Get selected vouchers in a voucher group
 //
-// Get selected vouchers brief in a voucher group.
+// Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -23930,7 +24052,7 @@ func (c *ClientWithResponses) PrintVouchersWithResponse(ctx context.Context, oma
 
 // GetVoucherHistoryStatisticsWithResponse Get voucher history statistics
 //
-// Get voucher history statistics.
+// Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23945,7 +24067,7 @@ func (c *ClientWithResponses) GetVoucherHistoryStatisticsWithResponse(ctx contex
 
 // GetVoucherDistributionByDurationWithResponse Get voucher distribution by duration
 //
-// Get voucher distribution by duration.
+// Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23960,7 +24082,7 @@ func (c *ClientWithResponses) GetVoucherDistributionByDurationWithResponse(ctx c
 
 // GetVoucherDistributionByDurationForGroupWithResponse Get voucher distribution of voucher group by duration
 //
-// Get voucher distribution of voucher group by duration.
+// Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23975,7 +24097,7 @@ func (c *ClientWithResponses) GetVoucherDistributionByDurationForGroupWithRespon
 
 // GetVoucherDistributionByPriceWithResponse Get voucher distribution by price
 //
-// Get voucher distribution by price.
+// Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23990,7 +24112,7 @@ func (c *ClientWithResponses) GetVoucherDistributionByPriceWithResponse(ctx cont
 
 // GetVoucherDistributionByPriceForGroupWithResponse Get voucher distribution of voucher group by price
 //
-// Get voucher distribution of voucher group by price.
+// Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24005,7 +24127,7 @@ func (c *ClientWithResponses) GetVoucherDistributionByPriceForGroupWithResponse(
 
 // GetVoucherHistoryStatisticsForGroupWithResponse Get voucher history statistics of voucher group
 //
-// Get voucher history statistics of voucher group.
+// Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24020,7 +24142,7 @@ func (c *ClientWithResponses) GetVoucherHistoryStatisticsForGroupWithResponse(ct
 
 // GetAllTimeVoucherSummaryWithResponse Get voucher summary
 //
-// Get voucher summary of all time in the site.
+// Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24035,7 +24157,7 @@ func (c *ClientWithResponses) GetAllTimeVoucherSummaryWithResponse(ctx context.C
 
 // GetAllTimeVoucherSummaryForGroupWithResponse Get voucher summary for voucher group
 //
-// Get voucher summary of all time in the voucher group.
+// Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24050,7 +24172,7 @@ func (c *ClientWithResponses) GetAllTimeVoucherSummaryForGroupWithResponse(ctx c
 
 // DeleteVoucherWithResponse Delete an existing voucher
 //
-// Delete an existing voucher with the given params.
+// Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24065,7 +24187,7 @@ func (c *ClientWithResponses) DeleteVoucherWithResponse(ctx context.Context, oma
 
 // GetVoucherWithResponse Get a voucher
 //
-// Get a voucher with the given params.
+// Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24080,7 +24202,7 @@ func (c *ClientWithResponses) GetVoucherWithResponse(ctx context.Context, omadac
 
 // GetGridKnownClientsWithResponse Get known clients list
 //
-// Get known clients list.
+// Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24095,7 +24217,7 @@ func (c *ClientWithResponses) GetGridKnownClientsWithResponse(ctx context.Contex
 
 // GetGridPastConnectionsWithResponse Get client past connection list
 //
-// Get client past connection list.
+// Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24110,6 +24232,8 @@ func (c *ClientWithResponses) GetGridPastConnectionsWithResponse(ctx context.Con
 
 // AddMonitorClientsWithBodyWithResponse Add client into intelli recover client list
 //
+// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/add (the `AddMonitorClients` operationId).
@@ -24122,6 +24246,8 @@ func (c *ClientWithResponses) AddMonitorClientsWithBodyWithResponse(ctx context.
 }
 
 // AddMonitorClientsWithResponse Add client into intelli recover client list
+//
+// Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24136,6 +24262,8 @@ func (c *ClientWithResponses) AddMonitorClientsWithResponse(ctx context.Context,
 
 // DeleteMonitorClientsWithBodyWithResponse Delete the intelli recover client
 //
+// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/delete (the `DeleteMonitorClients` operationId).
@@ -24148,6 +24276,8 @@ func (c *ClientWithResponses) DeleteMonitorClientsWithBodyWithResponse(ctx conte
 }
 
 // DeleteMonitorClientsWithResponse Delete the intelli recover client
+//
+// Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24162,6 +24292,8 @@ func (c *ClientWithResponses) DeleteMonitorClientsWithResponse(ctx context.Conte
 
 // GetEligibleClientListWithResponse Obtain the list of clients that can be monitored
 //
+// Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/eligible-client-grids (the `GetEligibleClientList` operationId).
@@ -24174,6 +24306,8 @@ func (c *ClientWithResponses) GetEligibleClientListWithResponse(ctx context.Cont
 }
 
 // GetGridMonitorClientWithResponse Get the intelli recover client list
+//
+// Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24188,6 +24322,8 @@ func (c *ClientWithResponses) GetGridMonitorClientWithResponse(ctx context.Conte
 
 // RebootClientUplinkPoeWithBodyWithResponse Reboot the client uplinkDevice poe
 //
+// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/reboot-uplink-poe (the `RebootClientUplinkPoe` operationId).
@@ -24200,6 +24336,8 @@ func (c *ClientWithResponses) RebootClientUplinkPoeWithBodyWithResponse(ctx cont
 }
 
 // RebootClientUplinkPoeWithResponse Reboot the client uplinkDevice poe
+//
+// Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24214,6 +24352,8 @@ func (c *ClientWithResponses) RebootClientUplinkPoeWithResponse(ctx context.Cont
 
 // VerifyMonitorClientWithBodyWithResponse Verify if the client is allowed to be monitored
 //
+// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/monitor-client/verify (the `VerifyMonitorClient` operationId).
@@ -24226,6 +24366,8 @@ func (c *ClientWithResponses) VerifyMonitorClientWithBodyWithResponse(ctx contex
 }
 
 // VerifyMonitorClientWithResponse Verify if the client is allowed to be monitored
+//
+// Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24240,7 +24382,7 @@ func (c *ClientWithResponses) VerifyMonitorClientWithResponse(ctx context.Contex
 
 // GetStackClientStatWithBodyWithResponse Get stack client stat.
 //
-// Obtain the sampling statistics of the clients.
+// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24255,7 +24397,7 @@ func (c *ClientWithResponses) GetStackClientStatWithBodyWithResponse(ctx context
 
 // GetStackClientStatWithResponse Get stack client stat.
 //
-// Obtain the sampling statistics of the clients.
+// Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24270,7 +24412,7 @@ func (c *ClientWithResponses) GetStackClientStatWithResponse(ctx context.Context
 
 // GetDeviceClient5MinStatWithBodyWithResponse Get device client 5 min stat.
 //
-// Obtain the 5-minute sampling statistics of the clients.
+// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24285,7 +24427,7 @@ func (c *ClientWithResponses) GetDeviceClient5MinStatWithBodyWithResponse(ctx co
 
 // GetDeviceClient5MinStatWithResponse Get device client 5 min stat.
 //
-// Obtain the 5-minute sampling statistics of the clients.
+// Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24300,6 +24442,8 @@ func (c *ClientWithResponses) GetDeviceClient5MinStatWithResponse(ctx context.Co
 
 // GetVigiDetailStat5MinWithBodyWithResponse Get VIGI device statistical data details at a 5-minute interval.
 //
+// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/5Min (the `GetVigiDetailStat5Min` operationId).
@@ -24312,6 +24456,8 @@ func (c *ClientWithResponses) GetVigiDetailStat5MinWithBodyWithResponse(ctx cont
 }
 
 // GetVigiDetailStat5MinWithResponse Get VIGI device statistical data details at a 5-minute interval.
+//
+// Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24326,6 +24472,8 @@ func (c *ClientWithResponses) GetVigiDetailStat5MinWithResponse(ctx context.Cont
 
 // GetVigiDetailStatDailyWithBodyWithResponse Get VIGI device statistical data details at a daily interval.
 //
+// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/daily (the `GetVigiDetailStatDaily` operationId).
@@ -24338,6 +24486,8 @@ func (c *ClientWithResponses) GetVigiDetailStatDailyWithBodyWithResponse(ctx con
 }
 
 // GetVigiDetailStatDailyWithResponse Get VIGI device statistical data details at a daily interval.
+//
+// Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24352,6 +24502,8 @@ func (c *ClientWithResponses) GetVigiDetailStatDailyWithResponse(ctx context.Con
 
 // GetVigiDetailStatHourlyWithBodyWithResponse Get VIGI device statistical data details at a hourly interval.
 //
+// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/hourly (the `GetVigiDetailStatHourly` operationId).
@@ -24364,6 +24516,8 @@ func (c *ClientWithResponses) GetVigiDetailStatHourlyWithBodyWithResponse(ctx co
 }
 
 // GetVigiDetailStatHourlyWithResponse Get VIGI device statistical data details at a hourly interval.
+//
+// Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24378,7 +24532,7 @@ func (c *ClientWithResponses) GetVigiDetailStatHourlyWithResponse(ctx context.Co
 
 // GetVigiJourneyWithResponse Get VIGI device connection histories
 //
-// Get VIGI device connection histories.
+// Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24393,7 +24547,7 @@ func (c *ClientWithResponses) GetVigiJourneyWithResponse(ctx context.Context, om
 
 // GetVigiTopologyWithResponse Get VIGI device link topology
 //
-// Get VIGI device link topology.
+// Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24408,7 +24562,7 @@ func (c *ClientWithResponses) GetVigiTopologyWithResponse(ctx context.Context, o
 
 // GetVigiTimelineWithResponse Get VIGI device timeline events
 //
-// Get VIGI device timeline events.
+// Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24423,7 +24577,7 @@ func (c *ClientWithResponses) GetVigiTimelineWithResponse(ctx context.Context, o
 
 // GetGridAllClientsWithBodyWithResponse Get all client list
 //
-// Get all clients, including online offline blocked and all list.
+// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24438,7 +24592,7 @@ func (c *ClientWithResponses) GetGridAllClientsWithBodyWithResponse(ctx context.
 
 // GetGridAllClientsWithResponse Get all client list
 //
-// Get all clients, including online offline blocked and all list.
+// Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

@@ -433,22 +433,6 @@ type DeviceOuiModeQueryOpenApiVO struct {
 	PortList *[]int32 `json:"portList,omitempty"`
 }
 
-// DeviceOuiModeVO defines model for DeviceOuiModeVO.
-type DeviceOuiModeVO struct {
-	DeviceMac     string       `json:"deviceMac"`
-	DeviceName    *string      `json:"deviceName,omitempty"`
-	LagInfo       *[]LagInfoVO `json:"lagInfo,omitempty"`
-	LagList       *[]int32     `json:"lagList,omitempty"`
-	LanList       *[]string    `json:"lanList,omitempty"`
-	Model         *string      `json:"model,omitempty"`
-	ModelVersion  *string      `json:"modelVersion,omitempty"`
-	PortList      *[]int32     `json:"portList,omitempty"`
-	StackId       *string      `json:"stackId,omitempty"`
-	StackName     *string      `json:"stackName,omitempty"`
-	StackPortList *[]string    `json:"stackPortList,omitempty"`
-	Type          *string      `json:"type,omitempty"`
-}
-
 // DeviceReplaceSettingVO defines model for DeviceReplaceSettingVO.
 type DeviceReplaceSettingVO struct {
 	// DestinationDeviceKey Device Key of the device.
@@ -1445,7 +1429,7 @@ type MlagMemberConfigVO struct {
 	Priority int32 `json:"priority"`
 }
 
-// MlagMsgVO The mlag info if it belongs to a mlag.
+// MlagMsgVO M-LAG Message
 type MlagMsgVO struct {
 	// DadLinkPort Set of DAD Link Ports
 	DadLinkPort *[]int32 `json:"dadLinkPort,omitempty"`
@@ -1983,34 +1967,6 @@ type OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO struct {
 	Result    *OswStaticRoutingGridVOOswStaticRoutingVO `json:"result,omitempty"`
 }
 
-// OperationResponseOuiBasedVlanDeviceAutoAddVlanVO defines model for OperationResponseOuiBasedVlanDeviceAutoAddVlanVO.
-type OperationResponseOuiBasedVlanDeviceAutoAddVlanVO struct {
-	ErrorCode *int32                           `json:"errorCode,omitempty"`
-	Msg       *string                          `json:"msg,omitempty"`
-	Result    *OuiBasedVlanDeviceAutoAddVlanVO `json:"result,omitempty"`
-}
-
-// OperationResponseOuiBasedVlanGridVOSwitchDataVO defines model for OperationResponseOuiBasedVlanGridVOSwitchDataVO.
-type OperationResponseOuiBasedVlanGridVOSwitchDataVO struct {
-	ErrorCode *int32                          `json:"errorCode,omitempty"`
-	Msg       *string                         `json:"msg,omitempty"`
-	Result    *OuiBasedVlanGridVOSwitchDataVO `json:"result,omitempty"`
-}
-
-// OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO defines model for OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO.
-type OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO struct {
-	ErrorCode *int32                                   `json:"errorCode,omitempty"`
-	Msg       *string                                  `json:"msg,omitempty"`
-	Result    *OuiBasedVlanOswPortNetworkTagsSettingVO `json:"result,omitempty"`
-}
-
-// OperationResponseOuiBasedVlanSiteAutoAddVlanVO defines model for OperationResponseOuiBasedVlanSiteAutoAddVlanVO.
-type OperationResponseOuiBasedVlanSiteAutoAddVlanVO struct {
-	ErrorCode *int32                         `json:"errorCode,omitempty"`
-	Msg       *string                        `json:"msg,omitempty"`
-	Result    *OuiBasedVlanSiteAutoAddVlanVO `json:"result,omitempty"`
-}
-
 // OperationResponseQueueSchedulerMappingVO defines model for OperationResponseQueueSchedulerMappingVO.
 type OperationResponseQueueSchedulerMappingVO struct {
 	ErrorCode *int32                   `json:"errorCode,omitempty"`
@@ -2468,7 +2424,7 @@ type OswDetailBatchSelectedVO struct {
 	// SpecialModel Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
 
-	// StackMsg The stack info if it belongs to a stack.
+	// StackMsg Stack Message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
 
 	// StackPorts Stack Port List
@@ -2656,7 +2612,7 @@ type OswDetailForPortsViewVO struct {
 	// SpecialModel Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
 
-	// StackMsg The stack info if it belongs to a stack.
+	// StackMsg Stack Message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
 
 	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
@@ -2878,7 +2834,7 @@ type OswDetailVO struct {
 	// MemUitl Real-time memory usage
 	MemUitl *int32 `json:"memUitl,omitempty"`
 
-	// MlagMsg The mlag info if it belongs to a mlag.
+	// MlagMsg M-LAG Message
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 
 	// MlagPeerInfo M-LAG Peer device info
@@ -2986,7 +2942,7 @@ type OswDetailVO struct {
 	// StackDevice Stack Device
 	StackDevice *bool `json:"stackDevice,omitempty"`
 
-	// StackMsg The stack info if it belongs to a stack.
+	// StackMsg Stack Message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
 
 	// StackPorts Stack Port List
@@ -5155,7 +5111,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -6036,45 +5992,6 @@ type OswStackDataVOOswDataVO struct {
 	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
 }
 
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
 // OswStackLagVO Basic configuration of the LAG
 type OswStackLagVO struct {
 	// LagId Lag ID
@@ -6484,12 +6401,6 @@ type OuiBasedVlanApQueryOpenApiVO struct {
 	SsidList *[]SsidOuiModeOpenApiVO `json:"ssidList,omitempty"`
 }
 
-// OuiBasedVlanDeviceAutoAddVlanVO defines model for OuiBasedVlanDeviceAutoAddVlanVO.
-type OuiBasedVlanDeviceAutoAddVlanVO struct {
-	// AutoAddVlanAllSupport Whether all devices support auto add vlan.
-	AutoAddVlanAllSupport *bool `json:"autoAddVlanAllSupport,omitempty"`
-}
-
 // OuiBasedVlanDeviceInfoVO defines model for OuiBasedVlanDeviceInfoVO.
 type OuiBasedVlanDeviceInfoVO struct {
 	// Active Specifies whether the device is currently in an active state.
@@ -6528,7 +6439,7 @@ type OuiBasedVlanDeviceInfoVO struct {
 	// Mac Device mac
 	Mac *string `json:"mac,omitempty"`
 
-	// MlagMsg The mlag info if it belongs to a mlag.
+	// MlagMsg M-LAG Message
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 
 	// Model Model of device,for example:EAP225
@@ -6558,7 +6469,7 @@ type OuiBasedVlanDeviceInfoVO struct {
 	// Stack Parameter [stack] indicates whether the device supports stacking.
 	Stack *bool `json:"stack,omitempty"`
 
-	// StackMsg The stack info if it belongs to a stack.
+	// StackMsg Stack Message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
 
 	// StackPorts Stack ports info.
@@ -6583,25 +6494,6 @@ type OuiBasedVlanDeviceInfoVO struct {
 	Version *string `json:"version,omitempty"`
 }
 
-// OuiBasedVlanGridVOSwitchDataVO defines model for OuiBasedVlanGridVOSwitchDataVO.
-type OuiBasedVlanGridVOSwitchDataVO struct {
-	// CurrentPage Current page number.
-	CurrentPage *int32 `json:"currentPage,omitempty"`
-
-	// CurrentSize Number of entries per page.
-	CurrentSize *int32          `json:"currentSize,omitempty"`
-	Data        *[]SwitchDataVO `json:"data,omitempty"`
-
-	// SupportAutoAddVlanRows Total rows of all items support auto add vlan.
-	SupportAutoAddVlanRows *int64 `json:"supportAutoAddVlanRows,omitempty"`
-
-	// TotalRows Total rows of all items.
-	TotalRows *int64 `json:"totalRows,omitempty"`
-
-	// UnSupportAutoAddVlanRows Total rows of all items does not support auto add vlan.
-	UnSupportAutoAddVlanRows *int64 `json:"unSupportAutoAddVlanRows,omitempty"`
-}
-
 // OuiBasedVlanNetworkVO The network configured in the osw port.
 type OuiBasedVlanNetworkVO struct {
 	// NetworkId The id for the network.
@@ -6624,34 +6516,6 @@ type OuiBasedVlanNetworkVO struct {
 
 	// VlanType 0:Single, 1:Multiple(Bridge Vlan)
 	VlanType *int32 `json:"vlanType,omitempty"`
-}
-
-// OuiBasedVlanOswPortNetworkTagsSettingVO defines model for OuiBasedVlanOswPortNetworkTagsSettingVO.
-type OuiBasedVlanOswPortNetworkTagsSettingVO struct {
-	// HasAllowAllNetworkTags Whether exist at least one port or lag with allow all network tags.
-	HasAllowAllNetworkTags *bool `json:"hasAllowAllNetworkTags,omitempty"`
-}
-
-// OuiBasedVlanRuleVO defines model for OuiBasedVlanRuleVO.
-type OuiBasedVlanRuleVO struct {
-	DeviceList        *[]DeviceOuiModeVO          `json:"deviceList,omitempty"`
-	Enable            bool                        `json:"enable"`
-	ExcludeDeviceList *[]OuiBasedVlanDeviceInfoVO `json:"excludeDeviceList,omitempty"`
-	Id                *string                     `json:"id,omitempty"`
-	Mode              *int32                      `json:"mode,omitempty"`
-	Name              string                      `json:"name"`
-	Resource          *int32                      `json:"resource,omitempty"`
-	RuleCombine       []VlanOuiModeVO             `json:"ruleCombine"`
-	RuleInterface     *[]int32                    `json:"ruleInterface,omitempty"`
-	SsidIdList        *[]string                   `json:"ssidIdList,omitempty"`
-	SsidList          *[]SsidOuiModeVO            `json:"ssidList,omitempty"`
-	Type              int32                       `json:"type"`
-}
-
-// OuiBasedVlanSiteAutoAddVlanVO defines model for OuiBasedVlanSiteAutoAddVlanVO.
-type OuiBasedVlanSiteAutoAddVlanVO struct {
-	// AutoAddVlanEnable Whether site support auto add vlan.
-	AutoAddVlanEnable *bool `json:"autoAddVlanEnable,omitempty"`
 }
 
 // OuiBasedVlanSwitchOpenApiVO defines model for OuiBasedVlanSwitchOpenApiVO.
@@ -7007,13 +6871,7 @@ type SsidOuiModeOpenApiVO struct {
 	SsidName *string `json:"ssidName,omitempty"`
 }
 
-// SsidOuiModeVO defines model for SsidOuiModeVO.
-type SsidOuiModeVO struct {
-	SsidId   *string `json:"ssidId,omitempty"`
-	SsidName *string `json:"ssidName,omitempty"`
-}
-
-// StackMsgVO The stack info if it belongs to a stack.
+// StackMsgVO Stack Message
 type StackMsgVO struct {
 	// AbnormalReason Causes of abnormal
 	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
@@ -7107,69 +6965,6 @@ type SwitchBatchLoopbackControl struct {
 
 	// TxHoldCount txHoldCount should be between 1 and 20.
 	TxHoldCount *int32 `json:"txHoldCount,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // SwitchGeneralConfig After the device is added to the stack group, the interface can only modify the device name.
@@ -7661,14 +7456,6 @@ type VlanOuiModeQueryOpenApiVO struct {
 	VlanId int32 `json:"vlanId"`
 }
 
-// VlanOuiModeVO defines model for VlanOuiModeVO.
-type VlanOuiModeVO struct {
-	OuiProfileId   string  `json:"ouiProfileId"`
-	OuiProfileName *string `json:"ouiProfileName,omitempty"`
-	Priority       int32   `json:"priority"`
-	VlanId         int32   `json:"vlanId"`
-}
-
 // VrrpGroupDTO Vrrp node member's vrrp group information
 type VrrpGroupDTO struct {
 	IsMaster *bool   `json:"isMaster,omitempty"`
@@ -7926,27 +7713,6 @@ type GetSwitchListParams struct {
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 }
 
-// GetOuiBasedVlanSwitchListParams defines parameters for GetOuiBasedVlanSwitchList.
-type GetOuiBasedVlanSwitchListParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-}
-
-// GetAllSupportAutoAddVlanSwitchListParams defines parameters for GetAllSupportAutoAddVlanSwitchList.
-type GetAllSupportAutoAddVlanSwitchListParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-
-	// Name Switch name. Support fuzzy search
-	Name *string `form:"name,omitempty" json:"name,omitempty"`
-}
-
 // GetQosRulesParams defines parameters for GetQosRules.
 type GetQosRulesParams struct {
 	// Page Start page number. Start from 1.
@@ -8151,24 +7917,6 @@ type GetGridSwitchOuiBasedVlanTemplateParams struct {
 	PageSize int32 `form:"pageSize" json:"pageSize"`
 }
 
-// GetOuiBasedVlanSwitchListTemplateParams defines parameters for GetOuiBasedVlanSwitchListTemplate.
-type GetOuiBasedVlanSwitchListTemplateParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-}
-
-// GetAllSupportAutoAddVlanSwitchListTemplateParams defines parameters for GetAllSupportAutoAddVlanSwitchListTemplate.
-type GetAllSupportAutoAddVlanSwitchListTemplateParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-}
-
 // GetBatchRpvstInstancesTemplateJSONBody defines parameters for GetBatchRpvstInstancesTemplate.
 type GetBatchRpvstInstancesTemplateJSONBody = []string
 
@@ -8222,12 +7970,6 @@ type ModifyMlagGroupJSONRequestBody = MlagConfigOpenApiVO
 
 // CreateSwitchOuiBasedVlanJSONRequestBody defines body for CreateSwitchOuiBasedVlan for application/json ContentType.
 type CreateSwitchOuiBasedVlanJSONRequestBody = OuiBasedVlanSwitchOpenApiVO
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody defines body for GetWhetherExistAllowAllPortOrLagsForRuleCreation for application/json ContentType.
-type GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody = OuiBasedVlanRuleVO
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody defines body for GetWhetherExistAllowAllPortOrLagsForRuleModification for application/json ContentType.
-type GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody = OuiBasedVlanRuleVO
 
 // ModifySwitchOuiBasedVlanJSONRequestBody defines body for ModifySwitchOuiBasedVlan for application/json ContentType.
 type ModifySwitchOuiBasedVlanJSONRequestBody = OuiBasedVlanSwitchOpenApiVO
@@ -8372,12 +8114,6 @@ type ModifyApOuiBasedVlanTemplateJSONRequestBody = OuiBasedVlanApOpenApiVO
 
 // CreateSwitchOuiBasedVlanTemplateJSONRequestBody defines body for CreateSwitchOuiBasedVlanTemplate for application/json ContentType.
 type CreateSwitchOuiBasedVlanTemplateJSONRequestBody = OuiBasedVlanTemplateOpenApiVO
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody defines body for GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate for application/json ContentType.
-type GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody = OuiBasedVlanRuleVO
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody defines body for GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate for application/json ContentType.
-type GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody = OuiBasedVlanRuleVO
 
 // ModifySwitchOuiBasedVlanTemplateJSONRequestBody defines body for ModifySwitchOuiBasedVlanTemplate for application/json ContentType.
 type ModifySwitchOuiBasedVlanTemplateJSONRequestBody = OuiBasedVlanTemplateOpenApiVO
@@ -8531,12 +8267,16 @@ type ClientInterface interface {
 
 	// MspMoveToCustomerWithBody Move site to target customer
 	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/switches/move (the `MspMoveToCustomer` operationId).
 	MspMoveToCustomerWithBody(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MspMoveToCustomer Move site to target customer
+	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8545,14 +8285,14 @@ type ClientInterface interface {
 
 	// GetGridApOuiBasedVlan Get Ap oui based vlan list
 	//
-	// Get Ap oui based vlan list.
+	// Get Ap oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules (the `GetGridApOuiBasedVlan` operationId).
 	GetGridApOuiBasedVlan(ctx context.Context, omadacId string, siteId string, params *GetGridApOuiBasedVlanParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApOuiBasedVlanWithBody Create Ap oui based vlan
 	//
-	// Create Ap oui based vlan.
+	// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8561,7 +8301,7 @@ type ClientInterface interface {
 
 	// CreateApOuiBasedVlan Create Ap oui based vlan
 	//
-	// Create Ap oui based vlan.
+	// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8570,14 +8310,14 @@ type ClientInterface interface {
 
 	// DeleteApOuiBasedVlan Delete Ap oui based vlan
 	//
-	// Delete Ap oui based vlan.
+	// Delete Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules/{ouiBasedVlanId} (the `DeleteApOuiBasedVlan` operationId).
 	DeleteApOuiBasedVlan(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApOuiBasedVlanWithBody Modify Ap oui based vlan
 	//
-	// Modify Ap oui based vlan.
+	// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8586,7 +8326,7 @@ type ClientInterface interface {
 
 	// ModifyApOuiBasedVlan Modify Ap oui based vlan
 	//
-	// Modify Ap oui based vlan.
+	// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8595,42 +8335,42 @@ type ClientInterface interface {
 
 	// CancelCableTest Cancel cable test
 	//
-	// Cancel cable test.
+	// Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/cancel (the `CancelCableTest` operationId).
 	CancelCableTest(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCableTestFullResults Get the cable test full results
 	//
-	// Get the cable test full results.
+	// Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/full-results (the `GetCableTestFullResults` operationId).
 	GetCableTestFullResults(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCableTestIncrementResults Get the cable test increment results
 	//
-	// Get the cable test increment results.
+	// Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/increment-results (the `GetCableTestIncrementResults` operationId).
 	GetCableTestIncrementResults(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCableTestLogs Get the cable test logs
 	//
-	// Get the cable test logs.
+	// Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/logs (the `GetCableTestLogs` operationId).
 	GetCableTestLogs(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCableTestOswPorts Get the port list used for cable test
 	//
-	// Get the port list used for cable test.
+	// Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/ports (the `GetCableTestOswPorts` operationId).
 	GetCableTestOswPorts(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartCableTestWithBody Start cable test
 	//
-	// Start cable test.
+	// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8639,7 +8379,7 @@ type ClientInterface interface {
 
 	// StartCableTest Start cable test
 	//
-	// Start cable test.
+	// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8648,7 +8388,7 @@ type ClientInterface interface {
 
 	// LocateMlagWithBody Locate M-LAG group
 	//
-	// Locate M-LAG group.
+	// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8657,7 +8397,7 @@ type ClientInterface interface {
 
 	// LocateMlag Locate M-LAG group
 	//
-	// Locate M-LAG group.
+	// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8666,7 +8406,7 @@ type ClientInterface interface {
 
 	// RebootMlagWithBody Reboot M-LAG group
 	//
-	// Reboot M-LAG group.
+	// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8675,7 +8415,7 @@ type ClientInterface interface {
 
 	// RebootMlag Reboot M-LAG group
 	//
-	// Reboot M-LAG group.
+	// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8684,7 +8424,7 @@ type ClientInterface interface {
 
 	// BatchModifyLoopbackControlWithBody Batch modify switch loopback control
 	//
-	// Batch modify switch loopback control.
+	// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8693,7 +8433,7 @@ type ClientInterface interface {
 
 	// BatchModifyLoopbackControl Batch modify switch loopback control
 	//
-	// Batch modify switch loopback control.
+	// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8702,7 +8442,7 @@ type ClientInterface interface {
 
 	// BatchModifyESLoopbackControlWithBody Batch modify switch loopback control (Agile Series)
 	//
-	// Batch modify Agile Series switch loopback control.
+	// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8711,7 +8451,7 @@ type ClientInterface interface {
 
 	// BatchModifyESLoopbackControl Batch modify switch loopback control (Agile Series)
 	//
-	// Batch modify Agile Series switch loopback control.
+	// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8720,14 +8460,14 @@ type ClientInterface interface {
 
 	// GetGridMlagGroup Get M-LAG group list
 	//
-	// Get M-LAG group list.
+	// Get M-LAG group list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mlag (the `GetGridMlagGroup` operationId).
 	GetGridMlagGroup(ctx context.Context, omadacId string, siteId string, params *GetGridMlagGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateMlagGroupWithBody Create M-LAG group
 	//
-	// Create M-LAG group.
+	// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8736,7 +8476,7 @@ type ClientInterface interface {
 
 	// CreateMlagGroup Create M-LAG group
 	//
-	// Create M-LAG group.
+	// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8745,21 +8485,21 @@ type ClientInterface interface {
 
 	// ListSupportMlagGroupOsws Get support M-LAG group switch list
 	//
-	// Get support M-LAG group switch list.
+	// Get support M-LAG group switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mlag/switches (the `ListSupportMlagGroupOsws` operationId).
 	ListSupportMlagGroupOsws(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMlagGroup Delete M-LAG group
 	//
-	// Delete M-LAG group.
+	// Delete M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId} (the `DeleteMlagGroup` operationId).
 	DeleteMlagGroup(ctx context.Context, omadacId string, siteId string, mlagId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMlagGroupWithBody Modify M-LAG group
 	//
-	// Modify M-LAG group.
+	// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8768,7 +8508,7 @@ type ClientInterface interface {
 
 	// ModifyMlagGroup Modify M-LAG group
 	//
-	// Modify M-LAG group.
+	// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8777,26 +8517,28 @@ type ClientInterface interface {
 
 	// GetMlagCccResult Get the configuration consistency check result of the M-LAG Group
 	//
-	// Get the configuration consistency check result of the M-LAG Group.
+	// Get the configuration consistency check result of the M-LAG Group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId}/mlag-ccc/{type} (the `GetMlagCccResult` operationId).
 	GetMlagCccResult(ctx context.Context, omadacId string, siteId string, mlagId string, pType string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswForGivenLanNetworkIdAndVlan Get the paging query for the osws with given network id and vlan
 	//
+	// Get the paging query for the osws with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlan` operationId).
 	GetOswForGivenLanNetworkIdAndVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, params *GetOswForGivenLanNetworkIdAndVlanParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSwitchOuiBasedVlan Get Switch oui based vlan list
 	//
-	// Get Switch oui based vlan list.
+	// Get Switch oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules (the `GetGridSwitchOuiBasedVlan` operationId).
 	GetGridSwitchOuiBasedVlan(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchOuiBasedVlanParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSwitchOuiBasedVlanWithBody Create Switch oui based vlan
 	//
-	// Create Switch oui based vlan.
+	// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8805,81 +8547,30 @@ type ClientInterface interface {
 
 	// CreateSwitchOuiBasedVlan Create Switch oui based vlan
 	//
-	// Create Switch oui based vlan.
+	// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules (the `CreateSwitchOuiBasedVlan` operationId).
 	CreateSwitchOuiBasedVlan(ctx context.Context, omadacId string, siteId string, body CreateSwitchOuiBasedVlanJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWhetherAllSwitchSupportAutoAddVlan Get whether all switches support oui rule auto add vlan.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlan` operationId).
-	GetWhetherAllSwitchSupportAutoAddVlan(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EnableAutoAddVlan Enable the site and device auto add vlan.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlan` operationId).
-	EnableAutoAddVlan(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetSwitchList Get switch list of supporting oui based vlan
+	//
+	// Get switch list of supporting oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/support-device (the `GetSwitchList` operationId).
 	GetSwitchList(ctx context.Context, omadacId string, siteId string, params *GetSwitchListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetOuiBasedVlanSwitchList Get all oui based vlan switch list.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchList` operationId).
-	GetOuiBasedVlanSwitchList(ctx context.Context, omadacId string, siteId string, params *GetOuiBasedVlanSwitchListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreation Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreation(ctx context.Context, omadacId string, siteId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetAllSupportAutoAddVlanSwitchList Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchList` operationId).
-	GetAllSupportAutoAddVlanSwitchList(ctx context.Context, omadacId string, siteId string, params *GetAllSupportAutoAddVlanSwitchListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBody(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModification Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModification(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherSiteOpenAutoAddVlan Get whether site open oui rule auto add vlan.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlan` operationId).
-	GetWhetherSiteOpenAutoAddVlan(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// DeleteSwitchOuiBasedVlan Delete Switch oui based vlan
 	//
-	// Delete Switch oui based vlan.
+	// Delete Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/{ouiBasedVlanId} (the `DeleteSwitchOuiBasedVlan` operationId).
 	DeleteSwitchOuiBasedVlan(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchOuiBasedVlanWithBody Modify Switch oui based vlan
 	//
-	// Modify Switch oui based vlan.
+	// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8888,7 +8579,7 @@ type ClientInterface interface {
 
 	// ModifySwitchOuiBasedVlan Modify Switch oui based vlan
 	//
-	// Modify Switch oui based vlan.
+	// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8897,12 +8588,16 @@ type ClientInterface interface {
 
 	// ModifyRuleIndexWithBody Drag and sort the QoS rules.
 	//
+	// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/modify-index (the `ModifyRuleIndex` operationId).
 	ModifyRuleIndexWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRuleIndex Drag and sort the QoS rules.
+	//
+	// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8911,10 +8606,14 @@ type ClientInterface interface {
 
 	// GetOswQosMode Get switch QoS mode.
 	//
+	// Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `GetOswQosMode` operationId).
 	GetOswQosMode(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOswQosModeWithBody Modify switch QoS mode.
+	//
+	// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8923,6 +8622,8 @@ type ClientInterface interface {
 
 	// ModifyOswQosMode Modify switch QoS mode.
 	//
+	// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `ModifyOswQosMode` operationId).
@@ -8930,10 +8631,14 @@ type ClientInterface interface {
 
 	// GetQosRules Get switch QoS rules.
 	//
+	// Get switch QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule (the `GetQosRules` operationId).
 	GetQosRules(ctx context.Context, omadacId string, siteId string, params *GetQosRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateQosRuleWithBody Create switch QoS rule.
+	//
+	// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8942,12 +8647,16 @@ type ClientInterface interface {
 
 	// CreateQosRule Create switch QoS rule.
 	//
+	// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule (the `CreateQosRule` operationId).
 	CreateQosRule(ctx context.Context, omadacId string, siteId string, body CreateQosRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSelectedDeviceBriefInfoWithBody Get switch QoS selected device brief info.
+	//
+	// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8956,6 +8665,8 @@ type ClientInterface interface {
 
 	// GetSelectedDeviceBriefInfo Get switch QoS selected device brief info.
 	//
+	// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/device-info (the `GetSelectedDeviceBriefInfo` operationId).
@@ -8963,10 +8674,14 @@ type ClientInterface interface {
 
 	// GetDscpMapping Get switch QoS dscp mapping.
 	//
+	// Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMapping` operationId).
 	GetDscpMapping(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDscpMappingWithBody Modify switch QoS dscp mapping.
+	//
+	// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8975,6 +8690,8 @@ type ClientInterface interface {
 
 	// ModifyDscpMapping Modify switch QoS dscp mapping.
 	//
+	// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `ModifyDscpMapping` operationId).
@@ -8982,10 +8699,14 @@ type ClientInterface interface {
 
 	// GetSchedulerMapping Get switch QoS queue scheduling.
 	//
+	// Get switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/scheduler-mapping (the `GetSchedulerMapping` operationId).
 	GetSchedulerMapping(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySchedulerMappingWithBody Modify switch QoS queue scheduling.
+	//
+	// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8994,6 +8715,8 @@ type ClientInterface interface {
 
 	// ModifySchedulerMapping Modify switch QoS queue scheduling.
 	//
+	// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/scheduler-mapping (the `ModifySchedulerMapping` operationId).
@@ -9001,15 +8724,21 @@ type ClientInterface interface {
 
 	// GetSelectableDevices Get switch QoS selectable devices.
 	//
+	// Get switch QoS selectable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/selectable-devices (the `GetSelectableDevices` operationId).
 	GetSelectableDevices(ctx context.Context, omadacId string, siteId string, params *GetSelectableDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllSelectableDevices Get switch QoS all selectable device's mac.
 	//
+	// Get switch QoS all selectable device's mac.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/selectable-devices/all (the `GetAllSelectableDevices` operationId).
 	GetAllSelectableDevices(ctx context.Context, omadacId string, siteId string, params *GetAllSelectableDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyQosRuleStatusWithBody Modify switch QoS rule's status.
+	//
+	// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9018,6 +8747,8 @@ type ClientInterface interface {
 
 	// ModifyQosRuleStatus Modify switch QoS rule's status.
 	//
+	// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/status/{qosRuleId} (the `ModifyQosRuleStatus` operationId).
@@ -9025,10 +8756,14 @@ type ClientInterface interface {
 
 	// DeleteQosRule Delete switch QoS rule.
 	//
+	// Delete switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `DeleteQosRule` operationId).
 	DeleteQosRule(ctx context.Context, omadacId string, siteId string, qosRuleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyQosRuleWithBody Modify switch QoS rule.
+	//
+	// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9037,6 +8772,8 @@ type ClientInterface interface {
 
 	// ModifyQosRule Modify switch QoS rule.
 	//
+	// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `ModifyQosRule` operationId).
@@ -9044,10 +8781,14 @@ type ClientInterface interface {
 
 	// GetUpgradableDevices Get switch QoS upgradable devices.
 	//
+	// Get switch QoS upgradable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/upgradable-devices (the `GetUpgradableDevices` operationId).
 	GetUpgradableDevices(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswsDetailsWithBody Get the details of osws with given omadacid, siteid and macs and stackIds.
+	//
+	// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9056,6 +8797,8 @@ type ClientInterface interface {
 
 	// GetOswsDetails Get the details of osws with given omadacid, siteid and macs and stackIds.
 	//
+	// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/details (the `GetOswsDetails` operationId).
@@ -9063,14 +8806,14 @@ type ClientInterface interface {
 
 	// GetESInfo Get switch info (Agile Series)
 	//
-	// Get Agile Series switch info.
+	// Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac} (the `GetESInfo` operationId).
 	GetESInfo(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyESLoopbackControlWithBody Modify switch loopback control (Agile Series)
 	//
-	// Modify Agile Series switch loopback control.
+	// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9079,7 +8822,7 @@ type ClientInterface interface {
 
 	// ModifyESLoopbackControl Modify switch loopback control (Agile Series)
 	//
-	// Modify Agile Series switch loopback control.
+	// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9088,14 +8831,14 @@ type ClientInterface interface {
 
 	// GetESGeneralConfig Get switch general config (Agile Series )
 	//
-	// Get Agile Series switch general config.
+	// Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/general-config (the `GetESGeneralConfig` operationId).
 	GetESGeneralConfig(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyESGeneralConfigWithBody Modify switch general config (Agile Series)
 	//
-	// Modify Agile Series switch general config.
+	// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9104,7 +8847,7 @@ type ClientInterface interface {
 
 	// ModifyESGeneralConfig Modify switch general config (Agile Series)
 	//
-	// Modify Agile Series switch general config.
+	// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9113,14 +8856,14 @@ type ClientInterface interface {
 
 	// GetESNetworkOverview Query Agile Series switch valid network
 	//
-	// Query Agile Series switch valid network.
+	// Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39748  -  This request is only for the Agile Series Switch.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/network-overview (the `GetESNetworkOverview` operationId).
 	GetESNetworkOverview(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchSwitchExistNetworksWithBody Get the networks intersections existing on multiple switches
 	//
-	// Get the networks intersections existing on multiple switches.
+	// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9129,7 +8872,7 @@ type ClientInterface interface {
 
 	// GetBatchSwitchExistNetworks Get the networks intersections existing on multiple switches
 	//
-	// Get the networks intersections existing on multiple switches.
+	// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9138,7 +8881,7 @@ type ClientInterface interface {
 
 	// ClearOswPortCountersWithBody Clear the switches ports counters
 	//
-	// Clear the switches ports counters.
+	// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9147,7 +8890,7 @@ type ClientInterface interface {
 
 	// ClearOswPortCounters Clear the switches ports counters
 	//
-	// Clear the switches ports counters.
+	// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9156,7 +8899,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchesPortLagWithBody Batch modify switches ports and lags
 	//
-	// Batch modify switches ports and lags.
+	// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9165,7 +8908,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchesPortLag Batch modify switches ports and lags
 	//
-	// Batch modify switches ports and lags.
+	// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9174,7 +8917,7 @@ type ClientInterface interface {
 
 	// DeletePortTagWithBody Delete an existing switch port label
 	//
-	// Delete an existing switch port label.
+	// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9183,7 +8926,7 @@ type ClientInterface interface {
 
 	// DeletePortTag Delete an existing switch port label
 	//
-	// Delete an existing switch port label.
+	// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9192,14 +8935,14 @@ type ClientInterface interface {
 
 	// GetPortTags Get switch port label list
 	//
-	// Get switch port label list.
+	// Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag (the `GetPortTags` operationId).
 	GetPortTags(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPortTagWithBody Modify an existing switch port label
 	//
-	// Modify an existing switch port label.
+	// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9208,7 +8951,7 @@ type ClientInterface interface {
 
 	// ModifyPortTag Modify an existing switch port label
 	//
-	// Modify an existing switch port label.
+	// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9217,7 +8960,7 @@ type ClientInterface interface {
 
 	// AddPortTagWithBody Create new switch port label
 	//
-	// Create new switch port label.
+	// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9226,7 +8969,7 @@ type ClientInterface interface {
 
 	// AddPortTag Create new switch port label
 	//
-	// Create new switch port label.
+	// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9235,28 +8978,28 @@ type ClientInterface interface {
 
 	// GetGridSwitchesPortsCounters Get the switches ports counters information
 	//
-	// Get the switches ports information.
+	// Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/counters (the `GetGridSwitchesPortsCounters` operationId).
 	GetGridSwitchesPortsCounters(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchesPortsCountersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSwitchesPortsOverview Get the switches ports overview
 	//
-	// Get the switches ports overview.
+	// Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/overview (the `GetGridSwitchesPortsOverview` operationId).
 	GetGridSwitchesPortsOverview(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchesPortsOverviewParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSwitchesPortsPoe Get the switches ports poe information
 	//
-	// Get the switches ports poe information.
+	// Get the switches ports poe information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/poe-info (the `GetGridSwitchesPortsPoe` operationId).
 	GetGridSwitchesPortsPoe(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchesPortsPoeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchSelectOswDetailsViewWithBody Get the switches and ports detail in batches
 	//
-	// Get the switches and ports detail in batches.
+	// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9265,7 +9008,7 @@ type ClientInterface interface {
 
 	// GetBatchSelectOswDetailsView Get the switches and ports detail in batches
 	//
-	// Get the switches and ports detail in batches.
+	// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9274,14 +9017,14 @@ type ClientInterface interface {
 
 	// GetOswDetailInfoListForPortsView Get the switches detail for ports view
 	//
-	// Get the switches detail for ports view.
+	// Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/switch-detail (the `GetOswDetailInfoListForPortsView` operationId).
 	GetOswDetailInfoListForPortsView(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBatchRpvstInstancesWithBody Get Batch Rpvst Instances
 	//
-	// Get Batch Rpvst Instances.
+	// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9290,7 +9033,7 @@ type ClientInterface interface {
 
 	// GetBatchRpvstInstances Get Batch Rpvst Instances
 	//
-	// Get Batch Rpvst Instances.
+	// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9299,24 +9042,28 @@ type ClientInterface interface {
 
 	// GetOswsSupportArpDetect Get the paging query for the osws that support arp detect.
 	//
+	// Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/supportArpDetect (the `GetOswsSupportArpDetect` operationId).
 	GetOswsSupportArpDetect(ctx context.Context, omadacId string, siteId string, params *GetOswsSupportArpDetectParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswsSupportDhcpSnoop Get the paging query for the osws that support dhcp snoop.
+	//
+	// Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/supportDhcpSnoop (the `GetOswsSupportDhcpSnoop` operationId).
 	GetOswsSupportDhcpSnoop(ctx context.Context, omadacId string, siteId string, params *GetOswsSupportDhcpSnoopParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwitchInfo Get switch info
 	//
-	// Get switch info.
+	// Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac} (the `GetSwitchInfo` operationId).
 	GetSwitchInfo(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLoopbackControlWithBody Modify switch loopback control
 	//
-	// Modify switch loopback control.
+	// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9325,7 +9072,7 @@ type ClientInterface interface {
 
 	// ModifyLoopbackControl Modify switch loopback control
 	//
-	// Modify switch loopback control.
+	// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9334,33 +9081,35 @@ type ClientInterface interface {
 
 	// GetOswDDMInfo Get osw ddm info.
 	//
+	// Get osw ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ddm/info (the `GetOswDDMInfo` operationId).
 	GetOswDDMInfo(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDhcpUserList Get switch dhcp user list
 	//
-	// Get switch dhcp user list.
+	// Get switch dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/dhcp/user-list (the `GetGridDhcpUserList` operationId).
 	GetGridDhcpUserList(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridDhcpUserListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwitchExistNetworks Get the networks existing on the switch
 	//
-	// Get the networks existing on the switch.
+	// Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/exist-network (the `GetSwitchExistNetworks` operationId).
 	GetSwitchExistNetworks(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGeneralConfig Get switch general config
 	//
-	// Get switch general config.
+	// Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/general-config (the `GetGeneralConfig` operationId).
 	GetGeneralConfig(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyGeneralConfigWithBody Modify switch general config
 	//
-	// Modify switch general config.
+	// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9369,7 +9118,7 @@ type ClientInterface interface {
 
 	// ModifyGeneralConfig Modify switch general config
 	//
-	// Modify switch general config.
+	// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9378,21 +9127,21 @@ type ClientInterface interface {
 
 	// ListSwitchInterfaces List Switch Interfaces
 	//
-	// List Switch Interfaces, include VLAN Interface and Loopback Interface.
+	// List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces (the `ListSwitchInterfaces` operationId).
 	ListSwitchInterfaces(ctx context.Context, omadacId string, siteId string, switchMac string, params *ListSwitchInterfacesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSwitchBriefInterfaces List Switch Brief Interfaces
 	//
-	// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+	// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/brief (the `ListSwitchBriefInterfaces` operationId).
 	ListSwitchBriefInterfaces(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPmtudStatus1WithBody Modify Path MTU Discovery
 	//
-	// modify Path MTU Discovery.
+	// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9401,7 +9150,7 @@ type ClientInterface interface {
 
 	// ModifyPmtudStatus1 Modify Path MTU Discovery
 	//
-	// modify Path MTU Discovery.
+	// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9410,21 +9159,21 @@ type ClientInterface interface {
 
 	// GetL3SwitchUsedSdmNum Get the used sdm template num on the campus series switches
 	//
-	// Get the used template num on the campus series switches.
+	// Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/l3-sdm-used (the `GetL3SwitchUsedSdmNum` operationId).
 	GetL3SwitchUsedSdmNum(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSwitchLag Delete switch lag
 	//
-	// Delete switch lag.
+	// Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} (the `DeleteSwitchLag` operationId).
 	DeleteSwitchLag(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchLagWithBody Modify switch lag
 	//
-	// Modify switch lag.
+	// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9433,7 +9182,7 @@ type ClientInterface interface {
 
 	// ModifySwitchLag Modify switch lag
 	//
-	// Modify switch lag.
+	// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9442,14 +9191,14 @@ type ClientInterface interface {
 
 	// GetGridLldpNeighborTable Get switch lldp neighbor table
 	//
-	// Get switch lldp neighbor table.
+	// Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lldp-neighbors (the `GetGridLldpNeighborTable` operationId).
 	GetGridLldpNeighborTable(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridLldpNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateLoopbackInterfaceWithBody Create Loopback Interface
 	//
-	// Create Loopback Interface.
+	// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9458,7 +9207,7 @@ type ClientInterface interface {
 
 	// CreateLoopbackInterface Create Loopback Interface
 	//
-	// Create Loopback Interface.
+	// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9467,14 +9216,14 @@ type ClientInterface interface {
 
 	// DeleteLoopbackInterface Delete Loopback Interface
 	//
-	// Delete Loopback Interface.
+	// Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface/{loopbackInterfaceId} (the `DeleteLoopbackInterface` operationId).
 	DeleteLoopbackInterface(ctx context.Context, omadacId string, siteId string, switchMac string, loopbackInterfaceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModfiyLoopbackInterfaceWithBody Modify Loopback Interface
 	//
-	// Modify Loopback Interface.
+	// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9483,7 +9232,7 @@ type ClientInterface interface {
 
 	// ModfiyLoopbackInterface Modify Loopback Interface
 	//
-	// Modify Loopback Interface.
+	// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9492,7 +9241,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchPortWithBody Batch modify switch port
 	//
-	// Batch modify switch port.
+	// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9501,7 +9250,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchPort Batch modify switch port
 	//
-	// Batch modify switch port.
+	// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9510,7 +9259,7 @@ type ClientInterface interface {
 
 	// BatchSetNameForGivenPorts1WithBody Batch set name for given ports
 	//
-	// Batch set name for given ports.
+	// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9519,7 +9268,7 @@ type ClientInterface interface {
 
 	// BatchSetNameForGivenPorts1 Batch set name for given ports
 	//
-	// Batch set name for given ports.
+	// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9528,7 +9277,7 @@ type ClientInterface interface {
 
 	// BatchSetPoeModeForGivenPorts1WithBody Batch set poe mode for given ports
 	//
-	// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9537,7 +9286,7 @@ type ClientInterface interface {
 
 	// BatchSetPoeModeForGivenPorts1 Batch set poe mode for given ports
 	//
-	// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9546,12 +9295,16 @@ type ClientInterface interface {
 
 	// BatchPortPoERecoveryWithBody Switch port poe recovery.
 	//
+	// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-recovery (the `BatchPortPoERecovery` operationId).
 	BatchPortPoERecoveryWithBody(ctx context.Context, omadacId string, siteId string, switchMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchPortPoERecovery Switch port poe recovery.
+	//
+	// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9560,7 +9313,7 @@ type ClientInterface interface {
 
 	// BatchSetProfileOverrideForGivenPorts1WithBody Batch set profile-override for given ports
 	//
-	// Batch set profile-override for given ports.
+	// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9569,7 +9322,7 @@ type ClientInterface interface {
 
 	// BatchSetProfileOverrideForGivenPorts1 Batch set profile-override for given ports
 	//
-	// Batch set profile-override for given ports.
+	// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9578,7 +9331,7 @@ type ClientInterface interface {
 
 	// BatchSetPortStatusForGivenPorts1WithBody Batch set status for given ports
 	//
-	// Batch set status for given ports.
+	// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9587,7 +9340,7 @@ type ClientInterface interface {
 
 	// BatchSetPortStatusForGivenPorts1 Batch set status for given ports
 	//
-	// Batch set status for given ports.
+	// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9596,10 +9349,14 @@ type ClientInterface interface {
 
 	// ListSwitchNetworks Query switch vlan interface infos.
 	//
+	// Query switch vlan interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-44402  -  Device template does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `ListSwitchNetworks` operationId).
 	ListSwitchNetworks(ctx context.Context, omadacId string, siteId string, switchMac string, params *ListSwitchNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchApplySwitchNetworkWithBody Batch modify switch vlan interfaces.
+	//
+	// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9608,6 +9365,8 @@ type ClientInterface interface {
 
 	// BatchApplySwitchNetwork Batch modify switch vlan interfaces.
 	//
+	// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `BatchApplySwitchNetwork` operationId).
@@ -9615,12 +9374,14 @@ type ClientInterface interface {
 
 	// GetGridPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
 	//
-	// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.
+	// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks-detail (the `GetGridPortAndLagNetworksDetail` operationId).
 	GetGridPortAndLagNetworksDetail(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridPortAndLagNetworksDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchNetworkWithBody Modify switch network config.
+	//
+	// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9629,6 +9390,8 @@ type ClientInterface interface {
 
 	// ModifySwitchNetwork Modify switch network config.
 	//
+	// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks/{networkId} (the `ModifySwitchNetwork` operationId).
@@ -9636,28 +9399,28 @@ type ClientInterface interface {
 
 	// GetGridOspfNeighborTable Get switch ospf neighbor table
 	//
-	// Get switch ospf neighbor table.
+	// Get switch ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ospf-neighbors (the `GetGridOspfNeighborTable` operationId).
 	GetGridOspfNeighborTable(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridOspfNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridPortAndLagNetworks1 Get the networks used on switch's ports and LAGs
 	//
-	// Get the networks used on switch's ports and LAGs.
+	// Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks (the `GetGridPortAndLagNetworks1` operationId).
 	GetGridPortAndLagNetworks1(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridPortAndLagNetworks1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPortAndLagNetwork1 Get the switch's ports and LAGs that the network affects
 	//
-	// Get the switch's ports and LAGs that the network affects.
+	// Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks/{networkId}/vlan/{vlan} (the `GetPortAndLagNetwork1` operationId).
 	GetPortAndLagNetwork1(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchPortWithBody Modify switch port
 	//
-	// Modify switch port.
+	// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9666,7 +9429,7 @@ type ClientInterface interface {
 
 	// ModifySwitchPort Modify switch port
 	//
-	// Modify switch port.
+	// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9675,7 +9438,7 @@ type ClientInterface interface {
 
 	// SetNameForGivenPort1WithBody Set name for given port
 	//
-	// Set name for given port.
+	// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9684,7 +9447,7 @@ type ClientInterface interface {
 
 	// SetNameForGivenPort1 Set name for given port
 	//
-	// Set name for given port.
+	// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9693,7 +9456,7 @@ type ClientInterface interface {
 
 	// SetPoeModeForGivenPort1WithBody Set poe mode for given port
 	//
-	// Set poe mode for given port. Please enable profile override first to use this interface.
+	// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9702,7 +9465,7 @@ type ClientInterface interface {
 
 	// SetPoeModeForGivenPort1 Set poe mode for given port
 	//
-	// Set poe mode for given port. Please enable profile override first to use this interface.
+	// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9711,7 +9474,7 @@ type ClientInterface interface {
 
 	// SetProfileForGivenPort1WithBody Set profile for given port
 	//
-	// Set profile for given port.
+	// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9720,7 +9483,7 @@ type ClientInterface interface {
 
 	// SetProfileForGivenPort1 Set profile for given port
 	//
-	// Set profile for given port.
+	// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9729,7 +9492,7 @@ type ClientInterface interface {
 
 	// SetProfileOverrideForGivenPort1WithBody Set profile-override for given port
 	//
-	// Set profile-override for given port.
+	// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9738,7 +9501,7 @@ type ClientInterface interface {
 
 	// SetProfileOverrideForGivenPort1 Set profile-override for given port
 	//
-	// Set profile-override for given port.
+	// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9747,7 +9510,7 @@ type ClientInterface interface {
 
 	// SetPortModeForGivenPort1WithBody Set port status for given port
 	//
-	// Set port status for given port.
+	// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9756,7 +9519,7 @@ type ClientInterface interface {
 
 	// SetPortModeForGivenPort1 Set port status for given port
 	//
-	// Set port status for given port.
+	// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9765,28 +9528,28 @@ type ClientInterface interface {
 
 	// GetRpvstInstances Get Rpvst Instances
 	//
-	// Get Rpvst Instances.
+	// Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/rpvst-instances (the `GetRpvstInstances` operationId).
 	GetRpvstInstances(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwitchUsedSdmNum Get the used sdm template num on the switch
 	//
-	// Get the used template num on the switch.
+	// Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/sdm-used (the `GetSwitchUsedSdmNum` operationId).
 	GetSwitchUsedSdmNum(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridStaticRouting Get grid switch staticRouting
 	//
-	// Get grid switch staticRouting.
+	// Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings (the `GetGridStaticRouting` operationId).
 	GetGridStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridStaticRoutingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateStaticRoutingWithBody Create switch staticRouting
 	//
-	// Create switch staticRouting.
+	// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9795,7 +9558,7 @@ type ClientInterface interface {
 
 	// CreateStaticRouting Create switch staticRouting
 	//
-	// Create switch staticRouting.
+	// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9804,14 +9567,14 @@ type ClientInterface interface {
 
 	// DeleteStaticRouting Delete switch staticRouting
 	//
-	// Delete switch staticRouting.
+	// Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings/{staticRoutingId} (the `DeleteStaticRouting` operationId).
 	DeleteStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyStaticRoutingWithBody Modify switch staticRouting
 	//
-	// Modify switch staticRouting.
+	// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9820,7 +9583,7 @@ type ClientInterface interface {
 
 	// ModifyStaticRouting Modify switch staticRouting
 	//
-	// Modify switch staticRouting.
+	// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9829,7 +9592,7 @@ type ClientInterface interface {
 
 	// GetStpInstancesDetailWithBody Get StpInstanceDetail
 	//
-	// Get StpInstanceDetail.
+	// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9838,7 +9601,7 @@ type ClientInterface interface {
 
 	// GetStpInstancesDetail Get StpInstanceDetail
 	//
-	// Get StpInstanceDetail.
+	// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9847,14 +9610,14 @@ type ClientInterface interface {
 
 	// GetGridVrf Get the vrfs on the switch
 	//
-	// Get the vrfs on the switch.
+	// Get the vrfs on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs (the `GetGridVrf` operationId).
 	GetGridVrf(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridVrfParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOswVrfWithBody Create new vrf
 	//
-	// Create new vrf.
+	// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9863,7 +9626,7 @@ type ClientInterface interface {
 
 	// CreateOswVrf Create new vrf
 	//
-	// Create new vrf.
+	// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9872,14 +9635,14 @@ type ClientInterface interface {
 
 	// DeleteOswVrf Delete vrf
 	//
-	// Delete vrf.
+	// Delete vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs/{vrfId} (the `DeleteOswVrf` operationId).
 	DeleteOswVrf(ctx context.Context, omadacId string, siteId string, switchMac string, vrfId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOswVrfWithBody Modify vrf
 	//
-	// Modify vrf.
+	// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9888,7 +9651,7 @@ type ClientInterface interface {
 
 	// ModifyOswVrf Modify vrf
 	//
-	// Modify vrf.
+	// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9897,14 +9660,14 @@ type ClientInterface interface {
 
 	// GetGridApOuiBasedVlanTemplate Get Ap oui based vlan template list
 	//
-	// Get Ap oui based vlan template list.
+	// Get Ap oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ap-oui-rules (the `GetGridApOuiBasedVlanTemplate` operationId).
 	GetGridApOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridApOuiBasedVlanTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApOuiBasedVlanTemplateWithBody Create Ap oui based vlan template
 	//
-	// Create Ap oui based vlan template.
+	// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9913,7 +9676,7 @@ type ClientInterface interface {
 
 	// CreateApOuiBasedVlanTemplate Create Ap oui based vlan template
 	//
-	// Create Ap oui based vlan template.
+	// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9922,14 +9685,14 @@ type ClientInterface interface {
 
 	// DeleteApOuiBasedVlanTemplate Delete Ap oui based vlan template
 	//
-	// Delete Ap oui based vlan template.
+	// Delete Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ap-oui-rules/{ouiBasedVlanId} (the `DeleteApOuiBasedVlanTemplate` operationId).
 	DeleteApOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyApOuiBasedVlanTemplateWithBody Modify Ap oui based vlan template
 	//
-	// Modify Ap oui based vlan template.
+	// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9938,7 +9701,7 @@ type ClientInterface interface {
 
 	// ModifyApOuiBasedVlanTemplate Modify Ap oui based vlan template
 	//
-	// Modify Ap oui based vlan template.
+	// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9947,19 +9710,21 @@ type ClientInterface interface {
 
 	// GetOswForGivenLanNetworkIdAndVlanTemplate Get the paging query for the osw templates with given network id and vlan
 	//
+	// Get the paging query for the osw templates with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlanTemplate` operationId).
 	GetOswForGivenLanNetworkIdAndVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, networkId string, vlan string, params *GetOswForGivenLanNetworkIdAndVlanTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSwitchOuiBasedVlanTemplate Get Switch oui based vlan template list
 	//
-	// Get Switch oui based vlan template list.
+	// Get Switch oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules (the `GetGridSwitchOuiBasedVlanTemplate` operationId).
 	GetGridSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridSwitchOuiBasedVlanTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSwitchOuiBasedVlanTemplateWithBody Create Switch oui based vlan template
 	//
-	// Create Switch oui based vlan template.
+	// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9968,76 +9733,23 @@ type ClientInterface interface {
 
 	// CreateSwitchOuiBasedVlanTemplate Create Switch oui based vlan template
 	//
-	// Create Switch oui based vlan template.
+	// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules (the `CreateSwitchOuiBasedVlanTemplate` operationId).
 	CreateSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, body CreateSwitchOuiBasedVlanTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWhetherAllSwitchSupportAutoAddVlanTemplate Get whether all switches template support oui rule auto add vlan.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlanTemplate` operationId).
-	GetWhetherAllSwitchSupportAutoAddVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EnableAutoAddVlanTemplate Enable the site template and device auto add vlan.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlanTemplate` operationId).
-	EnableAutoAddVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetOuiBasedVlanSwitchListTemplate Get all oui based vlan switch template list.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchListTemplate` operationId).
-	GetOuiBasedVlanSwitchListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetOuiBasedVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBody(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate(ctx context.Context, omadacId string, siteTemplateId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetAllSupportAutoAddVlanSwitchListTemplate Get switch template list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchListTemplate` operationId).
-	GetAllSupportAutoAddVlanSwitchListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetAllSupportAutoAddVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBody(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWhetherSiteOpenAutoAddVlanTemplate Get whether site template open oui rule auto add vlan.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlanTemplate` operationId).
-	GetWhetherSiteOpenAutoAddVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// DeleteSwitchOuiBasedVlanTemplate Delete Switch oui based vlan template
 	//
-	// Delete Switch oui based vlan template.
+	// Delete Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/{ouiBasedVlanId} (the `DeleteSwitchOuiBasedVlanTemplate` operationId).
 	DeleteSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchOuiBasedVlanTemplateWithBody Modify Switch oui based vlan template
 	//
-	// Modify Switch oui based vlan template.
+	// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10046,7 +9758,7 @@ type ClientInterface interface {
 
 	// ModifySwitchOuiBasedVlanTemplate Modify Switch oui based vlan template
 	//
-	// Modify Switch oui based vlan template.
+	// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10055,10 +9767,14 @@ type ClientInterface interface {
 
 	// GetDscpMappingTemplate Get switch QoS dscp mapping in site template.
 	//
+	// Get switch QoS dscp mapping in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMappingTemplate` operationId).
 	GetDscpMappingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswsDetailsTemplateWithBody Get the details of osw templates with given omadacid, siteid and macs and stackIds.
+	//
+	// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10067,6 +9783,8 @@ type ClientInterface interface {
 
 	// GetOswsDetailsTemplate Get the details of osw templates with given omadacid, siteid and macs and stackIds.
 	//
+	// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switches/details (the `GetOswsDetailsTemplate` operationId).
@@ -10074,7 +9792,7 @@ type ClientInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksWithBody Get the networks intersections existing on multiple switch templates
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10083,7 +9801,7 @@ type ClientInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworks Get the networks intersections existing on multiple switch templates
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10092,7 +9810,7 @@ type ClientInterface interface {
 
 	// DeletePortTagTemplateWithBody Delete an existing template port label
 	//
-	// Delete an existing template port label.
+	// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10101,7 +9819,7 @@ type ClientInterface interface {
 
 	// DeletePortTagTemplate Delete an existing template port label
 	//
-	// Delete an existing template port label.
+	// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10110,14 +9828,14 @@ type ClientInterface interface {
 
 	// GetPortTagTemplates Get template port label list
 	//
-	// Get template port label list.
+	// Get template port label list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/port-tag (the `GetPortTagTemplates` operationId).
 	GetPortTagTemplates(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPortTagTemplateWithBody Modify an existing template port label
 	//
-	// Modify an existing template port label.
+	// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10126,7 +9844,7 @@ type ClientInterface interface {
 
 	// ModifyPortTagTemplate Modify an existing template port label
 	//
-	// Modify an existing template port label.
+	// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10135,7 +9853,7 @@ type ClientInterface interface {
 
 	// AddPortTagTemplateWithBody Create new template port label
 	//
-	// Create new template port label.
+	// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10144,7 +9862,7 @@ type ClientInterface interface {
 
 	// AddPortTagTemplate Create new template port label
 	//
-	// Create new template port label.
+	// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10153,7 +9871,7 @@ type ClientInterface interface {
 
 	// GetBatchRpvstInstancesTemplateWithBody Get Batch Rpvst Instances Template
 	//
-	// Get Batch Rpvst Instances Template.
+	// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10162,7 +9880,7 @@ type ClientInterface interface {
 
 	// GetBatchRpvstInstancesTemplate Get Batch Rpvst Instances Template
 	//
-	// Get Batch Rpvst Instances Template.
+	// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10171,28 +9889,28 @@ type ClientInterface interface {
 
 	// GetSwitchTemplateInfo Get switch template info
 	//
-	// Get switch template info.
+	// Get switch template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId} (the `GetSwitchTemplateInfo` operationId).
 	GetSwitchTemplateInfo(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwitchTemplateExistNetworks Get the networks existing on the switch template
 	//
-	// Get the networks existing on the switch template.
+	// Get the networks existing on the switch template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/exist-network (the `GetSwitchTemplateExistNetworks` operationId).
 	GetSwitchTemplateExistNetworks(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSwitchInterfacesTemplate List Switch Interfaces Template
 	//
-	// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.
+	// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/interfaces (the `ListSwitchInterfacesTemplate` operationId).
 	ListSwitchInterfacesTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *ListSwitchInterfacesTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyPmtudStatusWithBody Modify Path MTU Discovery Template
 	//
-	// modify Path MTU Discovery Template.
+	// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10201,7 +9919,7 @@ type ClientInterface interface {
 
 	// ModifyPmtudStatus Modify Path MTU Discovery Template
 	//
-	// modify Path MTU Discovery Template.
+	// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10210,14 +9928,14 @@ type ClientInterface interface {
 
 	// DeleteSwitchLagTemplate Delete switch template lag
 	//
-	// Delete switch template lag.
+	// Delete switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/lags/{lagId} (the `DeleteSwitchLagTemplate` operationId).
 	DeleteSwitchLagTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchLagTemplateWithBody Modify switch template lag
 	//
-	// Modify switch template lag.
+	// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10226,7 +9944,7 @@ type ClientInterface interface {
 
 	// ModifySwitchLagTemplate Modify switch template lag
 	//
-	// Modify switch template lag.
+	// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10235,7 +9953,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchPortTemplateWithBody Batch modify switch template port
 	//
-	// Batch modify switch template port.
+	// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10244,7 +9962,7 @@ type ClientInterface interface {
 
 	// BatchModifySwitchPortTemplate Batch modify switch template port
 	//
-	// Batch modify switch template port.
+	// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10253,7 +9971,7 @@ type ClientInterface interface {
 
 	// BatchSetNameForGivenPortsWithBody Batch set name for given switch template ports
 	//
-	// Batch set name for given switch template ports.
+	// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10262,7 +9980,7 @@ type ClientInterface interface {
 
 	// BatchSetNameForGivenPorts Batch set name for given switch template ports
 	//
-	// Batch set name for given switch template ports.
+	// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10271,7 +9989,7 @@ type ClientInterface interface {
 
 	// BatchSetPoeModeForGivenPortsWithBody Batch set poe mode for given switch template ports
 	//
-	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10280,7 +9998,7 @@ type ClientInterface interface {
 
 	// BatchSetPoeModeForGivenPorts Batch set poe mode for given switch template ports
 	//
-	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10289,7 +10007,7 @@ type ClientInterface interface {
 
 	// BatchSetProfileOverrideForGivenPortsWithBody Batch set profile-override for given switch template ports
 	//
-	// Batch set profile-override for given switch template ports.
+	// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10298,7 +10016,7 @@ type ClientInterface interface {
 
 	// BatchSetProfileOverrideForGivenPorts Batch set profile-override for given switch template ports
 	//
-	// Batch set profile-override for given switch template ports.
+	// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10307,7 +10025,7 @@ type ClientInterface interface {
 
 	// BatchSetPortStatusForGivenPortsWithBody Batch set status for given switch template ports
 	//
-	// Batch set status for given switch template ports.
+	// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10316,7 +10034,7 @@ type ClientInterface interface {
 
 	// BatchSetPortStatusForGivenPorts Batch set status for given switch template ports
 	//
-	// Batch set status for given switch template ports.
+	// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10325,21 +10043,21 @@ type ClientInterface interface {
 
 	// GetGridPortAndLagNetworks Get the networks used on switch template's ports and LAGs
 	//
-	// Get the networks used on switch template's ports and LAGs.
+	// Get the networks used on switch template's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/port-lag-networks (the `GetGridPortAndLagNetworks` operationId).
 	GetGridPortAndLagNetworks(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *GetGridPortAndLagNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPortAndLagNetwork Get the switch template's ports and LAGs that the network affects
 	//
-	// Get the switch template's ports and LAGs that the network affects.
+	// Get the switch template's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-44402  -  Device template does not exist.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/port-lag-networks/{networkId}/vlan/{vlan} (the `GetPortAndLagNetwork` operationId).
 	GetPortAndLagNetwork(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySwitchPortTemplateWithBody Modify switch template port
 	//
-	// Modify switch template port.
+	// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10348,7 +10066,7 @@ type ClientInterface interface {
 
 	// ModifySwitchPortTemplate Modify switch template port
 	//
-	// Modify switch template port.
+	// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10357,7 +10075,7 @@ type ClientInterface interface {
 
 	// SetNameForGivenPortWithBody Set name for given switch template port
 	//
-	// Set name for given switch template port.
+	// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10366,7 +10084,7 @@ type ClientInterface interface {
 
 	// SetNameForGivenPort Set name for given switch template port
 	//
-	// Set name for given switch template port.
+	// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10375,7 +10093,7 @@ type ClientInterface interface {
 
 	// SetPoeModeForGivenPortWithBody Set poe mode for given switch template port
 	//
-	// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+	// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10384,7 +10102,7 @@ type ClientInterface interface {
 
 	// SetPoeModeForGivenPort Set poe mode for given switch template port
 	//
-	// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+	// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10393,7 +10111,7 @@ type ClientInterface interface {
 
 	// SetProfileForGivenPortWithBody Set profile for given switch template port
 	//
-	// Set profile for given switch template port.
+	// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10402,7 +10120,7 @@ type ClientInterface interface {
 
 	// SetProfileForGivenPort Set profile for given switch template port
 	//
-	// Set profile for given switch template port.
+	// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10411,7 +10129,7 @@ type ClientInterface interface {
 
 	// SetProfileOverrideForGivenPortWithBody Set profile-override for given switch template port
 	//
-	// Set profile-override for given switch template port.
+	// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10420,7 +10138,7 @@ type ClientInterface interface {
 
 	// SetProfileOverrideForGivenPort Set profile-override for given switch template port
 	//
-	// Set profile-override for given switch template port.
+	// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10429,7 +10147,7 @@ type ClientInterface interface {
 
 	// SetPortModeForGivenPortWithBody Set port status for given switch template port
 	//
-	// Set port status for given switch template port.
+	// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10438,7 +10156,7 @@ type ClientInterface interface {
 
 	// SetPortModeForGivenPort Set port status for given switch template port
 	//
-	// Set port status for given switch template port.
+	// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10447,14 +10165,14 @@ type ClientInterface interface {
 
 	// GetRpvstInstancesTemplate Get Rpvst Instances Template
 	//
-	// Get Rpvst Instances Template.
+	// Get Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/rpvst-instances (the `GetRpvstInstancesTemplate` operationId).
 	GetRpvstInstancesTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRpvstInstancesDetailTemplateWithBody Get StpInstanceDetail Template
 	//
-	// Get StpInstanceDetail Template.
+	// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10463,7 +10181,7 @@ type ClientInterface interface {
 
 	// GetRpvstInstancesDetailTemplate Get StpInstanceDetail Template
 	//
-	// Get StpInstanceDetail Template.
+	// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10472,7 +10190,7 @@ type ClientInterface interface {
 
 	// GetGridVrfTemplate Get the vrfs on the switch template
 	//
-	// Get the vrfs on the switch template. This interface has been deprecated.
+	// Get the vrfs on the switch template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/vrfs (the `GetGridVrfTemplate` operationId).
 	//
@@ -10481,7 +10199,7 @@ type ClientInterface interface {
 
 	// CreateOswVrfTemplateWithBody Create new vrf template
 	//
-	// Create new vrf template. This interface has been deprecated.
+	// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10492,7 +10210,7 @@ type ClientInterface interface {
 
 	// CreateOswVrfTemplate Create new vrf template
 	//
-	// Create new vrf template. This interface has been deprecated.
+	// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10503,7 +10221,7 @@ type ClientInterface interface {
 
 	// DeleteOswVrfTemplate Delete vrf template
 	//
-	// Delete vrf template. This interface has been deprecated.
+	// Delete vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/vrfs/{vrfId} (the `DeleteOswVrfTemplate` operationId).
 	//
@@ -10512,7 +10230,7 @@ type ClientInterface interface {
 
 	// ModifyOswVrfTemplateWithBody Modify vrf template
 	//
-	// Modify vrf template. This interface has been deprecated.
+	// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10523,7 +10241,7 @@ type ClientInterface interface {
 
 	// ModifyOswVrfTemplate Modify vrf template
 	//
-	// Modify vrf template. This interface has been deprecated.
+	// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10534,7 +10252,7 @@ type ClientInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksV2WithBody Get the networks intersections existing on multiple switch templates V2
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10543,7 +10261,7 @@ type ClientInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksV2 Get the networks intersections existing on multiple switch templates V2
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10552,6 +10270,8 @@ type ClientInterface interface {
 }
 
 // MspMoveToCustomerWithBody Move site to target customer
+//
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10570,6 +10290,8 @@ func (c *Client) MspMoveToCustomerWithBody(ctx context.Context, mspId string, cu
 
 // MspMoveToCustomer Move site to target customer
 //
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/switches/move (the `MspMoveToCustomer` operationId).
@@ -10587,7 +10309,7 @@ func (c *Client) MspMoveToCustomer(ctx context.Context, mspId string, customerId
 
 // GetGridApOuiBasedVlan Get Ap oui based vlan list
 //
-// Get Ap oui based vlan list.
+// Get Ap oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules (the `GetGridApOuiBasedVlan` operationId).
 func (c *Client) GetGridApOuiBasedVlan(ctx context.Context, omadacId string, siteId string, params *GetGridApOuiBasedVlanParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10604,7 +10326,7 @@ func (c *Client) GetGridApOuiBasedVlan(ctx context.Context, omadacId string, sit
 
 // CreateApOuiBasedVlanWithBody Create Ap oui based vlan
 //
-// Create Ap oui based vlan.
+// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10623,7 +10345,7 @@ func (c *Client) CreateApOuiBasedVlanWithBody(ctx context.Context, omadacId stri
 
 // CreateApOuiBasedVlan Create Ap oui based vlan
 //
-// Create Ap oui based vlan.
+// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10642,7 +10364,7 @@ func (c *Client) CreateApOuiBasedVlan(ctx context.Context, omadacId string, site
 
 // DeleteApOuiBasedVlan Delete Ap oui based vlan
 //
-// Delete Ap oui based vlan.
+// Delete Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules/{ouiBasedVlanId} (the `DeleteApOuiBasedVlan` operationId).
 func (c *Client) DeleteApOuiBasedVlan(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10659,7 +10381,7 @@ func (c *Client) DeleteApOuiBasedVlan(ctx context.Context, omadacId string, site
 
 // ModifyApOuiBasedVlanWithBody Modify Ap oui based vlan
 //
-// Modify Ap oui based vlan.
+// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10678,7 +10400,7 @@ func (c *Client) ModifyApOuiBasedVlanWithBody(ctx context.Context, omadacId stri
 
 // ModifyApOuiBasedVlan Modify Ap oui based vlan
 //
-// Modify Ap oui based vlan.
+// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10697,7 +10419,7 @@ func (c *Client) ModifyApOuiBasedVlan(ctx context.Context, omadacId string, site
 
 // CancelCableTest Cancel cable test
 //
-// Cancel cable test.
+// Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/cancel (the `CancelCableTest` operationId).
 func (c *Client) CancelCableTest(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10714,7 +10436,7 @@ func (c *Client) CancelCableTest(ctx context.Context, omadacId string, siteId st
 
 // GetCableTestFullResults Get the cable test full results
 //
-// Get the cable test full results.
+// Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/full-results (the `GetCableTestFullResults` operationId).
 func (c *Client) GetCableTestFullResults(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10731,7 +10453,7 @@ func (c *Client) GetCableTestFullResults(ctx context.Context, omadacId string, s
 
 // GetCableTestIncrementResults Get the cable test increment results
 //
-// Get the cable test increment results.
+// Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/increment-results (the `GetCableTestIncrementResults` operationId).
 func (c *Client) GetCableTestIncrementResults(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10748,7 +10470,7 @@ func (c *Client) GetCableTestIncrementResults(ctx context.Context, omadacId stri
 
 // GetCableTestLogs Get the cable test logs
 //
-// Get the cable test logs.
+// Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/logs (the `GetCableTestLogs` operationId).
 func (c *Client) GetCableTestLogs(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10765,7 +10487,7 @@ func (c *Client) GetCableTestLogs(ctx context.Context, omadacId string, siteId s
 
 // GetCableTestOswPorts Get the port list used for cable test
 //
-// Get the port list used for cable test.
+// Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/ports (the `GetCableTestOswPorts` operationId).
 func (c *Client) GetCableTestOswPorts(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10782,7 +10504,7 @@ func (c *Client) GetCableTestOswPorts(ctx context.Context, omadacId string, site
 
 // StartCableTestWithBody Start cable test
 //
-// Start cable test.
+// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -10801,7 +10523,7 @@ func (c *Client) StartCableTestWithBody(ctx context.Context, omadacId string, si
 
 // StartCableTest Start cable test
 //
-// Start cable test.
+// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10820,7 +10542,7 @@ func (c *Client) StartCableTest(ctx context.Context, omadacId string, siteId str
 
 // LocateMlagWithBody Locate M-LAG group
 //
-// Locate M-LAG group.
+// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10839,7 +10561,7 @@ func (c *Client) LocateMlagWithBody(ctx context.Context, omadacId string, siteId
 
 // LocateMlag Locate M-LAG group
 //
-// Locate M-LAG group.
+// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10858,7 +10580,7 @@ func (c *Client) LocateMlag(ctx context.Context, omadacId string, siteId string,
 
 // RebootMlagWithBody Reboot M-LAG group
 //
-// Reboot M-LAG group.
+// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10877,7 +10599,7 @@ func (c *Client) RebootMlagWithBody(ctx context.Context, omadacId string, siteId
 
 // RebootMlag Reboot M-LAG group
 //
-// Reboot M-LAG group.
+// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10896,7 +10618,7 @@ func (c *Client) RebootMlag(ctx context.Context, omadacId string, siteId string,
 
 // BatchModifyLoopbackControlWithBody Batch modify switch loopback control
 //
-// Batch modify switch loopback control.
+// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10915,7 +10637,7 @@ func (c *Client) BatchModifyLoopbackControlWithBody(ctx context.Context, omadacI
 
 // BatchModifyLoopbackControl Batch modify switch loopback control
 //
-// Batch modify switch loopback control.
+// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10934,7 +10656,7 @@ func (c *Client) BatchModifyLoopbackControl(ctx context.Context, omadacId string
 
 // BatchModifyESLoopbackControlWithBody Batch modify switch loopback control (Agile Series)
 //
-// Batch modify Agile Series switch loopback control.
+// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10953,7 +10675,7 @@ func (c *Client) BatchModifyESLoopbackControlWithBody(ctx context.Context, omada
 
 // BatchModifyESLoopbackControl Batch modify switch loopback control (Agile Series)
 //
-// Batch modify Agile Series switch loopback control.
+// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10972,7 +10694,7 @@ func (c *Client) BatchModifyESLoopbackControl(ctx context.Context, omadacId stri
 
 // GetGridMlagGroup Get M-LAG group list
 //
-// Get M-LAG group list.
+// Get M-LAG group list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mlag (the `GetGridMlagGroup` operationId).
 func (c *Client) GetGridMlagGroup(ctx context.Context, omadacId string, siteId string, params *GetGridMlagGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10989,7 +10711,7 @@ func (c *Client) GetGridMlagGroup(ctx context.Context, omadacId string, siteId s
 
 // CreateMlagGroupWithBody Create M-LAG group
 //
-// Create M-LAG group.
+// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11008,7 +10730,7 @@ func (c *Client) CreateMlagGroupWithBody(ctx context.Context, omadacId string, s
 
 // CreateMlagGroup Create M-LAG group
 //
-// Create M-LAG group.
+// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11027,7 +10749,7 @@ func (c *Client) CreateMlagGroup(ctx context.Context, omadacId string, siteId st
 
 // ListSupportMlagGroupOsws Get support M-LAG group switch list
 //
-// Get support M-LAG group switch list.
+// Get support M-LAG group switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mlag/switches (the `ListSupportMlagGroupOsws` operationId).
 func (c *Client) ListSupportMlagGroupOsws(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11044,7 +10766,7 @@ func (c *Client) ListSupportMlagGroupOsws(ctx context.Context, omadacId string, 
 
 // DeleteMlagGroup Delete M-LAG group
 //
-// Delete M-LAG group.
+// Delete M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId} (the `DeleteMlagGroup` operationId).
 func (c *Client) DeleteMlagGroup(ctx context.Context, omadacId string, siteId string, mlagId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11061,7 +10783,7 @@ func (c *Client) DeleteMlagGroup(ctx context.Context, omadacId string, siteId st
 
 // ModifyMlagGroupWithBody Modify M-LAG group
 //
-// Modify M-LAG group.
+// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11080,7 +10802,7 @@ func (c *Client) ModifyMlagGroupWithBody(ctx context.Context, omadacId string, s
 
 // ModifyMlagGroup Modify M-LAG group
 //
-// Modify M-LAG group.
+// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11099,7 +10821,7 @@ func (c *Client) ModifyMlagGroup(ctx context.Context, omadacId string, siteId st
 
 // GetMlagCccResult Get the configuration consistency check result of the M-LAG Group
 //
-// Get the configuration consistency check result of the M-LAG Group.
+// Get the configuration consistency check result of the M-LAG Group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId}/mlag-ccc/{type} (the `GetMlagCccResult` operationId).
 func (c *Client) GetMlagCccResult(ctx context.Context, omadacId string, siteId string, mlagId string, pType string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11116,6 +10838,8 @@ func (c *Client) GetMlagCccResult(ctx context.Context, omadacId string, siteId s
 
 // GetOswForGivenLanNetworkIdAndVlan Get the paging query for the osws with given network id and vlan
 //
+// Get the paging query for the osws with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlan` operationId).
 func (c *Client) GetOswForGivenLanNetworkIdAndVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string, params *GetOswForGivenLanNetworkIdAndVlanParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOswForGivenLanNetworkIdAndVlanRequest(c.Server, omadacId, siteId, networkId, vlan, params)
@@ -11131,7 +10855,7 @@ func (c *Client) GetOswForGivenLanNetworkIdAndVlan(ctx context.Context, omadacId
 
 // GetGridSwitchOuiBasedVlan Get Switch oui based vlan list
 //
-// Get Switch oui based vlan list.
+// Get Switch oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules (the `GetGridSwitchOuiBasedVlan` operationId).
 func (c *Client) GetGridSwitchOuiBasedVlan(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchOuiBasedVlanParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11148,7 +10872,7 @@ func (c *Client) GetGridSwitchOuiBasedVlan(ctx context.Context, omadacId string,
 
 // CreateSwitchOuiBasedVlanWithBody Create Switch oui based vlan
 //
-// Create Switch oui based vlan.
+// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11167,7 +10891,7 @@ func (c *Client) CreateSwitchOuiBasedVlanWithBody(ctx context.Context, omadacId 
 
 // CreateSwitchOuiBasedVlan Create Switch oui based vlan
 //
-// Create Switch oui based vlan.
+// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11184,37 +10908,9 @@ func (c *Client) CreateSwitchOuiBasedVlan(ctx context.Context, omadacId string, 
 	return c.Client.Do(req)
 }
 
-// GetWhetherAllSwitchSupportAutoAddVlan Get whether all switches support oui rule auto add vlan.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlan` operationId).
-func (c *Client) GetWhetherAllSwitchSupportAutoAddVlan(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherAllSwitchSupportAutoAddVlanRequest(c.Server, omadacId, siteId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EnableAutoAddVlan Enable the site and device auto add vlan.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlan` operationId).
-func (c *Client) EnableAutoAddVlan(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEnableAutoAddVlanRequest(c.Server, omadacId, siteId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetSwitchList Get switch list of supporting oui based vlan
+//
+// Get switch list of supporting oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/support-device (the `GetSwitchList` operationId).
 func (c *Client) GetSwitchList(ctx context.Context, omadacId string, siteId string, params *GetSwitchListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11229,122 +10925,9 @@ func (c *Client) GetSwitchList(ctx context.Context, omadacId string, siteId stri
 	return c.Client.Do(req)
 }
 
-// GetOuiBasedVlanSwitchList Get all oui based vlan switch list.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchList` operationId).
-func (c *Client) GetOuiBasedVlanSwitchList(ctx context.Context, omadacId string, siteId string, params *GetOuiBasedVlanSwitchListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOuiBasedVlanSwitchListRequest(c.Server, omadacId, siteId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequestWithBody(c.Server, omadacId, siteId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreation Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleCreation(ctx context.Context, omadacId string, siteId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequest(c.Server, omadacId, siteId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAllSupportAutoAddVlanSwitchList Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchList` operationId).
-func (c *Client) GetAllSupportAutoAddVlanSwitchList(ctx context.Context, omadacId string, siteId string, params *GetAllSupportAutoAddVlanSwitchListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAllSupportAutoAddVlanSwitchListRequest(c.Server, omadacId, siteId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBody(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequestWithBody(c.Server, omadacId, siteId, ouiBasedVlanId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModification Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleModification(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequest(c.Server, omadacId, siteId, ouiBasedVlanId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherSiteOpenAutoAddVlan Get whether site open oui rule auto add vlan.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlan` operationId).
-func (c *Client) GetWhetherSiteOpenAutoAddVlan(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherSiteOpenAutoAddVlanRequest(c.Server, omadacId, siteId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // DeleteSwitchOuiBasedVlan Delete Switch oui based vlan
 //
-// Delete Switch oui based vlan.
+// Delete Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/{ouiBasedVlanId} (the `DeleteSwitchOuiBasedVlan` operationId).
 func (c *Client) DeleteSwitchOuiBasedVlan(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11361,7 +10944,7 @@ func (c *Client) DeleteSwitchOuiBasedVlan(ctx context.Context, omadacId string, 
 
 // ModifySwitchOuiBasedVlanWithBody Modify Switch oui based vlan
 //
-// Modify Switch oui based vlan.
+// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11380,7 +10963,7 @@ func (c *Client) ModifySwitchOuiBasedVlanWithBody(ctx context.Context, omadacId 
 
 // ModifySwitchOuiBasedVlan Modify Switch oui based vlan
 //
-// Modify Switch oui based vlan.
+// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11399,6 +10982,8 @@ func (c *Client) ModifySwitchOuiBasedVlan(ctx context.Context, omadacId string, 
 
 // ModifyRuleIndexWithBody Drag and sort the QoS rules.
 //
+// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/modify-index (the `ModifyRuleIndex` operationId).
@@ -11415,6 +11000,8 @@ func (c *Client) ModifyRuleIndexWithBody(ctx context.Context, omadacId string, s
 }
 
 // ModifyRuleIndex Drag and sort the QoS rules.
+//
+// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11433,6 +11020,8 @@ func (c *Client) ModifyRuleIndex(ctx context.Context, omadacId string, siteId st
 
 // GetOswQosMode Get switch QoS mode.
 //
+// Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `GetOswQosMode` operationId).
 func (c *Client) GetOswQosMode(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOswQosModeRequest(c.Server, omadacId, siteId)
@@ -11447,6 +11036,8 @@ func (c *Client) GetOswQosMode(ctx context.Context, omadacId string, siteId stri
 }
 
 // ModifyOswQosModeWithBody Modify switch QoS mode.
+//
+// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11465,6 +11056,8 @@ func (c *Client) ModifyOswQosModeWithBody(ctx context.Context, omadacId string, 
 
 // ModifyOswQosMode Modify switch QoS mode.
 //
+// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `ModifyOswQosMode` operationId).
@@ -11482,6 +11075,8 @@ func (c *Client) ModifyOswQosMode(ctx context.Context, omadacId string, siteId s
 
 // GetQosRules Get switch QoS rules.
 //
+// Get switch QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule (the `GetQosRules` operationId).
 func (c *Client) GetQosRules(ctx context.Context, omadacId string, siteId string, params *GetQosRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetQosRulesRequest(c.Server, omadacId, siteId, params)
@@ -11496,6 +11091,8 @@ func (c *Client) GetQosRules(ctx context.Context, omadacId string, siteId string
 }
 
 // CreateQosRuleWithBody Create switch QoS rule.
+//
+// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -11514,6 +11111,8 @@ func (c *Client) CreateQosRuleWithBody(ctx context.Context, omadacId string, sit
 
 // CreateQosRule Create switch QoS rule.
 //
+// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule (the `CreateQosRule` operationId).
@@ -11530,6 +11129,8 @@ func (c *Client) CreateQosRule(ctx context.Context, omadacId string, siteId stri
 }
 
 // GetSelectedDeviceBriefInfoWithBody Get switch QoS selected device brief info.
+//
+// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11548,6 +11149,8 @@ func (c *Client) GetSelectedDeviceBriefInfoWithBody(ctx context.Context, omadacI
 
 // GetSelectedDeviceBriefInfo Get switch QoS selected device brief info.
 //
+// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/device-info (the `GetSelectedDeviceBriefInfo` operationId).
@@ -11565,6 +11168,8 @@ func (c *Client) GetSelectedDeviceBriefInfo(ctx context.Context, omadacId string
 
 // GetDscpMapping Get switch QoS dscp mapping.
 //
+// Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMapping` operationId).
 func (c *Client) GetDscpMapping(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDscpMappingRequest(c.Server, omadacId, siteId)
@@ -11579,6 +11184,8 @@ func (c *Client) GetDscpMapping(ctx context.Context, omadacId string, siteId str
 }
 
 // ModifyDscpMappingWithBody Modify switch QoS dscp mapping.
+//
+// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11597,6 +11204,8 @@ func (c *Client) ModifyDscpMappingWithBody(ctx context.Context, omadacId string,
 
 // ModifyDscpMapping Modify switch QoS dscp mapping.
 //
+// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `ModifyDscpMapping` operationId).
@@ -11614,6 +11223,8 @@ func (c *Client) ModifyDscpMapping(ctx context.Context, omadacId string, siteId 
 
 // GetSchedulerMapping Get switch QoS queue scheduling.
 //
+// Get switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/scheduler-mapping (the `GetSchedulerMapping` operationId).
 func (c *Client) GetSchedulerMapping(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSchedulerMappingRequest(c.Server, omadacId, siteId)
@@ -11628,6 +11239,8 @@ func (c *Client) GetSchedulerMapping(ctx context.Context, omadacId string, siteI
 }
 
 // ModifySchedulerMappingWithBody Modify switch QoS queue scheduling.
+//
+// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11646,6 +11259,8 @@ func (c *Client) ModifySchedulerMappingWithBody(ctx context.Context, omadacId st
 
 // ModifySchedulerMapping Modify switch QoS queue scheduling.
 //
+// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/scheduler-mapping (the `ModifySchedulerMapping` operationId).
@@ -11663,6 +11278,8 @@ func (c *Client) ModifySchedulerMapping(ctx context.Context, omadacId string, si
 
 // GetSelectableDevices Get switch QoS selectable devices.
 //
+// Get switch QoS selectable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/selectable-devices (the `GetSelectableDevices` operationId).
 func (c *Client) GetSelectableDevices(ctx context.Context, omadacId string, siteId string, params *GetSelectableDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSelectableDevicesRequest(c.Server, omadacId, siteId, params)
@@ -11678,6 +11295,8 @@ func (c *Client) GetSelectableDevices(ctx context.Context, omadacId string, site
 
 // GetAllSelectableDevices Get switch QoS all selectable device's mac.
 //
+// Get switch QoS all selectable device's mac.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/selectable-devices/all (the `GetAllSelectableDevices` operationId).
 func (c *Client) GetAllSelectableDevices(ctx context.Context, omadacId string, siteId string, params *GetAllSelectableDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllSelectableDevicesRequest(c.Server, omadacId, siteId, params)
@@ -11692,6 +11311,8 @@ func (c *Client) GetAllSelectableDevices(ctx context.Context, omadacId string, s
 }
 
 // ModifyQosRuleStatusWithBody Modify switch QoS rule's status.
+//
+// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -11710,6 +11331,8 @@ func (c *Client) ModifyQosRuleStatusWithBody(ctx context.Context, omadacId strin
 
 // ModifyQosRuleStatus Modify switch QoS rule's status.
 //
+// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/status/{qosRuleId} (the `ModifyQosRuleStatus` operationId).
@@ -11727,6 +11350,8 @@ func (c *Client) ModifyQosRuleStatus(ctx context.Context, omadacId string, siteI
 
 // DeleteQosRule Delete switch QoS rule.
 //
+// Delete switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `DeleteQosRule` operationId).
 func (c *Client) DeleteQosRule(ctx context.Context, omadacId string, siteId string, qosRuleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteQosRuleRequest(c.Server, omadacId, siteId, qosRuleId)
@@ -11741,6 +11366,8 @@ func (c *Client) DeleteQosRule(ctx context.Context, omadacId string, siteId stri
 }
 
 // ModifyQosRuleWithBody Modify switch QoS rule.
+//
+// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -11759,6 +11386,8 @@ func (c *Client) ModifyQosRuleWithBody(ctx context.Context, omadacId string, sit
 
 // ModifyQosRule Modify switch QoS rule.
 //
+// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `ModifyQosRule` operationId).
@@ -11776,6 +11405,8 @@ func (c *Client) ModifyQosRule(ctx context.Context, omadacId string, siteId stri
 
 // GetUpgradableDevices Get switch QoS upgradable devices.
 //
+// Get switch QoS upgradable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/upgradable-devices (the `GetUpgradableDevices` operationId).
 func (c *Client) GetUpgradableDevices(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUpgradableDevicesRequest(c.Server, omadacId, siteId)
@@ -11790,6 +11421,8 @@ func (c *Client) GetUpgradableDevices(ctx context.Context, omadacId string, site
 }
 
 // GetOswsDetailsWithBody Get the details of osws with given omadacid, siteid and macs and stackIds.
+//
+// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -11808,6 +11441,8 @@ func (c *Client) GetOswsDetailsWithBody(ctx context.Context, omadacId string, si
 
 // GetOswsDetails Get the details of osws with given omadacid, siteid and macs and stackIds.
 //
+// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/details (the `GetOswsDetails` operationId).
@@ -11825,7 +11460,7 @@ func (c *Client) GetOswsDetails(ctx context.Context, omadacId string, siteId str
 
 // GetESInfo Get switch info (Agile Series)
 //
-// Get Agile Series switch info.
+// Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac} (the `GetESInfo` operationId).
 func (c *Client) GetESInfo(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11842,7 +11477,7 @@ func (c *Client) GetESInfo(ctx context.Context, omadacId string, siteId string, 
 
 // ModifyESLoopbackControlWithBody Modify switch loopback control (Agile Series)
 //
-// Modify Agile Series switch loopback control.
+// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11861,7 +11496,7 @@ func (c *Client) ModifyESLoopbackControlWithBody(ctx context.Context, omadacId s
 
 // ModifyESLoopbackControl Modify switch loopback control (Agile Series)
 //
-// Modify Agile Series switch loopback control.
+// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11880,7 +11515,7 @@ func (c *Client) ModifyESLoopbackControl(ctx context.Context, omadacId string, s
 
 // GetESGeneralConfig Get switch general config (Agile Series )
 //
-// Get Agile Series switch general config.
+// Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/general-config (the `GetESGeneralConfig` operationId).
 func (c *Client) GetESGeneralConfig(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11897,7 +11532,7 @@ func (c *Client) GetESGeneralConfig(ctx context.Context, omadacId string, siteId
 
 // ModifyESGeneralConfigWithBody Modify switch general config (Agile Series)
 //
-// Modify Agile Series switch general config.
+// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11916,7 +11551,7 @@ func (c *Client) ModifyESGeneralConfigWithBody(ctx context.Context, omadacId str
 
 // ModifyESGeneralConfig Modify switch general config (Agile Series)
 //
-// Modify Agile Series switch general config.
+// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11935,7 +11570,7 @@ func (c *Client) ModifyESGeneralConfig(ctx context.Context, omadacId string, sit
 
 // GetESNetworkOverview Query Agile Series switch valid network
 //
-// Query Agile Series switch valid network.
+// Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39748  -  This request is only for the Agile Series Switch.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/network-overview (the `GetESNetworkOverview` operationId).
 func (c *Client) GetESNetworkOverview(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11952,7 +11587,7 @@ func (c *Client) GetESNetworkOverview(ctx context.Context, omadacId string, site
 
 // GetBatchSwitchExistNetworksWithBody Get the networks intersections existing on multiple switches
 //
-// Get the networks intersections existing on multiple switches.
+// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -11971,7 +11606,7 @@ func (c *Client) GetBatchSwitchExistNetworksWithBody(ctx context.Context, omadac
 
 // GetBatchSwitchExistNetworks Get the networks intersections existing on multiple switches
 //
-// Get the networks intersections existing on multiple switches.
+// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11990,7 +11625,7 @@ func (c *Client) GetBatchSwitchExistNetworks(ctx context.Context, omadacId strin
 
 // ClearOswPortCountersWithBody Clear the switches ports counters
 //
-// Clear the switches ports counters.
+// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12009,7 +11644,7 @@ func (c *Client) ClearOswPortCountersWithBody(ctx context.Context, omadacId stri
 
 // ClearOswPortCounters Clear the switches ports counters
 //
-// Clear the switches ports counters.
+// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12028,7 +11663,7 @@ func (c *Client) ClearOswPortCounters(ctx context.Context, omadacId string, site
 
 // BatchModifySwitchesPortLagWithBody Batch modify switches ports and lags
 //
-// Batch modify switches ports and lags.
+// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12047,7 +11682,7 @@ func (c *Client) BatchModifySwitchesPortLagWithBody(ctx context.Context, omadacI
 
 // BatchModifySwitchesPortLag Batch modify switches ports and lags
 //
-// Batch modify switches ports and lags.
+// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12066,7 +11701,7 @@ func (c *Client) BatchModifySwitchesPortLag(ctx context.Context, omadacId string
 
 // DeletePortTagWithBody Delete an existing switch port label
 //
-// Delete an existing switch port label.
+// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12085,7 +11720,7 @@ func (c *Client) DeletePortTagWithBody(ctx context.Context, omadacId string, sit
 
 // DeletePortTag Delete an existing switch port label
 //
-// Delete an existing switch port label.
+// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12104,7 +11739,7 @@ func (c *Client) DeletePortTag(ctx context.Context, omadacId string, siteId stri
 
 // GetPortTags Get switch port label list
 //
-// Get switch port label list.
+// Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag (the `GetPortTags` operationId).
 func (c *Client) GetPortTags(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12121,7 +11756,7 @@ func (c *Client) GetPortTags(ctx context.Context, omadacId string, siteId string
 
 // ModifyPortTagWithBody Modify an existing switch port label
 //
-// Modify an existing switch port label.
+// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12140,7 +11775,7 @@ func (c *Client) ModifyPortTagWithBody(ctx context.Context, omadacId string, sit
 
 // ModifyPortTag Modify an existing switch port label
 //
-// Modify an existing switch port label.
+// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12159,7 +11794,7 @@ func (c *Client) ModifyPortTag(ctx context.Context, omadacId string, siteId stri
 
 // AddPortTagWithBody Create new switch port label
 //
-// Create new switch port label.
+// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12178,7 +11813,7 @@ func (c *Client) AddPortTagWithBody(ctx context.Context, omadacId string, siteId
 
 // AddPortTag Create new switch port label
 //
-// Create new switch port label.
+// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12197,7 +11832,7 @@ func (c *Client) AddPortTag(ctx context.Context, omadacId string, siteId string,
 
 // GetGridSwitchesPortsCounters Get the switches ports counters information
 //
-// Get the switches ports information.
+// Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/counters (the `GetGridSwitchesPortsCounters` operationId).
 func (c *Client) GetGridSwitchesPortsCounters(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchesPortsCountersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12214,7 +11849,7 @@ func (c *Client) GetGridSwitchesPortsCounters(ctx context.Context, omadacId stri
 
 // GetGridSwitchesPortsOverview Get the switches ports overview
 //
-// Get the switches ports overview.
+// Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/overview (the `GetGridSwitchesPortsOverview` operationId).
 func (c *Client) GetGridSwitchesPortsOverview(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchesPortsOverviewParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12231,7 +11866,7 @@ func (c *Client) GetGridSwitchesPortsOverview(ctx context.Context, omadacId stri
 
 // GetGridSwitchesPortsPoe Get the switches ports poe information
 //
-// Get the switches ports poe information.
+// Get the switches ports poe information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/poe-info (the `GetGridSwitchesPortsPoe` operationId).
 func (c *Client) GetGridSwitchesPortsPoe(ctx context.Context, omadacId string, siteId string, params *GetGridSwitchesPortsPoeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12248,7 +11883,7 @@ func (c *Client) GetGridSwitchesPortsPoe(ctx context.Context, omadacId string, s
 
 // GetBatchSelectOswDetailsViewWithBody Get the switches and ports detail in batches
 //
-// Get the switches and ports detail in batches.
+// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -12267,7 +11902,7 @@ func (c *Client) GetBatchSelectOswDetailsViewWithBody(ctx context.Context, omada
 
 // GetBatchSelectOswDetailsView Get the switches and ports detail in batches
 //
-// Get the switches and ports detail in batches.
+// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12286,7 +11921,7 @@ func (c *Client) GetBatchSelectOswDetailsView(ctx context.Context, omadacId stri
 
 // GetOswDetailInfoListForPortsView Get the switches detail for ports view
 //
-// Get the switches detail for ports view.
+// Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/switch-detail (the `GetOswDetailInfoListForPortsView` operationId).
 func (c *Client) GetOswDetailInfoListForPortsView(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12303,7 +11938,7 @@ func (c *Client) GetOswDetailInfoListForPortsView(ctx context.Context, omadacId 
 
 // GetBatchRpvstInstancesWithBody Get Batch Rpvst Instances
 //
-// Get Batch Rpvst Instances.
+// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -12322,7 +11957,7 @@ func (c *Client) GetBatchRpvstInstancesWithBody(ctx context.Context, omadacId st
 
 // GetBatchRpvstInstances Get Batch Rpvst Instances
 //
-// Get Batch Rpvst Instances.
+// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12341,6 +11976,8 @@ func (c *Client) GetBatchRpvstInstances(ctx context.Context, omadacId string, si
 
 // GetOswsSupportArpDetect Get the paging query for the osws that support arp detect.
 //
+// Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/supportArpDetect (the `GetOswsSupportArpDetect` operationId).
 func (c *Client) GetOswsSupportArpDetect(ctx context.Context, omadacId string, siteId string, params *GetOswsSupportArpDetectParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOswsSupportArpDetectRequest(c.Server, omadacId, siteId, params)
@@ -12355,6 +11992,8 @@ func (c *Client) GetOswsSupportArpDetect(ctx context.Context, omadacId string, s
 }
 
 // GetOswsSupportDhcpSnoop Get the paging query for the osws that support dhcp snoop.
+//
+// Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/supportDhcpSnoop (the `GetOswsSupportDhcpSnoop` operationId).
 func (c *Client) GetOswsSupportDhcpSnoop(ctx context.Context, omadacId string, siteId string, params *GetOswsSupportDhcpSnoopParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12371,7 +12010,7 @@ func (c *Client) GetOswsSupportDhcpSnoop(ctx context.Context, omadacId string, s
 
 // GetSwitchInfo Get switch info
 //
-// Get switch info.
+// Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac} (the `GetSwitchInfo` operationId).
 func (c *Client) GetSwitchInfo(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12388,7 +12027,7 @@ func (c *Client) GetSwitchInfo(ctx context.Context, omadacId string, siteId stri
 
 // ModifyLoopbackControlWithBody Modify switch loopback control
 //
-// Modify switch loopback control.
+// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12407,7 +12046,7 @@ func (c *Client) ModifyLoopbackControlWithBody(ctx context.Context, omadacId str
 
 // ModifyLoopbackControl Modify switch loopback control
 //
-// Modify switch loopback control.
+// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12426,6 +12065,8 @@ func (c *Client) ModifyLoopbackControl(ctx context.Context, omadacId string, sit
 
 // GetOswDDMInfo Get osw ddm info.
 //
+// Get osw ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ddm/info (the `GetOswDDMInfo` operationId).
 func (c *Client) GetOswDDMInfo(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOswDDMInfoRequest(c.Server, omadacId, siteId, switchMac)
@@ -12441,7 +12082,7 @@ func (c *Client) GetOswDDMInfo(ctx context.Context, omadacId string, siteId stri
 
 // GetGridDhcpUserList Get switch dhcp user list
 //
-// Get switch dhcp user list.
+// Get switch dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/dhcp/user-list (the `GetGridDhcpUserList` operationId).
 func (c *Client) GetGridDhcpUserList(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridDhcpUserListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12458,7 +12099,7 @@ func (c *Client) GetGridDhcpUserList(ctx context.Context, omadacId string, siteI
 
 // GetSwitchExistNetworks Get the networks existing on the switch
 //
-// Get the networks existing on the switch.
+// Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/exist-network (the `GetSwitchExistNetworks` operationId).
 func (c *Client) GetSwitchExistNetworks(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12475,7 +12116,7 @@ func (c *Client) GetSwitchExistNetworks(ctx context.Context, omadacId string, si
 
 // GetGeneralConfig Get switch general config
 //
-// Get switch general config.
+// Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/general-config (the `GetGeneralConfig` operationId).
 func (c *Client) GetGeneralConfig(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12492,7 +12133,7 @@ func (c *Client) GetGeneralConfig(ctx context.Context, omadacId string, siteId s
 
 // ModifyGeneralConfigWithBody Modify switch general config
 //
-// Modify switch general config.
+// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12511,7 +12152,7 @@ func (c *Client) ModifyGeneralConfigWithBody(ctx context.Context, omadacId strin
 
 // ModifyGeneralConfig Modify switch general config
 //
-// Modify switch general config.
+// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12530,7 +12171,7 @@ func (c *Client) ModifyGeneralConfig(ctx context.Context, omadacId string, siteI
 
 // ListSwitchInterfaces List Switch Interfaces
 //
-// List Switch Interfaces, include VLAN Interface and Loopback Interface.
+// List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces (the `ListSwitchInterfaces` operationId).
 func (c *Client) ListSwitchInterfaces(ctx context.Context, omadacId string, siteId string, switchMac string, params *ListSwitchInterfacesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12547,7 +12188,7 @@ func (c *Client) ListSwitchInterfaces(ctx context.Context, omadacId string, site
 
 // ListSwitchBriefInterfaces List Switch Brief Interfaces
 //
-// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/brief (the `ListSwitchBriefInterfaces` operationId).
 func (c *Client) ListSwitchBriefInterfaces(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12564,7 +12205,7 @@ func (c *Client) ListSwitchBriefInterfaces(ctx context.Context, omadacId string,
 
 // ModifyPmtudStatus1WithBody Modify Path MTU Discovery
 //
-// modify Path MTU Discovery.
+// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -12583,7 +12224,7 @@ func (c *Client) ModifyPmtudStatus1WithBody(ctx context.Context, omadacId string
 
 // ModifyPmtudStatus1 Modify Path MTU Discovery
 //
-// modify Path MTU Discovery.
+// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12602,7 +12243,7 @@ func (c *Client) ModifyPmtudStatus1(ctx context.Context, omadacId string, siteId
 
 // GetL3SwitchUsedSdmNum Get the used sdm template num on the campus series switches
 //
-// Get the used template num on the campus series switches.
+// Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/l3-sdm-used (the `GetL3SwitchUsedSdmNum` operationId).
 func (c *Client) GetL3SwitchUsedSdmNum(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12619,7 +12260,7 @@ func (c *Client) GetL3SwitchUsedSdmNum(ctx context.Context, omadacId string, sit
 
 // DeleteSwitchLag Delete switch lag
 //
-// Delete switch lag.
+// Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} (the `DeleteSwitchLag` operationId).
 func (c *Client) DeleteSwitchLag(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12636,7 +12277,7 @@ func (c *Client) DeleteSwitchLag(ctx context.Context, omadacId string, siteId st
 
 // ModifySwitchLagWithBody Modify switch lag
 //
-// Modify switch lag.
+// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12655,7 +12296,7 @@ func (c *Client) ModifySwitchLagWithBody(ctx context.Context, omadacId string, s
 
 // ModifySwitchLag Modify switch lag
 //
-// Modify switch lag.
+// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12674,7 +12315,7 @@ func (c *Client) ModifySwitchLag(ctx context.Context, omadacId string, siteId st
 
 // GetGridLldpNeighborTable Get switch lldp neighbor table
 //
-// Get switch lldp neighbor table.
+// Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lldp-neighbors (the `GetGridLldpNeighborTable` operationId).
 func (c *Client) GetGridLldpNeighborTable(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridLldpNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12691,7 +12332,7 @@ func (c *Client) GetGridLldpNeighborTable(ctx context.Context, omadacId string, 
 
 // CreateLoopbackInterfaceWithBody Create Loopback Interface
 //
-// Create Loopback Interface.
+// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -12710,7 +12351,7 @@ func (c *Client) CreateLoopbackInterfaceWithBody(ctx context.Context, omadacId s
 
 // CreateLoopbackInterface Create Loopback Interface
 //
-// Create Loopback Interface.
+// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12729,7 +12370,7 @@ func (c *Client) CreateLoopbackInterface(ctx context.Context, omadacId string, s
 
 // DeleteLoopbackInterface Delete Loopback Interface
 //
-// Delete Loopback Interface.
+// Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface/{loopbackInterfaceId} (the `DeleteLoopbackInterface` operationId).
 func (c *Client) DeleteLoopbackInterface(ctx context.Context, omadacId string, siteId string, switchMac string, loopbackInterfaceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12746,7 +12387,7 @@ func (c *Client) DeleteLoopbackInterface(ctx context.Context, omadacId string, s
 
 // ModfiyLoopbackInterfaceWithBody Modify Loopback Interface
 //
-// Modify Loopback Interface.
+// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -12765,7 +12406,7 @@ func (c *Client) ModfiyLoopbackInterfaceWithBody(ctx context.Context, omadacId s
 
 // ModfiyLoopbackInterface Modify Loopback Interface
 //
-// Modify Loopback Interface.
+// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12784,7 +12425,7 @@ func (c *Client) ModfiyLoopbackInterface(ctx context.Context, omadacId string, s
 
 // BatchModifySwitchPortWithBody Batch modify switch port
 //
-// Batch modify switch port.
+// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12803,7 +12444,7 @@ func (c *Client) BatchModifySwitchPortWithBody(ctx context.Context, omadacId str
 
 // BatchModifySwitchPort Batch modify switch port
 //
-// Batch modify switch port.
+// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12822,7 +12463,7 @@ func (c *Client) BatchModifySwitchPort(ctx context.Context, omadacId string, sit
 
 // BatchSetNameForGivenPorts1WithBody Batch set name for given ports
 //
-// Batch set name for given ports.
+// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12841,7 +12482,7 @@ func (c *Client) BatchSetNameForGivenPorts1WithBody(ctx context.Context, omadacI
 
 // BatchSetNameForGivenPorts1 Batch set name for given ports
 //
-// Batch set name for given ports.
+// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12860,7 +12501,7 @@ func (c *Client) BatchSetNameForGivenPorts1(ctx context.Context, omadacId string
 
 // BatchSetPoeModeForGivenPorts1WithBody Batch set poe mode for given ports
 //
-// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12879,7 +12520,7 @@ func (c *Client) BatchSetPoeModeForGivenPorts1WithBody(ctx context.Context, omad
 
 // BatchSetPoeModeForGivenPorts1 Batch set poe mode for given ports
 //
-// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12898,6 +12539,8 @@ func (c *Client) BatchSetPoeModeForGivenPorts1(ctx context.Context, omadacId str
 
 // BatchPortPoERecoveryWithBody Switch port poe recovery.
 //
+// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-recovery (the `BatchPortPoERecovery` operationId).
@@ -12914,6 +12557,8 @@ func (c *Client) BatchPortPoERecoveryWithBody(ctx context.Context, omadacId stri
 }
 
 // BatchPortPoERecovery Switch port poe recovery.
+//
+// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12932,7 +12577,7 @@ func (c *Client) BatchPortPoERecovery(ctx context.Context, omadacId string, site
 
 // BatchSetProfileOverrideForGivenPorts1WithBody Batch set profile-override for given ports
 //
-// Batch set profile-override for given ports.
+// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12951,7 +12596,7 @@ func (c *Client) BatchSetProfileOverrideForGivenPorts1WithBody(ctx context.Conte
 
 // BatchSetProfileOverrideForGivenPorts1 Batch set profile-override for given ports
 //
-// Batch set profile-override for given ports.
+// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12970,7 +12615,7 @@ func (c *Client) BatchSetProfileOverrideForGivenPorts1(ctx context.Context, omad
 
 // BatchSetPortStatusForGivenPorts1WithBody Batch set status for given ports
 //
-// Batch set status for given ports.
+// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12989,7 +12634,7 @@ func (c *Client) BatchSetPortStatusForGivenPorts1WithBody(ctx context.Context, o
 
 // BatchSetPortStatusForGivenPorts1 Batch set status for given ports
 //
-// Batch set status for given ports.
+// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13008,6 +12653,8 @@ func (c *Client) BatchSetPortStatusForGivenPorts1(ctx context.Context, omadacId 
 
 // ListSwitchNetworks Query switch vlan interface infos.
 //
+// Query switch vlan interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-44402  -  Device template does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `ListSwitchNetworks` operationId).
 func (c *Client) ListSwitchNetworks(ctx context.Context, omadacId string, siteId string, switchMac string, params *ListSwitchNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListSwitchNetworksRequest(c.Server, omadacId, siteId, switchMac, params)
@@ -13022,6 +12669,8 @@ func (c *Client) ListSwitchNetworks(ctx context.Context, omadacId string, siteId
 }
 
 // BatchApplySwitchNetworkWithBody Batch modify switch vlan interfaces.
+//
+// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -13040,6 +12689,8 @@ func (c *Client) BatchApplySwitchNetworkWithBody(ctx context.Context, omadacId s
 
 // BatchApplySwitchNetwork Batch modify switch vlan interfaces.
 //
+// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `BatchApplySwitchNetwork` operationId).
@@ -13057,7 +12708,7 @@ func (c *Client) BatchApplySwitchNetwork(ctx context.Context, omadacId string, s
 
 // GetGridPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
 //
-// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.
+// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks-detail (the `GetGridPortAndLagNetworksDetail` operationId).
 func (c *Client) GetGridPortAndLagNetworksDetail(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridPortAndLagNetworksDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13073,6 +12724,8 @@ func (c *Client) GetGridPortAndLagNetworksDetail(ctx context.Context, omadacId s
 }
 
 // ModifySwitchNetworkWithBody Modify switch network config.
+//
+// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13091,6 +12744,8 @@ func (c *Client) ModifySwitchNetworkWithBody(ctx context.Context, omadacId strin
 
 // ModifySwitchNetwork Modify switch network config.
 //
+// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks/{networkId} (the `ModifySwitchNetwork` operationId).
@@ -13108,7 +12763,7 @@ func (c *Client) ModifySwitchNetwork(ctx context.Context, omadacId string, siteI
 
 // GetGridOspfNeighborTable Get switch ospf neighbor table
 //
-// Get switch ospf neighbor table.
+// Get switch ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ospf-neighbors (the `GetGridOspfNeighborTable` operationId).
 func (c *Client) GetGridOspfNeighborTable(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridOspfNeighborTableParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13125,7 +12780,7 @@ func (c *Client) GetGridOspfNeighborTable(ctx context.Context, omadacId string, 
 
 // GetGridPortAndLagNetworks1 Get the networks used on switch's ports and LAGs
 //
-// Get the networks used on switch's ports and LAGs.
+// Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks (the `GetGridPortAndLagNetworks1` operationId).
 func (c *Client) GetGridPortAndLagNetworks1(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridPortAndLagNetworks1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13142,7 +12797,7 @@ func (c *Client) GetGridPortAndLagNetworks1(ctx context.Context, omadacId string
 
 // GetPortAndLagNetwork1 Get the switch's ports and LAGs that the network affects
 //
-// Get the switch's ports and LAGs that the network affects.
+// Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks/{networkId}/vlan/{vlan} (the `GetPortAndLagNetwork1` operationId).
 func (c *Client) GetPortAndLagNetwork1(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13159,7 +12814,7 @@ func (c *Client) GetPortAndLagNetwork1(ctx context.Context, omadacId string, sit
 
 // ModifySwitchPortWithBody Modify switch port
 //
-// Modify switch port.
+// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13178,7 +12833,7 @@ func (c *Client) ModifySwitchPortWithBody(ctx context.Context, omadacId string, 
 
 // ModifySwitchPort Modify switch port
 //
-// Modify switch port.
+// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13197,7 +12852,7 @@ func (c *Client) ModifySwitchPort(ctx context.Context, omadacId string, siteId s
 
 // SetNameForGivenPort1WithBody Set name for given port
 //
-// Set name for given port.
+// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13216,7 +12871,7 @@ func (c *Client) SetNameForGivenPort1WithBody(ctx context.Context, omadacId stri
 
 // SetNameForGivenPort1 Set name for given port
 //
-// Set name for given port.
+// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13235,7 +12890,7 @@ func (c *Client) SetNameForGivenPort1(ctx context.Context, omadacId string, site
 
 // SetPoeModeForGivenPort1WithBody Set poe mode for given port
 //
-// Set poe mode for given port. Please enable profile override first to use this interface.
+// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13254,7 +12909,7 @@ func (c *Client) SetPoeModeForGivenPort1WithBody(ctx context.Context, omadacId s
 
 // SetPoeModeForGivenPort1 Set poe mode for given port
 //
-// Set poe mode for given port. Please enable profile override first to use this interface.
+// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13273,7 +12928,7 @@ func (c *Client) SetPoeModeForGivenPort1(ctx context.Context, omadacId string, s
 
 // SetProfileForGivenPort1WithBody Set profile for given port
 //
-// Set profile for given port.
+// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13292,7 +12947,7 @@ func (c *Client) SetProfileForGivenPort1WithBody(ctx context.Context, omadacId s
 
 // SetProfileForGivenPort1 Set profile for given port
 //
-// Set profile for given port.
+// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13311,7 +12966,7 @@ func (c *Client) SetProfileForGivenPort1(ctx context.Context, omadacId string, s
 
 // SetProfileOverrideForGivenPort1WithBody Set profile-override for given port
 //
-// Set profile-override for given port.
+// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13330,7 +12985,7 @@ func (c *Client) SetProfileOverrideForGivenPort1WithBody(ctx context.Context, om
 
 // SetProfileOverrideForGivenPort1 Set profile-override for given port
 //
-// Set profile-override for given port.
+// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13349,7 +13004,7 @@ func (c *Client) SetProfileOverrideForGivenPort1(ctx context.Context, omadacId s
 
 // SetPortModeForGivenPort1WithBody Set port status for given port
 //
-// Set port status for given port.
+// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13368,7 +13023,7 @@ func (c *Client) SetPortModeForGivenPort1WithBody(ctx context.Context, omadacId 
 
 // SetPortModeForGivenPort1 Set port status for given port
 //
-// Set port status for given port.
+// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13387,7 +13042,7 @@ func (c *Client) SetPortModeForGivenPort1(ctx context.Context, omadacId string, 
 
 // GetRpvstInstances Get Rpvst Instances
 //
-// Get Rpvst Instances.
+// Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/rpvst-instances (the `GetRpvstInstances` operationId).
 func (c *Client) GetRpvstInstances(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13404,7 +13059,7 @@ func (c *Client) GetRpvstInstances(ctx context.Context, omadacId string, siteId 
 
 // GetSwitchUsedSdmNum Get the used sdm template num on the switch
 //
-// Get the used template num on the switch.
+// Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/sdm-used (the `GetSwitchUsedSdmNum` operationId).
 func (c *Client) GetSwitchUsedSdmNum(ctx context.Context, omadacId string, siteId string, switchMac string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13421,7 +13076,7 @@ func (c *Client) GetSwitchUsedSdmNum(ctx context.Context, omadacId string, siteI
 
 // GetGridStaticRouting Get grid switch staticRouting
 //
-// Get grid switch staticRouting.
+// Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings (the `GetGridStaticRouting` operationId).
 func (c *Client) GetGridStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridStaticRoutingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13438,7 +13093,7 @@ func (c *Client) GetGridStaticRouting(ctx context.Context, omadacId string, site
 
 // CreateStaticRoutingWithBody Create switch staticRouting
 //
-// Create switch staticRouting.
+// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -13457,7 +13112,7 @@ func (c *Client) CreateStaticRoutingWithBody(ctx context.Context, omadacId strin
 
 // CreateStaticRouting Create switch staticRouting
 //
-// Create switch staticRouting.
+// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13476,7 +13131,7 @@ func (c *Client) CreateStaticRouting(ctx context.Context, omadacId string, siteI
 
 // DeleteStaticRouting Delete switch staticRouting
 //
-// Delete switch staticRouting.
+// Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings/{staticRoutingId} (the `DeleteStaticRouting` operationId).
 func (c *Client) DeleteStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13493,7 +13148,7 @@ func (c *Client) DeleteStaticRouting(ctx context.Context, omadacId string, siteI
 
 // ModifyStaticRoutingWithBody Modify switch staticRouting
 //
-// Modify switch staticRouting.
+// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -13512,7 +13167,7 @@ func (c *Client) ModifyStaticRoutingWithBody(ctx context.Context, omadacId strin
 
 // ModifyStaticRouting Modify switch staticRouting
 //
-// Modify switch staticRouting.
+// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13531,7 +13186,7 @@ func (c *Client) ModifyStaticRouting(ctx context.Context, omadacId string, siteI
 
 // GetStpInstancesDetailWithBody Get StpInstanceDetail
 //
-// Get StpInstanceDetail.
+// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -13550,7 +13205,7 @@ func (c *Client) GetStpInstancesDetailWithBody(ctx context.Context, omadacId str
 
 // GetStpInstancesDetail Get StpInstanceDetail
 //
-// Get StpInstanceDetail.
+// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13569,7 +13224,7 @@ func (c *Client) GetStpInstancesDetail(ctx context.Context, omadacId string, sit
 
 // GetGridVrf Get the vrfs on the switch
 //
-// Get the vrfs on the switch.
+// Get the vrfs on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs (the `GetGridVrf` operationId).
 func (c *Client) GetGridVrf(ctx context.Context, omadacId string, siteId string, switchMac string, params *GetGridVrfParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13586,7 +13241,7 @@ func (c *Client) GetGridVrf(ctx context.Context, omadacId string, siteId string,
 
 // CreateOswVrfWithBody Create new vrf
 //
-// Create new vrf.
+// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13605,7 +13260,7 @@ func (c *Client) CreateOswVrfWithBody(ctx context.Context, omadacId string, site
 
 // CreateOswVrf Create new vrf
 //
-// Create new vrf.
+// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13624,7 +13279,7 @@ func (c *Client) CreateOswVrf(ctx context.Context, omadacId string, siteId strin
 
 // DeleteOswVrf Delete vrf
 //
-// Delete vrf.
+// Delete vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs/{vrfId} (the `DeleteOswVrf` operationId).
 func (c *Client) DeleteOswVrf(ctx context.Context, omadacId string, siteId string, switchMac string, vrfId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13641,7 +13296,7 @@ func (c *Client) DeleteOswVrf(ctx context.Context, omadacId string, siteId strin
 
 // ModifyOswVrfWithBody Modify vrf
 //
-// Modify vrf.
+// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13660,7 +13315,7 @@ func (c *Client) ModifyOswVrfWithBody(ctx context.Context, omadacId string, site
 
 // ModifyOswVrf Modify vrf
 //
-// Modify vrf.
+// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13679,7 +13334,7 @@ func (c *Client) ModifyOswVrf(ctx context.Context, omadacId string, siteId strin
 
 // GetGridApOuiBasedVlanTemplate Get Ap oui based vlan template list
 //
-// Get Ap oui based vlan template list.
+// Get Ap oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ap-oui-rules (the `GetGridApOuiBasedVlanTemplate` operationId).
 func (c *Client) GetGridApOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridApOuiBasedVlanTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13696,7 +13351,7 @@ func (c *Client) GetGridApOuiBasedVlanTemplate(ctx context.Context, omadacId str
 
 // CreateApOuiBasedVlanTemplateWithBody Create Ap oui based vlan template
 //
-// Create Ap oui based vlan template.
+// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13715,7 +13370,7 @@ func (c *Client) CreateApOuiBasedVlanTemplateWithBody(ctx context.Context, omada
 
 // CreateApOuiBasedVlanTemplate Create Ap oui based vlan template
 //
-// Create Ap oui based vlan template.
+// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13734,7 +13389,7 @@ func (c *Client) CreateApOuiBasedVlanTemplate(ctx context.Context, omadacId stri
 
 // DeleteApOuiBasedVlanTemplate Delete Ap oui based vlan template
 //
-// Delete Ap oui based vlan template.
+// Delete Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ap-oui-rules/{ouiBasedVlanId} (the `DeleteApOuiBasedVlanTemplate` operationId).
 func (c *Client) DeleteApOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13751,7 +13406,7 @@ func (c *Client) DeleteApOuiBasedVlanTemplate(ctx context.Context, omadacId stri
 
 // ModifyApOuiBasedVlanTemplateWithBody Modify Ap oui based vlan template
 //
-// Modify Ap oui based vlan template.
+// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13770,7 +13425,7 @@ func (c *Client) ModifyApOuiBasedVlanTemplateWithBody(ctx context.Context, omada
 
 // ModifyApOuiBasedVlanTemplate Modify Ap oui based vlan template
 //
-// Modify Ap oui based vlan template.
+// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13789,6 +13444,8 @@ func (c *Client) ModifyApOuiBasedVlanTemplate(ctx context.Context, omadacId stri
 
 // GetOswForGivenLanNetworkIdAndVlanTemplate Get the paging query for the osw templates with given network id and vlan
 //
+// Get the paging query for the osw templates with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlanTemplate` operationId).
 func (c *Client) GetOswForGivenLanNetworkIdAndVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, networkId string, vlan string, params *GetOswForGivenLanNetworkIdAndVlanTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOswForGivenLanNetworkIdAndVlanTemplateRequest(c.Server, omadacId, siteTemplateId, networkId, vlan, params)
@@ -13804,7 +13461,7 @@ func (c *Client) GetOswForGivenLanNetworkIdAndVlanTemplate(ctx context.Context, 
 
 // GetGridSwitchOuiBasedVlanTemplate Get Switch oui based vlan template list
 //
-// Get Switch oui based vlan template list.
+// Get Switch oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules (the `GetGridSwitchOuiBasedVlanTemplate` operationId).
 func (c *Client) GetGridSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridSwitchOuiBasedVlanTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13821,7 +13478,7 @@ func (c *Client) GetGridSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId
 
 // CreateSwitchOuiBasedVlanTemplateWithBody Create Switch oui based vlan template
 //
-// Create Switch oui based vlan template.
+// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13840,7 +13497,7 @@ func (c *Client) CreateSwitchOuiBasedVlanTemplateWithBody(ctx context.Context, o
 
 // CreateSwitchOuiBasedVlanTemplate Create Switch oui based vlan template
 //
-// Create Switch oui based vlan template.
+// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13857,152 +13514,9 @@ func (c *Client) CreateSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId 
 	return c.Client.Do(req)
 }
 
-// GetWhetherAllSwitchSupportAutoAddVlanTemplate Get whether all switches template support oui rule auto add vlan.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlanTemplate` operationId).
-func (c *Client) GetWhetherAllSwitchSupportAutoAddVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherAllSwitchSupportAutoAddVlanTemplateRequest(c.Server, omadacId, siteTemplateId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EnableAutoAddVlanTemplate Enable the site template and device auto add vlan.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlanTemplate` operationId).
-func (c *Client) EnableAutoAddVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEnableAutoAddVlanTemplateRequest(c.Server, omadacId, siteTemplateId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOuiBasedVlanSwitchListTemplate Get all oui based vlan switch template list.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchListTemplate` operationId).
-func (c *Client) GetOuiBasedVlanSwitchListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetOuiBasedVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOuiBasedVlanSwitchListTemplateRequest(c.Server, omadacId, siteTemplateId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBody(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequestWithBody(c.Server, omadacId, siteTemplateId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate(ctx context.Context, omadacId string, siteTemplateId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequest(c.Server, omadacId, siteTemplateId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAllSupportAutoAddVlanSwitchListTemplate Get switch template list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchListTemplate` operationId).
-func (c *Client) GetAllSupportAutoAddVlanSwitchListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetAllSupportAutoAddVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAllSupportAutoAddVlanSwitchListTemplateRequest(c.Server, omadacId, siteTemplateId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBody Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBody(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequestWithBody(c.Server, omadacId, siteTemplateId, ouiBasedVlanId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-func (c *Client) GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequest(c.Server, omadacId, siteTemplateId, ouiBasedVlanId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWhetherSiteOpenAutoAddVlanTemplate Get whether site template open oui rule auto add vlan.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlanTemplate` operationId).
-func (c *Client) GetWhetherSiteOpenAutoAddVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWhetherSiteOpenAutoAddVlanTemplateRequest(c.Server, omadacId, siteTemplateId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // DeleteSwitchOuiBasedVlanTemplate Delete Switch oui based vlan template
 //
-// Delete Switch oui based vlan template.
+// Delete Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/{ouiBasedVlanId} (the `DeleteSwitchOuiBasedVlanTemplate` operationId).
 func (c *Client) DeleteSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14019,7 +13533,7 @@ func (c *Client) DeleteSwitchOuiBasedVlanTemplate(ctx context.Context, omadacId 
 
 // ModifySwitchOuiBasedVlanTemplateWithBody Modify Switch oui based vlan template
 //
-// Modify Switch oui based vlan template.
+// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14038,7 +13552,7 @@ func (c *Client) ModifySwitchOuiBasedVlanTemplateWithBody(ctx context.Context, o
 
 // ModifySwitchOuiBasedVlanTemplate Modify Switch oui based vlan template
 //
-// Modify Switch oui based vlan template.
+// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14057,6 +13571,8 @@ func (c *Client) ModifySwitchOuiBasedVlanTemplate(ctx context.Context, omadacId 
 
 // GetDscpMappingTemplate Get switch QoS dscp mapping in site template.
 //
+// Get switch QoS dscp mapping in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMappingTemplate` operationId).
 func (c *Client) GetDscpMappingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDscpMappingTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -14071,6 +13587,8 @@ func (c *Client) GetDscpMappingTemplate(ctx context.Context, omadacId string, si
 }
 
 // GetOswsDetailsTemplateWithBody Get the details of osw templates with given omadacid, siteid and macs and stackIds.
+//
+// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -14089,6 +13607,8 @@ func (c *Client) GetOswsDetailsTemplateWithBody(ctx context.Context, omadacId st
 
 // GetOswsDetailsTemplate Get the details of osw templates with given omadacid, siteid and macs and stackIds.
 //
+// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switches/details (the `GetOswsDetailsTemplate` operationId).
@@ -14106,7 +13626,7 @@ func (c *Client) GetOswsDetailsTemplate(ctx context.Context, omadacId string, si
 
 // GetBatchSwitchTemplateExistNetworksWithBody Get the networks intersections existing on multiple switch templates
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14125,7 +13645,7 @@ func (c *Client) GetBatchSwitchTemplateExistNetworksWithBody(ctx context.Context
 
 // GetBatchSwitchTemplateExistNetworks Get the networks intersections existing on multiple switch templates
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14144,7 +13664,7 @@ func (c *Client) GetBatchSwitchTemplateExistNetworks(ctx context.Context, omadac
 
 // DeletePortTagTemplateWithBody Delete an existing template port label
 //
-// Delete an existing template port label.
+// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14163,7 +13683,7 @@ func (c *Client) DeletePortTagTemplateWithBody(ctx context.Context, omadacId str
 
 // DeletePortTagTemplate Delete an existing template port label
 //
-// Delete an existing template port label.
+// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14182,7 +13702,7 @@ func (c *Client) DeletePortTagTemplate(ctx context.Context, omadacId string, sit
 
 // GetPortTagTemplates Get template port label list
 //
-// Get template port label list.
+// Get template port label list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/port-tag (the `GetPortTagTemplates` operationId).
 func (c *Client) GetPortTagTemplates(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14199,7 +13719,7 @@ func (c *Client) GetPortTagTemplates(ctx context.Context, omadacId string, siteT
 
 // ModifyPortTagTemplateWithBody Modify an existing template port label
 //
-// Modify an existing template port label.
+// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14218,7 +13738,7 @@ func (c *Client) ModifyPortTagTemplateWithBody(ctx context.Context, omadacId str
 
 // ModifyPortTagTemplate Modify an existing template port label
 //
-// Modify an existing template port label.
+// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14237,7 +13757,7 @@ func (c *Client) ModifyPortTagTemplate(ctx context.Context, omadacId string, sit
 
 // AddPortTagTemplateWithBody Create new template port label
 //
-// Create new template port label.
+// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14256,7 +13776,7 @@ func (c *Client) AddPortTagTemplateWithBody(ctx context.Context, omadacId string
 
 // AddPortTagTemplate Create new template port label
 //
-// Create new template port label.
+// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14275,7 +13795,7 @@ func (c *Client) AddPortTagTemplate(ctx context.Context, omadacId string, siteTe
 
 // GetBatchRpvstInstancesTemplateWithBody Get Batch Rpvst Instances Template
 //
-// Get Batch Rpvst Instances Template.
+// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -14294,7 +13814,7 @@ func (c *Client) GetBatchRpvstInstancesTemplateWithBody(ctx context.Context, oma
 
 // GetBatchRpvstInstancesTemplate Get Batch Rpvst Instances Template
 //
-// Get Batch Rpvst Instances Template.
+// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14313,7 +13833,7 @@ func (c *Client) GetBatchRpvstInstancesTemplate(ctx context.Context, omadacId st
 
 // GetSwitchTemplateInfo Get switch template info
 //
-// Get switch template info.
+// Get switch template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId} (the `GetSwitchTemplateInfo` operationId).
 func (c *Client) GetSwitchTemplateInfo(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14330,7 +13850,7 @@ func (c *Client) GetSwitchTemplateInfo(ctx context.Context, omadacId string, sit
 
 // GetSwitchTemplateExistNetworks Get the networks existing on the switch template
 //
-// Get the networks existing on the switch template.
+// Get the networks existing on the switch template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/exist-network (the `GetSwitchTemplateExistNetworks` operationId).
 func (c *Client) GetSwitchTemplateExistNetworks(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14347,7 +13867,7 @@ func (c *Client) GetSwitchTemplateExistNetworks(ctx context.Context, omadacId st
 
 // ListSwitchInterfacesTemplate List Switch Interfaces Template
 //
-// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.
+// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/interfaces (the `ListSwitchInterfacesTemplate` operationId).
 func (c *Client) ListSwitchInterfacesTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *ListSwitchInterfacesTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14364,7 +13884,7 @@ func (c *Client) ListSwitchInterfacesTemplate(ctx context.Context, omadacId stri
 
 // ModifyPmtudStatusWithBody Modify Path MTU Discovery Template
 //
-// modify Path MTU Discovery Template.
+// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -14383,7 +13903,7 @@ func (c *Client) ModifyPmtudStatusWithBody(ctx context.Context, omadacId string,
 
 // ModifyPmtudStatus Modify Path MTU Discovery Template
 //
-// modify Path MTU Discovery Template.
+// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14402,7 +13922,7 @@ func (c *Client) ModifyPmtudStatus(ctx context.Context, omadacId string, siteTem
 
 // DeleteSwitchLagTemplate Delete switch template lag
 //
-// Delete switch template lag.
+// Delete switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/lags/{lagId} (the `DeleteSwitchLagTemplate` operationId).
 func (c *Client) DeleteSwitchLagTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, lagId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14419,7 +13939,7 @@ func (c *Client) DeleteSwitchLagTemplate(ctx context.Context, omadacId string, s
 
 // ModifySwitchLagTemplateWithBody Modify switch template lag
 //
-// Modify switch template lag.
+// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14438,7 +13958,7 @@ func (c *Client) ModifySwitchLagTemplateWithBody(ctx context.Context, omadacId s
 
 // ModifySwitchLagTemplate Modify switch template lag
 //
-// Modify switch template lag.
+// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14457,7 +13977,7 @@ func (c *Client) ModifySwitchLagTemplate(ctx context.Context, omadacId string, s
 
 // BatchModifySwitchPortTemplateWithBody Batch modify switch template port
 //
-// Batch modify switch template port.
+// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14476,7 +13996,7 @@ func (c *Client) BatchModifySwitchPortTemplateWithBody(ctx context.Context, omad
 
 // BatchModifySwitchPortTemplate Batch modify switch template port
 //
-// Batch modify switch template port.
+// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14495,7 +14015,7 @@ func (c *Client) BatchModifySwitchPortTemplate(ctx context.Context, omadacId str
 
 // BatchSetNameForGivenPortsWithBody Batch set name for given switch template ports
 //
-// Batch set name for given switch template ports.
+// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14514,7 +14034,7 @@ func (c *Client) BatchSetNameForGivenPortsWithBody(ctx context.Context, omadacId
 
 // BatchSetNameForGivenPorts Batch set name for given switch template ports
 //
-// Batch set name for given switch template ports.
+// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14533,7 +14053,7 @@ func (c *Client) BatchSetNameForGivenPorts(ctx context.Context, omadacId string,
 
 // BatchSetPoeModeForGivenPortsWithBody Batch set poe mode for given switch template ports
 //
-// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14552,7 +14072,7 @@ func (c *Client) BatchSetPoeModeForGivenPortsWithBody(ctx context.Context, omada
 
 // BatchSetPoeModeForGivenPorts Batch set poe mode for given switch template ports
 //
-// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14571,7 +14091,7 @@ func (c *Client) BatchSetPoeModeForGivenPorts(ctx context.Context, omadacId stri
 
 // BatchSetProfileOverrideForGivenPortsWithBody Batch set profile-override for given switch template ports
 //
-// Batch set profile-override for given switch template ports.
+// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14590,7 +14110,7 @@ func (c *Client) BatchSetProfileOverrideForGivenPortsWithBody(ctx context.Contex
 
 // BatchSetProfileOverrideForGivenPorts Batch set profile-override for given switch template ports
 //
-// Batch set profile-override for given switch template ports.
+// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14609,7 +14129,7 @@ func (c *Client) BatchSetProfileOverrideForGivenPorts(ctx context.Context, omada
 
 // BatchSetPortStatusForGivenPortsWithBody Batch set status for given switch template ports
 //
-// Batch set status for given switch template ports.
+// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14628,7 +14148,7 @@ func (c *Client) BatchSetPortStatusForGivenPortsWithBody(ctx context.Context, om
 
 // BatchSetPortStatusForGivenPorts Batch set status for given switch template ports
 //
-// Batch set status for given switch template ports.
+// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14647,7 +14167,7 @@ func (c *Client) BatchSetPortStatusForGivenPorts(ctx context.Context, omadacId s
 
 // GetGridPortAndLagNetworks Get the networks used on switch template's ports and LAGs
 //
-// Get the networks used on switch template's ports and LAGs.
+// Get the networks used on switch template's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/port-lag-networks (the `GetGridPortAndLagNetworks` operationId).
 func (c *Client) GetGridPortAndLagNetworks(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, params *GetGridPortAndLagNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14664,7 +14184,7 @@ func (c *Client) GetGridPortAndLagNetworks(ctx context.Context, omadacId string,
 
 // GetPortAndLagNetwork Get the switch template's ports and LAGs that the network affects
 //
-// Get the switch template's ports and LAGs that the network affects.
+// Get the switch template's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-44402  -  Device template does not exist.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/port-lag-networks/{networkId}/vlan/{vlan} (the `GetPortAndLagNetwork` operationId).
 func (c *Client) GetPortAndLagNetwork(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, networkId string, vlan string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14681,7 +14201,7 @@ func (c *Client) GetPortAndLagNetwork(ctx context.Context, omadacId string, site
 
 // ModifySwitchPortTemplateWithBody Modify switch template port
 //
-// Modify switch template port.
+// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14700,7 +14220,7 @@ func (c *Client) ModifySwitchPortTemplateWithBody(ctx context.Context, omadacId 
 
 // ModifySwitchPortTemplate Modify switch template port
 //
-// Modify switch template port.
+// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14719,7 +14239,7 @@ func (c *Client) ModifySwitchPortTemplate(ctx context.Context, omadacId string, 
 
 // SetNameForGivenPortWithBody Set name for given switch template port
 //
-// Set name for given switch template port.
+// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14738,7 +14258,7 @@ func (c *Client) SetNameForGivenPortWithBody(ctx context.Context, omadacId strin
 
 // SetNameForGivenPort Set name for given switch template port
 //
-// Set name for given switch template port.
+// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14757,7 +14277,7 @@ func (c *Client) SetNameForGivenPort(ctx context.Context, omadacId string, siteT
 
 // SetPoeModeForGivenPortWithBody Set poe mode for given switch template port
 //
-// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14776,7 +14296,7 @@ func (c *Client) SetPoeModeForGivenPortWithBody(ctx context.Context, omadacId st
 
 // SetPoeModeForGivenPort Set poe mode for given switch template port
 //
-// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14795,7 +14315,7 @@ func (c *Client) SetPoeModeForGivenPort(ctx context.Context, omadacId string, si
 
 // SetProfileForGivenPortWithBody Set profile for given switch template port
 //
-// Set profile for given switch template port.
+// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14814,7 +14334,7 @@ func (c *Client) SetProfileForGivenPortWithBody(ctx context.Context, omadacId st
 
 // SetProfileForGivenPort Set profile for given switch template port
 //
-// Set profile for given switch template port.
+// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14833,7 +14353,7 @@ func (c *Client) SetProfileForGivenPort(ctx context.Context, omadacId string, si
 
 // SetProfileOverrideForGivenPortWithBody Set profile-override for given switch template port
 //
-// Set profile-override for given switch template port.
+// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14852,7 +14372,7 @@ func (c *Client) SetProfileOverrideForGivenPortWithBody(ctx context.Context, oma
 
 // SetProfileOverrideForGivenPort Set profile-override for given switch template port
 //
-// Set profile-override for given switch template port.
+// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14871,7 +14391,7 @@ func (c *Client) SetProfileOverrideForGivenPort(ctx context.Context, omadacId st
 
 // SetPortModeForGivenPortWithBody Set port status for given switch template port
 //
-// Set port status for given switch template port.
+// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14890,7 +14410,7 @@ func (c *Client) SetPortModeForGivenPortWithBody(ctx context.Context, omadacId s
 
 // SetPortModeForGivenPort Set port status for given switch template port
 //
-// Set port status for given switch template port.
+// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14909,7 +14429,7 @@ func (c *Client) SetPortModeForGivenPort(ctx context.Context, omadacId string, s
 
 // GetRpvstInstancesTemplate Get Rpvst Instances Template
 //
-// Get Rpvst Instances Template.
+// Get Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/rpvst-instances (the `GetRpvstInstancesTemplate` operationId).
 func (c *Client) GetRpvstInstancesTemplate(ctx context.Context, omadacId string, siteTemplateId string, deviceTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14926,7 +14446,7 @@ func (c *Client) GetRpvstInstancesTemplate(ctx context.Context, omadacId string,
 
 // GetRpvstInstancesDetailTemplateWithBody Get StpInstanceDetail Template
 //
-// Get StpInstanceDetail Template.
+// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type.
 //
@@ -14945,7 +14465,7 @@ func (c *Client) GetRpvstInstancesDetailTemplateWithBody(ctx context.Context, om
 
 // GetRpvstInstancesDetailTemplate Get StpInstanceDetail Template
 //
-// Get StpInstanceDetail Template.
+// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14964,7 +14484,7 @@ func (c *Client) GetRpvstInstancesDetailTemplate(ctx context.Context, omadacId s
 
 // GetGridVrfTemplate Get the vrfs on the switch template
 //
-// Get the vrfs on the switch template. This interface has been deprecated.
+// Get the vrfs on the switch template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/vrfs (the `GetGridVrfTemplate` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -14982,7 +14502,7 @@ func (c *Client) GetGridVrfTemplate(ctx context.Context, omadacId string, siteTe
 
 // CreateOswVrfTemplateWithBody Create new vrf template
 //
-// Create new vrf template. This interface has been deprecated.
+// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15002,7 +14522,7 @@ func (c *Client) CreateOswVrfTemplateWithBody(ctx context.Context, omadacId stri
 
 // CreateOswVrfTemplate Create new vrf template
 //
-// Create new vrf template. This interface has been deprecated.
+// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15022,7 +14542,7 @@ func (c *Client) CreateOswVrfTemplate(ctx context.Context, omadacId string, site
 
 // DeleteOswVrfTemplate Delete vrf template
 //
-// Delete vrf template. This interface has been deprecated.
+// Delete vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switchtemplates/{deviceTemplateId}/vrfs/{vrfId} (the `DeleteOswVrfTemplate` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -15040,7 +14560,7 @@ func (c *Client) DeleteOswVrfTemplate(ctx context.Context, omadacId string, site
 
 // ModifyOswVrfTemplateWithBody Modify vrf template
 //
-// Modify vrf template. This interface has been deprecated.
+// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15060,7 +14580,7 @@ func (c *Client) ModifyOswVrfTemplateWithBody(ctx context.Context, omadacId stri
 
 // ModifyOswVrfTemplate Modify vrf template
 //
-// Modify vrf template. This interface has been deprecated.
+// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15080,7 +14600,7 @@ func (c *Client) ModifyOswVrfTemplate(ctx context.Context, omadacId string, site
 
 // GetBatchSwitchTemplateExistNetworksV2WithBody Get the networks intersections existing on multiple switch templates V2
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15099,7 +14619,7 @@ func (c *Client) GetBatchSwitchTemplateExistNetworksV2WithBody(ctx context.Conte
 
 // GetBatchSwitchTemplateExistNetworksV2 Get the networks intersections existing on multiple switch templates V2
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16486,88 +16006,6 @@ func NewCreateSwitchOuiBasedVlanRequestWithBody(server string, omadacId string, 
 	return req, nil
 }
 
-// NewGetWhetherAllSwitchSupportAutoAddVlanRequest constructs an http.Request for the GetWhetherAllSwitchSupportAutoAddVlan method
-func NewGetWhetherAllSwitchSupportAutoAddVlanRequest(server string, omadacId string, siteId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/auto-add-vlan-all-support", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEnableAutoAddVlanRequest constructs an http.Request for the EnableAutoAddVlan method
-func NewEnableAutoAddVlanRequest(server string, omadacId string, siteId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/enable-auto-add-vlan", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetSwitchListRequest constructs an http.Request for the GetSwitchList method
 func NewGetSwitchListRequest(server string, omadacId string, siteId string, params *GetSwitchListParams) (*http.Request, error) {
 	var err error
@@ -16642,318 +16080,6 @@ func NewGetSwitchListRequest(server string, omadacId string, siteId string, para
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetOuiBasedVlanSwitchListRequest constructs an http.Request for the GetOuiBasedVlanSwitchList method
-func NewGetOuiBasedVlanSwitchListRequest(server string, omadacId string, siteId string, params *GetOuiBasedVlanSwitchListParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/switches", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequest calls the generic GetWhetherExistAllowAllPortOrLagsForRuleCreation builder with application/json body
-func NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequest(server string, omadacId string, siteId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequestWithBody(server, omadacId, siteId, "application/json", bodyReader)
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequestWithBody constructs an http.Request for the GetWhetherExistAllowAllPortOrLagsForRuleCreation method, with any body, and a specified content type
-func NewGetWhetherExistAllowAllPortOrLagsForRuleCreationRequestWithBody(server string, omadacId string, siteId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/switches/check", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetAllSupportAutoAddVlanSwitchListRequest constructs an http.Request for the GetAllSupportAutoAddVlanSwitchList method
-func NewGetAllSupportAutoAddVlanSwitchListRequest(server string, omadacId string, siteId string, params *GetAllSupportAutoAddVlanSwitchListParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/switches/support-auto-add-vlan", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequest calls the generic GetWhetherExistAllowAllPortOrLagsForRuleModification builder with application/json body
-func NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequest(server string, omadacId string, siteId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequestWithBody(server, omadacId, siteId, ouiBasedVlanId, "application/json", bodyReader)
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequestWithBody constructs an http.Request for the GetWhetherExistAllowAllPortOrLagsForRuleModification method, with any body, and a specified content type
-func NewGetWhetherExistAllowAllPortOrLagsForRuleModificationRequestWithBody(server string, omadacId string, siteId string, ouiBasedVlanId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "ouiBasedVlanId", ouiBasedVlanId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/switches/%s/check", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetWhetherSiteOpenAutoAddVlanRequest constructs an http.Request for the GetWhetherSiteOpenAutoAddVlan method
-func NewGetWhetherSiteOpenAutoAddVlanRequest(server string, omadacId string, siteId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/switch-oui-rules/whether-auto-add-vlan", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -22659,388 +21785,6 @@ func NewCreateSwitchOuiBasedVlanTemplateRequestWithBody(server string, omadacId 
 	return req, nil
 }
 
-// NewGetWhetherAllSwitchSupportAutoAddVlanTemplateRequest constructs an http.Request for the GetWhetherAllSwitchSupportAutoAddVlanTemplate method
-func NewGetWhetherAllSwitchSupportAutoAddVlanTemplateRequest(server string, omadacId string, siteTemplateId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/auto-add-vlan-all-support", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEnableAutoAddVlanTemplateRequest constructs an http.Request for the EnableAutoAddVlanTemplate method
-func NewEnableAutoAddVlanTemplateRequest(server string, omadacId string, siteTemplateId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/enable-auto-add-vlan", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetOuiBasedVlanSwitchListTemplateRequest constructs an http.Request for the GetOuiBasedVlanSwitchListTemplate method
-func NewGetOuiBasedVlanSwitchListTemplateRequest(server string, omadacId string, siteTemplateId string, params *GetOuiBasedVlanSwitchListTemplateParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/switches", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequest calls the generic GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate builder with application/json body
-func NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequest(server string, omadacId string, siteTemplateId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequestWithBody(server, omadacId, siteTemplateId, "application/json", bodyReader)
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequestWithBody constructs an http.Request for the GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate method, with any body, and a specified content type
-func NewGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateRequestWithBody(server string, omadacId string, siteTemplateId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/switches/check", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetAllSupportAutoAddVlanSwitchListTemplateRequest constructs an http.Request for the GetAllSupportAutoAddVlanSwitchListTemplate method
-func NewGetAllSupportAutoAddVlanSwitchListTemplateRequest(server string, omadacId string, siteTemplateId string, params *GetAllSupportAutoAddVlanSwitchListTemplateParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/switches/support-auto-add-vlan", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequest calls the generic GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate builder with application/json body
-func NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequest(server string, omadacId string, siteTemplateId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequestWithBody(server, omadacId, siteTemplateId, ouiBasedVlanId, "application/json", bodyReader)
-}
-
-// NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequestWithBody constructs an http.Request for the GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate method, with any body, and a specified content type
-func NewGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateRequestWithBody(server string, omadacId string, siteTemplateId string, ouiBasedVlanId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "ouiBasedVlanId", ouiBasedVlanId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/switches/%s/check", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetWhetherSiteOpenAutoAddVlanTemplateRequest constructs an http.Request for the GetWhetherSiteOpenAutoAddVlanTemplate method
-func NewGetWhetherSiteOpenAutoAddVlanTemplateRequest(server string, omadacId string, siteTemplateId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/switch-oui-rules/whether-auto-add-vlan", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewDeleteSwitchOuiBasedVlanTemplateRequest constructs an http.Request for the DeleteSwitchOuiBasedVlanTemplate method
 func NewDeleteSwitchOuiBasedVlanTemplateRequest(server string, omadacId string, siteTemplateId string, ouiBasedVlanId string) (*http.Request, error) {
 	var err error
@@ -25210,12 +23954,16 @@ type ClientWithResponsesInterface interface {
 
 	// MspMoveToCustomerWithBodyWithResponse Move site to target customer
 	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/switches/move (the `MspMoveToCustomer` operationId).
 	MspMoveToCustomerWithBodyWithResponse(ctx context.Context, mspId string, customerId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MspMoveToCustomerResponse, error)
 
 	// MspMoveToCustomerWithResponse Move site to target customer
+	//
+	// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25224,7 +23972,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridApOuiBasedVlanWithResponse Get Ap oui based vlan list
 	//
-	// Get Ap oui based vlan list.
+	// Get Ap oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25233,7 +23981,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateApOuiBasedVlanWithBodyWithResponse Create Ap oui based vlan
 	//
-	// Create Ap oui based vlan.
+	// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25242,7 +23990,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateApOuiBasedVlanWithResponse Create Ap oui based vlan
 	//
-	// Create Ap oui based vlan.
+	// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25251,7 +23999,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApOuiBasedVlanWithResponse Delete Ap oui based vlan
 	//
-	// Delete Ap oui based vlan.
+	// Delete Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25260,7 +24008,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApOuiBasedVlanWithBodyWithResponse Modify Ap oui based vlan
 	//
-	// Modify Ap oui based vlan.
+	// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25269,7 +24017,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApOuiBasedVlanWithResponse Modify Ap oui based vlan
 	//
-	// Modify Ap oui based vlan.
+	// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25278,7 +24026,7 @@ type ClientWithResponsesInterface interface {
 
 	// CancelCableTestWithResponse Cancel cable test
 	//
-	// Cancel cable test.
+	// Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25287,7 +24035,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCableTestFullResultsWithResponse Get the cable test full results
 	//
-	// Get the cable test full results.
+	// Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25296,7 +24044,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCableTestIncrementResultsWithResponse Get the cable test increment results
 	//
-	// Get the cable test increment results.
+	// Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25305,7 +24053,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCableTestLogsWithResponse Get the cable test logs
 	//
-	// Get the cable test logs.
+	// Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25314,7 +24062,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCableTestOswPortsWithResponse Get the port list used for cable test
 	//
-	// Get the port list used for cable test.
+	// Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25323,7 +24071,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartCableTestWithBodyWithResponse Start cable test
 	//
-	// Start cable test.
+	// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25332,7 +24080,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartCableTestWithResponse Start cable test
 	//
-	// Start cable test.
+	// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25341,7 +24089,7 @@ type ClientWithResponsesInterface interface {
 
 	// LocateMlagWithBodyWithResponse Locate M-LAG group
 	//
-	// Locate M-LAG group.
+	// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25350,7 +24098,7 @@ type ClientWithResponsesInterface interface {
 
 	// LocateMlagWithResponse Locate M-LAG group
 	//
-	// Locate M-LAG group.
+	// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25359,7 +24107,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootMlagWithBodyWithResponse Reboot M-LAG group
 	//
-	// Reboot M-LAG group.
+	// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25368,7 +24116,7 @@ type ClientWithResponsesInterface interface {
 
 	// RebootMlagWithResponse Reboot M-LAG group
 	//
-	// Reboot M-LAG group.
+	// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25377,7 +24125,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyLoopbackControlWithBodyWithResponse Batch modify switch loopback control
 	//
-	// Batch modify switch loopback control.
+	// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25386,7 +24134,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyLoopbackControlWithResponse Batch modify switch loopback control
 	//
-	// Batch modify switch loopback control.
+	// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25395,7 +24143,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyESLoopbackControlWithBodyWithResponse Batch modify switch loopback control (Agile Series)
 	//
-	// Batch modify Agile Series switch loopback control.
+	// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25404,7 +24152,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifyESLoopbackControlWithResponse Batch modify switch loopback control (Agile Series)
 	//
-	// Batch modify Agile Series switch loopback control.
+	// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25413,7 +24161,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridMlagGroupWithResponse Get M-LAG group list
 	//
-	// Get M-LAG group list.
+	// Get M-LAG group list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25422,7 +24170,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMlagGroupWithBodyWithResponse Create M-LAG group
 	//
-	// Create M-LAG group.
+	// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25431,7 +24179,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMlagGroupWithResponse Create M-LAG group
 	//
-	// Create M-LAG group.
+	// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25440,7 +24188,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListSupportMlagGroupOswsWithResponse Get support M-LAG group switch list
 	//
-	// Get support M-LAG group switch list.
+	// Get support M-LAG group switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25449,7 +24197,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMlagGroupWithResponse Delete M-LAG group
 	//
-	// Delete M-LAG group.
+	// Delete M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25458,7 +24206,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMlagGroupWithBodyWithResponse Modify M-LAG group
 	//
-	// Modify M-LAG group.
+	// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25467,7 +24215,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMlagGroupWithResponse Modify M-LAG group
 	//
-	// Modify M-LAG group.
+	// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25476,7 +24224,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMlagCccResultWithResponse Get the configuration consistency check result of the M-LAG Group
 	//
-	// Get the configuration consistency check result of the M-LAG Group.
+	// Get the configuration consistency check result of the M-LAG Group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25485,6 +24233,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswForGivenLanNetworkIdAndVlanWithResponse Get the paging query for the osws with given network id and vlan
 	//
+	// Get the paging query for the osws with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlan` operationId).
@@ -25492,7 +24242,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSwitchOuiBasedVlanWithResponse Get Switch oui based vlan list
 	//
-	// Get Switch oui based vlan list.
+	// Get Switch oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25501,7 +24251,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSwitchOuiBasedVlanWithBodyWithResponse Create Switch oui based vlan
 	//
-	// Create Switch oui based vlan.
+	// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25510,86 +24260,25 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSwitchOuiBasedVlanWithResponse Create Switch oui based vlan
 	//
-	// Create Switch oui based vlan.
+	// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules (the `CreateSwitchOuiBasedVlan` operationId).
 	CreateSwitchOuiBasedVlanWithResponse(ctx context.Context, omadacId string, siteId string, body CreateSwitchOuiBasedVlanJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSwitchOuiBasedVlanResponse, error)
 
-	// GetWhetherAllSwitchSupportAutoAddVlanWithResponse Get whether all switches support oui rule auto add vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlan` operationId).
-	GetWhetherAllSwitchSupportAutoAddVlanWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetWhetherAllSwitchSupportAutoAddVlanResponse, error)
-
-	// EnableAutoAddVlanWithResponse Enable the site and device auto add vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlan` operationId).
-	EnableAutoAddVlanWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*EnableAutoAddVlanResponse, error)
-
 	// GetSwitchListWithResponse Get switch list of supporting oui based vlan
+	//
+	// Get switch list of supporting oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/support-device (the `GetSwitchList` operationId).
 	GetSwitchListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetSwitchListParams, reqEditors ...RequestEditorFn) (*GetSwitchListResponse, error)
 
-	// GetOuiBasedVlanSwitchListWithResponse Get all oui based vlan switch list.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchList` operationId).
-	GetOuiBasedVlanSwitchListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetOuiBasedVlanSwitchListParams, reqEditors ...RequestEditorFn) (*GetOuiBasedVlanSwitchListResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationWithResponse(ctx context.Context, omadacId string, siteId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse, error)
-
-	// GetAllSupportAutoAddVlanSwitchListWithResponse Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchList` operationId).
-	GetAllSupportAutoAddVlanSwitchListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetAllSupportAutoAddVlanSwitchListParams, reqEditors ...RequestEditorFn) (*GetAllSupportAutoAddVlanSwitchListResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationWithResponse(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse, error)
-
-	// GetWhetherSiteOpenAutoAddVlanWithResponse Get whether site open oui rule auto add vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlan` operationId).
-	GetWhetherSiteOpenAutoAddVlanWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetWhetherSiteOpenAutoAddVlanResponse, error)
-
 	// DeleteSwitchOuiBasedVlanWithResponse Delete Switch oui based vlan
 	//
-	// Delete Switch oui based vlan.
+	// Delete Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25598,7 +24287,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchOuiBasedVlanWithBodyWithResponse Modify Switch oui based vlan
 	//
-	// Modify Switch oui based vlan.
+	// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25607,7 +24296,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchOuiBasedVlanWithResponse Modify Switch oui based vlan
 	//
-	// Modify Switch oui based vlan.
+	// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25616,12 +24305,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRuleIndexWithBodyWithResponse Drag and sort the QoS rules.
 	//
+	// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/modify-index (the `ModifyRuleIndex` operationId).
 	ModifyRuleIndexWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyRuleIndexResponse, error)
 
 	// ModifyRuleIndexWithResponse Drag and sort the QoS rules.
+	//
+	// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25630,12 +24323,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswQosModeWithResponse Get switch QoS mode.
 	//
+	// Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `GetOswQosMode` operationId).
 	GetOswQosModeWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetOswQosModeResponse, error)
 
 	// ModifyOswQosModeWithBodyWithResponse Modify switch QoS mode.
+	//
+	// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25644,12 +24341,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswQosModeWithResponse Modify switch QoS mode.
 	//
+	// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `ModifyOswQosMode` operationId).
 	ModifyOswQosModeWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyOswQosModeJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyOswQosModeResponse, error)
 
 	// GetQosRulesWithResponse Get switch QoS rules.
+	//
+	// Get switch QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25658,12 +24359,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateQosRuleWithBodyWithResponse Create switch QoS rule.
 	//
+	// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule (the `CreateQosRule` operationId).
 	CreateQosRuleWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateQosRuleResponse, error)
 
 	// CreateQosRuleWithResponse Create switch QoS rule.
+	//
+	// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25672,12 +24377,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSelectedDeviceBriefInfoWithBodyWithResponse Get switch QoS selected device brief info.
 	//
+	// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/device-info (the `GetSelectedDeviceBriefInfo` operationId).
 	GetSelectedDeviceBriefInfoWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetSelectedDeviceBriefInfoResponse, error)
 
 	// GetSelectedDeviceBriefInfoWithResponse Get switch QoS selected device brief info.
+	//
+	// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25686,12 +24395,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDscpMappingWithResponse Get switch QoS dscp mapping.
 	//
+	// Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMapping` operationId).
 	GetDscpMappingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetDscpMappingResponse, error)
 
 	// ModifyDscpMappingWithBodyWithResponse Modify switch QoS dscp mapping.
+	//
+	// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25700,12 +24413,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDscpMappingWithResponse Modify switch QoS dscp mapping.
 	//
+	// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `ModifyDscpMapping` operationId).
 	ModifyDscpMappingWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyDscpMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyDscpMappingResponse, error)
 
 	// GetSchedulerMappingWithResponse Get switch QoS queue scheduling.
+	//
+	// Get switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25714,12 +24431,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySchedulerMappingWithBodyWithResponse Modify switch QoS queue scheduling.
 	//
+	// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/scheduler-mapping (the `ModifySchedulerMapping` operationId).
 	ModifySchedulerMappingWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySchedulerMappingResponse, error)
 
 	// ModifySchedulerMappingWithResponse Modify switch QoS queue scheduling.
+	//
+	// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25728,12 +24449,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetSelectableDevicesWithResponse Get switch QoS selectable devices.
 	//
+	// Get switch QoS selectable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/selectable-devices (the `GetSelectableDevices` operationId).
 	GetSelectableDevicesWithResponse(ctx context.Context, omadacId string, siteId string, params *GetSelectableDevicesParams, reqEditors ...RequestEditorFn) (*GetSelectableDevicesResponse, error)
 
 	// GetAllSelectableDevicesWithResponse Get switch QoS all selectable device's mac.
+	//
+	// Get switch QoS all selectable device's mac.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25742,12 +24467,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyQosRuleStatusWithBodyWithResponse Modify switch QoS rule's status.
 	//
+	// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/status/{qosRuleId} (the `ModifyQosRuleStatus` operationId).
 	ModifyQosRuleStatusWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, qosRuleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyQosRuleStatusResponse, error)
 
 	// ModifyQosRuleStatusWithResponse Modify switch QoS rule's status.
+	//
+	// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25756,12 +24485,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteQosRuleWithResponse Delete switch QoS rule.
 	//
+	// Delete switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `DeleteQosRule` operationId).
 	DeleteQosRuleWithResponse(ctx context.Context, omadacId string, siteId string, qosRuleId string, reqEditors ...RequestEditorFn) (*DeleteQosRuleResponse, error)
 
 	// ModifyQosRuleWithBodyWithResponse Modify switch QoS rule.
+	//
+	// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25770,12 +24503,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyQosRuleWithResponse Modify switch QoS rule.
 	//
+	// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `ModifyQosRule` operationId).
 	ModifyQosRuleWithResponse(ctx context.Context, omadacId string, siteId string, qosRuleId string, body ModifyQosRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyQosRuleResponse, error)
 
 	// GetUpgradableDevicesWithResponse Get switch QoS upgradable devices.
+	//
+	// Get switch QoS upgradable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25784,12 +24521,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswsDetailsWithBodyWithResponse Get the details of osws with given omadacid, siteid and macs and stackIds.
 	//
+	// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/details (the `GetOswsDetails` operationId).
 	GetOswsDetailsWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetOswsDetailsResponse, error)
 
 	// GetOswsDetailsWithResponse Get the details of osws with given omadacid, siteid and macs and stackIds.
+	//
+	// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25798,7 +24539,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetESInfoWithResponse Get switch info (Agile Series)
 	//
-	// Get Agile Series switch info.
+	// Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25807,7 +24548,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyESLoopbackControlWithBodyWithResponse Modify switch loopback control (Agile Series)
 	//
-	// Modify Agile Series switch loopback control.
+	// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25816,7 +24557,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyESLoopbackControlWithResponse Modify switch loopback control (Agile Series)
 	//
-	// Modify Agile Series switch loopback control.
+	// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25825,7 +24566,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetESGeneralConfigWithResponse Get switch general config (Agile Series )
 	//
-	// Get Agile Series switch general config.
+	// Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25834,7 +24575,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyESGeneralConfigWithBodyWithResponse Modify switch general config (Agile Series)
 	//
-	// Modify Agile Series switch general config.
+	// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25843,7 +24584,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyESGeneralConfigWithResponse Modify switch general config (Agile Series)
 	//
-	// Modify Agile Series switch general config.
+	// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25852,7 +24593,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetESNetworkOverviewWithResponse Query Agile Series switch valid network
 	//
-	// Query Agile Series switch valid network.
+	// Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39748  -  This request is only for the Agile Series Switch.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25861,7 +24602,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSwitchExistNetworksWithBodyWithResponse Get the networks intersections existing on multiple switches
 	//
-	// Get the networks intersections existing on multiple switches.
+	// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25870,7 +24611,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSwitchExistNetworksWithResponse Get the networks intersections existing on multiple switches
 	//
-	// Get the networks intersections existing on multiple switches.
+	// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25879,7 +24620,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearOswPortCountersWithBodyWithResponse Clear the switches ports counters
 	//
-	// Clear the switches ports counters.
+	// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25888,7 +24629,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearOswPortCountersWithResponse Clear the switches ports counters
 	//
-	// Clear the switches ports counters.
+	// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25897,7 +24638,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchesPortLagWithBodyWithResponse Batch modify switches ports and lags
 	//
-	// Batch modify switches ports and lags.
+	// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25906,7 +24647,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchesPortLagWithResponse Batch modify switches ports and lags
 	//
-	// Batch modify switches ports and lags.
+	// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25915,7 +24656,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePortTagWithBodyWithResponse Delete an existing switch port label
 	//
-	// Delete an existing switch port label.
+	// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25924,7 +24665,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePortTagWithResponse Delete an existing switch port label
 	//
-	// Delete an existing switch port label.
+	// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25933,7 +24674,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortTagsWithResponse Get switch port label list
 	//
-	// Get switch port label list.
+	// Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25942,7 +24683,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortTagWithBodyWithResponse Modify an existing switch port label
 	//
-	// Modify an existing switch port label.
+	// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25951,7 +24692,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortTagWithResponse Modify an existing switch port label
 	//
-	// Modify an existing switch port label.
+	// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25960,7 +24701,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddPortTagWithBodyWithResponse Create new switch port label
 	//
-	// Create new switch port label.
+	// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25969,7 +24710,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddPortTagWithResponse Create new switch port label
 	//
-	// Create new switch port label.
+	// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25978,7 +24719,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSwitchesPortsCountersWithResponse Get the switches ports counters information
 	//
-	// Get the switches ports information.
+	// Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25987,7 +24728,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSwitchesPortsOverviewWithResponse Get the switches ports overview
 	//
-	// Get the switches ports overview.
+	// Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25996,7 +24737,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSwitchesPortsPoeWithResponse Get the switches ports poe information
 	//
-	// Get the switches ports poe information.
+	// Get the switches ports poe information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26005,7 +24746,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSelectOswDetailsViewWithBodyWithResponse Get the switches and ports detail in batches
 	//
-	// Get the switches and ports detail in batches.
+	// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26014,7 +24755,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSelectOswDetailsViewWithResponse Get the switches and ports detail in batches
 	//
-	// Get the switches and ports detail in batches.
+	// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26023,7 +24764,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswDetailInfoListForPortsViewWithResponse Get the switches detail for ports view
 	//
-	// Get the switches detail for ports view.
+	// Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26032,7 +24773,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchRpvstInstancesWithBodyWithResponse Get Batch Rpvst Instances
 	//
-	// Get Batch Rpvst Instances.
+	// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26041,7 +24782,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchRpvstInstancesWithResponse Get Batch Rpvst Instances
 	//
-	// Get Batch Rpvst Instances.
+	// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26050,12 +24791,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswsSupportArpDetectWithResponse Get the paging query for the osws that support arp detect.
 	//
+	// Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/supportArpDetect (the `GetOswsSupportArpDetect` operationId).
 	GetOswsSupportArpDetectWithResponse(ctx context.Context, omadacId string, siteId string, params *GetOswsSupportArpDetectParams, reqEditors ...RequestEditorFn) (*GetOswsSupportArpDetectResponse, error)
 
 	// GetOswsSupportDhcpSnoopWithResponse Get the paging query for the osws that support dhcp snoop.
+	//
+	// Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26064,7 +24809,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwitchInfoWithResponse Get switch info
 	//
-	// Get switch info.
+	// Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26073,7 +24818,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLoopbackControlWithBodyWithResponse Modify switch loopback control
 	//
-	// Modify switch loopback control.
+	// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26082,7 +24827,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLoopbackControlWithResponse Modify switch loopback control
 	//
-	// Modify switch loopback control.
+	// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26091,6 +24836,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswDDMInfoWithResponse Get osw ddm info.
 	//
+	// Get osw ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ddm/info (the `GetOswDDMInfo` operationId).
@@ -26098,7 +24845,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDhcpUserListWithResponse Get switch dhcp user list
 	//
-	// Get switch dhcp user list.
+	// Get switch dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26107,7 +24854,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwitchExistNetworksWithResponse Get the networks existing on the switch
 	//
-	// Get the networks existing on the switch.
+	// Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26116,7 +24863,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGeneralConfigWithResponse Get switch general config
 	//
-	// Get switch general config.
+	// Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26125,7 +24872,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGeneralConfigWithBodyWithResponse Modify switch general config
 	//
-	// Modify switch general config.
+	// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26134,7 +24881,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGeneralConfigWithResponse Modify switch general config
 	//
-	// Modify switch general config.
+	// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26143,7 +24890,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListSwitchInterfacesWithResponse List Switch Interfaces
 	//
-	// List Switch Interfaces, include VLAN Interface and Loopback Interface.
+	// List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26152,7 +24899,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListSwitchBriefInterfacesWithResponse List Switch Brief Interfaces
 	//
-	// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+	// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26161,7 +24908,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPmtudStatus1WithBodyWithResponse Modify Path MTU Discovery
 	//
-	// modify Path MTU Discovery.
+	// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26170,7 +24917,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPmtudStatus1WithResponse Modify Path MTU Discovery
 	//
-	// modify Path MTU Discovery.
+	// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26179,7 +24926,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetL3SwitchUsedSdmNumWithResponse Get the used sdm template num on the campus series switches
 	//
-	// Get the used template num on the campus series switches.
+	// Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26188,7 +24935,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSwitchLagWithResponse Delete switch lag
 	//
-	// Delete switch lag.
+	// Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26197,7 +24944,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchLagWithBodyWithResponse Modify switch lag
 	//
-	// Modify switch lag.
+	// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26206,7 +24953,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchLagWithResponse Modify switch lag
 	//
-	// Modify switch lag.
+	// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26215,7 +24962,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridLldpNeighborTableWithResponse Get switch lldp neighbor table
 	//
-	// Get switch lldp neighbor table.
+	// Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26224,7 +24971,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLoopbackInterfaceWithBodyWithResponse Create Loopback Interface
 	//
-	// Create Loopback Interface.
+	// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26233,7 +24980,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateLoopbackInterfaceWithResponse Create Loopback Interface
 	//
-	// Create Loopback Interface.
+	// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26242,7 +24989,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteLoopbackInterfaceWithResponse Delete Loopback Interface
 	//
-	// Delete Loopback Interface.
+	// Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26251,7 +24998,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModfiyLoopbackInterfaceWithBodyWithResponse Modify Loopback Interface
 	//
-	// Modify Loopback Interface.
+	// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26260,7 +25007,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModfiyLoopbackInterfaceWithResponse Modify Loopback Interface
 	//
-	// Modify Loopback Interface.
+	// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26269,7 +25016,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchPortWithBodyWithResponse Batch modify switch port
 	//
-	// Batch modify switch port.
+	// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26278,7 +25025,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchPortWithResponse Batch modify switch port
 	//
-	// Batch modify switch port.
+	// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26287,7 +25034,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetNameForGivenPorts1WithBodyWithResponse Batch set name for given ports
 	//
-	// Batch set name for given ports.
+	// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26296,7 +25043,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetNameForGivenPorts1WithResponse Batch set name for given ports
 	//
-	// Batch set name for given ports.
+	// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26305,7 +25052,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPoeModeForGivenPorts1WithBodyWithResponse Batch set poe mode for given ports
 	//
-	// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26314,7 +25061,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPoeModeForGivenPorts1WithResponse Batch set poe mode for given ports
 	//
-	// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26323,12 +25070,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchPortPoERecoveryWithBodyWithResponse Switch port poe recovery.
 	//
+	// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-recovery (the `BatchPortPoERecovery` operationId).
 	BatchPortPoERecoveryWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, switchMac string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchPortPoERecoveryResponse, error)
 
 	// BatchPortPoERecoveryWithResponse Switch port poe recovery.
+	//
+	// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26337,7 +25088,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetProfileOverrideForGivenPorts1WithBodyWithResponse Batch set profile-override for given ports
 	//
-	// Batch set profile-override for given ports.
+	// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26346,7 +25097,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetProfileOverrideForGivenPorts1WithResponse Batch set profile-override for given ports
 	//
-	// Batch set profile-override for given ports.
+	// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26355,7 +25106,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPortStatusForGivenPorts1WithBodyWithResponse Batch set status for given ports
 	//
-	// Batch set status for given ports.
+	// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26364,7 +25115,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPortStatusForGivenPorts1WithResponse Batch set status for given ports
 	//
-	// Batch set status for given ports.
+	// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26373,12 +25124,16 @@ type ClientWithResponsesInterface interface {
 
 	// ListSwitchNetworksWithResponse Query switch vlan interface infos.
 	//
+	// Query switch vlan interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-44402  -  Device template does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `ListSwitchNetworks` operationId).
 	ListSwitchNetworksWithResponse(ctx context.Context, omadacId string, siteId string, switchMac string, params *ListSwitchNetworksParams, reqEditors ...RequestEditorFn) (*ListSwitchNetworksResponse, error)
 
 	// BatchApplySwitchNetworkWithBodyWithResponse Batch modify switch vlan interfaces.
+	//
+	// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26387,6 +25142,8 @@ type ClientWithResponsesInterface interface {
 
 	// BatchApplySwitchNetworkWithResponse Batch modify switch vlan interfaces.
 	//
+	// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `BatchApplySwitchNetwork` operationId).
@@ -26394,7 +25151,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPortAndLagNetworksDetailWithResponse Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
 	//
-	// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.
+	// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26403,12 +25160,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchNetworkWithBodyWithResponse Modify switch network config.
 	//
+	// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks/{networkId} (the `ModifySwitchNetwork` operationId).
 	ModifySwitchNetworkWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySwitchNetworkResponse, error)
 
 	// ModifySwitchNetworkWithResponse Modify switch network config.
+	//
+	// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26417,7 +25178,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridOspfNeighborTableWithResponse Get switch ospf neighbor table
 	//
-	// Get switch ospf neighbor table.
+	// Get switch ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26426,7 +25187,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPortAndLagNetworks1WithResponse Get the networks used on switch's ports and LAGs
 	//
-	// Get the networks used on switch's ports and LAGs.
+	// Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26435,7 +25196,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortAndLagNetwork1WithResponse Get the switch's ports and LAGs that the network affects
 	//
-	// Get the switch's ports and LAGs that the network affects.
+	// Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26444,7 +25205,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchPortWithBodyWithResponse Modify switch port
 	//
-	// Modify switch port.
+	// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26453,7 +25214,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchPortWithResponse Modify switch port
 	//
-	// Modify switch port.
+	// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26462,7 +25223,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetNameForGivenPort1WithBodyWithResponse Set name for given port
 	//
-	// Set name for given port.
+	// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26471,7 +25232,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetNameForGivenPort1WithResponse Set name for given port
 	//
-	// Set name for given port.
+	// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26480,7 +25241,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPoeModeForGivenPort1WithBodyWithResponse Set poe mode for given port
 	//
-	// Set poe mode for given port. Please enable profile override first to use this interface.
+	// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26489,7 +25250,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPoeModeForGivenPort1WithResponse Set poe mode for given port
 	//
-	// Set poe mode for given port. Please enable profile override first to use this interface.
+	// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26498,7 +25259,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileForGivenPort1WithBodyWithResponse Set profile for given port
 	//
-	// Set profile for given port.
+	// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26507,7 +25268,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileForGivenPort1WithResponse Set profile for given port
 	//
-	// Set profile for given port.
+	// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26516,7 +25277,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileOverrideForGivenPort1WithBodyWithResponse Set profile-override for given port
 	//
-	// Set profile-override for given port.
+	// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26525,7 +25286,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileOverrideForGivenPort1WithResponse Set profile-override for given port
 	//
-	// Set profile-override for given port.
+	// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26534,7 +25295,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPortModeForGivenPort1WithBodyWithResponse Set port status for given port
 	//
-	// Set port status for given port.
+	// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26543,7 +25304,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPortModeForGivenPort1WithResponse Set port status for given port
 	//
-	// Set port status for given port.
+	// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26552,7 +25313,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRpvstInstancesWithResponse Get Rpvst Instances
 	//
-	// Get Rpvst Instances.
+	// Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26561,7 +25322,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwitchUsedSdmNumWithResponse Get the used sdm template num on the switch
 	//
-	// Get the used template num on the switch.
+	// Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26570,7 +25331,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridStaticRoutingWithResponse Get grid switch staticRouting
 	//
-	// Get grid switch staticRouting.
+	// Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26579,7 +25340,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateStaticRoutingWithBodyWithResponse Create switch staticRouting
 	//
-	// Create switch staticRouting.
+	// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26588,7 +25349,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateStaticRoutingWithResponse Create switch staticRouting
 	//
-	// Create switch staticRouting.
+	// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26597,7 +25358,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteStaticRoutingWithResponse Delete switch staticRouting
 	//
-	// Delete switch staticRouting.
+	// Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26606,7 +25367,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStaticRoutingWithBodyWithResponse Modify switch staticRouting
 	//
-	// Modify switch staticRouting.
+	// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26615,7 +25376,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyStaticRoutingWithResponse Modify switch staticRouting
 	//
-	// Modify switch staticRouting.
+	// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26624,7 +25385,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStpInstancesDetailWithBodyWithResponse Get StpInstanceDetail
 	//
-	// Get StpInstanceDetail.
+	// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26633,7 +25394,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStpInstancesDetailWithResponse Get StpInstanceDetail
 	//
-	// Get StpInstanceDetail.
+	// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26642,7 +25403,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVrfWithResponse Get the vrfs on the switch
 	//
-	// Get the vrfs on the switch.
+	// Get the vrfs on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26651,7 +25412,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswVrfWithBodyWithResponse Create new vrf
 	//
-	// Create new vrf.
+	// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26660,7 +25421,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswVrfWithResponse Create new vrf
 	//
-	// Create new vrf.
+	// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26669,7 +25430,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOswVrfWithResponse Delete vrf
 	//
-	// Delete vrf.
+	// Delete vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26678,7 +25439,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswVrfWithBodyWithResponse Modify vrf
 	//
-	// Modify vrf.
+	// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26687,7 +25448,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswVrfWithResponse Modify vrf
 	//
-	// Modify vrf.
+	// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26696,7 +25457,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridApOuiBasedVlanTemplateWithResponse Get Ap oui based vlan template list
 	//
-	// Get Ap oui based vlan template list.
+	// Get Ap oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26705,7 +25466,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateApOuiBasedVlanTemplateWithBodyWithResponse Create Ap oui based vlan template
 	//
-	// Create Ap oui based vlan template.
+	// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26714,7 +25475,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateApOuiBasedVlanTemplateWithResponse Create Ap oui based vlan template
 	//
-	// Create Ap oui based vlan template.
+	// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26723,7 +25484,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApOuiBasedVlanTemplateWithResponse Delete Ap oui based vlan template
 	//
-	// Delete Ap oui based vlan template.
+	// Delete Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26732,7 +25493,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApOuiBasedVlanTemplateWithBodyWithResponse Modify Ap oui based vlan template
 	//
-	// Modify Ap oui based vlan template.
+	// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26741,7 +25502,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyApOuiBasedVlanTemplateWithResponse Modify Ap oui based vlan template
 	//
-	// Modify Ap oui based vlan template.
+	// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26750,6 +25511,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswForGivenLanNetworkIdAndVlanTemplateWithResponse Get the paging query for the osw templates with given network id and vlan
 	//
+	// Get the paging query for the osw templates with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlanTemplate` operationId).
@@ -26757,7 +25520,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSwitchOuiBasedVlanTemplateWithResponse Get Switch oui based vlan template list
 	//
-	// Get Switch oui based vlan template list.
+	// Get Switch oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26766,7 +25529,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSwitchOuiBasedVlanTemplateWithBodyWithResponse Create Switch oui based vlan template
 	//
-	// Create Switch oui based vlan template.
+	// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26775,79 +25538,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSwitchOuiBasedVlanTemplateWithResponse Create Switch oui based vlan template
 	//
-	// Create Switch oui based vlan template.
+	// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules (the `CreateSwitchOuiBasedVlanTemplate` operationId).
 	CreateSwitchOuiBasedVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body CreateSwitchOuiBasedVlanTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSwitchOuiBasedVlanTemplateResponse, error)
 
-	// GetWhetherAllSwitchSupportAutoAddVlanTemplateWithResponse Get whether all switches template support oui rule auto add vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlanTemplate` operationId).
-	GetWhetherAllSwitchSupportAutoAddVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse, error)
-
-	// EnableAutoAddVlanTemplateWithResponse Enable the site template and device auto add vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlanTemplate` operationId).
-	EnableAutoAddVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*EnableAutoAddVlanTemplateResponse, error)
-
-	// GetOuiBasedVlanSwitchListTemplateWithResponse Get all oui based vlan switch template list.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchListTemplate` operationId).
-	GetOuiBasedVlanSwitchListTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, params *GetOuiBasedVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*GetOuiBasedVlanSwitchListTemplateResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse, error)
-
-	// GetAllSupportAutoAddVlanSwitchListTemplateWithResponse Get switch template list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchListTemplate` operationId).
-	GetAllSupportAutoAddVlanSwitchListTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, params *GetAllSupportAutoAddVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*GetAllSupportAutoAddVlanSwitchListTemplateResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse, error)
-
-	// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-	GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse, error)
-
-	// GetWhetherSiteOpenAutoAddVlanTemplateWithResponse Get whether site template open oui rule auto add vlan.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlanTemplate` operationId).
-	GetWhetherSiteOpenAutoAddVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetWhetherSiteOpenAutoAddVlanTemplateResponse, error)
-
 	// DeleteSwitchOuiBasedVlanTemplateWithResponse Delete Switch oui based vlan template
 	//
-	// Delete Switch oui based vlan template.
+	// Delete Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26856,7 +25556,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchOuiBasedVlanTemplateWithBodyWithResponse Modify Switch oui based vlan template
 	//
-	// Modify Switch oui based vlan template.
+	// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26865,7 +25565,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchOuiBasedVlanTemplateWithResponse Modify Switch oui based vlan template
 	//
-	// Modify Switch oui based vlan template.
+	// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26874,12 +25574,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDscpMappingTemplateWithResponse Get switch QoS dscp mapping in site template.
 	//
+	// Get switch QoS dscp mapping in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMappingTemplate` operationId).
 	GetDscpMappingTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetDscpMappingTemplateResponse, error)
 
 	// GetOswsDetailsTemplateWithBodyWithResponse Get the details of osw templates with given omadacid, siteid and macs and stackIds.
+	//
+	// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26888,6 +25592,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswsDetailsTemplateWithResponse Get the details of osw templates with given omadacid, siteid and macs and stackIds.
 	//
+	// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switches/details (the `GetOswsDetailsTemplate` operationId).
@@ -26895,7 +25601,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksWithBodyWithResponse Get the networks intersections existing on multiple switch templates
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26904,7 +25610,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksWithResponse Get the networks intersections existing on multiple switch templates
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26913,7 +25619,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePortTagTemplateWithBodyWithResponse Delete an existing template port label
 	//
-	// Delete an existing template port label.
+	// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26922,7 +25628,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePortTagTemplateWithResponse Delete an existing template port label
 	//
-	// Delete an existing template port label.
+	// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26931,7 +25637,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortTagTemplatesWithResponse Get template port label list
 	//
-	// Get template port label list.
+	// Get template port label list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -26940,7 +25646,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortTagTemplateWithBodyWithResponse Modify an existing template port label
 	//
-	// Modify an existing template port label.
+	// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26949,7 +25655,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPortTagTemplateWithResponse Modify an existing template port label
 	//
-	// Modify an existing template port label.
+	// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26958,7 +25664,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddPortTagTemplateWithBodyWithResponse Create new template port label
 	//
-	// Create new template port label.
+	// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26967,7 +25673,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddPortTagTemplateWithResponse Create new template port label
 	//
-	// Create new template port label.
+	// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26976,7 +25682,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchRpvstInstancesTemplateWithBodyWithResponse Get Batch Rpvst Instances Template
 	//
-	// Get Batch Rpvst Instances Template.
+	// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26985,7 +25691,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchRpvstInstancesTemplateWithResponse Get Batch Rpvst Instances Template
 	//
-	// Get Batch Rpvst Instances Template.
+	// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26994,7 +25700,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwitchTemplateInfoWithResponse Get switch template info
 	//
-	// Get switch template info.
+	// Get switch template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27003,7 +25709,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwitchTemplateExistNetworksWithResponse Get the networks existing on the switch template
 	//
-	// Get the networks existing on the switch template.
+	// Get the networks existing on the switch template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27012,7 +25718,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListSwitchInterfacesTemplateWithResponse List Switch Interfaces Template
 	//
-	// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.
+	// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27021,7 +25727,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPmtudStatusWithBodyWithResponse Modify Path MTU Discovery Template
 	//
-	// modify Path MTU Discovery Template.
+	// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27030,7 +25736,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyPmtudStatusWithResponse Modify Path MTU Discovery Template
 	//
-	// modify Path MTU Discovery Template.
+	// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27039,7 +25745,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSwitchLagTemplateWithResponse Delete switch template lag
 	//
-	// Delete switch template lag.
+	// Delete switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27048,7 +25754,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchLagTemplateWithBodyWithResponse Modify switch template lag
 	//
-	// Modify switch template lag.
+	// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27057,7 +25763,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchLagTemplateWithResponse Modify switch template lag
 	//
-	// Modify switch template lag.
+	// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27066,7 +25772,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchPortTemplateWithBodyWithResponse Batch modify switch template port
 	//
-	// Batch modify switch template port.
+	// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27075,7 +25781,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchModifySwitchPortTemplateWithResponse Batch modify switch template port
 	//
-	// Batch modify switch template port.
+	// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27084,7 +25790,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetNameForGivenPortsWithBodyWithResponse Batch set name for given switch template ports
 	//
-	// Batch set name for given switch template ports.
+	// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27093,7 +25799,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetNameForGivenPortsWithResponse Batch set name for given switch template ports
 	//
-	// Batch set name for given switch template ports.
+	// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27102,7 +25808,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPoeModeForGivenPortsWithBodyWithResponse Batch set poe mode for given switch template ports
 	//
-	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27111,7 +25817,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPoeModeForGivenPortsWithResponse Batch set poe mode for given switch template ports
 	//
-	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+	// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27120,7 +25826,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetProfileOverrideForGivenPortsWithBodyWithResponse Batch set profile-override for given switch template ports
 	//
-	// Batch set profile-override for given switch template ports.
+	// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27129,7 +25835,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetProfileOverrideForGivenPortsWithResponse Batch set profile-override for given switch template ports
 	//
-	// Batch set profile-override for given switch template ports.
+	// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27138,7 +25844,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPortStatusForGivenPortsWithBodyWithResponse Batch set status for given switch template ports
 	//
-	// Batch set status for given switch template ports.
+	// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27147,7 +25853,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchSetPortStatusForGivenPortsWithResponse Batch set status for given switch template ports
 	//
-	// Batch set status for given switch template ports.
+	// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27156,7 +25862,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridPortAndLagNetworksWithResponse Get the networks used on switch template's ports and LAGs
 	//
-	// Get the networks used on switch template's ports and LAGs.
+	// Get the networks used on switch template's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27165,7 +25871,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPortAndLagNetworkWithResponse Get the switch template's ports and LAGs that the network affects
 	//
-	// Get the switch template's ports and LAGs that the network affects.
+	// Get the switch template's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-44402  -  Device template does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27174,7 +25880,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchPortTemplateWithBodyWithResponse Modify switch template port
 	//
-	// Modify switch template port.
+	// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27183,7 +25889,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySwitchPortTemplateWithResponse Modify switch template port
 	//
-	// Modify switch template port.
+	// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27192,7 +25898,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetNameForGivenPortWithBodyWithResponse Set name for given switch template port
 	//
-	// Set name for given switch template port.
+	// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27201,7 +25907,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetNameForGivenPortWithResponse Set name for given switch template port
 	//
-	// Set name for given switch template port.
+	// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27210,7 +25916,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPoeModeForGivenPortWithBodyWithResponse Set poe mode for given switch template port
 	//
-	// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+	// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27219,7 +25925,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPoeModeForGivenPortWithResponse Set poe mode for given switch template port
 	//
-	// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+	// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27228,7 +25934,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileForGivenPortWithBodyWithResponse Set profile for given switch template port
 	//
-	// Set profile for given switch template port.
+	// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27237,7 +25943,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileForGivenPortWithResponse Set profile for given switch template port
 	//
-	// Set profile for given switch template port.
+	// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27246,7 +25952,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileOverrideForGivenPortWithBodyWithResponse Set profile-override for given switch template port
 	//
-	// Set profile-override for given switch template port.
+	// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27255,7 +25961,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetProfileOverrideForGivenPortWithResponse Set profile-override for given switch template port
 	//
-	// Set profile-override for given switch template port.
+	// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27264,7 +25970,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPortModeForGivenPortWithBodyWithResponse Set port status for given switch template port
 	//
-	// Set port status for given switch template port.
+	// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27273,7 +25979,7 @@ type ClientWithResponsesInterface interface {
 
 	// SetPortModeForGivenPortWithResponse Set port status for given switch template port
 	//
-	// Set port status for given switch template port.
+	// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27282,7 +25988,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRpvstInstancesTemplateWithResponse Get Rpvst Instances Template
 	//
-	// Get Rpvst Instances Template.
+	// Get Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27291,7 +25997,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRpvstInstancesDetailTemplateWithBodyWithResponse Get StpInstanceDetail Template
 	//
-	// Get StpInstanceDetail Template.
+	// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27300,7 +26006,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRpvstInstancesDetailTemplateWithResponse Get StpInstanceDetail Template
 	//
-	// Get StpInstanceDetail Template.
+	// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27309,7 +26015,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridVrfTemplateWithResponse Get the vrfs on the switch template
 	//
-	// Get the vrfs on the switch template. This interface has been deprecated.
+	// Get the vrfs on the switch template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27320,7 +26026,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswVrfTemplateWithBodyWithResponse Create new vrf template
 	//
-	// Create new vrf template. This interface has been deprecated.
+	// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27331,7 +26037,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswVrfTemplateWithResponse Create new vrf template
 	//
-	// Create new vrf template. This interface has been deprecated.
+	// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27342,7 +26048,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteOswVrfTemplateWithResponse Delete vrf template
 	//
-	// Delete vrf template. This interface has been deprecated.
+	// Delete vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27353,7 +26059,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswVrfTemplateWithBodyWithResponse Modify vrf template
 	//
-	// Modify vrf template. This interface has been deprecated.
+	// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27364,7 +26070,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswVrfTemplateWithResponse Modify vrf template
 	//
-	// Modify vrf template. This interface has been deprecated.
+	// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27375,7 +26081,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksV2WithBodyWithResponse Get the networks intersections existing on multiple switch templates V2
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27384,7 +26090,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBatchSwitchTemplateExistNetworksV2WithResponse Get the networks intersections existing on multiple switch templates V2
 	//
-	// Get the networks intersections existing on multiple switch templates.
+	// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -28208,74 +26914,6 @@ func (r CreateSwitchOuiBasedVlanResponse) ContentType() string {
 	return ""
 }
 
-type GetWhetherAllSwitchSupportAutoAddVlanResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherAllSwitchSupportAutoAddVlanResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherAllSwitchSupportAutoAddVlanResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherAllSwitchSupportAutoAddVlanResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherAllSwitchSupportAutoAddVlanResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type EnableAutoAddVlanResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r EnableAutoAddVlanResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r EnableAutoAddVlanResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EnableAutoAddVlanResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EnableAutoAddVlanResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetSwitchListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -28304,176 +26942,6 @@ func (r GetSwitchListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetSwitchListResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetOuiBasedVlanSwitchListResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetOuiBasedVlanSwitchListResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetOuiBasedVlanSwitchListResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetOuiBasedVlanSwitchListResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetOuiBasedVlanSwitchListResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAllSupportAutoAddVlanSwitchListResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAllSupportAutoAddVlanSwitchListResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAllSupportAutoAddVlanSwitchListResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAllSupportAutoAddVlanSwitchListResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAllSupportAutoAddVlanSwitchListResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetWhetherSiteOpenAutoAddVlanResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherSiteOpenAutoAddVlanResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherSiteOpenAutoAddVlanResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherSiteOpenAutoAddVlanResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherSiteOpenAutoAddVlanResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31642,244 +30110,6 @@ func (r CreateSwitchOuiBasedVlanTemplateResponse) ContentType() string {
 	return ""
 }
 
-type GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type EnableAutoAddVlanTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r EnableAutoAddVlanTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r EnableAutoAddVlanTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EnableAutoAddVlanTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EnableAutoAddVlanTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetOuiBasedVlanSwitchListTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetOuiBasedVlanSwitchListTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetOuiBasedVlanSwitchListTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetOuiBasedVlanSwitchListTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetOuiBasedVlanSwitchListTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAllSupportAutoAddVlanSwitchListTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAllSupportAutoAddVlanSwitchListTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAllSupportAutoAddVlanSwitchListTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAllSupportAutoAddVlanSwitchListTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAllSupportAutoAddVlanSwitchListTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetWhetherSiteOpenAutoAddVlanTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetWhetherSiteOpenAutoAddVlanTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetWhetherSiteOpenAutoAddVlanTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetWhetherSiteOpenAutoAddVlanTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetWhetherSiteOpenAutoAddVlanTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type DeleteSwitchOuiBasedVlanTemplateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -33106,6 +31336,8 @@ func (r GetBatchSwitchTemplateExistNetworksV2Response) ContentType() string {
 
 // MspMoveToCustomerWithBodyWithResponse Move site to target customer
 //
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/switches/move (the `MspMoveToCustomer` operationId).
@@ -33118,6 +31350,8 @@ func (c *ClientWithResponses) MspMoveToCustomerWithBodyWithResponse(ctx context.
 }
 
 // MspMoveToCustomerWithResponse Move site to target customer
+//
+// Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33132,7 +31366,7 @@ func (c *ClientWithResponses) MspMoveToCustomerWithResponse(ctx context.Context,
 
 // GetGridApOuiBasedVlanWithResponse Get Ap oui based vlan list
 //
-// Get Ap oui based vlan list.
+// Get Ap oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33147,7 +31381,7 @@ func (c *ClientWithResponses) GetGridApOuiBasedVlanWithResponse(ctx context.Cont
 
 // CreateApOuiBasedVlanWithBodyWithResponse Create Ap oui based vlan
 //
-// Create Ap oui based vlan.
+// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33162,7 +31396,7 @@ func (c *ClientWithResponses) CreateApOuiBasedVlanWithBodyWithResponse(ctx conte
 
 // CreateApOuiBasedVlanWithResponse Create Ap oui based vlan
 //
-// Create Ap oui based vlan.
+// Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33177,7 +31411,7 @@ func (c *ClientWithResponses) CreateApOuiBasedVlanWithResponse(ctx context.Conte
 
 // DeleteApOuiBasedVlanWithResponse Delete Ap oui based vlan
 //
-// Delete Ap oui based vlan.
+// Delete Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33192,7 +31426,7 @@ func (c *ClientWithResponses) DeleteApOuiBasedVlanWithResponse(ctx context.Conte
 
 // ModifyApOuiBasedVlanWithBodyWithResponse Modify Ap oui based vlan
 //
-// Modify Ap oui based vlan.
+// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33207,7 +31441,7 @@ func (c *ClientWithResponses) ModifyApOuiBasedVlanWithBodyWithResponse(ctx conte
 
 // ModifyApOuiBasedVlanWithResponse Modify Ap oui based vlan
 //
-// Modify Ap oui based vlan.
+// Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33222,7 +31456,7 @@ func (c *ClientWithResponses) ModifyApOuiBasedVlanWithResponse(ctx context.Conte
 
 // CancelCableTestWithResponse Cancel cable test
 //
-// Cancel cable test.
+// Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33237,7 +31471,7 @@ func (c *ClientWithResponses) CancelCableTestWithResponse(ctx context.Context, o
 
 // GetCableTestFullResultsWithResponse Get the cable test full results
 //
-// Get the cable test full results.
+// Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33252,7 +31486,7 @@ func (c *ClientWithResponses) GetCableTestFullResultsWithResponse(ctx context.Co
 
 // GetCableTestIncrementResultsWithResponse Get the cable test increment results
 //
-// Get the cable test increment results.
+// Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33267,7 +31501,7 @@ func (c *ClientWithResponses) GetCableTestIncrementResultsWithResponse(ctx conte
 
 // GetCableTestLogsWithResponse Get the cable test logs
 //
-// Get the cable test logs.
+// Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33282,7 +31516,7 @@ func (c *ClientWithResponses) GetCableTestLogsWithResponse(ctx context.Context, 
 
 // GetCableTestOswPortsWithResponse Get the port list used for cable test
 //
-// Get the port list used for cable test.
+// Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33297,7 +31531,7 @@ func (c *ClientWithResponses) GetCableTestOswPortsWithResponse(ctx context.Conte
 
 // StartCableTestWithBodyWithResponse Start cable test
 //
-// Start cable test.
+// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33312,7 +31546,7 @@ func (c *ClientWithResponses) StartCableTestWithBodyWithResponse(ctx context.Con
 
 // StartCableTestWithResponse Start cable test
 //
-// Start cable test.
+// Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33327,7 +31561,7 @@ func (c *ClientWithResponses) StartCableTestWithResponse(ctx context.Context, om
 
 // LocateMlagWithBodyWithResponse Locate M-LAG group
 //
-// Locate M-LAG group.
+// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33342,7 +31576,7 @@ func (c *ClientWithResponses) LocateMlagWithBodyWithResponse(ctx context.Context
 
 // LocateMlagWithResponse Locate M-LAG group
 //
-// Locate M-LAG group.
+// Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33357,7 +31591,7 @@ func (c *ClientWithResponses) LocateMlagWithResponse(ctx context.Context, omadac
 
 // RebootMlagWithBodyWithResponse Reboot M-LAG group
 //
-// Reboot M-LAG group.
+// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33372,7 +31606,7 @@ func (c *ClientWithResponses) RebootMlagWithBodyWithResponse(ctx context.Context
 
 // RebootMlagWithResponse Reboot M-LAG group
 //
-// Reboot M-LAG group.
+// Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33387,7 +31621,7 @@ func (c *ClientWithResponses) RebootMlagWithResponse(ctx context.Context, omadac
 
 // BatchModifyLoopbackControlWithBodyWithResponse Batch modify switch loopback control
 //
-// Batch modify switch loopback control.
+// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33402,7 +31636,7 @@ func (c *ClientWithResponses) BatchModifyLoopbackControlWithBodyWithResponse(ctx
 
 // BatchModifyLoopbackControlWithResponse Batch modify switch loopback control
 //
-// Batch modify switch loopback control.
+// Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33417,7 +31651,7 @@ func (c *ClientWithResponses) BatchModifyLoopbackControlWithResponse(ctx context
 
 // BatchModifyESLoopbackControlWithBodyWithResponse Batch modify switch loopback control (Agile Series)
 //
-// Batch modify Agile Series switch loopback control.
+// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33432,7 +31666,7 @@ func (c *ClientWithResponses) BatchModifyESLoopbackControlWithBodyWithResponse(c
 
 // BatchModifyESLoopbackControlWithResponse Batch modify switch loopback control (Agile Series)
 //
-// Batch modify Agile Series switch loopback control.
+// Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33447,7 +31681,7 @@ func (c *ClientWithResponses) BatchModifyESLoopbackControlWithResponse(ctx conte
 
 // GetGridMlagGroupWithResponse Get M-LAG group list
 //
-// Get M-LAG group list.
+// Get M-LAG group list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33462,7 +31696,7 @@ func (c *ClientWithResponses) GetGridMlagGroupWithResponse(ctx context.Context, 
 
 // CreateMlagGroupWithBodyWithResponse Create M-LAG group
 //
-// Create M-LAG group.
+// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33477,7 +31711,7 @@ func (c *ClientWithResponses) CreateMlagGroupWithBodyWithResponse(ctx context.Co
 
 // CreateMlagGroupWithResponse Create M-LAG group
 //
-// Create M-LAG group.
+// Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33492,7 +31726,7 @@ func (c *ClientWithResponses) CreateMlagGroupWithResponse(ctx context.Context, o
 
 // ListSupportMlagGroupOswsWithResponse Get support M-LAG group switch list
 //
-// Get support M-LAG group switch list.
+// Get support M-LAG group switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33507,7 +31741,7 @@ func (c *ClientWithResponses) ListSupportMlagGroupOswsWithResponse(ctx context.C
 
 // DeleteMlagGroupWithResponse Delete M-LAG group
 //
-// Delete M-LAG group.
+// Delete M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33522,7 +31756,7 @@ func (c *ClientWithResponses) DeleteMlagGroupWithResponse(ctx context.Context, o
 
 // ModifyMlagGroupWithBodyWithResponse Modify M-LAG group
 //
-// Modify M-LAG group.
+// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33537,7 +31771,7 @@ func (c *ClientWithResponses) ModifyMlagGroupWithBodyWithResponse(ctx context.Co
 
 // ModifyMlagGroupWithResponse Modify M-LAG group
 //
-// Modify M-LAG group.
+// Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33552,7 +31786,7 @@ func (c *ClientWithResponses) ModifyMlagGroupWithResponse(ctx context.Context, o
 
 // GetMlagCccResultWithResponse Get the configuration consistency check result of the M-LAG Group
 //
-// Get the configuration consistency check result of the M-LAG Group.
+// Get the configuration consistency check result of the M-LAG Group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33567,6 +31801,8 @@ func (c *ClientWithResponses) GetMlagCccResultWithResponse(ctx context.Context, 
 
 // GetOswForGivenLanNetworkIdAndVlanWithResponse Get the paging query for the osws with given network id and vlan
 //
+// Get the paging query for the osws with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlan` operationId).
@@ -33580,7 +31816,7 @@ func (c *ClientWithResponses) GetOswForGivenLanNetworkIdAndVlanWithResponse(ctx 
 
 // GetGridSwitchOuiBasedVlanWithResponse Get Switch oui based vlan list
 //
-// Get Switch oui based vlan list.
+// Get Switch oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33595,7 +31831,7 @@ func (c *ClientWithResponses) GetGridSwitchOuiBasedVlanWithResponse(ctx context.
 
 // CreateSwitchOuiBasedVlanWithBodyWithResponse Create Switch oui based vlan
 //
-// Create Switch oui based vlan.
+// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33610,7 +31846,7 @@ func (c *ClientWithResponses) CreateSwitchOuiBasedVlanWithBodyWithResponse(ctx c
 
 // CreateSwitchOuiBasedVlanWithResponse Create Switch oui based vlan
 //
-// Create Switch oui based vlan.
+// Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33623,33 +31859,9 @@ func (c *ClientWithResponses) CreateSwitchOuiBasedVlanWithResponse(ctx context.C
 	return ParseCreateSwitchOuiBasedVlanResponse(rsp)
 }
 
-// GetWhetherAllSwitchSupportAutoAddVlanWithResponse Get whether all switches support oui rule auto add vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlan` operationId).
-func (c *ClientWithResponses) GetWhetherAllSwitchSupportAutoAddVlanWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetWhetherAllSwitchSupportAutoAddVlanResponse, error) {
-	rsp, err := c.GetWhetherAllSwitchSupportAutoAddVlan(ctx, omadacId, siteId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherAllSwitchSupportAutoAddVlanResponse(rsp)
-}
-
-// EnableAutoAddVlanWithResponse Enable the site and device auto add vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlan` operationId).
-func (c *ClientWithResponses) EnableAutoAddVlanWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*EnableAutoAddVlanResponse, error) {
-	rsp, err := c.EnableAutoAddVlan(ctx, omadacId, siteId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEnableAutoAddVlanResponse(rsp)
-}
-
 // GetSwitchListWithResponse Get switch list of supporting oui based vlan
+//
+// Get switch list of supporting oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33662,100 +31874,9 @@ func (c *ClientWithResponses) GetSwitchListWithResponse(ctx context.Context, oma
 	return ParseGetSwitchListResponse(rsp)
 }
 
-// GetOuiBasedVlanSwitchListWithResponse Get all oui based vlan switch list.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchList` operationId).
-func (c *ClientWithResponses) GetOuiBasedVlanSwitchListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetOuiBasedVlanSwitchListParams, reqEditors ...RequestEditorFn) (*GetOuiBasedVlanSwitchListResponse, error) {
-	rsp, err := c.GetOuiBasedVlanSwitchList(ctx, omadacId, siteId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOuiBasedVlanSwitchListResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleCreationWithBody(ctx, omadacId, siteId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreation` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleCreationWithResponse(ctx context.Context, omadacId string, siteId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleCreation(ctx, omadacId, siteId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationResponse(rsp)
-}
-
-// GetAllSupportAutoAddVlanSwitchListWithResponse Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchList` operationId).
-func (c *ClientWithResponses) GetAllSupportAutoAddVlanSwitchListWithResponse(ctx context.Context, omadacId string, siteId string, params *GetAllSupportAutoAddVlanSwitchListParams, reqEditors ...RequestEditorFn) (*GetAllSupportAutoAddVlanSwitchListResponse, error) {
-	rsp, err := c.GetAllSupportAutoAddVlanSwitchList(ctx, omadacId, siteId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAllSupportAutoAddVlanSwitchListResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleModificationWithBody(ctx, omadacId, siteId, ouiBasedVlanId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModification` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleModificationWithResponse(ctx context.Context, omadacId string, siteId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleModification(ctx, omadacId, siteId, ouiBasedVlanId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationResponse(rsp)
-}
-
-// GetWhetherSiteOpenAutoAddVlanWithResponse Get whether site open oui rule auto add vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlan` operationId).
-func (c *ClientWithResponses) GetWhetherSiteOpenAutoAddVlanWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetWhetherSiteOpenAutoAddVlanResponse, error) {
-	rsp, err := c.GetWhetherSiteOpenAutoAddVlan(ctx, omadacId, siteId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherSiteOpenAutoAddVlanResponse(rsp)
-}
-
 // DeleteSwitchOuiBasedVlanWithResponse Delete Switch oui based vlan
 //
-// Delete Switch oui based vlan.
+// Delete Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33770,7 +31891,7 @@ func (c *ClientWithResponses) DeleteSwitchOuiBasedVlanWithResponse(ctx context.C
 
 // ModifySwitchOuiBasedVlanWithBodyWithResponse Modify Switch oui based vlan
 //
-// Modify Switch oui based vlan.
+// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33785,7 +31906,7 @@ func (c *ClientWithResponses) ModifySwitchOuiBasedVlanWithBodyWithResponse(ctx c
 
 // ModifySwitchOuiBasedVlanWithResponse Modify Switch oui based vlan
 //
-// Modify Switch oui based vlan.
+// Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33800,6 +31921,8 @@ func (c *ClientWithResponses) ModifySwitchOuiBasedVlanWithResponse(ctx context.C
 
 // ModifyRuleIndexWithBodyWithResponse Drag and sort the QoS rules.
 //
+// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/modify-index (the `ModifyRuleIndex` operationId).
@@ -33812,6 +31935,8 @@ func (c *ClientWithResponses) ModifyRuleIndexWithBodyWithResponse(ctx context.Co
 }
 
 // ModifyRuleIndexWithResponse Drag and sort the QoS rules.
+//
+// Drag and sort the QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40005  -  The switch QoS rule does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33826,6 +31951,8 @@ func (c *ClientWithResponses) ModifyRuleIndexWithResponse(ctx context.Context, o
 
 // GetOswQosModeWithResponse Get switch QoS mode.
 //
+// Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `GetOswQosMode` operationId).
@@ -33838,6 +31965,8 @@ func (c *ClientWithResponses) GetOswQosModeWithResponse(ctx context.Context, oma
 }
 
 // ModifyOswQosModeWithBodyWithResponse Modify switch QoS mode.
+//
+// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33852,6 +31981,8 @@ func (c *ClientWithResponses) ModifyOswQosModeWithBodyWithResponse(ctx context.C
 
 // ModifyOswQosModeWithResponse Modify switch QoS mode.
 //
+// Modify switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-mode (the `ModifyOswQosMode` operationId).
@@ -33864,6 +31995,8 @@ func (c *ClientWithResponses) ModifyOswQosModeWithResponse(ctx context.Context, 
 }
 
 // GetQosRulesWithResponse Get switch QoS rules.
+//
+// Get switch QoS rules.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33878,6 +32011,8 @@ func (c *ClientWithResponses) GetQosRulesWithResponse(ctx context.Context, omada
 
 // CreateQosRuleWithBodyWithResponse Create switch QoS rule.
 //
+// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule (the `CreateQosRule` operationId).
@@ -33890,6 +32025,8 @@ func (c *ClientWithResponses) CreateQosRuleWithBodyWithResponse(ctx context.Cont
 }
 
 // CreateQosRuleWithResponse Create switch QoS rule.
+//
+// Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33904,6 +32041,8 @@ func (c *ClientWithResponses) CreateQosRuleWithResponse(ctx context.Context, oma
 
 // GetSelectedDeviceBriefInfoWithBodyWithResponse Get switch QoS selected device brief info.
 //
+// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/device-info (the `GetSelectedDeviceBriefInfo` operationId).
@@ -33916,6 +32055,8 @@ func (c *ClientWithResponses) GetSelectedDeviceBriefInfoWithBodyWithResponse(ctx
 }
 
 // GetSelectedDeviceBriefInfoWithResponse Get switch QoS selected device brief info.
+//
+// Get switch QoS selected device brief info.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33930,6 +32071,8 @@ func (c *ClientWithResponses) GetSelectedDeviceBriefInfoWithResponse(ctx context
 
 // GetDscpMappingWithResponse Get switch QoS dscp mapping.
 //
+// Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMapping` operationId).
@@ -33942,6 +32085,8 @@ func (c *ClientWithResponses) GetDscpMappingWithResponse(ctx context.Context, om
 }
 
 // ModifyDscpMappingWithBodyWithResponse Modify switch QoS dscp mapping.
+//
+// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33956,6 +32101,8 @@ func (c *ClientWithResponses) ModifyDscpMappingWithBodyWithResponse(ctx context.
 
 // ModifyDscpMappingWithResponse Modify switch QoS dscp mapping.
 //
+// Modify switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/dscp-mapping (the `ModifyDscpMapping` operationId).
@@ -33968,6 +32115,8 @@ func (c *ClientWithResponses) ModifyDscpMappingWithResponse(ctx context.Context,
 }
 
 // GetSchedulerMappingWithResponse Get switch QoS queue scheduling.
+//
+// Get switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33982,6 +32131,8 @@ func (c *ClientWithResponses) GetSchedulerMappingWithResponse(ctx context.Contex
 
 // ModifySchedulerMappingWithBodyWithResponse Modify switch QoS queue scheduling.
 //
+// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/scheduler-mapping (the `ModifySchedulerMapping` operationId).
@@ -33994,6 +32145,8 @@ func (c *ClientWithResponses) ModifySchedulerMappingWithBodyWithResponse(ctx con
 }
 
 // ModifySchedulerMappingWithResponse Modify switch QoS queue scheduling.
+//
+// Modify switch QoS queue scheduling.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-40008  -  The queue schedule mapping does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34008,6 +32161,8 @@ func (c *ClientWithResponses) ModifySchedulerMappingWithResponse(ctx context.Con
 
 // GetSelectableDevicesWithResponse Get switch QoS selectable devices.
 //
+// Get switch QoS selectable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/selectable-devices (the `GetSelectableDevices` operationId).
@@ -34020,6 +32175,8 @@ func (c *ClientWithResponses) GetSelectableDevicesWithResponse(ctx context.Conte
 }
 
 // GetAllSelectableDevicesWithResponse Get switch QoS all selectable device's mac.
+//
+// Get switch QoS all selectable device's mac.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34034,6 +32191,8 @@ func (c *ClientWithResponses) GetAllSelectableDevicesWithResponse(ctx context.Co
 
 // ModifyQosRuleStatusWithBodyWithResponse Modify switch QoS rule's status.
 //
+// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/status/{qosRuleId} (the `ModifyQosRuleStatus` operationId).
@@ -34046,6 +32205,8 @@ func (c *ClientWithResponses) ModifyQosRuleStatusWithBodyWithResponse(ctx contex
 }
 
 // ModifyQosRuleStatusWithResponse Modify switch QoS rule's status.
+//
+// Modify switch QoS rule's status.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34060,6 +32221,8 @@ func (c *ClientWithResponses) ModifyQosRuleStatusWithResponse(ctx context.Contex
 
 // DeleteQosRuleWithResponse Delete switch QoS rule.
 //
+// Delete switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `DeleteQosRule` operationId).
@@ -34072,6 +32235,8 @@ func (c *ClientWithResponses) DeleteQosRuleWithResponse(ctx context.Context, oma
 }
 
 // ModifyQosRuleWithBodyWithResponse Modify switch QoS rule.
+//
+// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34086,6 +32251,8 @@ func (c *ClientWithResponses) ModifyQosRuleWithBodyWithResponse(ctx context.Cont
 
 // ModifyQosRuleWithResponse Modify switch QoS rule.
 //
+// Modify switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/switch-qos/qos-rule/{qosRuleId} (the `ModifyQosRule` operationId).
@@ -34098,6 +32265,8 @@ func (c *ClientWithResponses) ModifyQosRuleWithResponse(ctx context.Context, oma
 }
 
 // GetUpgradableDevicesWithResponse Get switch QoS upgradable devices.
+//
+// Get switch QoS upgradable devices.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34112,6 +32281,8 @@ func (c *ClientWithResponses) GetUpgradableDevicesWithResponse(ctx context.Conte
 
 // GetOswsDetailsWithBodyWithResponse Get the details of osws with given omadacid, siteid and macs and stackIds.
 //
+// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/details (the `GetOswsDetails` operationId).
@@ -34124,6 +32295,8 @@ func (c *ClientWithResponses) GetOswsDetailsWithBodyWithResponse(ctx context.Con
 }
 
 // GetOswsDetailsWithResponse Get the details of osws with given omadacid, siteid and macs and stackIds.
+//
+// Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34138,7 +32311,7 @@ func (c *ClientWithResponses) GetOswsDetailsWithResponse(ctx context.Context, om
 
 // GetESInfoWithResponse Get switch info (Agile Series)
 //
-// Get Agile Series switch info.
+// Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34153,7 +32326,7 @@ func (c *ClientWithResponses) GetESInfoWithResponse(ctx context.Context, omadacI
 
 // ModifyESLoopbackControlWithBodyWithResponse Modify switch loopback control (Agile Series)
 //
-// Modify Agile Series switch loopback control.
+// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34168,7 +32341,7 @@ func (c *ClientWithResponses) ModifyESLoopbackControlWithBodyWithResponse(ctx co
 
 // ModifyESLoopbackControlWithResponse Modify switch loopback control (Agile Series)
 //
-// Modify Agile Series switch loopback control.
+// Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34183,7 +32356,7 @@ func (c *ClientWithResponses) ModifyESLoopbackControlWithResponse(ctx context.Co
 
 // GetESGeneralConfigWithResponse Get switch general config (Agile Series )
 //
-// Get Agile Series switch general config.
+// Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34198,7 +32371,7 @@ func (c *ClientWithResponses) GetESGeneralConfigWithResponse(ctx context.Context
 
 // ModifyESGeneralConfigWithBodyWithResponse Modify switch general config (Agile Series)
 //
-// Modify Agile Series switch general config.
+// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34213,7 +32386,7 @@ func (c *ClientWithResponses) ModifyESGeneralConfigWithBodyWithResponse(ctx cont
 
 // ModifyESGeneralConfigWithResponse Modify switch general config (Agile Series)
 //
-// Modify Agile Series switch general config.
+// Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34228,7 +32401,7 @@ func (c *ClientWithResponses) ModifyESGeneralConfigWithResponse(ctx context.Cont
 
 // GetESNetworkOverviewWithResponse Query Agile Series switch valid network
 //
-// Query Agile Series switch valid network.
+// Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39748  -  This request is only for the Agile Series Switch.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34243,7 +32416,7 @@ func (c *ClientWithResponses) GetESNetworkOverviewWithResponse(ctx context.Conte
 
 // GetBatchSwitchExistNetworksWithBodyWithResponse Get the networks intersections existing on multiple switches
 //
-// Get the networks intersections existing on multiple switches.
+// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34258,7 +32431,7 @@ func (c *ClientWithResponses) GetBatchSwitchExistNetworksWithBodyWithResponse(ct
 
 // GetBatchSwitchExistNetworksWithResponse Get the networks intersections existing on multiple switches
 //
-// Get the networks intersections existing on multiple switches.
+// Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34273,7 +32446,7 @@ func (c *ClientWithResponses) GetBatchSwitchExistNetworksWithResponse(ctx contex
 
 // ClearOswPortCountersWithBodyWithResponse Clear the switches ports counters
 //
-// Clear the switches ports counters.
+// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34288,7 +32461,7 @@ func (c *ClientWithResponses) ClearOswPortCountersWithBodyWithResponse(ctx conte
 
 // ClearOswPortCountersWithResponse Clear the switches ports counters
 //
-// Clear the switches ports counters.
+// Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34303,7 +32476,7 @@ func (c *ClientWithResponses) ClearOswPortCountersWithResponse(ctx context.Conte
 
 // BatchModifySwitchesPortLagWithBodyWithResponse Batch modify switches ports and lags
 //
-// Batch modify switches ports and lags.
+// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34318,7 +32491,7 @@ func (c *ClientWithResponses) BatchModifySwitchesPortLagWithBodyWithResponse(ctx
 
 // BatchModifySwitchesPortLagWithResponse Batch modify switches ports and lags
 //
-// Batch modify switches ports and lags.
+// Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34333,7 +32506,7 @@ func (c *ClientWithResponses) BatchModifySwitchesPortLagWithResponse(ctx context
 
 // DeletePortTagWithBodyWithResponse Delete an existing switch port label
 //
-// Delete an existing switch port label.
+// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34348,7 +32521,7 @@ func (c *ClientWithResponses) DeletePortTagWithBodyWithResponse(ctx context.Cont
 
 // DeletePortTagWithResponse Delete an existing switch port label
 //
-// Delete an existing switch port label.
+// Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34363,7 +32536,7 @@ func (c *ClientWithResponses) DeletePortTagWithResponse(ctx context.Context, oma
 
 // GetPortTagsWithResponse Get switch port label list
 //
-// Get switch port label list.
+// Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34378,7 +32551,7 @@ func (c *ClientWithResponses) GetPortTagsWithResponse(ctx context.Context, omada
 
 // ModifyPortTagWithBodyWithResponse Modify an existing switch port label
 //
-// Modify an existing switch port label.
+// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34393,7 +32566,7 @@ func (c *ClientWithResponses) ModifyPortTagWithBodyWithResponse(ctx context.Cont
 
 // ModifyPortTagWithResponse Modify an existing switch port label
 //
-// Modify an existing switch port label.
+// Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34408,7 +32581,7 @@ func (c *ClientWithResponses) ModifyPortTagWithResponse(ctx context.Context, oma
 
 // AddPortTagWithBodyWithResponse Create new switch port label
 //
-// Create new switch port label.
+// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34423,7 +32596,7 @@ func (c *ClientWithResponses) AddPortTagWithBodyWithResponse(ctx context.Context
 
 // AddPortTagWithResponse Create new switch port label
 //
-// Create new switch port label.
+// Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34438,7 +32611,7 @@ func (c *ClientWithResponses) AddPortTagWithResponse(ctx context.Context, omadac
 
 // GetGridSwitchesPortsCountersWithResponse Get the switches ports counters information
 //
-// Get the switches ports information.
+// Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34453,7 +32626,7 @@ func (c *ClientWithResponses) GetGridSwitchesPortsCountersWithResponse(ctx conte
 
 // GetGridSwitchesPortsOverviewWithResponse Get the switches ports overview
 //
-// Get the switches ports overview.
+// Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34468,7 +32641,7 @@ func (c *ClientWithResponses) GetGridSwitchesPortsOverviewWithResponse(ctx conte
 
 // GetGridSwitchesPortsPoeWithResponse Get the switches ports poe information
 //
-// Get the switches ports poe information.
+// Get the switches ports poe information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34483,7 +32656,7 @@ func (c *ClientWithResponses) GetGridSwitchesPortsPoeWithResponse(ctx context.Co
 
 // GetBatchSelectOswDetailsViewWithBodyWithResponse Get the switches and ports detail in batches
 //
-// Get the switches and ports detail in batches.
+// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34498,7 +32671,7 @@ func (c *ClientWithResponses) GetBatchSelectOswDetailsViewWithBodyWithResponse(c
 
 // GetBatchSelectOswDetailsViewWithResponse Get the switches and ports detail in batches
 //
-// Get the switches and ports detail in batches.
+// Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34513,7 +32686,7 @@ func (c *ClientWithResponses) GetBatchSelectOswDetailsViewWithResponse(ctx conte
 
 // GetOswDetailInfoListForPortsViewWithResponse Get the switches detail for ports view
 //
-// Get the switches detail for ports view.
+// Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34528,7 +32701,7 @@ func (c *ClientWithResponses) GetOswDetailInfoListForPortsViewWithResponse(ctx c
 
 // GetBatchRpvstInstancesWithBodyWithResponse Get Batch Rpvst Instances
 //
-// Get Batch Rpvst Instances.
+// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34543,7 +32716,7 @@ func (c *ClientWithResponses) GetBatchRpvstInstancesWithBodyWithResponse(ctx con
 
 // GetBatchRpvstInstancesWithResponse Get Batch Rpvst Instances
 //
-// Get Batch Rpvst Instances.
+// Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34558,6 +32731,8 @@ func (c *ClientWithResponses) GetBatchRpvstInstancesWithResponse(ctx context.Con
 
 // GetOswsSupportArpDetectWithResponse Get the paging query for the osws that support arp detect.
 //
+// Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/supportArpDetect (the `GetOswsSupportArpDetect` operationId).
@@ -34570,6 +32745,8 @@ func (c *ClientWithResponses) GetOswsSupportArpDetectWithResponse(ctx context.Co
 }
 
 // GetOswsSupportDhcpSnoopWithResponse Get the paging query for the osws that support dhcp snoop.
+//
+// Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34584,7 +32761,7 @@ func (c *ClientWithResponses) GetOswsSupportDhcpSnoopWithResponse(ctx context.Co
 
 // GetSwitchInfoWithResponse Get switch info
 //
-// Get switch info.
+// Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34599,7 +32776,7 @@ func (c *ClientWithResponses) GetSwitchInfoWithResponse(ctx context.Context, oma
 
 // ModifyLoopbackControlWithBodyWithResponse Modify switch loopback control
 //
-// Modify switch loopback control.
+// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34614,7 +32791,7 @@ func (c *ClientWithResponses) ModifyLoopbackControlWithBodyWithResponse(ctx cont
 
 // ModifyLoopbackControlWithResponse Modify switch loopback control
 //
-// Modify switch loopback control.
+// Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34629,6 +32806,8 @@ func (c *ClientWithResponses) ModifyLoopbackControlWithResponse(ctx context.Cont
 
 // GetOswDDMInfoWithResponse Get osw ddm info.
 //
+// Get osw ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ddm/info (the `GetOswDDMInfo` operationId).
@@ -34642,7 +32821,7 @@ func (c *ClientWithResponses) GetOswDDMInfoWithResponse(ctx context.Context, oma
 
 // GetGridDhcpUserListWithResponse Get switch dhcp user list
 //
-// Get switch dhcp user list.
+// Get switch dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34657,7 +32836,7 @@ func (c *ClientWithResponses) GetGridDhcpUserListWithResponse(ctx context.Contex
 
 // GetSwitchExistNetworksWithResponse Get the networks existing on the switch
 //
-// Get the networks existing on the switch.
+// Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34672,7 +32851,7 @@ func (c *ClientWithResponses) GetSwitchExistNetworksWithResponse(ctx context.Con
 
 // GetGeneralConfigWithResponse Get switch general config
 //
-// Get switch general config.
+// Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34687,7 +32866,7 @@ func (c *ClientWithResponses) GetGeneralConfigWithResponse(ctx context.Context, 
 
 // ModifyGeneralConfigWithBodyWithResponse Modify switch general config
 //
-// Modify switch general config.
+// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34702,7 +32881,7 @@ func (c *ClientWithResponses) ModifyGeneralConfigWithBodyWithResponse(ctx contex
 
 // ModifyGeneralConfigWithResponse Modify switch general config
 //
-// Modify switch general config.
+// Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34717,7 +32896,7 @@ func (c *ClientWithResponses) ModifyGeneralConfigWithResponse(ctx context.Contex
 
 // ListSwitchInterfacesWithResponse List Switch Interfaces
 //
-// List Switch Interfaces, include VLAN Interface and Loopback Interface.
+// List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34732,7 +32911,7 @@ func (c *ClientWithResponses) ListSwitchInterfacesWithResponse(ctx context.Conte
 
 // ListSwitchBriefInterfacesWithResponse List Switch Brief Interfaces
 //
-// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.
+// List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34747,7 +32926,7 @@ func (c *ClientWithResponses) ListSwitchBriefInterfacesWithResponse(ctx context.
 
 // ModifyPmtudStatus1WithBodyWithResponse Modify Path MTU Discovery
 //
-// modify Path MTU Discovery.
+// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34762,7 +32941,7 @@ func (c *ClientWithResponses) ModifyPmtudStatus1WithBodyWithResponse(ctx context
 
 // ModifyPmtudStatus1WithResponse Modify Path MTU Discovery
 //
-// modify Path MTU Discovery.
+// modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34777,7 +32956,7 @@ func (c *ClientWithResponses) ModifyPmtudStatus1WithResponse(ctx context.Context
 
 // GetL3SwitchUsedSdmNumWithResponse Get the used sdm template num on the campus series switches
 //
-// Get the used template num on the campus series switches.
+// Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34792,7 +32971,7 @@ func (c *ClientWithResponses) GetL3SwitchUsedSdmNumWithResponse(ctx context.Cont
 
 // DeleteSwitchLagWithResponse Delete switch lag
 //
-// Delete switch lag.
+// Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34807,7 +32986,7 @@ func (c *ClientWithResponses) DeleteSwitchLagWithResponse(ctx context.Context, o
 
 // ModifySwitchLagWithBodyWithResponse Modify switch lag
 //
-// Modify switch lag.
+// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34822,7 +33001,7 @@ func (c *ClientWithResponses) ModifySwitchLagWithBodyWithResponse(ctx context.Co
 
 // ModifySwitchLagWithResponse Modify switch lag
 //
-// Modify switch lag.
+// Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34837,7 +33016,7 @@ func (c *ClientWithResponses) ModifySwitchLagWithResponse(ctx context.Context, o
 
 // GetGridLldpNeighborTableWithResponse Get switch lldp neighbor table
 //
-// Get switch lldp neighbor table.
+// Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34852,7 +33031,7 @@ func (c *ClientWithResponses) GetGridLldpNeighborTableWithResponse(ctx context.C
 
 // CreateLoopbackInterfaceWithBodyWithResponse Create Loopback Interface
 //
-// Create Loopback Interface.
+// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34867,7 +33046,7 @@ func (c *ClientWithResponses) CreateLoopbackInterfaceWithBodyWithResponse(ctx co
 
 // CreateLoopbackInterfaceWithResponse Create Loopback Interface
 //
-// Create Loopback Interface.
+// Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34882,7 +33061,7 @@ func (c *ClientWithResponses) CreateLoopbackInterfaceWithResponse(ctx context.Co
 
 // DeleteLoopbackInterfaceWithResponse Delete Loopback Interface
 //
-// Delete Loopback Interface.
+// Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34897,7 +33076,7 @@ func (c *ClientWithResponses) DeleteLoopbackInterfaceWithResponse(ctx context.Co
 
 // ModfiyLoopbackInterfaceWithBodyWithResponse Modify Loopback Interface
 //
-// Modify Loopback Interface.
+// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34912,7 +33091,7 @@ func (c *ClientWithResponses) ModfiyLoopbackInterfaceWithBodyWithResponse(ctx co
 
 // ModfiyLoopbackInterfaceWithResponse Modify Loopback Interface
 //
-// Modify Loopback Interface.
+// Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34927,7 +33106,7 @@ func (c *ClientWithResponses) ModfiyLoopbackInterfaceWithResponse(ctx context.Co
 
 // BatchModifySwitchPortWithBodyWithResponse Batch modify switch port
 //
-// Batch modify switch port.
+// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34942,7 +33121,7 @@ func (c *ClientWithResponses) BatchModifySwitchPortWithBodyWithResponse(ctx cont
 
 // BatchModifySwitchPortWithResponse Batch modify switch port
 //
-// Batch modify switch port.
+// Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34957,7 +33136,7 @@ func (c *ClientWithResponses) BatchModifySwitchPortWithResponse(ctx context.Cont
 
 // BatchSetNameForGivenPorts1WithBodyWithResponse Batch set name for given ports
 //
-// Batch set name for given ports.
+// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34972,7 +33151,7 @@ func (c *ClientWithResponses) BatchSetNameForGivenPorts1WithBodyWithResponse(ctx
 
 // BatchSetNameForGivenPorts1WithResponse Batch set name for given ports
 //
-// Batch set name for given ports.
+// Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34987,7 +33166,7 @@ func (c *ClientWithResponses) BatchSetNameForGivenPorts1WithResponse(ctx context
 
 // BatchSetPoeModeForGivenPorts1WithBodyWithResponse Batch set poe mode for given ports
 //
-// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35002,7 +33181,7 @@ func (c *ClientWithResponses) BatchSetPoeModeForGivenPorts1WithBodyWithResponse(
 
 // BatchSetPoeModeForGivenPorts1WithResponse Batch set poe mode for given ports
 //
-// Batch set poe mode for given ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35017,6 +33196,8 @@ func (c *ClientWithResponses) BatchSetPoeModeForGivenPorts1WithResponse(ctx cont
 
 // BatchPortPoERecoveryWithBodyWithResponse Switch port poe recovery.
 //
+// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-recovery (the `BatchPortPoERecovery` operationId).
@@ -35029,6 +33210,8 @@ func (c *ClientWithResponses) BatchPortPoERecoveryWithBodyWithResponse(ctx conte
 }
 
 // BatchPortPoERecoveryWithResponse Switch port poe recovery.
+//
+// Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35043,7 +33226,7 @@ func (c *ClientWithResponses) BatchPortPoERecoveryWithResponse(ctx context.Conte
 
 // BatchSetProfileOverrideForGivenPorts1WithBodyWithResponse Batch set profile-override for given ports
 //
-// Batch set profile-override for given ports.
+// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35058,7 +33241,7 @@ func (c *ClientWithResponses) BatchSetProfileOverrideForGivenPorts1WithBodyWithR
 
 // BatchSetProfileOverrideForGivenPorts1WithResponse Batch set profile-override for given ports
 //
-// Batch set profile-override for given ports.
+// Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35073,7 +33256,7 @@ func (c *ClientWithResponses) BatchSetProfileOverrideForGivenPorts1WithResponse(
 
 // BatchSetPortStatusForGivenPorts1WithBodyWithResponse Batch set status for given ports
 //
-// Batch set status for given ports.
+// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35088,7 +33271,7 @@ func (c *ClientWithResponses) BatchSetPortStatusForGivenPorts1WithBodyWithRespon
 
 // BatchSetPortStatusForGivenPorts1WithResponse Batch set status for given ports
 //
-// Batch set status for given ports.
+// Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35103,6 +33286,8 @@ func (c *ClientWithResponses) BatchSetPortStatusForGivenPorts1WithResponse(ctx c
 
 // ListSwitchNetworksWithResponse Query switch vlan interface infos.
 //
+// Query switch vlan interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-44402  -  Device template does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `ListSwitchNetworks` operationId).
@@ -35115,6 +33300,8 @@ func (c *ClientWithResponses) ListSwitchNetworksWithResponse(ctx context.Context
 }
 
 // BatchApplySwitchNetworkWithBodyWithResponse Batch modify switch vlan interfaces.
+//
+// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35129,6 +33316,8 @@ func (c *ClientWithResponses) BatchApplySwitchNetworkWithBodyWithResponse(ctx co
 
 // BatchApplySwitchNetworkWithResponse Batch modify switch vlan interfaces.
 //
+// Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks (the `BatchApplySwitchNetwork` operationId).
@@ -35142,7 +33331,7 @@ func (c *ClientWithResponses) BatchApplySwitchNetworkWithResponse(ctx context.Co
 
 // GetGridPortAndLagNetworksDetailWithResponse Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
 //
-// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.
+// Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35157,6 +33346,8 @@ func (c *ClientWithResponses) GetGridPortAndLagNetworksDetailWithResponse(ctx co
 
 // ModifySwitchNetworkWithBodyWithResponse Modify switch network config.
 //
+// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks/{networkId} (the `ModifySwitchNetwork` operationId).
@@ -35169,6 +33360,8 @@ func (c *ClientWithResponses) ModifySwitchNetworkWithBodyWithResponse(ctx contex
 }
 
 // ModifySwitchNetworkWithResponse Modify switch network config.
+//
+// Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35183,7 +33376,7 @@ func (c *ClientWithResponses) ModifySwitchNetworkWithResponse(ctx context.Contex
 
 // GetGridOspfNeighborTableWithResponse Get switch ospf neighbor table
 //
-// Get switch ospf neighbor table.
+// Get switch ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35198,7 +33391,7 @@ func (c *ClientWithResponses) GetGridOspfNeighborTableWithResponse(ctx context.C
 
 // GetGridPortAndLagNetworks1WithResponse Get the networks used on switch's ports and LAGs
 //
-// Get the networks used on switch's ports and LAGs.
+// Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35213,7 +33406,7 @@ func (c *ClientWithResponses) GetGridPortAndLagNetworks1WithResponse(ctx context
 
 // GetPortAndLagNetwork1WithResponse Get the switch's ports and LAGs that the network affects
 //
-// Get the switch's ports and LAGs that the network affects.
+// Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35228,7 +33421,7 @@ func (c *ClientWithResponses) GetPortAndLagNetwork1WithResponse(ctx context.Cont
 
 // ModifySwitchPortWithBodyWithResponse Modify switch port
 //
-// Modify switch port.
+// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35243,7 +33436,7 @@ func (c *ClientWithResponses) ModifySwitchPortWithBodyWithResponse(ctx context.C
 
 // ModifySwitchPortWithResponse Modify switch port
 //
-// Modify switch port.
+// Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35258,7 +33451,7 @@ func (c *ClientWithResponses) ModifySwitchPortWithResponse(ctx context.Context, 
 
 // SetNameForGivenPort1WithBodyWithResponse Set name for given port
 //
-// Set name for given port.
+// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35273,7 +33466,7 @@ func (c *ClientWithResponses) SetNameForGivenPort1WithBodyWithResponse(ctx conte
 
 // SetNameForGivenPort1WithResponse Set name for given port
 //
-// Set name for given port.
+// Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35288,7 +33481,7 @@ func (c *ClientWithResponses) SetNameForGivenPort1WithResponse(ctx context.Conte
 
 // SetPoeModeForGivenPort1WithBodyWithResponse Set poe mode for given port
 //
-// Set poe mode for given port. Please enable profile override first to use this interface.
+// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35303,7 +33496,7 @@ func (c *ClientWithResponses) SetPoeModeForGivenPort1WithBodyWithResponse(ctx co
 
 // SetPoeModeForGivenPort1WithResponse Set poe mode for given port
 //
-// Set poe mode for given port. Please enable profile override first to use this interface.
+// Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35318,7 +33511,7 @@ func (c *ClientWithResponses) SetPoeModeForGivenPort1WithResponse(ctx context.Co
 
 // SetProfileForGivenPort1WithBodyWithResponse Set profile for given port
 //
-// Set profile for given port.
+// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35333,7 +33526,7 @@ func (c *ClientWithResponses) SetProfileForGivenPort1WithBodyWithResponse(ctx co
 
 // SetProfileForGivenPort1WithResponse Set profile for given port
 //
-// Set profile for given port.
+// Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35348,7 +33541,7 @@ func (c *ClientWithResponses) SetProfileForGivenPort1WithResponse(ctx context.Co
 
 // SetProfileOverrideForGivenPort1WithBodyWithResponse Set profile-override for given port
 //
-// Set profile-override for given port.
+// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35363,7 +33556,7 @@ func (c *ClientWithResponses) SetProfileOverrideForGivenPort1WithBodyWithRespons
 
 // SetProfileOverrideForGivenPort1WithResponse Set profile-override for given port
 //
-// Set profile-override for given port.
+// Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35378,7 +33571,7 @@ func (c *ClientWithResponses) SetProfileOverrideForGivenPort1WithResponse(ctx co
 
 // SetPortModeForGivenPort1WithBodyWithResponse Set port status for given port
 //
-// Set port status for given port.
+// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35393,7 +33586,7 @@ func (c *ClientWithResponses) SetPortModeForGivenPort1WithBodyWithResponse(ctx c
 
 // SetPortModeForGivenPort1WithResponse Set port status for given port
 //
-// Set port status for given port.
+// Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35408,7 +33601,7 @@ func (c *ClientWithResponses) SetPortModeForGivenPort1WithResponse(ctx context.C
 
 // GetRpvstInstancesWithResponse Get Rpvst Instances
 //
-// Get Rpvst Instances.
+// Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35423,7 +33616,7 @@ func (c *ClientWithResponses) GetRpvstInstancesWithResponse(ctx context.Context,
 
 // GetSwitchUsedSdmNumWithResponse Get the used sdm template num on the switch
 //
-// Get the used template num on the switch.
+// Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35438,7 +33631,7 @@ func (c *ClientWithResponses) GetSwitchUsedSdmNumWithResponse(ctx context.Contex
 
 // GetGridStaticRoutingWithResponse Get grid switch staticRouting
 //
-// Get grid switch staticRouting.
+// Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35453,7 +33646,7 @@ func (c *ClientWithResponses) GetGridStaticRoutingWithResponse(ctx context.Conte
 
 // CreateStaticRoutingWithBodyWithResponse Create switch staticRouting
 //
-// Create switch staticRouting.
+// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35468,7 +33661,7 @@ func (c *ClientWithResponses) CreateStaticRoutingWithBodyWithResponse(ctx contex
 
 // CreateStaticRoutingWithResponse Create switch staticRouting
 //
-// Create switch staticRouting.
+// Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35483,7 +33676,7 @@ func (c *ClientWithResponses) CreateStaticRoutingWithResponse(ctx context.Contex
 
 // DeleteStaticRoutingWithResponse Delete switch staticRouting
 //
-// Delete switch staticRouting.
+// Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35498,7 +33691,7 @@ func (c *ClientWithResponses) DeleteStaticRoutingWithResponse(ctx context.Contex
 
 // ModifyStaticRoutingWithBodyWithResponse Modify switch staticRouting
 //
-// Modify switch staticRouting.
+// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35513,7 +33706,7 @@ func (c *ClientWithResponses) ModifyStaticRoutingWithBodyWithResponse(ctx contex
 
 // ModifyStaticRoutingWithResponse Modify switch staticRouting
 //
-// Modify switch staticRouting.
+// Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35528,7 +33721,7 @@ func (c *ClientWithResponses) ModifyStaticRoutingWithResponse(ctx context.Contex
 
 // GetStpInstancesDetailWithBodyWithResponse Get StpInstanceDetail
 //
-// Get StpInstanceDetail.
+// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35543,7 +33736,7 @@ func (c *ClientWithResponses) GetStpInstancesDetailWithBodyWithResponse(ctx cont
 
 // GetStpInstancesDetailWithResponse Get StpInstanceDetail
 //
-// Get StpInstanceDetail.
+// Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35558,7 +33751,7 @@ func (c *ClientWithResponses) GetStpInstancesDetailWithResponse(ctx context.Cont
 
 // GetGridVrfWithResponse Get the vrfs on the switch
 //
-// Get the vrfs on the switch.
+// Get the vrfs on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35573,7 +33766,7 @@ func (c *ClientWithResponses) GetGridVrfWithResponse(ctx context.Context, omadac
 
 // CreateOswVrfWithBodyWithResponse Create new vrf
 //
-// Create new vrf.
+// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35588,7 +33781,7 @@ func (c *ClientWithResponses) CreateOswVrfWithBodyWithResponse(ctx context.Conte
 
 // CreateOswVrfWithResponse Create new vrf
 //
-// Create new vrf.
+// Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35603,7 +33796,7 @@ func (c *ClientWithResponses) CreateOswVrfWithResponse(ctx context.Context, omad
 
 // DeleteOswVrfWithResponse Delete vrf
 //
-// Delete vrf.
+// Delete vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35618,7 +33811,7 @@ func (c *ClientWithResponses) DeleteOswVrfWithResponse(ctx context.Context, omad
 
 // ModifyOswVrfWithBodyWithResponse Modify vrf
 //
-// Modify vrf.
+// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35633,7 +33826,7 @@ func (c *ClientWithResponses) ModifyOswVrfWithBodyWithResponse(ctx context.Conte
 
 // ModifyOswVrfWithResponse Modify vrf
 //
-// Modify vrf.
+// Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35648,7 +33841,7 @@ func (c *ClientWithResponses) ModifyOswVrfWithResponse(ctx context.Context, omad
 
 // GetGridApOuiBasedVlanTemplateWithResponse Get Ap oui based vlan template list
 //
-// Get Ap oui based vlan template list.
+// Get Ap oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35663,7 +33856,7 @@ func (c *ClientWithResponses) GetGridApOuiBasedVlanTemplateWithResponse(ctx cont
 
 // CreateApOuiBasedVlanTemplateWithBodyWithResponse Create Ap oui based vlan template
 //
-// Create Ap oui based vlan template.
+// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35678,7 +33871,7 @@ func (c *ClientWithResponses) CreateApOuiBasedVlanTemplateWithBodyWithResponse(c
 
 // CreateApOuiBasedVlanTemplateWithResponse Create Ap oui based vlan template
 //
-// Create Ap oui based vlan template.
+// Create Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35693,7 +33886,7 @@ func (c *ClientWithResponses) CreateApOuiBasedVlanTemplateWithResponse(ctx conte
 
 // DeleteApOuiBasedVlanTemplateWithResponse Delete Ap oui based vlan template
 //
-// Delete Ap oui based vlan template.
+// Delete Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35708,7 +33901,7 @@ func (c *ClientWithResponses) DeleteApOuiBasedVlanTemplateWithResponse(ctx conte
 
 // ModifyApOuiBasedVlanTemplateWithBodyWithResponse Modify Ap oui based vlan template
 //
-// Modify Ap oui based vlan template.
+// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35723,7 +33916,7 @@ func (c *ClientWithResponses) ModifyApOuiBasedVlanTemplateWithBodyWithResponse(c
 
 // ModifyApOuiBasedVlanTemplateWithResponse Modify Ap oui based vlan template
 //
-// Modify Ap oui based vlan template.
+// Modify Ap oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35738,6 +33931,8 @@ func (c *ClientWithResponses) ModifyApOuiBasedVlanTemplateWithResponse(ctx conte
 
 // GetOswForGivenLanNetworkIdAndVlanTemplateWithResponse Get the paging query for the osw templates with given network id and vlan
 //
+// Get the paging query for the osw templates with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/networks/{networkId}/vlans/{vlan}/switches (the `GetOswForGivenLanNetworkIdAndVlanTemplate` operationId).
@@ -35751,7 +33946,7 @@ func (c *ClientWithResponses) GetOswForGivenLanNetworkIdAndVlanTemplateWithRespo
 
 // GetGridSwitchOuiBasedVlanTemplateWithResponse Get Switch oui based vlan template list
 //
-// Get Switch oui based vlan template list.
+// Get Switch oui based vlan template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35766,7 +33961,7 @@ func (c *ClientWithResponses) GetGridSwitchOuiBasedVlanTemplateWithResponse(ctx 
 
 // CreateSwitchOuiBasedVlanTemplateWithBodyWithResponse Create Switch oui based vlan template
 //
-// Create Switch oui based vlan template.
+// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35781,7 +33976,7 @@ func (c *ClientWithResponses) CreateSwitchOuiBasedVlanTemplateWithBodyWithRespon
 
 // CreateSwitchOuiBasedVlanTemplateWithResponse Create Switch oui based vlan template
 //
-// Create Switch oui based vlan template.
+// Create Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35794,126 +33989,9 @@ func (c *ClientWithResponses) CreateSwitchOuiBasedVlanTemplateWithResponse(ctx c
 	return ParseCreateSwitchOuiBasedVlanTemplateResponse(rsp)
 }
 
-// GetWhetherAllSwitchSupportAutoAddVlanTemplateWithResponse Get whether all switches template support oui rule auto add vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/auto-add-vlan-all-support (the `GetWhetherAllSwitchSupportAutoAddVlanTemplate` operationId).
-func (c *ClientWithResponses) GetWhetherAllSwitchSupportAutoAddVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse, error) {
-	rsp, err := c.GetWhetherAllSwitchSupportAutoAddVlanTemplate(ctx, omadacId, siteTemplateId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherAllSwitchSupportAutoAddVlanTemplateResponse(rsp)
-}
-
-// EnableAutoAddVlanTemplateWithResponse Enable the site template and device auto add vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/enable-auto-add-vlan (the `EnableAutoAddVlanTemplate` operationId).
-func (c *ClientWithResponses) EnableAutoAddVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*EnableAutoAddVlanTemplateResponse, error) {
-	rsp, err := c.EnableAutoAddVlanTemplate(ctx, omadacId, siteTemplateId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEnableAutoAddVlanTemplateResponse(rsp)
-}
-
-// GetOuiBasedVlanSwitchListTemplateWithResponse Get all oui based vlan switch template list.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches (the `GetOuiBasedVlanSwitchListTemplate` operationId).
-func (c *ClientWithResponses) GetOuiBasedVlanSwitchListTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, params *GetOuiBasedVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*GetOuiBasedVlanSwitchListTemplateResponse, error) {
-	rsp, err := c.GetOuiBasedVlanSwitchListTemplate(ctx, omadacId, siteTemplateId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOuiBasedVlanSwitchListTemplateResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithBody(ctx, omadacId, siteTemplateId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/check (the `GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplate(ctx, omadacId, siteTemplateId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse(rsp)
-}
-
-// GetAllSupportAutoAddVlanSwitchListTemplateWithResponse Get switch template list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/support-auto-add-vlan (the `GetAllSupportAutoAddVlanSwitchListTemplate` operationId).
-func (c *ClientWithResponses) GetAllSupportAutoAddVlanSwitchListTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, params *GetAllSupportAutoAddVlanSwitchListTemplateParams, reqEditors ...RequestEditorFn) (*GetAllSupportAutoAddVlanSwitchListTemplateResponse, error) {
-	rsp, err := c.GetAllSupportAutoAddVlanSwitchListTemplate(ctx, omadacId, siteTemplateId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAllSupportAutoAddVlanSwitchListTemplateResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBodyWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithBody(ctx, omadacId, siteTemplateId, ouiBasedVlanId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse(rsp)
-}
-
-// GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithResponse Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/switches/{ouiBasedVlanId}/check (the `GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate` operationId).
-func (c *ClientWithResponses) GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, ouiBasedVlanId string, body GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse, error) {
-	rsp, err := c.GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplate(ctx, omadacId, siteTemplateId, ouiBasedVlanId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse(rsp)
-}
-
-// GetWhetherSiteOpenAutoAddVlanTemplateWithResponse Get whether site template open oui rule auto add vlan.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-oui-rules/whether-auto-add-vlan (the `GetWhetherSiteOpenAutoAddVlanTemplate` operationId).
-func (c *ClientWithResponses) GetWhetherSiteOpenAutoAddVlanTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetWhetherSiteOpenAutoAddVlanTemplateResponse, error) {
-	rsp, err := c.GetWhetherSiteOpenAutoAddVlanTemplate(ctx, omadacId, siteTemplateId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetWhetherSiteOpenAutoAddVlanTemplateResponse(rsp)
-}
-
 // DeleteSwitchOuiBasedVlanTemplateWithResponse Delete Switch oui based vlan template
 //
-// Delete Switch oui based vlan template.
+// Delete Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35928,7 +34006,7 @@ func (c *ClientWithResponses) DeleteSwitchOuiBasedVlanTemplateWithResponse(ctx c
 
 // ModifySwitchOuiBasedVlanTemplateWithBodyWithResponse Modify Switch oui based vlan template
 //
-// Modify Switch oui based vlan template.
+// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35943,7 +34021,7 @@ func (c *ClientWithResponses) ModifySwitchOuiBasedVlanTemplateWithBodyWithRespon
 
 // ModifySwitchOuiBasedVlanTemplateWithResponse Modify Switch oui based vlan template
 //
-// Modify Switch oui based vlan template.
+// Modify Switch oui based vlan template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.<br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35958,6 +34036,8 @@ func (c *ClientWithResponses) ModifySwitchOuiBasedVlanTemplateWithResponse(ctx c
 
 // GetDscpMappingTemplateWithResponse Get switch QoS dscp mapping in site template.
 //
+// Get switch QoS dscp mapping in site template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switch-qos/qos-rule/dscp-mapping (the `GetDscpMappingTemplate` operationId).
@@ -35970,6 +34050,8 @@ func (c *ClientWithResponses) GetDscpMappingTemplateWithResponse(ctx context.Con
 }
 
 // GetOswsDetailsTemplateWithBodyWithResponse Get the details of osw templates with given omadacid, siteid and macs and stackIds.
+//
+// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35984,6 +34066,8 @@ func (c *ClientWithResponses) GetOswsDetailsTemplateWithBodyWithResponse(ctx con
 
 // GetOswsDetailsTemplateWithResponse Get the details of osw templates with given omadacid, siteid and macs and stackIds.
 //
+// Get the details of osw templates with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/switches/details (the `GetOswsDetailsTemplate` operationId).
@@ -35997,7 +34081,7 @@ func (c *ClientWithResponses) GetOswsDetailsTemplateWithResponse(ctx context.Con
 
 // GetBatchSwitchTemplateExistNetworksWithBodyWithResponse Get the networks intersections existing on multiple switch templates
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36012,7 +34096,7 @@ func (c *ClientWithResponses) GetBatchSwitchTemplateExistNetworksWithBodyWithRes
 
 // GetBatchSwitchTemplateExistNetworksWithResponse Get the networks intersections existing on multiple switch templates
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36027,7 +34111,7 @@ func (c *ClientWithResponses) GetBatchSwitchTemplateExistNetworksWithResponse(ct
 
 // DeletePortTagTemplateWithBodyWithResponse Delete an existing template port label
 //
-// Delete an existing template port label.
+// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36042,7 +34126,7 @@ func (c *ClientWithResponses) DeletePortTagTemplateWithBodyWithResponse(ctx cont
 
 // DeletePortTagTemplateWithResponse Delete an existing template port label
 //
-// Delete an existing template port label.
+// Delete an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36057,7 +34141,7 @@ func (c *ClientWithResponses) DeletePortTagTemplateWithResponse(ctx context.Cont
 
 // GetPortTagTemplatesWithResponse Get template port label list
 //
-// Get template port label list.
+// Get template port label list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36072,7 +34156,7 @@ func (c *ClientWithResponses) GetPortTagTemplatesWithResponse(ctx context.Contex
 
 // ModifyPortTagTemplateWithBodyWithResponse Modify an existing template port label
 //
-// Modify an existing template port label.
+// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36087,7 +34171,7 @@ func (c *ClientWithResponses) ModifyPortTagTemplateWithBodyWithResponse(ctx cont
 
 // ModifyPortTagTemplateWithResponse Modify an existing template port label
 //
-// Modify an existing template port label.
+// Modify an existing template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36102,7 +34186,7 @@ func (c *ClientWithResponses) ModifyPortTagTemplateWithResponse(ctx context.Cont
 
 // AddPortTagTemplateWithBodyWithResponse Create new template port label
 //
-// Create new template port label.
+// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36117,7 +34201,7 @@ func (c *ClientWithResponses) AddPortTagTemplateWithBodyWithResponse(ctx context
 
 // AddPortTagTemplateWithResponse Create new template port label
 //
-// Create new template port label.
+// Create new template port label.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36132,7 +34216,7 @@ func (c *ClientWithResponses) AddPortTagTemplateWithResponse(ctx context.Context
 
 // GetBatchRpvstInstancesTemplateWithBodyWithResponse Get Batch Rpvst Instances Template
 //
-// Get Batch Rpvst Instances Template.
+// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36147,7 +34231,7 @@ func (c *ClientWithResponses) GetBatchRpvstInstancesTemplateWithBodyWithResponse
 
 // GetBatchRpvstInstancesTemplateWithResponse Get Batch Rpvst Instances Template
 //
-// Get Batch Rpvst Instances Template.
+// Get Batch Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36162,7 +34246,7 @@ func (c *ClientWithResponses) GetBatchRpvstInstancesTemplateWithResponse(ctx con
 
 // GetSwitchTemplateInfoWithResponse Get switch template info
 //
-// Get switch template info.
+// Get switch template info.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36177,7 +34261,7 @@ func (c *ClientWithResponses) GetSwitchTemplateInfoWithResponse(ctx context.Cont
 
 // GetSwitchTemplateExistNetworksWithResponse Get the networks existing on the switch template
 //
-// Get the networks existing on the switch template.
+// Get the networks existing on the switch template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36192,7 +34276,7 @@ func (c *ClientWithResponses) GetSwitchTemplateExistNetworksWithResponse(ctx con
 
 // ListSwitchInterfacesTemplateWithResponse List Switch Interfaces Template
 //
-// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.
+// List Switch Interfaces Template, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36207,7 +34291,7 @@ func (c *ClientWithResponses) ListSwitchInterfacesTemplateWithResponse(ctx conte
 
 // ModifyPmtudStatusWithBodyWithResponse Modify Path MTU Discovery Template
 //
-// modify Path MTU Discovery Template.
+// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36222,7 +34306,7 @@ func (c *ClientWithResponses) ModifyPmtudStatusWithBodyWithResponse(ctx context.
 
 // ModifyPmtudStatusWithResponse Modify Path MTU Discovery Template
 //
-// modify Path MTU Discovery Template.
+// modify Path MTU Discovery Template.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36237,7 +34321,7 @@ func (c *ClientWithResponses) ModifyPmtudStatusWithResponse(ctx context.Context,
 
 // DeleteSwitchLagTemplateWithResponse Delete switch template lag
 //
-// Delete switch template lag.
+// Delete switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36252,7 +34336,7 @@ func (c *ClientWithResponses) DeleteSwitchLagTemplateWithResponse(ctx context.Co
 
 // ModifySwitchLagTemplateWithBodyWithResponse Modify switch template lag
 //
-// Modify switch template lag.
+// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36267,7 +34351,7 @@ func (c *ClientWithResponses) ModifySwitchLagTemplateWithBodyWithResponse(ctx co
 
 // ModifySwitchLagTemplateWithResponse Modify switch template lag
 //
-// Modify switch template lag.
+// Modify switch template lag.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36282,7 +34366,7 @@ func (c *ClientWithResponses) ModifySwitchLagTemplateWithResponse(ctx context.Co
 
 // BatchModifySwitchPortTemplateWithBodyWithResponse Batch modify switch template port
 //
-// Batch modify switch template port.
+// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36297,7 +34381,7 @@ func (c *ClientWithResponses) BatchModifySwitchPortTemplateWithBodyWithResponse(
 
 // BatchModifySwitchPortTemplateWithResponse Batch modify switch template port
 //
-// Batch modify switch template port.
+// Batch modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36312,7 +34396,7 @@ func (c *ClientWithResponses) BatchModifySwitchPortTemplateWithResponse(ctx cont
 
 // BatchSetNameForGivenPortsWithBodyWithResponse Batch set name for given switch template ports
 //
-// Batch set name for given switch template ports.
+// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36327,7 +34411,7 @@ func (c *ClientWithResponses) BatchSetNameForGivenPortsWithBodyWithResponse(ctx 
 
 // BatchSetNameForGivenPortsWithResponse Batch set name for given switch template ports
 //
-// Batch set name for given switch template ports.
+// Batch set name for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36342,7 +34426,7 @@ func (c *ClientWithResponses) BatchSetNameForGivenPortsWithResponse(ctx context.
 
 // BatchSetPoeModeForGivenPortsWithBodyWithResponse Batch set poe mode for given switch template ports
 //
-// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36357,7 +34441,7 @@ func (c *ClientWithResponses) BatchSetPoeModeForGivenPortsWithBodyWithResponse(c
 
 // BatchSetPoeModeForGivenPortsWithResponse Batch set poe mode for given switch template ports
 //
-// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.
+// Batch set poe mode for given switch template ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36372,7 +34456,7 @@ func (c *ClientWithResponses) BatchSetPoeModeForGivenPortsWithResponse(ctx conte
 
 // BatchSetProfileOverrideForGivenPortsWithBodyWithResponse Batch set profile-override for given switch template ports
 //
-// Batch set profile-override for given switch template ports.
+// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36387,7 +34471,7 @@ func (c *ClientWithResponses) BatchSetProfileOverrideForGivenPortsWithBodyWithRe
 
 // BatchSetProfileOverrideForGivenPortsWithResponse Batch set profile-override for given switch template ports
 //
-// Batch set profile-override for given switch template ports.
+// Batch set profile-override for given switch template ports.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36402,7 +34486,7 @@ func (c *ClientWithResponses) BatchSetProfileOverrideForGivenPortsWithResponse(c
 
 // BatchSetPortStatusForGivenPortsWithBodyWithResponse Batch set status for given switch template ports
 //
-// Batch set status for given switch template ports.
+// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36417,7 +34501,7 @@ func (c *ClientWithResponses) BatchSetPortStatusForGivenPortsWithBodyWithRespons
 
 // BatchSetPortStatusForGivenPortsWithResponse Batch set status for given switch template ports
 //
-// Batch set status for given switch template ports.
+// Batch set status for given switch template ports. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36432,7 +34516,7 @@ func (c *ClientWithResponses) BatchSetPortStatusForGivenPortsWithResponse(ctx co
 
 // GetGridPortAndLagNetworksWithResponse Get the networks used on switch template's ports and LAGs
 //
-// Get the networks used on switch template's ports and LAGs.
+// Get the networks used on switch template's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36447,7 +34531,7 @@ func (c *ClientWithResponses) GetGridPortAndLagNetworksWithResponse(ctx context.
 
 // GetPortAndLagNetworkWithResponse Get the switch template's ports and LAGs that the network affects
 //
-// Get the switch template's ports and LAGs that the network affects.
+// Get the switch template's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-44402  -  Device template does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36462,7 +34546,7 @@ func (c *ClientWithResponses) GetPortAndLagNetworkWithResponse(ctx context.Conte
 
 // ModifySwitchPortTemplateWithBodyWithResponse Modify switch template port
 //
-// Modify switch template port.
+// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36477,7 +34561,7 @@ func (c *ClientWithResponses) ModifySwitchPortTemplateWithBodyWithResponse(ctx c
 
 // ModifySwitchPortTemplateWithResponse Modify switch template port
 //
-// Modify switch template port.
+// Modify switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36492,7 +34576,7 @@ func (c *ClientWithResponses) ModifySwitchPortTemplateWithResponse(ctx context.C
 
 // SetNameForGivenPortWithBodyWithResponse Set name for given switch template port
 //
-// Set name for given switch template port.
+// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36507,7 +34591,7 @@ func (c *ClientWithResponses) SetNameForGivenPortWithBodyWithResponse(ctx contex
 
 // SetNameForGivenPortWithResponse Set name for given switch template port
 //
-// Set name for given switch template port.
+// Set name for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36522,7 +34606,7 @@ func (c *ClientWithResponses) SetNameForGivenPortWithResponse(ctx context.Contex
 
 // SetPoeModeForGivenPortWithBodyWithResponse Set poe mode for given switch template port
 //
-// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36537,7 +34621,7 @@ func (c *ClientWithResponses) SetPoeModeForGivenPortWithBodyWithResponse(ctx con
 
 // SetPoeModeForGivenPortWithResponse Set poe mode for given switch template port
 //
-// Set poe mode for given switch template port. Please enable profile override first to use this interface.
+// Set poe mode for given switch template port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36552,7 +34636,7 @@ func (c *ClientWithResponses) SetPoeModeForGivenPortWithResponse(ctx context.Con
 
 // SetProfileForGivenPortWithBodyWithResponse Set profile for given switch template port
 //
-// Set profile for given switch template port.
+// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36567,7 +34651,7 @@ func (c *ClientWithResponses) SetProfileForGivenPortWithBodyWithResponse(ctx con
 
 // SetProfileForGivenPortWithResponse Set profile for given switch template port
 //
-// Set profile for given switch template port.
+// Set profile for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36582,7 +34666,7 @@ func (c *ClientWithResponses) SetProfileForGivenPortWithResponse(ctx context.Con
 
 // SetProfileOverrideForGivenPortWithBodyWithResponse Set profile-override for given switch template port
 //
-// Set profile-override for given switch template port.
+// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36597,7 +34681,7 @@ func (c *ClientWithResponses) SetProfileOverrideForGivenPortWithBodyWithResponse
 
 // SetProfileOverrideForGivenPortWithResponse Set profile-override for given switch template port
 //
-// Set profile-override for given switch template port.
+// Set profile-override for given switch template port.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36612,7 +34696,7 @@ func (c *ClientWithResponses) SetProfileOverrideForGivenPortWithResponse(ctx con
 
 // SetPortModeForGivenPortWithBodyWithResponse Set port status for given switch template port
 //
-// Set port status for given switch template port.
+// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36627,7 +34711,7 @@ func (c *ClientWithResponses) SetPortModeForGivenPortWithBodyWithResponse(ctx co
 
 // SetPortModeForGivenPortWithResponse Set port status for given switch template port
 //
-// Set port status for given switch template port.
+// Set port status for given switch template port. <br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36642,7 +34726,7 @@ func (c *ClientWithResponses) SetPortModeForGivenPortWithResponse(ctx context.Co
 
 // GetRpvstInstancesTemplateWithResponse Get Rpvst Instances Template
 //
-// Get Rpvst Instances Template.
+// Get Rpvst Instances Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36657,7 +34741,7 @@ func (c *ClientWithResponses) GetRpvstInstancesTemplateWithResponse(ctx context.
 
 // GetRpvstInstancesDetailTemplateWithBodyWithResponse Get StpInstanceDetail Template
 //
-// Get StpInstanceDetail Template.
+// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36672,7 +34756,7 @@ func (c *ClientWithResponses) GetRpvstInstancesDetailTemplateWithBodyWithRespons
 
 // GetRpvstInstancesDetailTemplateWithResponse Get StpInstanceDetail Template
 //
-// Get StpInstanceDetail Template.
+// Get StpInstanceDetail Template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36687,7 +34771,7 @@ func (c *ClientWithResponses) GetRpvstInstancesDetailTemplateWithResponse(ctx co
 
 // GetGridVrfTemplateWithResponse Get the vrfs on the switch template
 //
-// Get the vrfs on the switch template. This interface has been deprecated.
+// Get the vrfs on the switch template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36704,7 +34788,7 @@ func (c *ClientWithResponses) GetGridVrfTemplateWithResponse(ctx context.Context
 
 // CreateOswVrfTemplateWithBodyWithResponse Create new vrf template
 //
-// Create new vrf template. This interface has been deprecated.
+// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36721,7 +34805,7 @@ func (c *ClientWithResponses) CreateOswVrfTemplateWithBodyWithResponse(ctx conte
 
 // CreateOswVrfTemplateWithResponse Create new vrf template
 //
-// Create new vrf template. This interface has been deprecated.
+// Create new vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36737,7 +34821,7 @@ func (c *ClientWithResponses) CreateOswVrfTemplateWithResponse(ctx context.Conte
 
 // DeleteOswVrfTemplateWithResponse Delete vrf template
 //
-// Delete vrf template. This interface has been deprecated.
+// Delete vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -36754,7 +34838,7 @@ func (c *ClientWithResponses) DeleteOswVrfTemplateWithResponse(ctx context.Conte
 
 // ModifyOswVrfTemplateWithBodyWithResponse Modify vrf template
 //
-// Modify vrf template. This interface has been deprecated.
+// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36771,7 +34855,7 @@ func (c *ClientWithResponses) ModifyOswVrfTemplateWithBodyWithResponse(ctx conte
 
 // ModifyOswVrfTemplateWithResponse Modify vrf template
 //
-// Modify vrf template. This interface has been deprecated.
+// Modify vrf template. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36787,7 +34871,7 @@ func (c *ClientWithResponses) ModifyOswVrfTemplateWithResponse(ctx context.Conte
 
 // GetBatchSwitchTemplateExistNetworksV2WithBodyWithResponse Get the networks intersections existing on multiple switch templates V2
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36802,7 +34886,7 @@ func (c *ClientWithResponses) GetBatchSwitchTemplateExistNetworksV2WithBodyWithR
 
 // GetBatchSwitchTemplateExistNetworksV2WithResponse Get the networks intersections existing on multiple switch templates V2
 //
-// Get the networks intersections existing on multiple switch templates.
+// Get the networks intersections existing on multiple switch templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44402  -  Device template does not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -37199,38 +35283,6 @@ func ParseCreateSwitchOuiBasedVlanResponse(rsp *http.Response) (*CreateSwitchOui
 	return response, nil
 }
 
-// ParseGetWhetherAllSwitchSupportAutoAddVlanResponse parses an HTTP response from a GetWhetherAllSwitchSupportAutoAddVlanWithResponse call
-func ParseGetWhetherAllSwitchSupportAutoAddVlanResponse(rsp *http.Response) (*GetWhetherAllSwitchSupportAutoAddVlanResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherAllSwitchSupportAutoAddVlanResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseEnableAutoAddVlanResponse parses an HTTP response from a EnableAutoAddVlanWithResponse call
-func ParseEnableAutoAddVlanResponse(rsp *http.Response) (*EnableAutoAddVlanResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EnableAutoAddVlanResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseGetSwitchListResponse parses an HTTP response from a GetSwitchListWithResponse call
 func ParseGetSwitchListResponse(rsp *http.Response) (*GetSwitchListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -37240,86 +35292,6 @@ func ParseGetSwitchListResponse(rsp *http.Response) (*GetSwitchListResponse, err
 	}
 
 	response := &GetSwitchListResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetOuiBasedVlanSwitchListResponse parses an HTTP response from a GetOuiBasedVlanSwitchListWithResponse call
-func ParseGetOuiBasedVlanSwitchListResponse(rsp *http.Response) (*GetOuiBasedVlanSwitchListResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetOuiBasedVlanSwitchListResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationResponse parses an HTTP response from a GetWhetherExistAllowAllPortOrLagsForRuleCreationWithResponse call
-func ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationResponse(rsp *http.Response) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherExistAllowAllPortOrLagsForRuleCreationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetAllSupportAutoAddVlanSwitchListResponse parses an HTTP response from a GetAllSupportAutoAddVlanSwitchListWithResponse call
-func ParseGetAllSupportAutoAddVlanSwitchListResponse(rsp *http.Response) (*GetAllSupportAutoAddVlanSwitchListResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAllSupportAutoAddVlanSwitchListResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationResponse parses an HTTP response from a GetWhetherExistAllowAllPortOrLagsForRuleModificationWithResponse call
-func ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationResponse(rsp *http.Response) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherExistAllowAllPortOrLagsForRuleModificationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherSiteOpenAutoAddVlanResponse parses an HTTP response from a GetWhetherSiteOpenAutoAddVlanWithResponse call
-func ParseGetWhetherSiteOpenAutoAddVlanResponse(rsp *http.Response) (*GetWhetherSiteOpenAutoAddVlanResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherSiteOpenAutoAddVlanResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -38808,118 +36780,6 @@ func ParseCreateSwitchOuiBasedVlanTemplateResponse(rsp *http.Response) (*CreateS
 	}
 
 	response := &CreateSwitchOuiBasedVlanTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherAllSwitchSupportAutoAddVlanTemplateResponse parses an HTTP response from a GetWhetherAllSwitchSupportAutoAddVlanTemplateWithResponse call
-func ParseGetWhetherAllSwitchSupportAutoAddVlanTemplateResponse(rsp *http.Response) (*GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherAllSwitchSupportAutoAddVlanTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseEnableAutoAddVlanTemplateResponse parses an HTTP response from a EnableAutoAddVlanTemplateWithResponse call
-func ParseEnableAutoAddVlanTemplateResponse(rsp *http.Response) (*EnableAutoAddVlanTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EnableAutoAddVlanTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetOuiBasedVlanSwitchListTemplateResponse parses an HTTP response from a GetOuiBasedVlanSwitchListTemplateWithResponse call
-func ParseGetOuiBasedVlanSwitchListTemplateResponse(rsp *http.Response) (*GetOuiBasedVlanSwitchListTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetOuiBasedVlanSwitchListTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse parses an HTTP response from a GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateWithResponse call
-func ParseGetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse(rsp *http.Response) (*GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherExistAllowAllPortOrLagsForRuleCreationTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetAllSupportAutoAddVlanSwitchListTemplateResponse parses an HTTP response from a GetAllSupportAutoAddVlanSwitchListTemplateWithResponse call
-func ParseGetAllSupportAutoAddVlanSwitchListTemplateResponse(rsp *http.Response) (*GetAllSupportAutoAddVlanSwitchListTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAllSupportAutoAddVlanSwitchListTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse parses an HTTP response from a GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateWithResponse call
-func ParseGetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse(rsp *http.Response) (*GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherExistAllowAllPortOrLagsForRuleModificationTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetWhetherSiteOpenAutoAddVlanTemplateResponse parses an HTTP response from a GetWhetherSiteOpenAutoAddVlanTemplateWithResponse call
-func ParseGetWhetherSiteOpenAutoAddVlanTemplateResponse(rsp *http.Response) (*GetWhetherSiteOpenAutoAddVlanTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetWhetherSiteOpenAutoAddVlanTemplateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

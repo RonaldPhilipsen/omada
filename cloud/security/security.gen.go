@@ -573,18 +573,6 @@ type AttackDefenseSettingForQuery struct {
 	WinNukeAttackEnable *bool `json:"winNukeAttackEnable,omitempty"`
 }
 
-// AutoFreeAuthPolicyOpenApi defines model for AutoFreeAuthPolicyOpenApi.
-type AutoFreeAuthPolicyOpenApi struct {
-	// SourcePortal The name of the source portal, required when parameter [sourceType] is 1
-	SourcePortal *string `json:"sourcePortal,omitempty"`
-
-	// SourceType The source type of the auto free auth policy, 0: System created; 1: From Portal Created
-	SourceType *int32 `json:"sourceType,omitempty"`
-
-	// Url The URL of the automatically generated free auth policy
-	Url *string `json:"url,omitempty"`
-}
-
 // BandwidthControl defines model for BandwidthControl.
 type BandwidthControl struct {
 	// BandwidthPortSettings Bandwidth port settings of the bandwidth control.
@@ -1015,15 +1003,6 @@ type DeleteIpsThreat struct {
 type DeleteGlobalThreatOpenApiVO struct {
 	// ThreatId The global view needs to pass in a site ID.
 	ThreatId *[]SiteTimeIdOpenApiVO `json:"threatId,omitempty"`
-}
-
-// DeviceStatOpenApiVO Device statistics of upgradeable device.
-type DeviceStatOpenApiVO struct {
-	// EcspV1Num The Number of device using Ecsp version 1.
-	EcspV1Num *int32 `json:"ecspV1Num,omitempty"`
-
-	// UpgradeEcspV1Num The Number of upgradable device using Ecsp version 1.
-	UpgradeEcspV1Num *int32 `json:"upgradeEcspV1Num,omitempty"`
 }
 
 // DeviceVO The devices selected to create entries.
@@ -1872,19 +1851,6 @@ type GridVOSwitchACLInfo struct {
 	TotalRows *int64 `json:"totalRows,omitempty"`
 }
 
-// GridVOUpgradeableDevices defines model for GridVOUpgradeableDevices.
-type GridVOUpgradeableDevices struct {
-	// CurrentPage Current page number.
-	CurrentPage *int32 `json:"currentPage,omitempty"`
-
-	// CurrentSize Number of entries per page.
-	CurrentSize *int32                `json:"currentSize,omitempty"`
-	Data        *[]UpgradeableDevices `json:"data,omitempty"`
-
-	// TotalRows Total rows of all items.
-	TotalRows *int64 `json:"totalRows,omitempty"`
-}
-
 // IPMacBinding defines model for IPMacBinding.
 type IPMacBinding struct {
 	// Description Description should contain 1 to 64 characters.
@@ -2647,13 +2613,6 @@ type OperationResponseGridVOSwitchACLInfo struct {
 	Result    *GridVOSwitchACLInfo `json:"result,omitempty"`
 }
 
-// OperationResponseGridVOUpgradeableDevices defines model for OperationResponseGridVOUpgradeableDevices.
-type OperationResponseGridVOUpgradeableDevices struct {
-	ErrorCode *int32                    `json:"errorCode,omitempty"`
-	Msg       *string                   `json:"msg,omitempty"`
-	Result    *GridVOUpgradeableDevices `json:"result,omitempty"`
-}
-
 // OperationResponseIPMacBindingGeneralSetting defines model for OperationResponseIPMacBindingGeneralSetting.
 type OperationResponseIPMacBindingGeneralSetting struct {
 	ErrorCode *int32                      `json:"errorCode,omitempty"`
@@ -2682,13 +2641,6 @@ type OperationResponseListApplicationTrafficWithClientCount struct {
 	ErrorCode *int32                               `json:"errorCode,omitempty"`
 	Msg       *string                              `json:"msg,omitempty"`
 	Result    *[]ApplicationTrafficWithClientCount `json:"result,omitempty"`
-}
-
-// OperationResponseListAutoFreeAuthPolicyOpenApi defines model for OperationResponseListAutoFreeAuthPolicyOpenApi.
-type OperationResponseListAutoFreeAuthPolicyOpenApi struct {
-	ErrorCode *int32                       `json:"errorCode,omitempty"`
-	Msg       *string                      `json:"msg,omitempty"`
-	Result    *[]AutoFreeAuthPolicyOpenApi `json:"result,omitempty"`
 }
 
 // OperationResponseListClientTrafficWithApplicationDetail defines model for OperationResponseListClientTrafficWithApplicationDetail.
@@ -2780,13 +2732,6 @@ type OperationResponseTop5ThreatNumOpenApiVO struct {
 	ErrorCode *int32                  `json:"errorCode,omitempty"`
 	Msg       *string                 `json:"msg,omitempty"`
 	Result    *Top5ThreatNumOpenApiVO `json:"result,omitempty"`
-}
-
-// OperationResponseUpgradeableDevicesStat defines model for OperationResponseUpgradeableDevicesStat.
-type OperationResponseUpgradeableDevicesStat struct {
-	ErrorCode *int32                  `json:"errorCode,omitempty"`
-	Msg       *string                 `json:"msg,omitempty"`
-	Result    *UpgradeableDevicesStat `json:"result,omitempty"`
 }
 
 // OperationResponseUrlCategoryOpenApiVO defines model for OperationResponseUrlCategoryOpenApiVO.
@@ -3709,7 +3654,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -4018,45 +3963,6 @@ type OswStackDataVOOswDataVO struct {
 	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
 	MasterMac *string           `json:"masterMac,omitempty"`
 	Member    *[]OswDataVO      `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
 
 	// Model Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -4889,69 +4795,6 @@ type SwitchACLInfo struct {
 	TimeRangeId *string `json:"timeRangeId,omitempty"`
 }
 
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
-}
-
 // ThreatCategoryOpenApiVO Threat Category List.
 type ThreatCategoryOpenApiVO struct {
 	// Attempts Number of threats,List structure : [Low, Minor, Moderate, major, critical].
@@ -5684,90 +5527,6 @@ type BatchIds struct {
 	SelectType *string `json:"selectType,omitempty"`
 }
 
-// UpgradeableDevices defines model for upgradeableDevices.
-type UpgradeableDevices struct {
-	// Active whether to active the device(cloud base exclusive)
-	Active *bool `json:"active,omitempty"`
-
-	// AddedInAdvanced Whether the device is added in advanced.
-	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
-
-	// FwDownload Indicates whether the upgrade status is downloading
-	FwDownload *bool `json:"fwDownload,omitempty"`
-
-	// LatestVersion Latest version
-	LatestVersion *string `json:"latestVersion,omitempty"`
-
-	// LicenseStatus Device license status (Only for cloud base) should be a value as follows: 0: unActive; 1: Unbind; 2: Expired; 3: active
-	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
-
-	// Mac Device MAC
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Device model name with version
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name
-	Name *string `json:"name,omitempty"`
-
-	// NeedUpgrade Indicates whether an upgrade is required
-	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
-
-	// OmadacId ID of current Controller.
-	OmadacId *string `json:"omadacId,omitempty"`
-
-	// SiteId ID of current Site.
-	SiteId *string `json:"siteId,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// StatusCategory Device status category should be a value as follows: 0: Disconnected; 1: Connected; 2: Pending; 3: Heartbeat Missed; 4: Isolated
-	StatusCategory *int32 `json:"statusCategory,omitempty"`
-
-	// Type Device type
-	Type *string `json:"type,omitempty"`
-
-	// Version The device firmware version.
-	Version *string `json:"version,omitempty"`
-
-	// WirelessLinked whether ap is wireless linked
-	WirelessLinked *bool `json:"wirelessLinked,omitempty"`
-}
-
-// UpgradeableDevicesStat defines model for upgradeableDevicesStat.
-type UpgradeableDevicesStat struct {
-	// DeviceStat Device statistics of upgradeable device.
-	DeviceStat *DeviceStatOpenApiVO `json:"deviceStat,omitempty"`
-}
-
-// GetUpgradeableGridDevicesOnMspParams defines parameters for GetUpgradeableGridDevicesOnMsp.
-type GetUpgradeableGridDevicesOnMspParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-
-	// FiltersEcspFirstVersion Filter query parameters, support field ecsp first version. 1: ecsp v1; 2: ecsp v2
-	FiltersEcspFirstVersion *string `form:"filters.ecspFirstVersion,omitempty" json:"filters.ecspFirstVersion,omitempty"`
-}
-
-// GetUpgradeableGridDevicesOnOmadaParams defines parameters for GetUpgradeableGridDevicesOnOmada.
-type GetUpgradeableGridDevicesOnOmadaParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-
-	// FiltersEcspFirstVersion Filter query parameters, support field ecsp first version. 1: ecsp v1; 2: ecsp v2
-	FiltersEcspFirstVersion *string `form:"filters.ecspFirstVersion,omitempty" json:"filters.ecspFirstVersion,omitempty"`
-}
-
 // GetGlobalThreatListParams defines parameters for GetGlobalThreatList.
 type GetGlobalThreatListParams struct {
 	// SiteList sites are separated by ','. If no value is passed, all sites are selected by default.
@@ -6044,18 +5803,6 @@ type GetGridDhcpSnoopsParams struct {
 
 	// PageSize Number of entries per page. It should be within the range of 1–1000.
 	PageSize int32 `form:"pageSize" json:"pageSize"`
-}
-
-// GetUpgradeableGridDevicesOnSiteParams defines parameters for GetUpgradeableGridDevicesOnSite.
-type GetUpgradeableGridDevicesOnSiteParams struct {
-	// Page Start page number. Start from 1.
-	Page int32 `form:"page" json:"page"`
-
-	// PageSize Number of entries per page. It should be within the range of 1–1000.
-	PageSize int32 `form:"pageSize" json:"pageSize"`
-
-	// FiltersEcspFirstVersion Filter query parameters, support field ecsp first version. 1: ecsp v1; 2: ecsp v2
-	FiltersEcspFirstVersion *string `form:"filters.ecspFirstVersion,omitempty" json:"filters.ecspFirstVersion,omitempty"`
 }
 
 // GetGridIpMacBindingParams defines parameters for GetGridIpMacBinding.
@@ -6743,47 +6490,23 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// GetUpgradeableDevicesStatOnMsp Get upgradeable device statistics on msp view
-	//
-	// Get upgradeable device statistics on msp view.
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnMsp` operationId).
-	GetUpgradeableDevicesStatOnMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetUpgradeableGridDevicesOnMsp Get upgradeable devices on msp view
-	//
-	// Get upgradeable devices on msp view.
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnMsp` operationId).
-	GetUpgradeableGridDevicesOnMsp(ctx context.Context, mspId string, params *GetUpgradeableGridDevicesOnMspParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetUpgradeableDevicesStatOnOmada Get upgradeable device statistics on global view
-	//
-	// Get upgradeable device statistics on global view.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnOmada` operationId).
-	GetUpgradeableDevicesStatOnOmada(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ExportOsgCustomAcl Export gateway custom ACL rules
+	//
+	// Export gateway custom ACL rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/acls/export (the `ExportOsgCustomAcl` operationId).
 	ExportOsgCustomAcl(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExportOsgCustomAclTemplate Export gateway custom ACL template rules
 	//
+	// Export gateway custom ACL template rules<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sitetemplates/{siteTemplateId}/acls/export (the `ExportOsgCustomAclTemplate` operationId).
 	ExportOsgCustomAclTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetUpgradeableGridDevicesOnOmada Get upgradeable devices on global view
-	//
-	// Get upgradeable devices on global view.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnOmada` operationId).
-	GetUpgradeableGridDevicesOnOmada(ctx context.Context, omadacId string, params *GetUpgradeableGridDevicesOnOmadaParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// DeleteGlobalThreatListWithBody Delete Global Threat List
 	//
-	// Delete archived threats in batches.
+	// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6792,7 +6515,7 @@ type ClientInterface interface {
 
 	// DeleteGlobalThreatList Delete Global Threat List
 	//
-	// Delete archived threats in batches.
+	// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6801,7 +6524,7 @@ type ClientInterface interface {
 
 	// OperateGlobalThreatsWithBody Operate Global Threats
 	//
-	// Perform operations on threats in batches.
+	// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6810,7 +6533,7 @@ type ClientInterface interface {
 
 	// OperateGlobalThreats Operate Global Threats
 	//
-	// Perform operations on threats in batches.
+	// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6819,12 +6542,16 @@ type ClientInterface interface {
 
 	// DelBlockedCountryWithBody Delete blocked countries.
 	//
+	// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/security/blocked-country (the `DelBlockedCountry` operationId).
 	DelBlockedCountryWithBody(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DelBlockedCountry Delete blocked countries.
+	//
+	// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6833,7 +6560,7 @@ type ClientInterface interface {
 
 	// GetBlockedCountriesWithBody Get Blocked Countries
 	//
-	// Get the list of blocked countries.
+	// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6842,7 +6569,7 @@ type ClientInterface interface {
 
 	// GetBlockedCountries Get Blocked Countries
 	//
-	// Get the list of blocked countries.
+	// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6851,7 +6578,7 @@ type ClientInterface interface {
 
 	// AddBlockedCountryWithBody Add Blocked Country
 	//
-	// Add blocked countries to list.
+	// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6860,7 +6587,7 @@ type ClientInterface interface {
 
 	// AddBlockedCountry Add Blocked Country
 	//
-	// Add blocked countries to list.
+	// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6869,28 +6596,28 @@ type ClientInterface interface {
 
 	// GetGlobalThreatList Get Global Threat List
 	//
-	// Get the global view threat management list.
+	// Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/security/threat-management (the `GetGlobalThreatList` operationId).
 	GetGlobalThreatList(ctx context.Context, omadacId string, params *GetGlobalThreatListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetThreatCount Get Threat Count
 	//
-	// Get the global view of the number of threats by severity level.
+	// Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/security/threat-management/severity (the `GetThreatCount` operationId).
 	GetThreatCount(ctx context.Context, omadacId string, params *GetThreatCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGlobalTopThreatList Get Global Top Threat List
 	//
-	// Get the number of threats in the global view top5.
+	// Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/security/threat-management/top (the `GetGlobalTopThreatList` operationId).
 	GetGlobalTopThreatList(ctx context.Context, omadacId string, params *GetGlobalTopThreatListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGlobalThreatMapWithBody Get Global Threat Map
 	//
-	// Get the data for the initial page of the threat map.
+	// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6899,7 +6626,7 @@ type ClientInterface interface {
 
 	// GetGlobalThreatMap Get Global Threat Map
 	//
-	// Get the data for the initial page of the threat map.
+	// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6908,7 +6635,7 @@ type ClientInterface interface {
 
 	// GetGlobalCategoryWithBody Get Global Category
 	//
-	// The number of threats to attack countries is displayed in categories.
+	// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6917,7 +6644,7 @@ type ClientInterface interface {
 
 	// GetGlobalCategory Get Global Category
 	//
-	// The number of threats to attack countries is displayed in categories.
+	// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6926,7 +6653,7 @@ type ClientInterface interface {
 
 	// GetCountryThreatsWithBody Get Country Threats
 	//
-	// Get threats from individual countries.
+	// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6935,7 +6662,7 @@ type ClientInterface interface {
 
 	// GetCountryThreats Get Country Threats
 	//
-	// Get threats from individual countries.
+	// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6944,14 +6671,14 @@ type ClientInterface interface {
 
 	// GetEapAclList Get EAP ACL list
 	//
-	// Get EAP ACL list.
+	// Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/eap-acls (the `GetEapAclList` operationId).
 	GetEapAclList(ctx context.Context, omadacId string, siteId string, params *GetEapAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateEapAclWithBody Create new EAP ACL
 	//
-	// Create new EAP ACL.
+	// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6960,7 +6687,7 @@ type ClientInterface interface {
 
 	// CreateEapAcl Create new EAP ACL
 	//
-	// Create new EAP ACL.
+	// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6969,7 +6696,7 @@ type ClientInterface interface {
 
 	// ModifyEapAclWithBody Modify an  EAP ACL
 	//
-	// Modify an EAP ACL.
+	// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6978,7 +6705,7 @@ type ClientInterface interface {
 
 	// ModifyEapAcl Modify an  EAP ACL
 	//
-	// Modify an EAP ACL.
+	// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6987,12 +6714,16 @@ type ClientInterface interface {
 
 	// BatchDeleteOsgCustomAclsWithBody batch Delete Osg Custom Acls
 	//
+	// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-delete (the `BatchDeleteOsgCustomAcls` operationId).
 	BatchDeleteOsgCustomAclsWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchDeleteOsgCustomAcls batch Delete Osg Custom Acls
+	//
+	// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7001,12 +6732,16 @@ type ClientInterface interface {
 
 	// BatchEditOsgCustomAclStatusWithBody batch Edit Osg Custom Acls
 	//
+	// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-edit (the `BatchEditOsgCustomAclStatus` operationId).
 	BatchEditOsgCustomAclStatusWithBody(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchEditOsgCustomAclStatus batch Edit Osg Custom Acls
+	//
+	// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7015,7 +6750,7 @@ type ClientInterface interface {
 
 	// ModifyAclIndexWithBody Modify ACL Index
 	//
-	// Modify ACL Index.
+	// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7024,7 +6759,7 @@ type ClientInterface interface {
 
 	// ModifyAclIndex Modify ACL Index
 	//
-	// Modify ACL Index.
+	// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7033,14 +6768,14 @@ type ClientInterface interface {
 
 	// GetOsgAclList Get gateway ACL list
 	//
-	// Get gateway ACL list.
+	// Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls (the `GetOsgAclList` operationId).
 	GetOsgAclList(ctx context.Context, omadacId string, siteId string, params *GetOsgAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOsgAclWithBody Create new gateway ACL
 	//
-	// Create new gateway ACL.
+	// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7049,7 +6784,7 @@ type ClientInterface interface {
 
 	// CreateOsgAcl Create new gateway ACL
 	//
-	// Create new gateway ACL.
+	// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7058,12 +6793,14 @@ type ClientInterface interface {
 
 	// ClearOsgAclHitCounts Clear gateway ACL hit counts
 	//
+	// Clear gateway ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/hit-counts (the `ClearOsgAclHitCounts` operationId).
 	ClearOsgAclHitCounts(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOsgAclWithBody Modify a gateway ACL
 	//
-	// Modify a gateway ACL.
+	// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7072,7 +6809,7 @@ type ClientInterface interface {
 
 	// ModifyOsgAcl Modify a gateway ACL
 	//
-	// Modify a gateway ACL.
+	// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7081,10 +6818,14 @@ type ClientInterface interface {
 
 	// GetAclConfigTypeSetting Get gateway ACL config mode
 	//
+	// Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `GetAclConfigTypeSetting` operationId).
 	GetAclConfigTypeSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAclConfigTypeSettingWithBody Modify gateway ACL config mode
+	//
+	// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7093,6 +6834,8 @@ type ClientInterface interface {
 
 	// ModifyAclConfigTypeSetting Modify gateway ACL config mode
 	//
+	// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `ModifyAclConfigTypeSetting` operationId).
@@ -7100,14 +6843,14 @@ type ClientInterface interface {
 
 	// GetOsgCustomAclList Get osg custom ACL
 	//
-	// Get osg custom ACL.
+	// Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls (the `GetOsgCustomAclList` operationId).
 	GetOsgCustomAclList(ctx context.Context, omadacId string, siteId string, params *GetOsgCustomAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateOsgCustomAclsWithBody Update osg custom ACLs
 	//
-	// Update osg custom ACLs.
+	// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7116,7 +6859,7 @@ type ClientInterface interface {
 
 	// UpdateOsgCustomAcls Update osg custom ACLs
 	//
-	// Update osg custom ACLs.
+	// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7125,10 +6868,14 @@ type ClientInterface interface {
 
 	// ClearOsgHitCounts Clear gateway custom ACL hit counts
 	//
+	// Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/hit-counts (the `ClearOsgHitCounts` operationId).
 	ClearOsgHitCounts(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOsgCustomAclIndexWithBody Modify gateway custom ACL index
+	//
+	// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7137,6 +6884,8 @@ type ClientInterface interface {
 
 	// ModifyOsgCustomAclIndex Modify gateway custom ACL index
 	//
+	// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndex` operationId).
@@ -7144,14 +6893,14 @@ type ClientInterface interface {
 
 	// GetOswAclList Get switch ACL list
 	//
-	// Get switch ACL list.
+	// Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osw-acls (the `GetOswAclList` operationId).
 	GetOswAclList(ctx context.Context, omadacId string, siteId string, params *GetOswAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOswAclWithBody Create new switch ACL
 	//
-	// Create new switch ACL.
+	// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7160,7 +6909,7 @@ type ClientInterface interface {
 
 	// CreateOswAcl Create new switch ACL
 	//
-	// Create new switch ACL.
+	// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7169,7 +6918,7 @@ type ClientInterface interface {
 
 	// ModifyOswAclWithBody Modify a switch ACL
 	//
-	// Modify a switch ACL.
+	// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7178,7 +6927,7 @@ type ClientInterface interface {
 
 	// ModifyOswAcl Modify a switch ACL
 	//
-	// Modify a switch ACL.
+	// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7187,35 +6936,35 @@ type ClientInterface interface {
 
 	// DeleteAcl Delete ACL
 	//
-	// Delete ACL.
+	// Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/acls/{aclId} (the `DeleteAcl` operationId).
 	DeleteAcl(ctx context.Context, omadacId string, siteId string, aclId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApplications Get application list
 	//
-	// Get application list.
+	// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/applications (the `GetApplications` operationId).
 	GetApplications(ctx context.Context, omadacId string, siteId string, params *GetApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFamilies Get family list
 	//
-	// Get family list.
+	// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/families (the `GetFamilies` operationId).
 	GetFamilies(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFilters Get filter list
 	//
-	// Get filter list.
+	// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters (the `GetFilters` operationId).
 	GetFilters(ctx context.Context, omadacId string, siteId string, params *GetFiltersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddFilterWithBody Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7224,7 +6973,7 @@ type ClientInterface interface {
 
 	// AddFilter Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7233,14 +6982,14 @@ type ClientInterface interface {
 
 	// DeleteFilters Delete an existing filter
 	//
-	// Delete an existing filter.
+	// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters/{filterId} (the `DeleteFilters` operationId).
 	DeleteFilters(ctx context.Context, omadacId string, siteId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditFiltersWithBody Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7249,7 +6998,7 @@ type ClientInterface interface {
 
 	// EditFilters Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7258,14 +7007,14 @@ type ClientInterface interface {
 
 	// GetAssignRestrictions Get application control assigned restriction list
 	//
-	// Get application control assigned restriction list with the given omadacId, siteId.
+	// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions (the `GetAssignRestrictions` operationId).
 	GetAssignRestrictions(ctx context.Context, omadacId string, siteId string, params *GetAssignRestrictionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddAssignRestrictionWithBody Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7274,7 +7023,7 @@ type ClientInterface interface {
 
 	// AddAssignRestriction Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7283,14 +7032,14 @@ type ClientInterface interface {
 
 	// DeleteAssignRestrictions Delete an existing restriction
 	//
-	// Delete an existing restriction.
+	// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions/{restrictionId} (the `DeleteAssignRestrictions` operationId).
 	DeleteAssignRestrictions(ctx context.Context, omadacId string, siteId string, restrictionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditAssignRestrictionsWithBody Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7299,7 +7048,7 @@ type ClientInterface interface {
 
 	// EditAssignRestrictions Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7308,14 +7057,14 @@ type ClientInterface interface {
 
 	// GetRules Get rule list
 	//
-	// Get rule list.
+	// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules (the `GetRules` operationId).
 	GetRules(ctx context.Context, omadacId string, siteId string, params *GetRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddRuleWithBody Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7324,7 +7073,7 @@ type ClientInterface interface {
 
 	// AddRule Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7333,14 +7082,14 @@ type ClientInterface interface {
 
 	// DeleteRules Delete an existing rule
 	//
-	// Delete an existing rule.
+	// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules/{ruleId} (the `DeleteRules` operationId).
 	DeleteRules(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditRuleWithBody Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7349,7 +7098,7 @@ type ClientInterface interface {
 
 	// EditRule Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7358,14 +7107,14 @@ type ClientInterface interface {
 
 	// GetApplicationControlStatus Get application control general settings
 	//
-	// Get application control general settings with the given omadacId, siteId.
+	// Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/status (the `GetApplicationControlStatus` operationId).
 	GetApplicationControlStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditApplicationControlStatusWithBody Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7374,7 +7123,7 @@ type ClientInterface interface {
 
 	// EditApplicationControlStatus Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7388,10 +7137,14 @@ type ClientInterface interface {
 
 	// GetGridArpDetects Get arp detect list
 	//
+	// Get arp detect list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `GetGridArpDetects` operationId).
 	GetGridArpDetects(ctx context.Context, omadacId string, siteId string, params *GetGridArpDetectsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateArpDetectsWithBody Create new arp detects
+	//
+	// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7400,12 +7153,16 @@ type ClientInterface interface {
 
 	// CreateArpDetects Create new arp detects
 	//
+	// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `CreateArpDetects` operationId).
 	CreateArpDetects(ctx context.Context, omadacId string, siteId string, body CreateArpDetectsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ImportArpDetectImpbsFromFileWithBody Import the static impbs from file.
+	//
+	// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7414,12 +7171,16 @@ type ClientInterface interface {
 
 	// ImportArpDetectImpbsFromFile Import the static impbs from file.
 	//
+	// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/impbs/import (the `ImportArpDetectImpbsFromFile` operationId).
 	ImportArpDetectImpbsFromFile(ctx context.Context, omadacId string, siteId string, body ImportArpDetectImpbsFromFileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOswPortLagIdVlansWithBody Get the port or standard port or lag to vlans map of one osw.
+	//
+	// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7428,6 +7189,8 @@ type ClientInterface interface {
 
 	// GetOswPortLagIdVlans Get the port or standard port or lag to vlans map of one osw.
 	//
+	// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/portLagVlans (the `GetOswPortLagIdVlans` operationId).
@@ -7435,10 +7198,14 @@ type ClientInterface interface {
 
 	// GetArpDetectStatus Get arp detect status
 	//
+	// Get arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/status (the `GetArpDetectStatus` operationId).
 	GetArpDetectStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyArpDetectStatusWithBody Modify arp detect status
+	//
+	// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7447,6 +7214,8 @@ type ClientInterface interface {
 
 	// ModifyArpDetectStatus Modify arp detect status
 	//
+	// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/status (the `ModifyArpDetectStatus` operationId).
@@ -7454,10 +7223,14 @@ type ClientInterface interface {
 
 	// DeleteArpDetect Delete an existing arp detect
 	//
+	// Delete an existing arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `DeleteArpDetect` operationId).
 	DeleteArpDetect(ctx context.Context, omadacId string, siteId string, arpDetectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyArpDetectWithBody Modify a arp detect
+	//
+	// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7466,6 +7239,8 @@ type ClientInterface interface {
 
 	// ModifyArpDetect Modify a arp detect
 	//
+	// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `ModifyArpDetect` operationId).
@@ -7473,14 +7248,14 @@ type ClientInterface interface {
 
 	// GetAttackDefenseSetting Get attack and defense setting
 	//
-	// Get attack and defense setting.
+	// Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/attack-defense (the `GetAttackDefenseSetting` operationId).
 	GetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAttackDefenseSettingWithBody Modify attack and defense setting
 	//
-	// Modify attack and defense setting.
+	// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7489,7 +7264,7 @@ type ClientInterface interface {
 
 	// ModifyAttackDefenseSetting Modify attack and defense setting
 	//
-	// Modify attack and defense setting.
+	// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7498,28 +7273,28 @@ type ClientInterface interface {
 
 	// GetDefaultAttackDefense Get attack and defense default setting
 	//
-	// Get attack and defense default setting.
+	// Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/attack-defense/default (the `GetDefaultAttackDefense` operationId).
 	GetDefaultAttackDefense(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ResetAttackDefenseSetting Reset attack and defense setting
 	//
-	// Reset attack and defense setting.
+	// Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/attack-defense/reset (the `ResetAttackDefenseSetting` operationId).
 	ResetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBandwidthCtrl Get bandwidth control
 	//
-	// Get bandwidth control.
+	// Get bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/bandwidth-control (the `GetBandwidthCtrl` operationId).
 	GetBandwidthCtrl(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBandwidthCtrlWithBody Modify bandwidth control
 	//
-	// Modify bandwidth control.
+	// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7528,7 +7303,7 @@ type ClientInterface interface {
 
 	// ModifyBandwidthCtrl Modify bandwidth control
 	//
-	// Modify bandwidth control.
+	// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7537,14 +7312,14 @@ type ClientInterface interface {
 
 	// GetGridBandwidthCtrlRule Get bandwidth control rule list
 	//
-	// Get bandwidth control rule list.
+	// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/bandwidth-control/rules (the `GetGridBandwidthCtrlRule` operationId).
 	GetGridBandwidthCtrlRule(ctx context.Context, omadacId string, siteId string, params *GetGridBandwidthCtrlRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBandwidthCtrlRuleIndexWithBody Modify bandwidth control rule index
 	//
-	// Modify bandwidth control rule index.
+	// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7553,7 +7328,7 @@ type ClientInterface interface {
 
 	// ModifyBandwidthCtrlRuleIndex Modify bandwidth control rule index
 	//
-	// Modify bandwidth control rule index.
+	// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7562,7 +7337,7 @@ type ClientInterface interface {
 
 	// CreateBandwidthCtrlRuleWithBody Create bandwidth control rule
 	//
-	// Create bandwidth control rule.
+	// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7571,7 +7346,7 @@ type ClientInterface interface {
 
 	// CreateBandwidthCtrlRule Create bandwidth control rule
 	//
-	// Create bandwidth control rule.
+	// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7580,14 +7355,14 @@ type ClientInterface interface {
 
 	// DeleteBandwidthCtrlRule Delete bandwidth control rule
 	//
-	// Delete bandwidth control rule.
+	// Delete bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/bandwidth-control/rules/{ruleId} (the `DeleteBandwidthCtrlRule` operationId).
 	DeleteBandwidthCtrlRule(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBandwidthCtrlRuleWithBody Modify bandwidth control rule
 	//
-	// Modify bandwidth control rule.
+	// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7596,7 +7371,7 @@ type ClientInterface interface {
 
 	// ModifyBandwidthCtrlRule Modify bandwidth control rule
 	//
-	// Modify bandwidth control rule.
+	// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7605,49 +7380,49 @@ type ClientInterface interface {
 
 	// GetAllowApp Get allow app
 	//
-	// Get allow app.
+	// Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allowApp (the `GetAllowApp` operationId).
 	GetAllowApp(ctx context.Context, omadacId string, siteId string, params *GetAllowAppParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBlockApp Get block app
 	//
-	// Get block app.
+	// Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/blockApp (the `GetBlockApp` operationId).
 	GetBlockApp(ctx context.Context, omadacId string, siteId string, params *GetBlockAppParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCategoryAppInfo Get app traffic in specific category
 	//
-	// Get app traffic in specific category.
+	// Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryAppInfo/{familyId} (the `GetCategoryAppInfo` operationId).
 	GetCategoryAppInfo(ctx context.Context, omadacId string, siteId string, familyId string, params *GetCategoryAppInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCategoryInfo Get category info
 	//
-	// Get category info.
+	// Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryInfo (the `GetCategoryInfo` operationId).
 	GetCategoryInfo(ctx context.Context, omadacId string, siteId string, params *GetCategoryInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCategoryUserInfo Get client traffic in specific category
 	//
-	// Get client traffic in specific category.
+	// Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryUserInfo/{familyId} (the `GetCategoryUserInfo` operationId).
 	GetCategoryUserInfo(ctx context.Context, omadacId string, siteId string, familyId string, params *GetCategoryUserInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientTraffic Get clients traffic
 	//
-	// Get clients traffic.
+	// Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clientTraffic (the `GetClientTraffic` operationId).
 	GetClientTraffic(ctx context.Context, omadacId string, siteId string, params *GetClientTrafficParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetClientTrafficV2WithBody Get clients traffic V2
 	//
-	// Get clients traffic V2.
+	// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7656,7 +7431,7 @@ type ClientInterface interface {
 
 	// GetClientTrafficV2 Get clients traffic V2
 	//
-	// Get clients traffic V2.
+	// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7665,31 +7440,35 @@ type ClientInterface interface {
 
 	// GetMostActiveApplications Get most active applications
 	//
-	// Get most active applications.
+	// Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/mostActiveAppTraffic (the `GetMostActiveApplications` operationId).
 	GetMostActiveApplications(ctx context.Context, omadacId string, siteId string, params *GetMostActiveApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpecificAppInfo Get client traffic in specific app
 	//
-	// Get client traffic in specific app.
+	// Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specificAppInfo/{applicationId} (the `GetSpecificAppInfo` operationId).
 	GetSpecificAppInfo(ctx context.Context, omadacId string, siteId string, applicationId string, params *GetSpecificAppInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpecificClientInfo Get app traffic in specific client
 	//
-	// Get app traffic in specific client.
+	// Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specificClientInfo/{clientMac} (the `GetSpecificClientInfo` operationId).
 	GetSpecificClientInfo(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetSpecificClientInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDhcpSnoops Get dhcp snoop list
 	//
+	// Get dhcp snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `GetGridDhcpSnoops` operationId).
 	GetGridDhcpSnoops(ctx context.Context, omadacId string, siteId string, params *GetGridDhcpSnoopsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDhcpSnoopsWithBody Create new dhcp snoops
+	//
+	// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7698,12 +7477,16 @@ type ClientInterface interface {
 
 	// CreateDhcpSnoops Create new dhcp snoops
 	//
+	// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `CreateDhcpSnoops` operationId).
 	CreateDhcpSnoops(ctx context.Context, omadacId string, siteId string, body CreateDhcpSnoopsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDhcpSnoopImpbsWithBody Get the impbs with given omadacid, siteid and mac and stackId.
+	//
+	// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7712,6 +7495,8 @@ type ClientInterface interface {
 
 	// GetDhcpSnoopImpbs Get the impbs with given omadacid, siteid and mac and stackId.
 	//
+	// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/impbs (the `GetDhcpSnoopImpbs` operationId).
@@ -7719,12 +7504,14 @@ type ClientInterface interface {
 
 	// GetDhcpSnoopStatus Get dhcp snoop status
 	//
+	// Get dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/status (the `GetDhcpSnoopStatus` operationId).
 	GetDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDhcpSnoopStatusWithBody Modify dhcp snoop status
 	//
-	// Modify a dhcp snoop status.
+	// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7733,7 +7520,7 @@ type ClientInterface interface {
 
 	// ModifyDhcpSnoopStatus Modify dhcp snoop status
 	//
-	// Modify a dhcp snoop status.
+	// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7742,10 +7529,14 @@ type ClientInterface interface {
 
 	// DeleteDhcpSnoop Delete an existing dhcp snoop
 	//
+	// Delete an existing dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `DeleteDhcpSnoop` operationId).
 	DeleteDhcpSnoop(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyDhcpSnoopWithBody Modify a dhcp snoop
+	//
+	// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7754,6 +7545,8 @@ type ClientInterface interface {
 
 	// ModifyDhcpSnoop Modify a dhcp snoop
 	//
+	// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `ModifyDhcpSnoop` operationId).
@@ -7761,14 +7554,14 @@ type ClientInterface interface {
 
 	// GetFirewallSetting Get firewall setting
 	//
-	// Get firewall setting.
+	// Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/firewall (the `GetFirewallSetting` operationId).
 	GetFirewallSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyFirewallSettingWithBody Modify firewall setting
 	//
-	// Modify firewall setting.
+	// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7777,7 +7570,7 @@ type ClientInterface interface {
 
 	// ModifyFirewallSetting Modify firewall setting
 	//
-	// Modify firewall setting.
+	// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7786,35 +7579,28 @@ type ClientInterface interface {
 
 	// ResetFirewallSetting Reset firewall setting
 	//
-	// Reset firewall setting.
+	// Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/firewall/reset (the `ResetFirewallSetting` operationId).
 	ResetFirewallSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDefaultFirewallConfig Get firewall default setting
 	//
-	// Get firewall default setting.
+	// Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/firewall/timeout/default (the `GetDefaultFirewallConfig` operationId).
 	GetDefaultFirewallConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetUpgradeableGridDevicesOnSite Get upgradeable devices on site view
-	//
-	// Get upgradeable devices on site view.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnSite` operationId).
-	GetUpgradeableGridDevicesOnSite(ctx context.Context, omadacId string, siteId string, params *GetUpgradeableGridDevicesOnSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetIpMacBindingGeneralSetting Get IP-MAC binding general setting
 	//
-	// Get IP-MAC binding general setting.
+	// Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ip-mac-bind (the `GetIpMacBindingGeneralSetting` operationId).
 	GetIpMacBindingGeneralSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpMacBindingGeneralSettingWithBody Modify IP-MAC binding general setting
 	//
-	// Modify IP-MAC binding general setting.
+	// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7823,7 +7609,7 @@ type ClientInterface interface {
 
 	// ModifyIpMacBindingGeneralSetting Modify IP-MAC binding general setting
 	//
-	// Modify IP-MAC binding general setting.
+	// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7832,14 +7618,14 @@ type ClientInterface interface {
 
 	// GetGridIpMacBinding Get IP-MAC binding list
 	//
-	// Get IP-MAC binding list.
+	// Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ip-mac-binds (the `GetGridIpMacBinding` operationId).
 	GetGridIpMacBinding(ctx context.Context, omadacId string, siteId string, params *GetGridIpMacBindingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateIpMacBindingWithBody Create IP-MAC binding
 	//
-	// Create IP-MAC binding.
+	// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7848,7 +7634,7 @@ type ClientInterface interface {
 
 	// CreateIpMacBinding Create IP-MAC binding
 	//
-	// Create IP-MAC binding.
+	// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7857,7 +7643,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIpMacBindingsWithBody Batch delete IP-MAC bindings
 	//
-	// Batch delete IP-MAC bindings.
+	// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7866,7 +7652,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIpMacBindings Batch delete IP-MAC bindings
 	//
-	// Batch delete IP-MAC bindings.
+	// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7875,7 +7661,7 @@ type ClientInterface interface {
 
 	// CheckIpMacBindingExportToDhcpReservationWithBody Check IP-MAC binding export to DHCP reservation
 	//
-	// Check IP-MAC binding export to DHCP reservation.
+	// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7884,7 +7670,7 @@ type ClientInterface interface {
 
 	// CheckIpMacBindingExportToDhcpReservation Check IP-MAC binding export to DHCP reservation
 	//
-	// Check IP-MAC binding export to DHCP reservation.
+	// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7893,7 +7679,7 @@ type ClientInterface interface {
 
 	// ImportIpMacBindingListFromFileWithBody Import IP-MAC bindings from file
 	//
-	// Import IP-MAC bindings from file.
+	// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7902,7 +7688,7 @@ type ClientInterface interface {
 
 	// ImportIpMacBindingListFromFile Import IP-MAC bindings from file
 	//
-	// Import IP-MAC bindings from file.
+	// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7911,14 +7697,14 @@ type ClientInterface interface {
 
 	// DeleteIpMacBinding Delete IP-MAC binding
 	//
-	// Delete IP-MAC binding.
+	// Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/ip-mac-binds/{bindId} (the `DeleteIpMacBinding` operationId).
 	DeleteIpMacBinding(ctx context.Context, omadacId string, siteId string, bindId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpMacBindingWithBody Modify IP-MAC binding
 	//
-	// Modify IP-MAC binding.
+	// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7927,7 +7713,7 @@ type ClientInterface interface {
 
 	// ModifyIpMacBinding Modify IP-MAC binding
 	//
-	// Modify IP-MAC binding.
+	// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7936,14 +7722,14 @@ type ClientInterface interface {
 
 	// GetThreatList Get grid threat list
 	//
-	// Get grid threat list.
+	// Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ips/grid/threat-management (the `GetThreatList` operationId).
 	GetThreatList(ctx context.Context, omadacId string, siteId string, params *GetThreatListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteThreatListWithBody Delete archived ips threat
 	//
-	// Delete archived ips threat.
+	// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7952,7 +7738,7 @@ type ClientInterface interface {
 
 	// DeleteThreatList Delete archived ips threat
 	//
-	// Delete archived ips threat.
+	// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7961,7 +7747,7 @@ type ClientInterface interface {
 
 	// OperateThreatsWithBody Block/Isolate Device/Signature Suppression/Allow ips threat
 	//
-	// Block/Isolate Device/Signature Suppression/Allow ips threat.
+	// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7970,7 +7756,7 @@ type ClientInterface interface {
 
 	// OperateThreats Block/Isolate Device/Signature Suppression/Allow ips threat
 	//
-	// Block/Isolate Device/Signature Suppression/Allow ips threat.
+	// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7979,21 +7765,21 @@ type ClientInterface interface {
 
 	// GetThreatDetail Get threat entry detail
 	//
-	// Get threat entry detail.
+	// Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ips/threat/{threatId} (the `GetThreatDetail` operationId).
 	GetThreatDetail(ctx context.Context, omadacId string, siteId string, threatId string, params *GetThreatDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMacFilteringGeneralSetting Get MAC filtering general setting
 	//
-	// Get MAC filtering general setting.
+	// Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mac-filter (the `GetMacFilteringGeneralSetting` operationId).
 	GetMacFilteringGeneralSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMacFilteringGeneralSettingWithBody Modify MAC filtering general setting
 	//
-	// Modify MAC filtering general setting.
+	// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8002,7 +7788,7 @@ type ClientInterface interface {
 
 	// ModifyMacFilteringGeneralSetting Modify MAC filtering general setting
 	//
-	// Modify MAC filtering general setting.
+	// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8011,7 +7797,7 @@ type ClientInterface interface {
 
 	// CreateMacFilteringWithBody Create MAC filtering
 	//
-	// Create MAC filtering.
+	// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8020,7 +7806,7 @@ type ClientInterface interface {
 
 	// CreateMacFiltering Create MAC filtering
 	//
-	// Create MAC filtering.
+	// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8029,28 +7815,28 @@ type ClientInterface interface {
 
 	// GetGridAllowMacFiltering Get allow MAC filtering list
 	//
-	// Get allow MAC filtering list.
+	// Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mac-filters/allow (the `GetGridAllowMacFiltering` operationId).
 	GetGridAllowMacFiltering(ctx context.Context, omadacId string, siteId string, params *GetGridAllowMacFilteringParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDenyMacFiltering Get deny MAC filtering list
 	//
-	// Get deny MAC filtering list.
+	// Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mac-filters/deny (the `GetGridDenyMacFiltering` operationId).
 	GetGridDenyMacFiltering(ctx context.Context, omadacId string, siteId string, params *GetGridDenyMacFilteringParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMacFiltering Delete MAC filtering
 	//
-	// Delete MAC filtering.
+	// Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/mac-filters/{filterId} (the `DeleteMacFiltering` operationId).
 	DeleteMacFiltering(ctx context.Context, omadacId string, siteId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMacFilteringWithBody Modify MAC filtering
 	//
-	// Modify MAC filtering.
+	// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8059,7 +7845,7 @@ type ClientInterface interface {
 
 	// ModifyMacFiltering Modify MAC filtering
 	//
-	// Modify MAC filtering.
+	// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8068,10 +7854,14 @@ type ClientInterface interface {
 
 	// GetIpsConfig Get site IDS/IPS config
 	//
+	// Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `GetIpsConfig` operationId).
 	GetIpsConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpsConfigWithBody Modify site IDS/IPS config
+	//
+	// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8080,6 +7870,8 @@ type ClientInterface interface {
 
 	// ModifyIpsConfig Modify site IDS/IPS config
 	//
+	// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `ModifyIpsConfig` operationId).
@@ -8087,7 +7879,7 @@ type ClientInterface interface {
 
 	// EditAllowListWithBody Edit allow list
 	//
-	// Modify an allow list entry.
+	// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8096,7 +7888,7 @@ type ClientInterface interface {
 
 	// EditAllowList Edit allow list
 	//
-	// Modify an allow list entry.
+	// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8105,7 +7897,7 @@ type ClientInterface interface {
 
 	// CreateAllowListWithBody Create new allow list
 	//
-	// Create new allow list.
+	// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8114,7 +7906,7 @@ type ClientInterface interface {
 
 	// CreateAllowList Create new allow list
 	//
-	// Create new allow list.
+	// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8123,43 +7915,49 @@ type ClientInterface interface {
 
 	// DeleteAllowList Delete allow list
 	//
-	// Delete allow List by entry id.
+	// Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/allow-list/{entryId} (the `DeleteAllowList` operationId).
 	DeleteAllowList(ctx context.Context, omadacId string, siteId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteBlockList Delete block list
 	//
-	// Delete block list by entry id.
+	// Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/block-list/{entryId} (the `DeleteBlockList` operationId).
 	DeleteBlockList(ctx context.Context, omadacId string, siteId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridAllowList Get grid ips allow list
 	//
-	// Obtain grid allow list.
+	// Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/allow-list (the `GetGridAllowList` operationId).
 	GetGridAllowList(ctx context.Context, omadacId string, siteId string, params *GetGridAllowListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridBlockList Get grid IPS block list
 	//
-	// Obtain the grid IPS block list.
+	// Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/block-list (the `GetGridBlockList` operationId).
 	GetGridBlockList(ctx context.Context, omadacId string, siteId string, params *GetGridBlockListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridSignature Get signature list
 	//
+	// Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature (the `GetGridSignature` operationId).
 	GetGridSignature(ctx context.Context, omadacId string, siteId string, params *GetGridSignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSignature Delete signature
 	//
+	// Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} (the `DeleteSignature` operationId).
 	DeleteSignature(ctx context.Context, omadacId string, siteId string, signId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySignatureWithBody Modify signature
+	//
+	// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8168,6 +7966,8 @@ type ClientInterface interface {
 
 	// ModifySignature Modify signature
 	//
+	// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} (the `ModifySignature` operationId).
@@ -8175,14 +7975,14 @@ type ClientInterface interface {
 
 	// GetWidsConfig Get wireless IDS config
 	//
-	// Get wireless IDS config.
+	// Get wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/wireless-ids (the `GetWidsConfig` operationId).
 	GetWidsConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWidsConfigWithBody Modify wireless IDS config
 	//
-	// Modify wireless IDS config.
+	// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8191,7 +7991,7 @@ type ClientInterface interface {
 
 	// ModifyWidsConfig Modify wireless IDS config
 	//
-	// Modify wireless IDS config.
+	// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8200,14 +8000,14 @@ type ClientInterface interface {
 
 	// GetWipsConfig Get wireless IPS config
 	//
-	// Get wireless IPS config.
+	// Get wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/wireless-ips (the `GetWipsConfig` operationId).
 	GetWipsConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWipsConfigWithBody Modify wireless IPS config
 	//
-	// Modify wireless IPS config.
+	// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8216,7 +8016,7 @@ type ClientInterface interface {
 
 	// ModifyWipsConfig Modify wireless IPS config
 	//
-	// Modify wireless IPS config.
+	// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8225,14 +8025,14 @@ type ClientInterface interface {
 
 	// GetSessionLimit Get session limit
 	//
-	// Get session limit.
+	// Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/session-limit (the `GetSessionLimit` operationId).
 	GetSessionLimit(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySessionLimitWithBody Modify session limit
 	//
-	// Modify session limit.
+	// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8241,7 +8041,7 @@ type ClientInterface interface {
 
 	// ModifySessionLimit Modify session limit
 	//
-	// Modify session limit.
+	// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8250,14 +8050,14 @@ type ClientInterface interface {
 
 	// GetGridSessionLimitRule Get session limit rule list
 	//
-	// Get session limit rule list.
+	// Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/session-limit/rules (the `GetGridSessionLimitRule` operationId).
 	GetGridSessionLimitRule(ctx context.Context, omadacId string, siteId string, params *GetGridSessionLimitRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySessionLimitRuleIndexWithBody Modify session limit rule index
 	//
-	// Modify session limit rule index.
+	// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8266,7 +8066,7 @@ type ClientInterface interface {
 
 	// ModifySessionLimitRuleIndex Modify session limit rule index
 	//
-	// Modify session limit rule index.
+	// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8275,7 +8075,7 @@ type ClientInterface interface {
 
 	// CreateSessionLimitRuleWithBody Create session limit rule
 	//
-	// Create session limit rule.
+	// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8284,7 +8084,7 @@ type ClientInterface interface {
 
 	// CreateSessionLimitRule Create session limit rule
 	//
-	// Create session limit rule.
+	// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8293,14 +8093,14 @@ type ClientInterface interface {
 
 	// DeleteSessionLimitRule Delete session limit rule
 	//
-	// Delete session limit rule.
+	// Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/session-limit/rules/{ruleId} (the `DeleteSessionLimitRule` operationId).
 	DeleteSessionLimitRule(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifySessionLimitRuleWithBody Modify session limit rule
 	//
-	// Modify session limit rule.
+	// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8309,7 +8109,7 @@ type ClientInterface interface {
 
 	// ModifySessionLimitRule Modify session limit rule
 	//
-	// Modify session limit rule.
+	// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8318,14 +8118,14 @@ type ClientInterface interface {
 
 	// GetAccessControl Get access control setting
 	//
-	// Get access control setting of the site with the given omadacId and siteId.
+	// Get access control setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/access-control (the `GetAccessControl` operationId).
 	GetAccessControl(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAccessControlWithBody Modify access control setting
 	//
-	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8334,23 +8134,16 @@ type ClientInterface interface {
 
 	// ModifyAccessControl Modify access control setting
 	//
-	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/access-control (the `ModifyAccessControl` operationId).
 	ModifyAccessControl(ctx context.Context, omadacId string, siteId string, body ModifyAccessControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetAutoFreeAuthPolicy Get automatically generated free auth policy items
-	//
-	// Get automatically generated free auth policy items of the site with the given omadacId and siteId.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicy` operationId).
-	GetAutoFreeAuthPolicy(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ClearDpiDataWithBody Clear DPI data
 	//
-	// Clear all DPI data.
+	// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8359,7 +8152,7 @@ type ClientInterface interface {
 
 	// ClearDpiData Clear DPI data
 	//
-	// Clear all DPI data.
+	// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8368,7 +8161,7 @@ type ClientInterface interface {
 
 	// GetClientTrafficListWithBody Get clients traffic list
 	//
-	// Get clients traffic list.
+	// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8377,7 +8170,7 @@ type ClientInterface interface {
 
 	// GetClientTrafficList Get clients traffic list
 	//
-	// Get clients traffic list.
+	// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8386,7 +8179,7 @@ type ClientInterface interface {
 
 	// ModifyUrlFilteringRuleIndexWithBody Modify URL filtering rule index
 	//
-	// Modify URL filtering rule index.
+	// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8395,7 +8188,7 @@ type ClientInterface interface {
 
 	// ModifyUrlFilteringRuleIndex Modify URL filtering rule index
 	//
-	// Modify URL filtering rule index.
+	// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8404,7 +8197,7 @@ type ClientInterface interface {
 
 	// CreateUrlFilteringRuleWithBody Create URL filtering rule
 	//
-	// Create URL filtering rule.
+	// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8413,7 +8206,7 @@ type ClientInterface interface {
 
 	// CreateUrlFilteringRule Create URL filtering rule
 	//
-	// Create URL filtering rule.
+	// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8422,35 +8215,35 @@ type ClientInterface interface {
 
 	// GetCategory Get Category
 	//
-	// Get Category.
+	// Get Category.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/category (the `GetCategory` operationId).
 	GetCategory(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridEapRule Get URL filtering rule list for eap
 	//
-	// Get URL filtering rule list for eap.
+	// Get URL filtering rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/eap (the `GetGridEapRule` operationId).
 	GetGridEapRule(ctx context.Context, omadacId string, siteId string, params *GetGridEapRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridGatewayRule Get URL filtering rule list for gateway
 	//
-	// Get URL filtering rule list for gateway.
+	// Get URL filtering rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/gateway (the `GetGridGatewayRule` operationId).
 	GetGridGatewayRule(ctx context.Context, omadacId string, siteId string, params *GetGridGatewayRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUrlFilterGeneral Get Content Filter Global
 	//
-	// Get Content Filter Global.
+	// Get Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/globalUrlFilter (the `GetUrlFilterGeneral` operationId).
 	GetUrlFilterGeneral(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyUrlFilterGeneralWithBody Edit Content Filter Global
 	//
-	// Edit Content Filter Global.
+	// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8459,7 +8252,7 @@ type ClientInterface interface {
 
 	// ModifyUrlFilterGeneral Edit Content Filter Global
 	//
-	// Edit Content Filter Global.
+	// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8468,14 +8261,14 @@ type ClientInterface interface {
 
 	// DeleteUrlFilteringRule Delete URL filtering rule
 	//
-	// Delete URL filtering rule.
+	// Delete URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/url-filters/{ruleId} (the `DeleteUrlFilteringRule` operationId).
 	DeleteUrlFilteringRule(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyUrlFilteringRuleWithBody Modify URL filtering rule
 	//
-	// Modify URL filtering rule.
+	// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8484,7 +8277,7 @@ type ClientInterface interface {
 
 	// ModifyUrlFilteringRule Modify URL filtering rule
 	//
-	// Modify URL filtering rule.
+	// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8493,14 +8286,14 @@ type ClientInterface interface {
 
 	// GetEapAclListTemplate Get eap ACL template list
 	//
-	// Get eap ACL template list.
+	// Get eap ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/eap-acls (the `GetEapAclListTemplate` operationId).
 	GetEapAclListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetEapAclListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateEapAclTemplateWithBody Create new eap template ACL
 	//
-	// Create new eap template ACL.
+	// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8509,7 +8302,7 @@ type ClientInterface interface {
 
 	// CreateEapAclTemplate Create new eap template ACL
 	//
-	// Create new eap template ACL.
+	// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8518,7 +8311,7 @@ type ClientInterface interface {
 
 	// ModifyEapAclTemplateWithBody Modify an EAP template ACL
 	//
-	// Modify an EAP template ACL.
+	// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8527,7 +8320,7 @@ type ClientInterface interface {
 
 	// ModifyEapAclTemplate Modify an EAP template ACL
 	//
-	// Modify an EAP template ACL.
+	// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8536,7 +8329,7 @@ type ClientInterface interface {
 
 	// ModifyAclIndexTemplateWithBody Modify ACL template Index
 	//
-	// Modify ACL template Index.
+	// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8545,7 +8338,7 @@ type ClientInterface interface {
 
 	// ModifyAclIndexTemplate Modify ACL template Index
 	//
-	// Modify ACL template Index.
+	// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8554,14 +8347,14 @@ type ClientInterface interface {
 
 	// GetOsgAclListTemplate Get gateway ACL template list
 	//
-	// Get gateway ACL template list.
+	// Get gateway ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-acls (the `GetOsgAclListTemplate` operationId).
 	GetOsgAclListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetOsgAclListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOsgAclTemplateWithBody Create new gateway template ACL
 	//
-	// Create new gateway template ACL.
+	// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8570,7 +8363,7 @@ type ClientInterface interface {
 
 	// CreateOsgAclTemplate Create new gateway template ACL
 	//
-	// Create new gateway template ACL.
+	// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8579,7 +8372,7 @@ type ClientInterface interface {
 
 	// ModifyOsgAclTemplateWithBody Modify a gateway template ACL
 	//
-	// Modify a gateway template ACL.
+	// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8588,7 +8381,7 @@ type ClientInterface interface {
 
 	// ModifyOsgAclTemplate Modify a gateway template ACL
 	//
-	// Modify a gateway template ACL.
+	// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8597,10 +8390,14 @@ type ClientInterface interface {
 
 	// GetAclConfigTypeSettingTemplate Get gateway ACL config mode template
 	//
+	// Get gateway ACL config mode template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `GetAclConfigTypeSettingTemplate` operationId).
 	GetAclConfigTypeSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAclConfigTypeSettingTemplateWithBody Modify gateway ACL config template mode
+	//
+	// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8609,6 +8406,8 @@ type ClientInterface interface {
 
 	// ModifyAclConfigTypeSettingTemplate Modify gateway ACL config template mode
 	//
+	// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `ModifyAclConfigTypeSettingTemplate` operationId).
@@ -8616,14 +8415,14 @@ type ClientInterface interface {
 
 	// GetOsgCustomAclListTemplate Get osg custom ACL template
 	//
-	// Get osg custom ACL template.
+	// Get osg custom ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-custom-acls (the `GetOsgCustomAclListTemplate` operationId).
 	GetOsgCustomAclListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetOsgCustomAclListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateOsgCustomAclsTemplateWithBody Update osg custom ACL templates
 	//
-	// Update osg custom ACL templates.
+	// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8632,7 +8431,7 @@ type ClientInterface interface {
 
 	// UpdateOsgCustomAclsTemplate Update osg custom ACL templates
 	//
-	// Update osg custom ACL templates.
+	// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8641,12 +8440,16 @@ type ClientInterface interface {
 
 	// ModifyOsgCustomAclIndexTemplateWithBody Modify gateway custom ACL template index
 	//
+	// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndexTemplate` operationId).
 	ModifyOsgCustomAclIndexTemplateWithBody(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyOsgCustomAclIndexTemplate Modify gateway custom ACL template index
+	//
+	// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8655,35 +8458,35 @@ type ClientInterface interface {
 
 	// DeleteAclTemplate Delete Gateway/AP ACL template
 	//
-	// Delete Gateway/AP ACL template.
+	// Delete Gateway/AP ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/{aclId} (the `DeleteAclTemplate` operationId).
 	DeleteAclTemplate(ctx context.Context, omadacId string, siteTemplateId string, aclId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApplicationsTemplate Get application list
 	//
-	// Get application list.
+	// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/applications (the `GetApplicationsTemplate` operationId).
 	GetApplicationsTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetApplicationsTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFamiliesTemplate Get family list
 	//
-	// Get family list.
+	// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/families (the `GetFamiliesTemplate` operationId).
 	GetFamiliesTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFiltersTemplate Get filter list
 	//
-	// Get filter list.
+	// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters (the `GetFiltersTemplate` operationId).
 	GetFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetFiltersTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddFilterTemplateWithBody Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8692,7 +8495,7 @@ type ClientInterface interface {
 
 	// AddFilterTemplate Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8701,14 +8504,14 @@ type ClientInterface interface {
 
 	// DeleteFiltersTemplate Delete an existing filter
 	//
-	// Delete an existing filter.
+	// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters/{filterId} (the `DeleteFiltersTemplate` operationId).
 	DeleteFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditFiltersTemplateWithBody Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8717,7 +8520,7 @@ type ClientInterface interface {
 
 	// EditFiltersTemplate Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8726,14 +8529,14 @@ type ClientInterface interface {
 
 	// GetAssignRestrictionsTemplate Get application control assigned restriction list
 	//
-	// Get application control assigned restriction list with the given omadacId, siteId.
+	// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions (the `GetAssignRestrictionsTemplate` operationId).
 	GetAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetAssignRestrictionsTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddAssignRestrictionTemplateWithBody Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8742,7 +8545,7 @@ type ClientInterface interface {
 
 	// AddAssignRestrictionTemplate Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8751,14 +8554,14 @@ type ClientInterface interface {
 
 	// DeleteAssignRestrictionsTemplate Delete an existing restriction
 	//
-	// Delete an existing restriction.
+	// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions/{restrictionId} (the `DeleteAssignRestrictionsTemplate` operationId).
 	DeleteAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, restrictionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditAssignRestrictionsTemplateWithBody Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8767,7 +8570,7 @@ type ClientInterface interface {
 
 	// EditAssignRestrictionsTemplate Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8776,14 +8579,14 @@ type ClientInterface interface {
 
 	// GetRulesTemplate Get rule list
 	//
-	// Get rule list.
+	// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules (the `GetRulesTemplate` operationId).
 	GetRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetRulesTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddRuleTemplateWithBody Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8792,7 +8595,7 @@ type ClientInterface interface {
 
 	// AddRuleTemplate Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8801,14 +8604,14 @@ type ClientInterface interface {
 
 	// DeleteRulesTemplate Delete an existing rule
 	//
-	// Delete an existing rule.
+	// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules/{ruleId} (the `DeleteRulesTemplate` operationId).
 	DeleteRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditRulesTemplateWithBody Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8817,7 +8620,7 @@ type ClientInterface interface {
 
 	// EditRulesTemplate Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8826,14 +8629,14 @@ type ClientInterface interface {
 
 	// GetApplicationControlStatusTemplate Get application control general settings
 	//
-	// Get application control general settings with the given omadacId, siteId.
+	// Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/status (the `GetApplicationControlStatusTemplate` operationId).
 	GetApplicationControlStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EditApplicationControlStatusTemplateWithBody Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8842,7 +8645,7 @@ type ClientInterface interface {
 
 	// EditApplicationControlStatusTemplate Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8851,14 +8654,14 @@ type ClientInterface interface {
 
 	// GetAttackDefenseSettingTemplate Get attack and defense template setting
 	//
-	// Get attack and defense template setting.
+	// Get attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/attack-defense (the `GetAttackDefenseSettingTemplate` operationId).
 	GetAttackDefenseSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAttackDefenseSettingTemplateWithBody Modify attack and defense template setting
 	//
-	// Modify attack and defense template setting.
+	// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8867,7 +8670,7 @@ type ClientInterface interface {
 
 	// ModifyAttackDefenseSettingTemplate Modify attack and defense template setting
 	//
-	// Modify attack and defense template setting.
+	// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8876,21 +8679,21 @@ type ClientInterface interface {
 
 	// ResetAttackDefenseSettingTemplate Reset attack and defense template setting
 	//
-	// Reset attack and defense template setting.
+	// Reset attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/attack-defense/reset (the `ResetAttackDefenseSettingTemplate` operationId).
 	ResetAttackDefenseSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBandwidthCtrlTemplate Get bandwidth control template
 	//
-	// Get bandwidth control template.
+	// Get bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/bandwidth-control (the `GetBandwidthCtrlTemplate` operationId).
 	GetBandwidthCtrlTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBandwidthCtrlTemplateWithBody Modify bandwidth control template
 	//
-	// Modify bandwidth control template.
+	// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8899,7 +8702,7 @@ type ClientInterface interface {
 
 	// ModifyBandwidthCtrlTemplate Modify bandwidth control template
 	//
-	// Modify bandwidth control template.
+	// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8908,14 +8711,14 @@ type ClientInterface interface {
 
 	// GetGridBandwidthCtrlRuleTemplate Get bandwidth control template rule list
 	//
-	// Get bandwidth control template rule list.
+	// Get bandwidth control template rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/bandwidth-control/rules (the `GetGridBandwidthCtrlRuleTemplate` operationId).
 	GetGridBandwidthCtrlRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridBandwidthCtrlRuleTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBandwidthCtrlRuleIndexTemplateWithBody Modify bandwidth control template rule index
 	//
-	// Modify bandwidth control template rule index.
+	// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8924,7 +8727,7 @@ type ClientInterface interface {
 
 	// ModifyBandwidthCtrlRuleIndexTemplate Modify bandwidth control template rule index
 	//
-	// Modify bandwidth control template rule index.
+	// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8933,7 +8736,7 @@ type ClientInterface interface {
 
 	// CreateBandwidthCtrlRuleTemplateWithBody Create bandwidth control template rule
 	//
-	// Create bandwidth control template rule.
+	// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8942,7 +8745,7 @@ type ClientInterface interface {
 
 	// CreateBandwidthCtrlRuleTemplate Create bandwidth control template rule
 	//
-	// Create bandwidth control template rule.
+	// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8951,14 +8754,14 @@ type ClientInterface interface {
 
 	// DeleteBandwidthCtrlRuleTemplate Delete bandwidth control template rule
 	//
-	// Delete bandwidth control template rule.
+	// Delete bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/bandwidth-control/rules/{ruleId} (the `DeleteBandwidthCtrlRuleTemplate` operationId).
 	DeleteBandwidthCtrlRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyBandwidthCtrlRuleTemplateWithBody Modify bandwidth control template rule
 	//
-	// Modify bandwidth control template rule.
+	// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8967,7 +8770,7 @@ type ClientInterface interface {
 
 	// ModifyBandwidthCtrlRuleTemplate Modify bandwidth control template rule
 	//
-	// Modify bandwidth control template rule.
+	// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8976,14 +8779,14 @@ type ClientInterface interface {
 
 	// GetFirewallSettingTemplate Get firewall template setting
 	//
-	// Get firewall template setting.
+	// Get firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/firewall (the `GetFirewallSettingTemplate` operationId).
 	GetFirewallSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyFirewallSettingTemplateWithBody Modify firewall template setting
 	//
-	// Modify firewall template setting.
+	// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8992,7 +8795,7 @@ type ClientInterface interface {
 
 	// ModifyFirewallSettingTemplate Modify firewall template setting
 	//
-	// Modify firewall template setting.
+	// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9001,28 +8804,28 @@ type ClientInterface interface {
 
 	// ResetFirewallSettingTemplate Reset firewall template setting
 	//
-	// Reset firewall template setting.
+	// Reset firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/firewall/reset (the `ResetFirewallSettingTemplate` operationId).
 	ResetFirewallSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTemplateGridAllowList Get site template grid ips allow list
 	//
-	// Obtain site template grid allow list.
+	// Obtain site template grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/grid/allow-list (the `GetTemplateGridAllowList` operationId).
 	GetTemplateGridAllowList(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateGridAllowListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIpMacBindingGeneralSettingTemplate Get IP-MAC binding template general setting
 	//
-	// Get IP-MAC binding template general setting.
+	// Get IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ip-mac-bind (the `GetIpMacBindingGeneralSettingTemplate` operationId).
 	GetIpMacBindingGeneralSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpMacBindingGeneralSettingTemplateWithBody Modify IP-MAC binding template general setting
 	//
-	// Modify IP-MAC binding template general setting.
+	// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9031,7 +8834,7 @@ type ClientInterface interface {
 
 	// ModifyIpMacBindingGeneralSettingTemplate Modify IP-MAC binding template general setting
 	//
-	// Modify IP-MAC binding template general setting.
+	// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9040,14 +8843,14 @@ type ClientInterface interface {
 
 	// GetGridIpMacBindingTemplate Get IP-MAC binding template list
 	//
-	// Get IP-MAC binding template list.
+	// Get IP-MAC binding template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ip-mac-binds (the `GetGridIpMacBindingTemplate` operationId).
 	GetGridIpMacBindingTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridIpMacBindingTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateIpMacBindingTemplateWithBody Create IP-MAC binding template
 	//
-	// Create IP-MAC binding template.
+	// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9056,7 +8859,7 @@ type ClientInterface interface {
 
 	// CreateIpMacBindingTemplate Create IP-MAC binding template
 	//
-	// Create IP-MAC binding template.
+	// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9065,7 +8868,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIpMacBindingsTemplateWithBody Batch delete IP-MAC bindings template
 	//
-	// Batch delete IP-MAC bindings template.
+	// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9074,7 +8877,7 @@ type ClientInterface interface {
 
 	// BatchDeleteIpMacBindingsTemplate Batch delete IP-MAC bindings template
 	//
-	// Batch delete IP-MAC bindings template.
+	// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9083,14 +8886,14 @@ type ClientInterface interface {
 
 	// DeleteIpMacBindingTemplate Delete IP-MAC binding template
 	//
-	// Delete IP-MAC binding template.
+	// Delete IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ip-mac-binds/{bindId} (the `DeleteIpMacBindingTemplate` operationId).
 	DeleteIpMacBindingTemplate(ctx context.Context, omadacId string, siteTemplateId string, bindId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpMacBindingTemplateWithBody Modify IP-MAC binding template
 	//
-	// Modify IP-MAC binding template.
+	// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9099,7 +8902,7 @@ type ClientInterface interface {
 
 	// ModifyIpMacBindingTemplate Modify IP-MAC binding template
 	//
-	// Modify IP-MAC binding template.
+	// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9108,14 +8911,14 @@ type ClientInterface interface {
 
 	// GetMacFilteringGeneralSettingTemplate Get MAC filtering template general setting
 	//
-	// Get MAC filtering template general setting.
+	// Get MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filter (the `GetMacFilteringGeneralSettingTemplate` operationId).
 	GetMacFilteringGeneralSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMacFilteringGeneralSettingTemplateWithBody Modify MAC filtering template general setting
 	//
-	// Modify MAC filtering template general setting.
+	// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9124,7 +8927,7 @@ type ClientInterface interface {
 
 	// ModifyMacFilteringGeneralSettingTemplate Modify MAC filtering template general setting
 	//
-	// Modify MAC filtering template general setting.
+	// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9133,7 +8936,7 @@ type ClientInterface interface {
 
 	// CreateMacFilteringTemplateWithBody Create MAC filtering template
 	//
-	// Create MAC filtering template.
+	// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9142,7 +8945,7 @@ type ClientInterface interface {
 
 	// CreateMacFilteringTemplate Create MAC filtering template
 	//
-	// Create MAC filtering template.
+	// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9151,28 +8954,28 @@ type ClientInterface interface {
 
 	// GetGridAllowMacFilteringTemplate Get allow MAC filtering template list
 	//
-	// Get allow MAC filtering template list.
+	// Get allow MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filters/allow (the `GetGridAllowMacFilteringTemplate` operationId).
 	GetGridAllowMacFilteringTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridAllowMacFilteringTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridDenyMacFilteringTemplate Get deny MAC filtering template list
 	//
-	// Get deny MAC filtering template list.
+	// Get deny MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filters/deny (the `GetGridDenyMacFilteringTemplate` operationId).
 	GetGridDenyMacFilteringTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridDenyMacFilteringTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMacFilteringTemplate Delete MAC filtering template
 	//
-	// Delete MAC filtering template.
+	// Delete MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filters/{filterId} (the `DeleteMacFilteringTemplate` operationId).
 	DeleteMacFilteringTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMacFilteringTemplateWithBody Modify MAC filtering template
 	//
-	// Modify MAC filtering template.
+	// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9181,7 +8984,7 @@ type ClientInterface interface {
 
 	// ModifyMacFilteringTemplate Modify MAC filtering template
 	//
-	// Modify MAC filtering template.
+	// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9190,10 +8993,14 @@ type ClientInterface interface {
 
 	// GetIpsTemplateConfig Get site template IDS/IPS config
 	//
+	// Get site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `GetIpsTemplateConfig` operationId).
 	GetIpsTemplateConfig(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIpsTemplateConfigWithBody Modify site template IDS/IPS config
+	//
+	// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9202,6 +9009,8 @@ type ClientInterface interface {
 
 	// ModifyIpsTemplateConfig Modify site template IDS/IPS config
 	//
+	// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `ModifyIpsTemplateConfig` operationId).
@@ -9209,7 +9018,7 @@ type ClientInterface interface {
 
 	// EditTemplateAllowListWithBody Edit site template's allow list
 	//
-	// Modify site template's allow list entry.
+	// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9218,7 +9027,7 @@ type ClientInterface interface {
 
 	// EditTemplateAllowList Edit site template's allow list
 	//
-	// Modify site template's allow list entry.
+	// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9227,7 +9036,7 @@ type ClientInterface interface {
 
 	// CreateTemplateAllowListWithBody Create site template's allow list
 	//
-	// Create site template's allow list.
+	// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9236,7 +9045,7 @@ type ClientInterface interface {
 
 	// CreateTemplateAllowList Create site template's allow list
 	//
-	// Create site template's allow list.
+	// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9245,17 +9054,21 @@ type ClientInterface interface {
 
 	// DeleteTemplateAllowList Delete template allow list
 	//
-	// Delete template allow List by entry id.
+	// Delete template allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips/allow-list/{entryId} (the `DeleteTemplateAllowList` operationId).
 	DeleteTemplateAllowList(ctx context.Context, omadacId string, siteTemplateId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWidsConfigTemplate Get wireless IDS config template
 	//
+	// Get wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `GetWidsConfigTemplate` operationId).
 	GetWidsConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWidsConfigTemplateWithBody Modify wireless IDS config template
+	//
+	// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9264,6 +9077,8 @@ type ClientInterface interface {
 
 	// ModifyWidsConfigTemplate Modify wireless IDS config template
 	//
+	// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `ModifyWidsConfigTemplate` operationId).
@@ -9271,10 +9086,14 @@ type ClientInterface interface {
 
 	// GetWipsConfigTemplate Get wireless IPS config template
 	//
+	// Get wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ips (the `GetWipsConfigTemplate` operationId).
 	GetWipsConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWipsConfigTemplateWithBody Modify wireless IPS config template
+	//
+	// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9283,6 +9102,8 @@ type ClientInterface interface {
 
 	// ModifyWipsConfigTemplate Modify wireless IPS config template
 	//
+	// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ips (the `ModifyWipsConfigTemplate` operationId).
@@ -9290,14 +9111,14 @@ type ClientInterface interface {
 
 	// GetTemplateSessionLimit Get site template's session limit
 	//
-	// Get site template's session limit.
+	// Get site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/session-limit (the `GetTemplateSessionLimit` operationId).
 	GetTemplateSessionLimit(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateSessionLimitWithBody Modify site template's session limit
 	//
-	// Modify site template's session limit.
+	// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9306,7 +9127,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateSessionLimit Modify site template's session limit
 	//
-	// Modify site template's session limit.
+	// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9315,14 +9136,14 @@ type ClientInterface interface {
 
 	// GetTemplateGridSessionLimitRule Get site template's session limit rule list
 	//
-	// Get site template's session limit rule list.
+	// Get site template's session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/session-limit/rules (the `GetTemplateGridSessionLimitRule` operationId).
 	GetTemplateGridSessionLimitRule(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateGridSessionLimitRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateSessionLimitRuleIndexWithBody Modify site template's session limit rule index
 	//
-	// Modify site template's session limit rule index.
+	// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9331,7 +9152,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateSessionLimitRuleIndex Modify site template's session limit rule index
 	//
-	// Modify site template's session limit rule index.
+	// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9340,7 +9161,7 @@ type ClientInterface interface {
 
 	// CreateTemplateSessionLimitRuleWithBody Create site template's session limit rule
 	//
-	// Create site template's session limit rule.
+	// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9349,7 +9170,7 @@ type ClientInterface interface {
 
 	// CreateTemplateSessionLimitRule Create site template's session limit rule
 	//
-	// Create site template's session limit rule.
+	// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9358,14 +9179,14 @@ type ClientInterface interface {
 
 	// DeleteTemplateSessionLimitRule Delete site template's session limit rule
 	//
-	// Delete site template's session limit rule.
+	// Delete site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/session-limit/rules/{ruleId} (the `DeleteTemplateSessionLimitRule` operationId).
 	DeleteTemplateSessionLimitRule(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyTemplateSessionLimitRuleWithBody Modify site template's session limit rule
 	//
-	// Modify site template's session limit rule.
+	// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9374,7 +9195,7 @@ type ClientInterface interface {
 
 	// ModifyTemplateSessionLimitRule Modify site template's session limit rule
 	//
-	// Modify site template's session limit rule.
+	// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9383,14 +9204,14 @@ type ClientInterface interface {
 
 	// GetAccessControlTemplate Get access control setting template
 	//
-	// Get access control setting template with the given omadacId and siteTemplateId.
+	// Get access control setting template with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/access-control (the `GetAccessControlTemplate` operationId).
 	GetAccessControlTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAccessControlTemplateWithBody Modify access control setting template
 	//
-	// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9399,23 +9220,16 @@ type ClientInterface interface {
 
 	// ModifyAccessControlTemplate Modify access control setting template
 	//
-	// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/access-control (the `ModifyAccessControlTemplate` operationId).
 	ModifyAccessControlTemplate(ctx context.Context, omadacId string, siteTemplateId string, body ModifyAccessControlTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetAutoFreeAuthPolicyTemplate Get automatically generated free auth policy template items
-	//
-	// Get automatically generated free auth policy template items with the given omadacId and siteTemplateId.
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicyTemplate` operationId).
-	GetAutoFreeAuthPolicyTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ModifyUrlFilteringRuleIndexTemplateWithBody Modify URL filtering template rule index
 	//
-	// Modify URL filtering template rule index.
+	// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9424,7 +9238,7 @@ type ClientInterface interface {
 
 	// ModifyUrlFilteringRuleIndexTemplate Modify URL filtering template rule index
 	//
-	// Modify URL filtering template rule index.
+	// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9433,7 +9247,7 @@ type ClientInterface interface {
 
 	// CreateUrlFilteringRuleTemplateWithBody Create URL filtering template rule
 	//
-	// Create URL filtering template rule.
+	// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9442,7 +9256,7 @@ type ClientInterface interface {
 
 	// CreateUrlFilteringRuleTemplate Create URL filtering template rule
 	//
-	// Create URL filtering template rule.
+	// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9451,28 +9265,28 @@ type ClientInterface interface {
 
 	// GetGridEapRuleTemplate Get URL filtering template rule list for eap
 	//
-	// Get URL filtering template rule list for eap.
+	// Get URL filtering template rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/eap (the `GetGridEapRuleTemplate` operationId).
 	GetGridEapRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridEapRuleTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetGridGatewayRuleTemplate Get URL filtering template rule list for gateway
 	//
-	// Get URL filtering template rule list for gateway.
+	// Get URL filtering template rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/gateway (the `GetGridGatewayRuleTemplate` operationId).
 	GetGridGatewayRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridGatewayRuleTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteUrlFilteringRuleTemplate Delete URL filtering template rule
 	//
-	// Delete URL filtering template rule.
+	// Delete URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/{ruleId} (the `DeleteUrlFilteringRuleTemplate` operationId).
 	DeleteUrlFilteringRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyUrlFilteringRuleTemplateWithBody Modify URL filtering template rule
 	//
-	// Modify URL filtering template rule.
+	// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9481,7 +9295,7 @@ type ClientInterface interface {
 
 	// ModifyUrlFilteringRuleTemplate Modify URL filtering template rule
 	//
-	// Modify URL filtering template rule.
+	// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9489,58 +9303,9 @@ type ClientInterface interface {
 	ModifyUrlFilteringRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, body ModifyUrlFilteringRuleTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
-// GetUpgradeableDevicesStatOnMsp Get upgradeable device statistics on msp view
-//
-// Get upgradeable device statistics on msp view.
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnMsp` operationId).
-func (c *Client) GetUpgradeableDevicesStatOnMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUpgradeableDevicesStatOnMspRequest(c.Server, mspId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetUpgradeableGridDevicesOnMsp Get upgradeable devices on msp view
-//
-// Get upgradeable devices on msp view.
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnMsp` operationId).
-func (c *Client) GetUpgradeableGridDevicesOnMsp(ctx context.Context, mspId string, params *GetUpgradeableGridDevicesOnMspParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUpgradeableGridDevicesOnMspRequest(c.Server, mspId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetUpgradeableDevicesStatOnOmada Get upgradeable device statistics on global view
-//
-// Get upgradeable device statistics on global view.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnOmada` operationId).
-func (c *Client) GetUpgradeableDevicesStatOnOmada(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUpgradeableDevicesStatOnOmadaRequest(c.Server, omadacId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ExportOsgCustomAcl Export gateway custom ACL rules
+//
+// Export gateway custom ACL rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/files/sites/{siteId}/acls/export (the `ExportOsgCustomAcl` operationId).
 func (c *Client) ExportOsgCustomAcl(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9557,6 +9322,8 @@ func (c *Client) ExportOsgCustomAcl(ctx context.Context, omadacId string, siteId
 
 // ExportOsgCustomAclTemplate Export gateway custom ACL template rules
 //
+// Export gateway custom ACL template rules<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/files/sitetemplates/{siteTemplateId}/acls/export (the `ExportOsgCustomAclTemplate` operationId).
 func (c *Client) ExportOsgCustomAclTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportOsgCustomAclTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -9570,26 +9337,9 @@ func (c *Client) ExportOsgCustomAclTemplate(ctx context.Context, omadacId string
 	return c.Client.Do(req)
 }
 
-// GetUpgradeableGridDevicesOnOmada Get upgradeable devices on global view
-//
-// Get upgradeable devices on global view.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnOmada` operationId).
-func (c *Client) GetUpgradeableGridDevicesOnOmada(ctx context.Context, omadacId string, params *GetUpgradeableGridDevicesOnOmadaParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUpgradeableGridDevicesOnOmadaRequest(c.Server, omadacId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // DeleteGlobalThreatListWithBody Delete Global Threat List
 //
-// Delete archived threats in batches.
+// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9608,7 +9358,7 @@ func (c *Client) DeleteGlobalThreatListWithBody(ctx context.Context, omadacId st
 
 // DeleteGlobalThreatList Delete Global Threat List
 //
-// Delete archived threats in batches.
+// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9627,7 +9377,7 @@ func (c *Client) DeleteGlobalThreatList(ctx context.Context, omadacId string, bo
 
 // OperateGlobalThreatsWithBody Operate Global Threats
 //
-// Perform operations on threats in batches.
+// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9646,7 +9396,7 @@ func (c *Client) OperateGlobalThreatsWithBody(ctx context.Context, omadacId stri
 
 // OperateGlobalThreats Operate Global Threats
 //
-// Perform operations on threats in batches.
+// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9665,6 +9415,8 @@ func (c *Client) OperateGlobalThreats(ctx context.Context, omadacId string, body
 
 // DelBlockedCountryWithBody Delete blocked countries.
 //
+// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/security/blocked-country (the `DelBlockedCountry` operationId).
@@ -9681,6 +9433,8 @@ func (c *Client) DelBlockedCountryWithBody(ctx context.Context, omadacId string,
 }
 
 // DelBlockedCountry Delete blocked countries.
+//
+// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9699,7 +9453,7 @@ func (c *Client) DelBlockedCountry(ctx context.Context, omadacId string, body De
 
 // GetBlockedCountriesWithBody Get Blocked Countries
 //
-// Get the list of blocked countries.
+// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9718,7 +9472,7 @@ func (c *Client) GetBlockedCountriesWithBody(ctx context.Context, omadacId strin
 
 // GetBlockedCountries Get Blocked Countries
 //
-// Get the list of blocked countries.
+// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9737,7 +9491,7 @@ func (c *Client) GetBlockedCountries(ctx context.Context, omadacId string, body 
 
 // AddBlockedCountryWithBody Add Blocked Country
 //
-// Add blocked countries to list.
+// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9756,7 +9510,7 @@ func (c *Client) AddBlockedCountryWithBody(ctx context.Context, omadacId string,
 
 // AddBlockedCountry Add Blocked Country
 //
-// Add blocked countries to list.
+// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9775,7 +9529,7 @@ func (c *Client) AddBlockedCountry(ctx context.Context, omadacId string, body Ad
 
 // GetGlobalThreatList Get Global Threat List
 //
-// Get the global view threat management list.
+// Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/security/threat-management (the `GetGlobalThreatList` operationId).
 func (c *Client) GetGlobalThreatList(ctx context.Context, omadacId string, params *GetGlobalThreatListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9792,7 +9546,7 @@ func (c *Client) GetGlobalThreatList(ctx context.Context, omadacId string, param
 
 // GetThreatCount Get Threat Count
 //
-// Get the global view of the number of threats by severity level.
+// Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/security/threat-management/severity (the `GetThreatCount` operationId).
 func (c *Client) GetThreatCount(ctx context.Context, omadacId string, params *GetThreatCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9809,7 +9563,7 @@ func (c *Client) GetThreatCount(ctx context.Context, omadacId string, params *Ge
 
 // GetGlobalTopThreatList Get Global Top Threat List
 //
-// Get the number of threats in the global view top5.
+// Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/security/threat-management/top (the `GetGlobalTopThreatList` operationId).
 func (c *Client) GetGlobalTopThreatList(ctx context.Context, omadacId string, params *GetGlobalTopThreatListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9826,7 +9580,7 @@ func (c *Client) GetGlobalTopThreatList(ctx context.Context, omadacId string, pa
 
 // GetGlobalThreatMapWithBody Get Global Threat Map
 //
-// Get the data for the initial page of the threat map.
+// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9845,7 +9599,7 @@ func (c *Client) GetGlobalThreatMapWithBody(ctx context.Context, omadacId string
 
 // GetGlobalThreatMap Get Global Threat Map
 //
-// Get the data for the initial page of the threat map.
+// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9864,7 +9618,7 @@ func (c *Client) GetGlobalThreatMap(ctx context.Context, omadacId string, body G
 
 // GetGlobalCategoryWithBody Get Global Category
 //
-// The number of threats to attack countries is displayed in categories.
+// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9883,7 +9637,7 @@ func (c *Client) GetGlobalCategoryWithBody(ctx context.Context, omadacId string,
 
 // GetGlobalCategory Get Global Category
 //
-// The number of threats to attack countries is displayed in categories.
+// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9902,7 +9656,7 @@ func (c *Client) GetGlobalCategory(ctx context.Context, omadacId string, body Ge
 
 // GetCountryThreatsWithBody Get Country Threats
 //
-// Get threats from individual countries.
+// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -9921,7 +9675,7 @@ func (c *Client) GetCountryThreatsWithBody(ctx context.Context, omadacId string,
 
 // GetCountryThreats Get Country Threats
 //
-// Get threats from individual countries.
+// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9940,7 +9694,7 @@ func (c *Client) GetCountryThreats(ctx context.Context, omadacId string, body Ge
 
 // GetEapAclList Get EAP ACL list
 //
-// Get EAP ACL list.
+// Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/eap-acls (the `GetEapAclList` operationId).
 func (c *Client) GetEapAclList(ctx context.Context, omadacId string, siteId string, params *GetEapAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9957,7 +9711,7 @@ func (c *Client) GetEapAclList(ctx context.Context, omadacId string, siteId stri
 
 // CreateEapAclWithBody Create new EAP ACL
 //
-// Create new EAP ACL.
+// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -9976,7 +9730,7 @@ func (c *Client) CreateEapAclWithBody(ctx context.Context, omadacId string, site
 
 // CreateEapAcl Create new EAP ACL
 //
-// Create new EAP ACL.
+// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9995,7 +9749,7 @@ func (c *Client) CreateEapAcl(ctx context.Context, omadacId string, siteId strin
 
 // ModifyEapAclWithBody Modify an  EAP ACL
 //
-// Modify an EAP ACL.
+// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10014,7 +9768,7 @@ func (c *Client) ModifyEapAclWithBody(ctx context.Context, omadacId string, site
 
 // ModifyEapAcl Modify an  EAP ACL
 //
-// Modify an EAP ACL.
+// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10033,6 +9787,8 @@ func (c *Client) ModifyEapAcl(ctx context.Context, omadacId string, siteId strin
 
 // BatchDeleteOsgCustomAclsWithBody batch Delete Osg Custom Acls
 //
+// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-delete (the `BatchDeleteOsgCustomAcls` operationId).
@@ -10049,6 +9805,8 @@ func (c *Client) BatchDeleteOsgCustomAclsWithBody(ctx context.Context, omadacId 
 }
 
 // BatchDeleteOsgCustomAcls batch Delete Osg Custom Acls
+//
+// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10067,6 +9825,8 @@ func (c *Client) BatchDeleteOsgCustomAcls(ctx context.Context, omadacId string, 
 
 // BatchEditOsgCustomAclStatusWithBody batch Edit Osg Custom Acls
 //
+// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-edit (the `BatchEditOsgCustomAclStatus` operationId).
@@ -10083,6 +9843,8 @@ func (c *Client) BatchEditOsgCustomAclStatusWithBody(ctx context.Context, omadac
 }
 
 // BatchEditOsgCustomAclStatus batch Edit Osg Custom Acls
+//
+// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10101,7 +9863,7 @@ func (c *Client) BatchEditOsgCustomAclStatus(ctx context.Context, omadacId strin
 
 // ModifyAclIndexWithBody Modify ACL Index
 //
-// Modify ACL Index.
+// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10120,7 +9882,7 @@ func (c *Client) ModifyAclIndexWithBody(ctx context.Context, omadacId string, si
 
 // ModifyAclIndex Modify ACL Index
 //
-// Modify ACL Index.
+// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10139,7 +9901,7 @@ func (c *Client) ModifyAclIndex(ctx context.Context, omadacId string, siteId str
 
 // GetOsgAclList Get gateway ACL list
 //
-// Get gateway ACL list.
+// Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls (the `GetOsgAclList` operationId).
 func (c *Client) GetOsgAclList(ctx context.Context, omadacId string, siteId string, params *GetOsgAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10156,7 +9918,7 @@ func (c *Client) GetOsgAclList(ctx context.Context, omadacId string, siteId stri
 
 // CreateOsgAclWithBody Create new gateway ACL
 //
-// Create new gateway ACL.
+// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10175,7 +9937,7 @@ func (c *Client) CreateOsgAclWithBody(ctx context.Context, omadacId string, site
 
 // CreateOsgAcl Create new gateway ACL
 //
-// Create new gateway ACL.
+// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10194,6 +9956,8 @@ func (c *Client) CreateOsgAcl(ctx context.Context, omadacId string, siteId strin
 
 // ClearOsgAclHitCounts Clear gateway ACL hit counts
 //
+// Clear gateway ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/hit-counts (the `ClearOsgAclHitCounts` operationId).
 func (c *Client) ClearOsgAclHitCounts(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewClearOsgAclHitCountsRequest(c.Server, omadacId, siteId)
@@ -10209,7 +9973,7 @@ func (c *Client) ClearOsgAclHitCounts(ctx context.Context, omadacId string, site
 
 // ModifyOsgAclWithBody Modify a gateway ACL
 //
-// Modify a gateway ACL.
+// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10228,7 +9992,7 @@ func (c *Client) ModifyOsgAclWithBody(ctx context.Context, omadacId string, site
 
 // ModifyOsgAcl Modify a gateway ACL
 //
-// Modify a gateway ACL.
+// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10247,6 +10011,8 @@ func (c *Client) ModifyOsgAcl(ctx context.Context, omadacId string, siteId strin
 
 // GetAclConfigTypeSetting Get gateway ACL config mode
 //
+// Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `GetAclConfigTypeSetting` operationId).
 func (c *Client) GetAclConfigTypeSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAclConfigTypeSettingRequest(c.Server, omadacId, siteId)
@@ -10261,6 +10027,8 @@ func (c *Client) GetAclConfigTypeSetting(ctx context.Context, omadacId string, s
 }
 
 // ModifyAclConfigTypeSettingWithBody Modify gateway ACL config mode
+//
+// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10279,6 +10047,8 @@ func (c *Client) ModifyAclConfigTypeSettingWithBody(ctx context.Context, omadacI
 
 // ModifyAclConfigTypeSetting Modify gateway ACL config mode
 //
+// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `ModifyAclConfigTypeSetting` operationId).
@@ -10296,7 +10066,7 @@ func (c *Client) ModifyAclConfigTypeSetting(ctx context.Context, omadacId string
 
 // GetOsgCustomAclList Get osg custom ACL
 //
-// Get osg custom ACL.
+// Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls (the `GetOsgCustomAclList` operationId).
 func (c *Client) GetOsgCustomAclList(ctx context.Context, omadacId string, siteId string, params *GetOsgCustomAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10313,7 +10083,7 @@ func (c *Client) GetOsgCustomAclList(ctx context.Context, omadacId string, siteI
 
 // UpdateOsgCustomAclsWithBody Update osg custom ACLs
 //
-// Update osg custom ACLs.
+// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10332,7 +10102,7 @@ func (c *Client) UpdateOsgCustomAclsWithBody(ctx context.Context, omadacId strin
 
 // UpdateOsgCustomAcls Update osg custom ACLs
 //
-// Update osg custom ACLs.
+// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10351,6 +10121,8 @@ func (c *Client) UpdateOsgCustomAcls(ctx context.Context, omadacId string, siteI
 
 // ClearOsgHitCounts Clear gateway custom ACL hit counts
 //
+// Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/hit-counts (the `ClearOsgHitCounts` operationId).
 func (c *Client) ClearOsgHitCounts(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewClearOsgHitCountsRequest(c.Server, omadacId, siteId)
@@ -10365,6 +10137,8 @@ func (c *Client) ClearOsgHitCounts(ctx context.Context, omadacId string, siteId 
 }
 
 // ModifyOsgCustomAclIndexWithBody Modify gateway custom ACL index
+//
+// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10383,6 +10157,8 @@ func (c *Client) ModifyOsgCustomAclIndexWithBody(ctx context.Context, omadacId s
 
 // ModifyOsgCustomAclIndex Modify gateway custom ACL index
 //
+// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndex` operationId).
@@ -10400,7 +10176,7 @@ func (c *Client) ModifyOsgCustomAclIndex(ctx context.Context, omadacId string, s
 
 // GetOswAclList Get switch ACL list
 //
-// Get switch ACL list.
+// Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osw-acls (the `GetOswAclList` operationId).
 func (c *Client) GetOswAclList(ctx context.Context, omadacId string, siteId string, params *GetOswAclListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10417,7 +10193,7 @@ func (c *Client) GetOswAclList(ctx context.Context, omadacId string, siteId stri
 
 // CreateOswAclWithBody Create new switch ACL
 //
-// Create new switch ACL.
+// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10436,7 +10212,7 @@ func (c *Client) CreateOswAclWithBody(ctx context.Context, omadacId string, site
 
 // CreateOswAcl Create new switch ACL
 //
-// Create new switch ACL.
+// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10455,7 +10231,7 @@ func (c *Client) CreateOswAcl(ctx context.Context, omadacId string, siteId strin
 
 // ModifyOswAclWithBody Modify a switch ACL
 //
-// Modify a switch ACL.
+// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -10474,7 +10250,7 @@ func (c *Client) ModifyOswAclWithBody(ctx context.Context, omadacId string, site
 
 // ModifyOswAcl Modify a switch ACL
 //
-// Modify a switch ACL.
+// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10493,7 +10269,7 @@ func (c *Client) ModifyOswAcl(ctx context.Context, omadacId string, siteId strin
 
 // DeleteAcl Delete ACL
 //
-// Delete ACL.
+// Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/acls/{aclId} (the `DeleteAcl` operationId).
 func (c *Client) DeleteAcl(ctx context.Context, omadacId string, siteId string, aclId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10510,7 +10286,7 @@ func (c *Client) DeleteAcl(ctx context.Context, omadacId string, siteId string, 
 
 // GetApplications Get application list
 //
-// Get application list.
+// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/applications (the `GetApplications` operationId).
 func (c *Client) GetApplications(ctx context.Context, omadacId string, siteId string, params *GetApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10527,7 +10303,7 @@ func (c *Client) GetApplications(ctx context.Context, omadacId string, siteId st
 
 // GetFamilies Get family list
 //
-// Get family list.
+// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/families (the `GetFamilies` operationId).
 func (c *Client) GetFamilies(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10544,7 +10320,7 @@ func (c *Client) GetFamilies(ctx context.Context, omadacId string, siteId string
 
 // GetFilters Get filter list
 //
-// Get filter list.
+// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters (the `GetFilters` operationId).
 func (c *Client) GetFilters(ctx context.Context, omadacId string, siteId string, params *GetFiltersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10561,7 +10337,7 @@ func (c *Client) GetFilters(ctx context.Context, omadacId string, siteId string,
 
 // AddFilterWithBody Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type.
 //
@@ -10580,7 +10356,7 @@ func (c *Client) AddFilterWithBody(ctx context.Context, omadacId string, siteId 
 
 // AddFilter Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10599,7 +10375,7 @@ func (c *Client) AddFilter(ctx context.Context, omadacId string, siteId string, 
 
 // DeleteFilters Delete an existing filter
 //
-// Delete an existing filter.
+// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters/{filterId} (the `DeleteFilters` operationId).
 func (c *Client) DeleteFilters(ctx context.Context, omadacId string, siteId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10616,7 +10392,7 @@ func (c *Client) DeleteFilters(ctx context.Context, omadacId string, siteId stri
 
 // EditFiltersWithBody Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type.
 //
@@ -10635,7 +10411,7 @@ func (c *Client) EditFiltersWithBody(ctx context.Context, omadacId string, siteI
 
 // EditFilters Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10654,7 +10430,7 @@ func (c *Client) EditFilters(ctx context.Context, omadacId string, siteId string
 
 // GetAssignRestrictions Get application control assigned restriction list
 //
-// Get application control assigned restriction list with the given omadacId, siteId.
+// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions (the `GetAssignRestrictions` operationId).
 func (c *Client) GetAssignRestrictions(ctx context.Context, omadacId string, siteId string, params *GetAssignRestrictionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10671,7 +10447,7 @@ func (c *Client) GetAssignRestrictions(ctx context.Context, omadacId string, sit
 
 // AddAssignRestrictionWithBody Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10690,7 +10466,7 @@ func (c *Client) AddAssignRestrictionWithBody(ctx context.Context, omadacId stri
 
 // AddAssignRestriction Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10709,7 +10485,7 @@ func (c *Client) AddAssignRestriction(ctx context.Context, omadacId string, site
 
 // DeleteAssignRestrictions Delete an existing restriction
 //
-// Delete an existing restriction.
+// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions/{restrictionId} (the `DeleteAssignRestrictions` operationId).
 func (c *Client) DeleteAssignRestrictions(ctx context.Context, omadacId string, siteId string, restrictionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10726,7 +10502,7 @@ func (c *Client) DeleteAssignRestrictions(ctx context.Context, omadacId string, 
 
 // EditAssignRestrictionsWithBody Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type.
 //
@@ -10745,7 +10521,7 @@ func (c *Client) EditAssignRestrictionsWithBody(ctx context.Context, omadacId st
 
 // EditAssignRestrictions Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10764,7 +10540,7 @@ func (c *Client) EditAssignRestrictions(ctx context.Context, omadacId string, si
 
 // GetRules Get rule list
 //
-// Get rule list.
+// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules (the `GetRules` operationId).
 func (c *Client) GetRules(ctx context.Context, omadacId string, siteId string, params *GetRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10781,7 +10557,7 @@ func (c *Client) GetRules(ctx context.Context, omadacId string, siteId string, p
 
 // AddRuleWithBody Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type.
 //
@@ -10800,7 +10576,7 @@ func (c *Client) AddRuleWithBody(ctx context.Context, omadacId string, siteId st
 
 // AddRule Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10819,7 +10595,7 @@ func (c *Client) AddRule(ctx context.Context, omadacId string, siteId string, bo
 
 // DeleteRules Delete an existing rule
 //
-// Delete an existing rule.
+// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules/{ruleId} (the `DeleteRules` operationId).
 func (c *Client) DeleteRules(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10836,7 +10612,7 @@ func (c *Client) DeleteRules(ctx context.Context, omadacId string, siteId string
 
 // EditRuleWithBody Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type.
 //
@@ -10855,7 +10631,7 @@ func (c *Client) EditRuleWithBody(ctx context.Context, omadacId string, siteId s
 
 // EditRule Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10874,7 +10650,7 @@ func (c *Client) EditRule(ctx context.Context, omadacId string, siteId string, r
 
 // GetApplicationControlStatus Get application control general settings
 //
-// Get application control general settings with the given omadacId, siteId.
+// Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/status (the `GetApplicationControlStatus` operationId).
 func (c *Client) GetApplicationControlStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10891,7 +10667,7 @@ func (c *Client) GetApplicationControlStatus(ctx context.Context, omadacId strin
 
 // EditApplicationControlStatusWithBody Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type.
 //
@@ -10910,7 +10686,7 @@ func (c *Client) EditApplicationControlStatusWithBody(ctx context.Context, omada
 
 // EditApplicationControlStatus Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10944,6 +10720,8 @@ func (c *Client) GetApplicationControlTraffics(ctx context.Context, omadacId str
 
 // GetGridArpDetects Get arp detect list
 //
+// Get arp detect list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `GetGridArpDetects` operationId).
 func (c *Client) GetGridArpDetects(ctx context.Context, omadacId string, siteId string, params *GetGridArpDetectsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridArpDetectsRequest(c.Server, omadacId, siteId, params)
@@ -10958,6 +10736,8 @@ func (c *Client) GetGridArpDetects(ctx context.Context, omadacId string, siteId 
 }
 
 // CreateArpDetectsWithBody Create new arp detects
+//
+// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10976,6 +10756,8 @@ func (c *Client) CreateArpDetectsWithBody(ctx context.Context, omadacId string, 
 
 // CreateArpDetects Create new arp detects
 //
+// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `CreateArpDetects` operationId).
@@ -10992,6 +10774,8 @@ func (c *Client) CreateArpDetects(ctx context.Context, omadacId string, siteId s
 }
 
 // ImportArpDetectImpbsFromFileWithBody Import the static impbs from file.
+//
+// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11010,6 +10794,8 @@ func (c *Client) ImportArpDetectImpbsFromFileWithBody(ctx context.Context, omada
 
 // ImportArpDetectImpbsFromFile Import the static impbs from file.
 //
+// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/impbs/import (the `ImportArpDetectImpbsFromFile` operationId).
@@ -11026,6 +10812,8 @@ func (c *Client) ImportArpDetectImpbsFromFile(ctx context.Context, omadacId stri
 }
 
 // GetOswPortLagIdVlansWithBody Get the port or standard port or lag to vlans map of one osw.
+//
+// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11044,6 +10832,8 @@ func (c *Client) GetOswPortLagIdVlansWithBody(ctx context.Context, omadacId stri
 
 // GetOswPortLagIdVlans Get the port or standard port or lag to vlans map of one osw.
 //
+// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/portLagVlans (the `GetOswPortLagIdVlans` operationId).
@@ -11061,6 +10851,8 @@ func (c *Client) GetOswPortLagIdVlans(ctx context.Context, omadacId string, site
 
 // GetArpDetectStatus Get arp detect status
 //
+// Get arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/status (the `GetArpDetectStatus` operationId).
 func (c *Client) GetArpDetectStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetArpDetectStatusRequest(c.Server, omadacId, siteId)
@@ -11075,6 +10867,8 @@ func (c *Client) GetArpDetectStatus(ctx context.Context, omadacId string, siteId
 }
 
 // ModifyArpDetectStatusWithBody Modify arp detect status
+//
+// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11093,6 +10887,8 @@ func (c *Client) ModifyArpDetectStatusWithBody(ctx context.Context, omadacId str
 
 // ModifyArpDetectStatus Modify arp detect status
 //
+// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/status (the `ModifyArpDetectStatus` operationId).
@@ -11110,6 +10906,8 @@ func (c *Client) ModifyArpDetectStatus(ctx context.Context, omadacId string, sit
 
 // DeleteArpDetect Delete an existing arp detect
 //
+// Delete an existing arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `DeleteArpDetect` operationId).
 func (c *Client) DeleteArpDetect(ctx context.Context, omadacId string, siteId string, arpDetectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteArpDetectRequest(c.Server, omadacId, siteId, arpDetectId)
@@ -11124,6 +10922,8 @@ func (c *Client) DeleteArpDetect(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyArpDetectWithBody Modify a arp detect
+//
+// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11142,6 +10942,8 @@ func (c *Client) ModifyArpDetectWithBody(ctx context.Context, omadacId string, s
 
 // ModifyArpDetect Modify a arp detect
 //
+// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `ModifyArpDetect` operationId).
@@ -11159,7 +10961,7 @@ func (c *Client) ModifyArpDetect(ctx context.Context, omadacId string, siteId st
 
 // GetAttackDefenseSetting Get attack and defense setting
 //
-// Get attack and defense setting.
+// Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/attack-defense (the `GetAttackDefenseSetting` operationId).
 func (c *Client) GetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11176,7 +10978,7 @@ func (c *Client) GetAttackDefenseSetting(ctx context.Context, omadacId string, s
 
 // ModifyAttackDefenseSettingWithBody Modify attack and defense setting
 //
-// Modify attack and defense setting.
+// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11195,7 +10997,7 @@ func (c *Client) ModifyAttackDefenseSettingWithBody(ctx context.Context, omadacI
 
 // ModifyAttackDefenseSetting Modify attack and defense setting
 //
-// Modify attack and defense setting.
+// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11214,7 +11016,7 @@ func (c *Client) ModifyAttackDefenseSetting(ctx context.Context, omadacId string
 
 // GetDefaultAttackDefense Get attack and defense default setting
 //
-// Get attack and defense default setting.
+// Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/attack-defense/default (the `GetDefaultAttackDefense` operationId).
 func (c *Client) GetDefaultAttackDefense(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11231,7 +11033,7 @@ func (c *Client) GetDefaultAttackDefense(ctx context.Context, omadacId string, s
 
 // ResetAttackDefenseSetting Reset attack and defense setting
 //
-// Reset attack and defense setting.
+// Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/attack-defense/reset (the `ResetAttackDefenseSetting` operationId).
 func (c *Client) ResetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11248,7 +11050,7 @@ func (c *Client) ResetAttackDefenseSetting(ctx context.Context, omadacId string,
 
 // GetBandwidthCtrl Get bandwidth control
 //
-// Get bandwidth control.
+// Get bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/bandwidth-control (the `GetBandwidthCtrl` operationId).
 func (c *Client) GetBandwidthCtrl(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11265,7 +11067,7 @@ func (c *Client) GetBandwidthCtrl(ctx context.Context, omadacId string, siteId s
 
 // ModifyBandwidthCtrlWithBody Modify bandwidth control
 //
-// Modify bandwidth control.
+// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11284,7 +11086,7 @@ func (c *Client) ModifyBandwidthCtrlWithBody(ctx context.Context, omadacId strin
 
 // ModifyBandwidthCtrl Modify bandwidth control
 //
-// Modify bandwidth control.
+// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11303,7 +11105,7 @@ func (c *Client) ModifyBandwidthCtrl(ctx context.Context, omadacId string, siteI
 
 // GetGridBandwidthCtrlRule Get bandwidth control rule list
 //
-// Get bandwidth control rule list.
+// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/bandwidth-control/rules (the `GetGridBandwidthCtrlRule` operationId).
 func (c *Client) GetGridBandwidthCtrlRule(ctx context.Context, omadacId string, siteId string, params *GetGridBandwidthCtrlRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11320,7 +11122,7 @@ func (c *Client) GetGridBandwidthCtrlRule(ctx context.Context, omadacId string, 
 
 // ModifyBandwidthCtrlRuleIndexWithBody Modify bandwidth control rule index
 //
-// Modify bandwidth control rule index.
+// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11339,7 +11141,7 @@ func (c *Client) ModifyBandwidthCtrlRuleIndexWithBody(ctx context.Context, omada
 
 // ModifyBandwidthCtrlRuleIndex Modify bandwidth control rule index
 //
-// Modify bandwidth control rule index.
+// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11358,7 +11160,7 @@ func (c *Client) ModifyBandwidthCtrlRuleIndex(ctx context.Context, omadacId stri
 
 // CreateBandwidthCtrlRuleWithBody Create bandwidth control rule
 //
-// Create bandwidth control rule.
+// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11377,7 +11179,7 @@ func (c *Client) CreateBandwidthCtrlRuleWithBody(ctx context.Context, omadacId s
 
 // CreateBandwidthCtrlRule Create bandwidth control rule
 //
-// Create bandwidth control rule.
+// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11396,7 +11198,7 @@ func (c *Client) CreateBandwidthCtrlRule(ctx context.Context, omadacId string, s
 
 // DeleteBandwidthCtrlRule Delete bandwidth control rule
 //
-// Delete bandwidth control rule.
+// Delete bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/bandwidth-control/rules/{ruleId} (the `DeleteBandwidthCtrlRule` operationId).
 func (c *Client) DeleteBandwidthCtrlRule(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11413,7 +11215,7 @@ func (c *Client) DeleteBandwidthCtrlRule(ctx context.Context, omadacId string, s
 
 // ModifyBandwidthCtrlRuleWithBody Modify bandwidth control rule
 //
-// Modify bandwidth control rule.
+// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11432,7 +11234,7 @@ func (c *Client) ModifyBandwidthCtrlRuleWithBody(ctx context.Context, omadacId s
 
 // ModifyBandwidthCtrlRule Modify bandwidth control rule
 //
-// Modify bandwidth control rule.
+// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11451,7 +11253,7 @@ func (c *Client) ModifyBandwidthCtrlRule(ctx context.Context, omadacId string, s
 
 // GetAllowApp Get allow app
 //
-// Get allow app.
+// Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allowApp (the `GetAllowApp` operationId).
 func (c *Client) GetAllowApp(ctx context.Context, omadacId string, siteId string, params *GetAllowAppParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11468,7 +11270,7 @@ func (c *Client) GetAllowApp(ctx context.Context, omadacId string, siteId string
 
 // GetBlockApp Get block app
 //
-// Get block app.
+// Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/blockApp (the `GetBlockApp` operationId).
 func (c *Client) GetBlockApp(ctx context.Context, omadacId string, siteId string, params *GetBlockAppParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11485,7 +11287,7 @@ func (c *Client) GetBlockApp(ctx context.Context, omadacId string, siteId string
 
 // GetCategoryAppInfo Get app traffic in specific category
 //
-// Get app traffic in specific category.
+// Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryAppInfo/{familyId} (the `GetCategoryAppInfo` operationId).
 func (c *Client) GetCategoryAppInfo(ctx context.Context, omadacId string, siteId string, familyId string, params *GetCategoryAppInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11502,7 +11304,7 @@ func (c *Client) GetCategoryAppInfo(ctx context.Context, omadacId string, siteId
 
 // GetCategoryInfo Get category info
 //
-// Get category info.
+// Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryInfo (the `GetCategoryInfo` operationId).
 func (c *Client) GetCategoryInfo(ctx context.Context, omadacId string, siteId string, params *GetCategoryInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11519,7 +11321,7 @@ func (c *Client) GetCategoryInfo(ctx context.Context, omadacId string, siteId st
 
 // GetCategoryUserInfo Get client traffic in specific category
 //
-// Get client traffic in specific category.
+// Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryUserInfo/{familyId} (the `GetCategoryUserInfo` operationId).
 func (c *Client) GetCategoryUserInfo(ctx context.Context, omadacId string, siteId string, familyId string, params *GetCategoryUserInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11536,7 +11338,7 @@ func (c *Client) GetCategoryUserInfo(ctx context.Context, omadacId string, siteI
 
 // GetClientTraffic Get clients traffic
 //
-// Get clients traffic.
+// Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clientTraffic (the `GetClientTraffic` operationId).
 func (c *Client) GetClientTraffic(ctx context.Context, omadacId string, siteId string, params *GetClientTrafficParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11553,7 +11355,7 @@ func (c *Client) GetClientTraffic(ctx context.Context, omadacId string, siteId s
 
 // GetClientTrafficV2WithBody Get clients traffic V2
 //
-// Get clients traffic V2.
+// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -11572,7 +11374,7 @@ func (c *Client) GetClientTrafficV2WithBody(ctx context.Context, omadacId string
 
 // GetClientTrafficV2 Get clients traffic V2
 //
-// Get clients traffic V2.
+// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11591,7 +11393,7 @@ func (c *Client) GetClientTrafficV2(ctx context.Context, omadacId string, siteId
 
 // GetMostActiveApplications Get most active applications
 //
-// Get most active applications.
+// Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/mostActiveAppTraffic (the `GetMostActiveApplications` operationId).
 func (c *Client) GetMostActiveApplications(ctx context.Context, omadacId string, siteId string, params *GetMostActiveApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11608,7 +11410,7 @@ func (c *Client) GetMostActiveApplications(ctx context.Context, omadacId string,
 
 // GetSpecificAppInfo Get client traffic in specific app
 //
-// Get client traffic in specific app.
+// Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specificAppInfo/{applicationId} (the `GetSpecificAppInfo` operationId).
 func (c *Client) GetSpecificAppInfo(ctx context.Context, omadacId string, siteId string, applicationId string, params *GetSpecificAppInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11625,7 +11427,7 @@ func (c *Client) GetSpecificAppInfo(ctx context.Context, omadacId string, siteId
 
 // GetSpecificClientInfo Get app traffic in specific client
 //
-// Get app traffic in specific client.
+// Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specificClientInfo/{clientMac} (the `GetSpecificClientInfo` operationId).
 func (c *Client) GetSpecificClientInfo(ctx context.Context, omadacId string, siteId string, clientMac string, params *GetSpecificClientInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11642,6 +11444,8 @@ func (c *Client) GetSpecificClientInfo(ctx context.Context, omadacId string, sit
 
 // GetGridDhcpSnoops Get dhcp snoop list
 //
+// Get dhcp snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `GetGridDhcpSnoops` operationId).
 func (c *Client) GetGridDhcpSnoops(ctx context.Context, omadacId string, siteId string, params *GetGridDhcpSnoopsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridDhcpSnoopsRequest(c.Server, omadacId, siteId, params)
@@ -11656,6 +11460,8 @@ func (c *Client) GetGridDhcpSnoops(ctx context.Context, omadacId string, siteId 
 }
 
 // CreateDhcpSnoopsWithBody Create new dhcp snoops
+//
+// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11674,6 +11480,8 @@ func (c *Client) CreateDhcpSnoopsWithBody(ctx context.Context, omadacId string, 
 
 // CreateDhcpSnoops Create new dhcp snoops
 //
+// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `CreateDhcpSnoops` operationId).
@@ -11690,6 +11498,8 @@ func (c *Client) CreateDhcpSnoops(ctx context.Context, omadacId string, siteId s
 }
 
 // GetDhcpSnoopImpbsWithBody Get the impbs with given omadacid, siteid and mac and stackId.
+//
+// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -11708,6 +11518,8 @@ func (c *Client) GetDhcpSnoopImpbsWithBody(ctx context.Context, omadacId string,
 
 // GetDhcpSnoopImpbs Get the impbs with given omadacid, siteid and mac and stackId.
 //
+// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/impbs (the `GetDhcpSnoopImpbs` operationId).
@@ -11725,6 +11537,8 @@ func (c *Client) GetDhcpSnoopImpbs(ctx context.Context, omadacId string, siteId 
 
 // GetDhcpSnoopStatus Get dhcp snoop status
 //
+// Get dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/status (the `GetDhcpSnoopStatus` operationId).
 func (c *Client) GetDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDhcpSnoopStatusRequest(c.Server, omadacId, siteId)
@@ -11740,7 +11554,7 @@ func (c *Client) GetDhcpSnoopStatus(ctx context.Context, omadacId string, siteId
 
 // ModifyDhcpSnoopStatusWithBody Modify dhcp snoop status
 //
-// Modify a dhcp snoop status.
+// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11759,7 +11573,7 @@ func (c *Client) ModifyDhcpSnoopStatusWithBody(ctx context.Context, omadacId str
 
 // ModifyDhcpSnoopStatus Modify dhcp snoop status
 //
-// Modify a dhcp snoop status.
+// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11778,6 +11592,8 @@ func (c *Client) ModifyDhcpSnoopStatus(ctx context.Context, omadacId string, sit
 
 // DeleteDhcpSnoop Delete an existing dhcp snoop
 //
+// Delete an existing dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `DeleteDhcpSnoop` operationId).
 func (c *Client) DeleteDhcpSnoop(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteDhcpSnoopRequest(c.Server, omadacId, siteId, dhcpSnoopId)
@@ -11792,6 +11608,8 @@ func (c *Client) DeleteDhcpSnoop(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifyDhcpSnoopWithBody Modify a dhcp snoop
+//
+// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11810,6 +11628,8 @@ func (c *Client) ModifyDhcpSnoopWithBody(ctx context.Context, omadacId string, s
 
 // ModifyDhcpSnoop Modify a dhcp snoop
 //
+// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `ModifyDhcpSnoop` operationId).
@@ -11827,7 +11647,7 @@ func (c *Client) ModifyDhcpSnoop(ctx context.Context, omadacId string, siteId st
 
 // GetFirewallSetting Get firewall setting
 //
-// Get firewall setting.
+// Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/firewall (the `GetFirewallSetting` operationId).
 func (c *Client) GetFirewallSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11844,7 +11664,7 @@ func (c *Client) GetFirewallSetting(ctx context.Context, omadacId string, siteId
 
 // ModifyFirewallSettingWithBody Modify firewall setting
 //
-// Modify firewall setting.
+// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11863,7 +11683,7 @@ func (c *Client) ModifyFirewallSettingWithBody(ctx context.Context, omadacId str
 
 // ModifyFirewallSetting Modify firewall setting
 //
-// Modify firewall setting.
+// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11882,7 +11702,7 @@ func (c *Client) ModifyFirewallSetting(ctx context.Context, omadacId string, sit
 
 // ResetFirewallSetting Reset firewall setting
 //
-// Reset firewall setting.
+// Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/firewall/reset (the `ResetFirewallSetting` operationId).
 func (c *Client) ResetFirewallSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11899,7 +11719,7 @@ func (c *Client) ResetFirewallSetting(ctx context.Context, omadacId string, site
 
 // GetDefaultFirewallConfig Get firewall default setting
 //
-// Get firewall default setting.
+// Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/firewall/timeout/default (the `GetDefaultFirewallConfig` operationId).
 func (c *Client) GetDefaultFirewallConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11914,26 +11734,9 @@ func (c *Client) GetDefaultFirewallConfig(ctx context.Context, omadacId string, 
 	return c.Client.Do(req)
 }
 
-// GetUpgradeableGridDevicesOnSite Get upgradeable devices on site view
-//
-// Get upgradeable devices on site view.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnSite` operationId).
-func (c *Client) GetUpgradeableGridDevicesOnSite(ctx context.Context, omadacId string, siteId string, params *GetUpgradeableGridDevicesOnSiteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUpgradeableGridDevicesOnSiteRequest(c.Server, omadacId, siteId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetIpMacBindingGeneralSetting Get IP-MAC binding general setting
 //
-// Get IP-MAC binding general setting.
+// Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ip-mac-bind (the `GetIpMacBindingGeneralSetting` operationId).
 func (c *Client) GetIpMacBindingGeneralSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11950,7 +11753,7 @@ func (c *Client) GetIpMacBindingGeneralSetting(ctx context.Context, omadacId str
 
 // ModifyIpMacBindingGeneralSettingWithBody Modify IP-MAC binding general setting
 //
-// Modify IP-MAC binding general setting.
+// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -11969,7 +11772,7 @@ func (c *Client) ModifyIpMacBindingGeneralSettingWithBody(ctx context.Context, o
 
 // ModifyIpMacBindingGeneralSetting Modify IP-MAC binding general setting
 //
-// Modify IP-MAC binding general setting.
+// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11988,7 +11791,7 @@ func (c *Client) ModifyIpMacBindingGeneralSetting(ctx context.Context, omadacId 
 
 // GetGridIpMacBinding Get IP-MAC binding list
 //
-// Get IP-MAC binding list.
+// Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ip-mac-binds (the `GetGridIpMacBinding` operationId).
 func (c *Client) GetGridIpMacBinding(ctx context.Context, omadacId string, siteId string, params *GetGridIpMacBindingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12005,7 +11808,7 @@ func (c *Client) GetGridIpMacBinding(ctx context.Context, omadacId string, siteI
 
 // CreateIpMacBindingWithBody Create IP-MAC binding
 //
-// Create IP-MAC binding.
+// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12024,7 +11827,7 @@ func (c *Client) CreateIpMacBindingWithBody(ctx context.Context, omadacId string
 
 // CreateIpMacBinding Create IP-MAC binding
 //
-// Create IP-MAC binding.
+// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12043,7 +11846,7 @@ func (c *Client) CreateIpMacBinding(ctx context.Context, omadacId string, siteId
 
 // BatchDeleteIpMacBindingsWithBody Batch delete IP-MAC bindings
 //
-// Batch delete IP-MAC bindings.
+// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12062,7 +11865,7 @@ func (c *Client) BatchDeleteIpMacBindingsWithBody(ctx context.Context, omadacId 
 
 // BatchDeleteIpMacBindings Batch delete IP-MAC bindings
 //
-// Batch delete IP-MAC bindings.
+// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12081,7 +11884,7 @@ func (c *Client) BatchDeleteIpMacBindings(ctx context.Context, omadacId string, 
 
 // CheckIpMacBindingExportToDhcpReservationWithBody Check IP-MAC binding export to DHCP reservation
 //
-// Check IP-MAC binding export to DHCP reservation.
+// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12100,7 +11903,7 @@ func (c *Client) CheckIpMacBindingExportToDhcpReservationWithBody(ctx context.Co
 
 // CheckIpMacBindingExportToDhcpReservation Check IP-MAC binding export to DHCP reservation
 //
-// Check IP-MAC binding export to DHCP reservation.
+// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12119,7 +11922,7 @@ func (c *Client) CheckIpMacBindingExportToDhcpReservation(ctx context.Context, o
 
 // ImportIpMacBindingListFromFileWithBody Import IP-MAC bindings from file
 //
-// Import IP-MAC bindings from file.
+// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12138,7 +11941,7 @@ func (c *Client) ImportIpMacBindingListFromFileWithBody(ctx context.Context, oma
 
 // ImportIpMacBindingListFromFile Import IP-MAC bindings from file
 //
-// Import IP-MAC bindings from file.
+// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12157,7 +11960,7 @@ func (c *Client) ImportIpMacBindingListFromFile(ctx context.Context, omadacId st
 
 // DeleteIpMacBinding Delete IP-MAC binding
 //
-// Delete IP-MAC binding.
+// Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/ip-mac-binds/{bindId} (the `DeleteIpMacBinding` operationId).
 func (c *Client) DeleteIpMacBinding(ctx context.Context, omadacId string, siteId string, bindId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12174,7 +11977,7 @@ func (c *Client) DeleteIpMacBinding(ctx context.Context, omadacId string, siteId
 
 // ModifyIpMacBindingWithBody Modify IP-MAC binding
 //
-// Modify IP-MAC binding.
+// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12193,7 +11996,7 @@ func (c *Client) ModifyIpMacBindingWithBody(ctx context.Context, omadacId string
 
 // ModifyIpMacBinding Modify IP-MAC binding
 //
-// Modify IP-MAC binding.
+// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12212,7 +12015,7 @@ func (c *Client) ModifyIpMacBinding(ctx context.Context, omadacId string, siteId
 
 // GetThreatList Get grid threat list
 //
-// Get grid threat list.
+// Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ips/grid/threat-management (the `GetThreatList` operationId).
 func (c *Client) GetThreatList(ctx context.Context, omadacId string, siteId string, params *GetThreatListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12229,7 +12032,7 @@ func (c *Client) GetThreatList(ctx context.Context, omadacId string, siteId stri
 
 // DeleteThreatListWithBody Delete archived ips threat
 //
-// Delete archived ips threat.
+// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12248,7 +12051,7 @@ func (c *Client) DeleteThreatListWithBody(ctx context.Context, omadacId string, 
 
 // DeleteThreatList Delete archived ips threat
 //
-// Delete archived ips threat.
+// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12267,7 +12070,7 @@ func (c *Client) DeleteThreatList(ctx context.Context, omadacId string, siteId s
 
 // OperateThreatsWithBody Block/Isolate Device/Signature Suppression/Allow ips threat
 //
-// Block/Isolate Device/Signature Suppression/Allow ips threat.
+// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12286,7 +12089,7 @@ func (c *Client) OperateThreatsWithBody(ctx context.Context, omadacId string, si
 
 // OperateThreats Block/Isolate Device/Signature Suppression/Allow ips threat
 //
-// Block/Isolate Device/Signature Suppression/Allow ips threat.
+// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12305,7 +12108,7 @@ func (c *Client) OperateThreats(ctx context.Context, omadacId string, siteId str
 
 // GetThreatDetail Get threat entry detail
 //
-// Get threat entry detail.
+// Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/ips/threat/{threatId} (the `GetThreatDetail` operationId).
 func (c *Client) GetThreatDetail(ctx context.Context, omadacId string, siteId string, threatId string, params *GetThreatDetailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12322,7 +12125,7 @@ func (c *Client) GetThreatDetail(ctx context.Context, omadacId string, siteId st
 
 // GetMacFilteringGeneralSetting Get MAC filtering general setting
 //
-// Get MAC filtering general setting.
+// Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mac-filter (the `GetMacFilteringGeneralSetting` operationId).
 func (c *Client) GetMacFilteringGeneralSetting(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12339,7 +12142,7 @@ func (c *Client) GetMacFilteringGeneralSetting(ctx context.Context, omadacId str
 
 // ModifyMacFilteringGeneralSettingWithBody Modify MAC filtering general setting
 //
-// Modify MAC filtering general setting.
+// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12358,7 +12161,7 @@ func (c *Client) ModifyMacFilteringGeneralSettingWithBody(ctx context.Context, o
 
 // ModifyMacFilteringGeneralSetting Modify MAC filtering general setting
 //
-// Modify MAC filtering general setting.
+// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12377,7 +12180,7 @@ func (c *Client) ModifyMacFilteringGeneralSetting(ctx context.Context, omadacId 
 
 // CreateMacFilteringWithBody Create MAC filtering
 //
-// Create MAC filtering.
+// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12396,7 +12199,7 @@ func (c *Client) CreateMacFilteringWithBody(ctx context.Context, omadacId string
 
 // CreateMacFiltering Create MAC filtering
 //
-// Create MAC filtering.
+// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12415,7 +12218,7 @@ func (c *Client) CreateMacFiltering(ctx context.Context, omadacId string, siteId
 
 // GetGridAllowMacFiltering Get allow MAC filtering list
 //
-// Get allow MAC filtering list.
+// Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mac-filters/allow (the `GetGridAllowMacFiltering` operationId).
 func (c *Client) GetGridAllowMacFiltering(ctx context.Context, omadacId string, siteId string, params *GetGridAllowMacFilteringParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12432,7 +12235,7 @@ func (c *Client) GetGridAllowMacFiltering(ctx context.Context, omadacId string, 
 
 // GetGridDenyMacFiltering Get deny MAC filtering list
 //
-// Get deny MAC filtering list.
+// Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/mac-filters/deny (the `GetGridDenyMacFiltering` operationId).
 func (c *Client) GetGridDenyMacFiltering(ctx context.Context, omadacId string, siteId string, params *GetGridDenyMacFilteringParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12449,7 +12252,7 @@ func (c *Client) GetGridDenyMacFiltering(ctx context.Context, omadacId string, s
 
 // DeleteMacFiltering Delete MAC filtering
 //
-// Delete MAC filtering.
+// Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/mac-filters/{filterId} (the `DeleteMacFiltering` operationId).
 func (c *Client) DeleteMacFiltering(ctx context.Context, omadacId string, siteId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12466,7 +12269,7 @@ func (c *Client) DeleteMacFiltering(ctx context.Context, omadacId string, siteId
 
 // ModifyMacFilteringWithBody Modify MAC filtering
 //
-// Modify MAC filtering.
+// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12485,7 +12288,7 @@ func (c *Client) ModifyMacFilteringWithBody(ctx context.Context, omadacId string
 
 // ModifyMacFiltering Modify MAC filtering
 //
-// Modify MAC filtering.
+// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12504,6 +12307,8 @@ func (c *Client) ModifyMacFiltering(ctx context.Context, omadacId string, siteId
 
 // GetIpsConfig Get site IDS/IPS config
 //
+// Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `GetIpsConfig` operationId).
 func (c *Client) GetIpsConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIpsConfigRequest(c.Server, omadacId, siteId)
@@ -12518,6 +12323,8 @@ func (c *Client) GetIpsConfig(ctx context.Context, omadacId string, siteId strin
 }
 
 // ModifyIpsConfigWithBody Modify site IDS/IPS config
+//
+// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12536,6 +12343,8 @@ func (c *Client) ModifyIpsConfigWithBody(ctx context.Context, omadacId string, s
 
 // ModifyIpsConfig Modify site IDS/IPS config
 //
+// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `ModifyIpsConfig` operationId).
@@ -12553,7 +12362,7 @@ func (c *Client) ModifyIpsConfig(ctx context.Context, omadacId string, siteId st
 
 // EditAllowListWithBody Edit allow list
 //
-// Modify an allow list entry.
+// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12572,7 +12381,7 @@ func (c *Client) EditAllowListWithBody(ctx context.Context, omadacId string, sit
 
 // EditAllowList Edit allow list
 //
-// Modify an allow list entry.
+// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12591,7 +12400,7 @@ func (c *Client) EditAllowList(ctx context.Context, omadacId string, siteId stri
 
 // CreateAllowListWithBody Create new allow list
 //
-// Create new allow list.
+// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12610,7 +12419,7 @@ func (c *Client) CreateAllowListWithBody(ctx context.Context, omadacId string, s
 
 // CreateAllowList Create new allow list
 //
-// Create new allow list.
+// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12629,7 +12438,7 @@ func (c *Client) CreateAllowList(ctx context.Context, omadacId string, siteId st
 
 // DeleteAllowList Delete allow list
 //
-// Delete allow List by entry id.
+// Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/allow-list/{entryId} (the `DeleteAllowList` operationId).
 func (c *Client) DeleteAllowList(ctx context.Context, omadacId string, siteId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12646,7 +12455,7 @@ func (c *Client) DeleteAllowList(ctx context.Context, omadacId string, siteId st
 
 // DeleteBlockList Delete block list
 //
-// Delete block list by entry id.
+// Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/block-list/{entryId} (the `DeleteBlockList` operationId).
 func (c *Client) DeleteBlockList(ctx context.Context, omadacId string, siteId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12663,7 +12472,7 @@ func (c *Client) DeleteBlockList(ctx context.Context, omadacId string, siteId st
 
 // GetGridAllowList Get grid ips allow list
 //
-// Obtain grid allow list.
+// Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/allow-list (the `GetGridAllowList` operationId).
 func (c *Client) GetGridAllowList(ctx context.Context, omadacId string, siteId string, params *GetGridAllowListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12680,7 +12489,7 @@ func (c *Client) GetGridAllowList(ctx context.Context, omadacId string, siteId s
 
 // GetGridBlockList Get grid IPS block list
 //
-// Obtain the grid IPS block list.
+// Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/block-list (the `GetGridBlockList` operationId).
 func (c *Client) GetGridBlockList(ctx context.Context, omadacId string, siteId string, params *GetGridBlockListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12697,6 +12506,8 @@ func (c *Client) GetGridBlockList(ctx context.Context, omadacId string, siteId s
 
 // GetGridSignature Get signature list
 //
+// Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature (the `GetGridSignature` operationId).
 func (c *Client) GetGridSignature(ctx context.Context, omadacId string, siteId string, params *GetGridSignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGridSignatureRequest(c.Server, omadacId, siteId, params)
@@ -12712,6 +12523,8 @@ func (c *Client) GetGridSignature(ctx context.Context, omadacId string, siteId s
 
 // DeleteSignature Delete signature
 //
+// Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} (the `DeleteSignature` operationId).
 func (c *Client) DeleteSignature(ctx context.Context, omadacId string, siteId string, signId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteSignatureRequest(c.Server, omadacId, siteId, signId)
@@ -12726,6 +12539,8 @@ func (c *Client) DeleteSignature(ctx context.Context, omadacId string, siteId st
 }
 
 // ModifySignatureWithBody Modify signature
+//
+// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12744,6 +12559,8 @@ func (c *Client) ModifySignatureWithBody(ctx context.Context, omadacId string, s
 
 // ModifySignature Modify signature
 //
+// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} (the `ModifySignature` operationId).
@@ -12761,7 +12578,7 @@ func (c *Client) ModifySignature(ctx context.Context, omadacId string, siteId st
 
 // GetWidsConfig Get wireless IDS config
 //
-// Get wireless IDS config.
+// Get wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/wireless-ids (the `GetWidsConfig` operationId).
 func (c *Client) GetWidsConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12778,7 +12595,7 @@ func (c *Client) GetWidsConfig(ctx context.Context, omadacId string, siteId stri
 
 // ModifyWidsConfigWithBody Modify wireless IDS config
 //
-// Modify wireless IDS config.
+// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12797,7 +12614,7 @@ func (c *Client) ModifyWidsConfigWithBody(ctx context.Context, omadacId string, 
 
 // ModifyWidsConfig Modify wireless IDS config
 //
-// Modify wireless IDS config.
+// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12816,7 +12633,7 @@ func (c *Client) ModifyWidsConfig(ctx context.Context, omadacId string, siteId s
 
 // GetWipsConfig Get wireless IPS config
 //
-// Get wireless IPS config.
+// Get wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/wireless-ips (the `GetWipsConfig` operationId).
 func (c *Client) GetWipsConfig(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12833,7 +12650,7 @@ func (c *Client) GetWipsConfig(ctx context.Context, omadacId string, siteId stri
 
 // ModifyWipsConfigWithBody Modify wireless IPS config
 //
-// Modify wireless IPS config.
+// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12852,7 +12669,7 @@ func (c *Client) ModifyWipsConfigWithBody(ctx context.Context, omadacId string, 
 
 // ModifyWipsConfig Modify wireless IPS config
 //
-// Modify wireless IPS config.
+// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12871,7 +12688,7 @@ func (c *Client) ModifyWipsConfig(ctx context.Context, omadacId string, siteId s
 
 // GetSessionLimit Get session limit
 //
-// Get session limit.
+// Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/session-limit (the `GetSessionLimit` operationId).
 func (c *Client) GetSessionLimit(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12888,7 +12705,7 @@ func (c *Client) GetSessionLimit(ctx context.Context, omadacId string, siteId st
 
 // ModifySessionLimitWithBody Modify session limit
 //
-// Modify session limit.
+// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12907,7 +12724,7 @@ func (c *Client) ModifySessionLimitWithBody(ctx context.Context, omadacId string
 
 // ModifySessionLimit Modify session limit
 //
-// Modify session limit.
+// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12926,7 +12743,7 @@ func (c *Client) ModifySessionLimit(ctx context.Context, omadacId string, siteId
 
 // GetGridSessionLimitRule Get session limit rule list
 //
-// Get session limit rule list.
+// Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/session-limit/rules (the `GetGridSessionLimitRule` operationId).
 func (c *Client) GetGridSessionLimitRule(ctx context.Context, omadacId string, siteId string, params *GetGridSessionLimitRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12943,7 +12760,7 @@ func (c *Client) GetGridSessionLimitRule(ctx context.Context, omadacId string, s
 
 // ModifySessionLimitRuleIndexWithBody Modify session limit rule index
 //
-// Modify session limit rule index.
+// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -12962,7 +12779,7 @@ func (c *Client) ModifySessionLimitRuleIndexWithBody(ctx context.Context, omadac
 
 // ModifySessionLimitRuleIndex Modify session limit rule index
 //
-// Modify session limit rule index.
+// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12981,7 +12798,7 @@ func (c *Client) ModifySessionLimitRuleIndex(ctx context.Context, omadacId strin
 
 // CreateSessionLimitRuleWithBody Create session limit rule
 //
-// Create session limit rule.
+// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13000,7 +12817,7 @@ func (c *Client) CreateSessionLimitRuleWithBody(ctx context.Context, omadacId st
 
 // CreateSessionLimitRule Create session limit rule
 //
-// Create session limit rule.
+// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13019,7 +12836,7 @@ func (c *Client) CreateSessionLimitRule(ctx context.Context, omadacId string, si
 
 // DeleteSessionLimitRule Delete session limit rule
 //
-// Delete session limit rule.
+// Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/session-limit/rules/{ruleId} (the `DeleteSessionLimitRule` operationId).
 func (c *Client) DeleteSessionLimitRule(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13036,7 +12853,7 @@ func (c *Client) DeleteSessionLimitRule(ctx context.Context, omadacId string, si
 
 // ModifySessionLimitRuleWithBody Modify session limit rule
 //
-// Modify session limit rule.
+// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13055,7 +12872,7 @@ func (c *Client) ModifySessionLimitRuleWithBody(ctx context.Context, omadacId st
 
 // ModifySessionLimitRule Modify session limit rule
 //
-// Modify session limit rule.
+// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13074,7 +12891,7 @@ func (c *Client) ModifySessionLimitRule(ctx context.Context, omadacId string, si
 
 // GetAccessControl Get access control setting
 //
-// Get access control setting of the site with the given omadacId and siteId.
+// Get access control setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/access-control (the `GetAccessControl` operationId).
 func (c *Client) GetAccessControl(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13091,7 +12908,7 @@ func (c *Client) GetAccessControl(ctx context.Context, omadacId string, siteId s
 
 // ModifyAccessControlWithBody Modify access control setting
 //
-// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13110,7 +12927,7 @@ func (c *Client) ModifyAccessControlWithBody(ctx context.Context, omadacId strin
 
 // ModifyAccessControl Modify access control setting
 //
-// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13127,26 +12944,9 @@ func (c *Client) ModifyAccessControl(ctx context.Context, omadacId string, siteI
 	return c.Client.Do(req)
 }
 
-// GetAutoFreeAuthPolicy Get automatically generated free auth policy items
-//
-// Get automatically generated free auth policy items of the site with the given omadacId and siteId.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicy` operationId).
-func (c *Client) GetAutoFreeAuthPolicy(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAutoFreeAuthPolicyRequest(c.Server, omadacId, siteId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ClearDpiDataWithBody Clear DPI data
 //
-// Clear all DPI data.
+// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13165,7 +12965,7 @@ func (c *Client) ClearDpiDataWithBody(ctx context.Context, omadacId string, site
 
 // ClearDpiData Clear DPI data
 //
-// Clear all DPI data.
+// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13184,7 +12984,7 @@ func (c *Client) ClearDpiData(ctx context.Context, omadacId string, siteId strin
 
 // GetClientTrafficListWithBody Get clients traffic list
 //
-// Get clients traffic list.
+// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -13203,7 +13003,7 @@ func (c *Client) GetClientTrafficListWithBody(ctx context.Context, omadacId stri
 
 // GetClientTrafficList Get clients traffic list
 //
-// Get clients traffic list.
+// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13222,7 +13022,7 @@ func (c *Client) GetClientTrafficList(ctx context.Context, omadacId string, site
 
 // ModifyUrlFilteringRuleIndexWithBody Modify URL filtering rule index
 //
-// Modify URL filtering rule index.
+// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13241,7 +13041,7 @@ func (c *Client) ModifyUrlFilteringRuleIndexWithBody(ctx context.Context, omadac
 
 // ModifyUrlFilteringRuleIndex Modify URL filtering rule index
 //
-// Modify URL filtering rule index.
+// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13260,7 +13060,7 @@ func (c *Client) ModifyUrlFilteringRuleIndex(ctx context.Context, omadacId strin
 
 // CreateUrlFilteringRuleWithBody Create URL filtering rule
 //
-// Create URL filtering rule.
+// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13279,7 +13079,7 @@ func (c *Client) CreateUrlFilteringRuleWithBody(ctx context.Context, omadacId st
 
 // CreateUrlFilteringRule Create URL filtering rule
 //
-// Create URL filtering rule.
+// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13298,7 +13098,7 @@ func (c *Client) CreateUrlFilteringRule(ctx context.Context, omadacId string, si
 
 // GetCategory Get Category
 //
-// Get Category.
+// Get Category.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/category (the `GetCategory` operationId).
 func (c *Client) GetCategory(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13315,7 +13115,7 @@ func (c *Client) GetCategory(ctx context.Context, omadacId string, siteId string
 
 // GetGridEapRule Get URL filtering rule list for eap
 //
-// Get URL filtering rule list for eap.
+// Get URL filtering rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/eap (the `GetGridEapRule` operationId).
 func (c *Client) GetGridEapRule(ctx context.Context, omadacId string, siteId string, params *GetGridEapRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13332,7 +13132,7 @@ func (c *Client) GetGridEapRule(ctx context.Context, omadacId string, siteId str
 
 // GetGridGatewayRule Get URL filtering rule list for gateway
 //
-// Get URL filtering rule list for gateway.
+// Get URL filtering rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/gateway (the `GetGridGatewayRule` operationId).
 func (c *Client) GetGridGatewayRule(ctx context.Context, omadacId string, siteId string, params *GetGridGatewayRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13349,7 +13149,7 @@ func (c *Client) GetGridGatewayRule(ctx context.Context, omadacId string, siteId
 
 // GetUrlFilterGeneral Get Content Filter Global
 //
-// Get Content Filter Global.
+// Get Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/url-filters/globalUrlFilter (the `GetUrlFilterGeneral` operationId).
 func (c *Client) GetUrlFilterGeneral(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13366,7 +13166,7 @@ func (c *Client) GetUrlFilterGeneral(ctx context.Context, omadacId string, siteI
 
 // ModifyUrlFilterGeneralWithBody Edit Content Filter Global
 //
-// Edit Content Filter Global.
+// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13385,7 +13185,7 @@ func (c *Client) ModifyUrlFilterGeneralWithBody(ctx context.Context, omadacId st
 
 // ModifyUrlFilterGeneral Edit Content Filter Global
 //
-// Edit Content Filter Global.
+// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13404,7 +13204,7 @@ func (c *Client) ModifyUrlFilterGeneral(ctx context.Context, omadacId string, si
 
 // DeleteUrlFilteringRule Delete URL filtering rule
 //
-// Delete URL filtering rule.
+// Delete URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/url-filters/{ruleId} (the `DeleteUrlFilteringRule` operationId).
 func (c *Client) DeleteUrlFilteringRule(ctx context.Context, omadacId string, siteId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13421,7 +13221,7 @@ func (c *Client) DeleteUrlFilteringRule(ctx context.Context, omadacId string, si
 
 // ModifyUrlFilteringRuleWithBody Modify URL filtering rule
 //
-// Modify URL filtering rule.
+// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13440,7 +13240,7 @@ func (c *Client) ModifyUrlFilteringRuleWithBody(ctx context.Context, omadacId st
 
 // ModifyUrlFilteringRule Modify URL filtering rule
 //
-// Modify URL filtering rule.
+// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13459,7 +13259,7 @@ func (c *Client) ModifyUrlFilteringRule(ctx context.Context, omadacId string, si
 
 // GetEapAclListTemplate Get eap ACL template list
 //
-// Get eap ACL template list.
+// Get eap ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/eap-acls (the `GetEapAclListTemplate` operationId).
 func (c *Client) GetEapAclListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetEapAclListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13476,7 +13276,7 @@ func (c *Client) GetEapAclListTemplate(ctx context.Context, omadacId string, sit
 
 // CreateEapAclTemplateWithBody Create new eap template ACL
 //
-// Create new eap template ACL.
+// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13495,7 +13295,7 @@ func (c *Client) CreateEapAclTemplateWithBody(ctx context.Context, omadacId stri
 
 // CreateEapAclTemplate Create new eap template ACL
 //
-// Create new eap template ACL.
+// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13514,7 +13314,7 @@ func (c *Client) CreateEapAclTemplate(ctx context.Context, omadacId string, site
 
 // ModifyEapAclTemplateWithBody Modify an EAP template ACL
 //
-// Modify an EAP template ACL.
+// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13533,7 +13333,7 @@ func (c *Client) ModifyEapAclTemplateWithBody(ctx context.Context, omadacId stri
 
 // ModifyEapAclTemplate Modify an EAP template ACL
 //
-// Modify an EAP template ACL.
+// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13552,7 +13352,7 @@ func (c *Client) ModifyEapAclTemplate(ctx context.Context, omadacId string, site
 
 // ModifyAclIndexTemplateWithBody Modify ACL template Index
 //
-// Modify ACL template Index.
+// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13571,7 +13371,7 @@ func (c *Client) ModifyAclIndexTemplateWithBody(ctx context.Context, omadacId st
 
 // ModifyAclIndexTemplate Modify ACL template Index
 //
-// Modify ACL template Index.
+// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13590,7 +13390,7 @@ func (c *Client) ModifyAclIndexTemplate(ctx context.Context, omadacId string, si
 
 // GetOsgAclListTemplate Get gateway ACL template list
 //
-// Get gateway ACL template list.
+// Get gateway ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-acls (the `GetOsgAclListTemplate` operationId).
 func (c *Client) GetOsgAclListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetOsgAclListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13607,7 +13407,7 @@ func (c *Client) GetOsgAclListTemplate(ctx context.Context, omadacId string, sit
 
 // CreateOsgAclTemplateWithBody Create new gateway template ACL
 //
-// Create new gateway template ACL.
+// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13626,7 +13426,7 @@ func (c *Client) CreateOsgAclTemplateWithBody(ctx context.Context, omadacId stri
 
 // CreateOsgAclTemplate Create new gateway template ACL
 //
-// Create new gateway template ACL.
+// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13645,7 +13445,7 @@ func (c *Client) CreateOsgAclTemplate(ctx context.Context, omadacId string, site
 
 // ModifyOsgAclTemplateWithBody Modify a gateway template ACL
 //
-// Modify a gateway template ACL.
+// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13664,7 +13464,7 @@ func (c *Client) ModifyOsgAclTemplateWithBody(ctx context.Context, omadacId stri
 
 // ModifyOsgAclTemplate Modify a gateway template ACL
 //
-// Modify a gateway template ACL.
+// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13683,6 +13483,8 @@ func (c *Client) ModifyOsgAclTemplate(ctx context.Context, omadacId string, site
 
 // GetAclConfigTypeSettingTemplate Get gateway ACL config mode template
 //
+// Get gateway ACL config mode template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `GetAclConfigTypeSettingTemplate` operationId).
 func (c *Client) GetAclConfigTypeSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAclConfigTypeSettingTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -13697,6 +13499,8 @@ func (c *Client) GetAclConfigTypeSettingTemplate(ctx context.Context, omadacId s
 }
 
 // ModifyAclConfigTypeSettingTemplateWithBody Modify gateway ACL config template mode
+//
+// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13715,6 +13519,8 @@ func (c *Client) ModifyAclConfigTypeSettingTemplateWithBody(ctx context.Context,
 
 // ModifyAclConfigTypeSettingTemplate Modify gateway ACL config template mode
 //
+// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `ModifyAclConfigTypeSettingTemplate` operationId).
@@ -13732,7 +13538,7 @@ func (c *Client) ModifyAclConfigTypeSettingTemplate(ctx context.Context, omadacI
 
 // GetOsgCustomAclListTemplate Get osg custom ACL template
 //
-// Get osg custom ACL template.
+// Get osg custom ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-custom-acls (the `GetOsgCustomAclListTemplate` operationId).
 func (c *Client) GetOsgCustomAclListTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetOsgCustomAclListTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13749,7 +13555,7 @@ func (c *Client) GetOsgCustomAclListTemplate(ctx context.Context, omadacId strin
 
 // UpdateOsgCustomAclsTemplateWithBody Update osg custom ACL templates
 //
-// Update osg custom ACL templates.
+// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -13768,7 +13574,7 @@ func (c *Client) UpdateOsgCustomAclsTemplateWithBody(ctx context.Context, omadac
 
 // UpdateOsgCustomAclsTemplate Update osg custom ACL templates
 //
-// Update osg custom ACL templates.
+// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13787,6 +13593,8 @@ func (c *Client) UpdateOsgCustomAclsTemplate(ctx context.Context, omadacId strin
 
 // ModifyOsgCustomAclIndexTemplateWithBody Modify gateway custom ACL template index
 //
+// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndexTemplate` operationId).
@@ -13803,6 +13611,8 @@ func (c *Client) ModifyOsgCustomAclIndexTemplateWithBody(ctx context.Context, om
 }
 
 // ModifyOsgCustomAclIndexTemplate Modify gateway custom ACL template index
+//
+// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13821,7 +13631,7 @@ func (c *Client) ModifyOsgCustomAclIndexTemplate(ctx context.Context, omadacId s
 
 // DeleteAclTemplate Delete Gateway/AP ACL template
 //
-// Delete Gateway/AP ACL template.
+// Delete Gateway/AP ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/{aclId} (the `DeleteAclTemplate` operationId).
 func (c *Client) DeleteAclTemplate(ctx context.Context, omadacId string, siteTemplateId string, aclId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13838,7 +13648,7 @@ func (c *Client) DeleteAclTemplate(ctx context.Context, omadacId string, siteTem
 
 // GetApplicationsTemplate Get application list
 //
-// Get application list.
+// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/applications (the `GetApplicationsTemplate` operationId).
 func (c *Client) GetApplicationsTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetApplicationsTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13855,7 +13665,7 @@ func (c *Client) GetApplicationsTemplate(ctx context.Context, omadacId string, s
 
 // GetFamiliesTemplate Get family list
 //
-// Get family list.
+// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/families (the `GetFamiliesTemplate` operationId).
 func (c *Client) GetFamiliesTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13872,7 +13682,7 @@ func (c *Client) GetFamiliesTemplate(ctx context.Context, omadacId string, siteT
 
 // GetFiltersTemplate Get filter list
 //
-// Get filter list.
+// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters (the `GetFiltersTemplate` operationId).
 func (c *Client) GetFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetFiltersTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13889,7 +13699,7 @@ func (c *Client) GetFiltersTemplate(ctx context.Context, omadacId string, siteTe
 
 // AddFilterTemplateWithBody Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13908,7 +13718,7 @@ func (c *Client) AddFilterTemplateWithBody(ctx context.Context, omadacId string,
 
 // AddFilterTemplate Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13927,7 +13737,7 @@ func (c *Client) AddFilterTemplate(ctx context.Context, omadacId string, siteTem
 
 // DeleteFiltersTemplate Delete an existing filter
 //
-// Delete an existing filter.
+// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters/{filterId} (the `DeleteFiltersTemplate` operationId).
 func (c *Client) DeleteFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13944,7 +13754,7 @@ func (c *Client) DeleteFiltersTemplate(ctx context.Context, omadacId string, sit
 
 // EditFiltersTemplateWithBody Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13963,7 +13773,7 @@ func (c *Client) EditFiltersTemplateWithBody(ctx context.Context, omadacId strin
 
 // EditFiltersTemplate Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13982,7 +13792,7 @@ func (c *Client) EditFiltersTemplate(ctx context.Context, omadacId string, siteT
 
 // GetAssignRestrictionsTemplate Get application control assigned restriction list
 //
-// Get application control assigned restriction list with the given omadacId, siteId.
+// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions (the `GetAssignRestrictionsTemplate` operationId).
 func (c *Client) GetAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetAssignRestrictionsTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13999,7 +13809,7 @@ func (c *Client) GetAssignRestrictionsTemplate(ctx context.Context, omadacId str
 
 // AddAssignRestrictionTemplateWithBody Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14018,7 +13828,7 @@ func (c *Client) AddAssignRestrictionTemplateWithBody(ctx context.Context, omada
 
 // AddAssignRestrictionTemplate Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14037,7 +13847,7 @@ func (c *Client) AddAssignRestrictionTemplate(ctx context.Context, omadacId stri
 
 // DeleteAssignRestrictionsTemplate Delete an existing restriction
 //
-// Delete an existing restriction.
+// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions/{restrictionId} (the `DeleteAssignRestrictionsTemplate` operationId).
 func (c *Client) DeleteAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, restrictionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14054,7 +13864,7 @@ func (c *Client) DeleteAssignRestrictionsTemplate(ctx context.Context, omadacId 
 
 // EditAssignRestrictionsTemplateWithBody Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14073,7 +13883,7 @@ func (c *Client) EditAssignRestrictionsTemplateWithBody(ctx context.Context, oma
 
 // EditAssignRestrictionsTemplate Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14092,7 +13902,7 @@ func (c *Client) EditAssignRestrictionsTemplate(ctx context.Context, omadacId st
 
 // GetRulesTemplate Get rule list
 //
-// Get rule list.
+// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules (the `GetRulesTemplate` operationId).
 func (c *Client) GetRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetRulesTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14109,7 +13919,7 @@ func (c *Client) GetRulesTemplate(ctx context.Context, omadacId string, siteTemp
 
 // AddRuleTemplateWithBody Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14128,7 +13938,7 @@ func (c *Client) AddRuleTemplateWithBody(ctx context.Context, omadacId string, s
 
 // AddRuleTemplate Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14147,7 +13957,7 @@ func (c *Client) AddRuleTemplate(ctx context.Context, omadacId string, siteTempl
 
 // DeleteRulesTemplate Delete an existing rule
 //
-// Delete an existing rule.
+// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules/{ruleId} (the `DeleteRulesTemplate` operationId).
 func (c *Client) DeleteRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14164,7 +13974,7 @@ func (c *Client) DeleteRulesTemplate(ctx context.Context, omadacId string, siteT
 
 // EditRulesTemplateWithBody Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14183,7 +13993,7 @@ func (c *Client) EditRulesTemplateWithBody(ctx context.Context, omadacId string,
 
 // EditRulesTemplate Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14202,7 +14012,7 @@ func (c *Client) EditRulesTemplate(ctx context.Context, omadacId string, siteTem
 
 // GetApplicationControlStatusTemplate Get application control general settings
 //
-// Get application control general settings with the given omadacId, siteId.
+// Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/status (the `GetApplicationControlStatusTemplate` operationId).
 func (c *Client) GetApplicationControlStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14219,7 +14029,7 @@ func (c *Client) GetApplicationControlStatusTemplate(ctx context.Context, omadac
 
 // EditApplicationControlStatusTemplateWithBody Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14238,7 +14048,7 @@ func (c *Client) EditApplicationControlStatusTemplateWithBody(ctx context.Contex
 
 // EditApplicationControlStatusTemplate Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14257,7 +14067,7 @@ func (c *Client) EditApplicationControlStatusTemplate(ctx context.Context, omada
 
 // GetAttackDefenseSettingTemplate Get attack and defense template setting
 //
-// Get attack and defense template setting.
+// Get attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/attack-defense (the `GetAttackDefenseSettingTemplate` operationId).
 func (c *Client) GetAttackDefenseSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14274,7 +14084,7 @@ func (c *Client) GetAttackDefenseSettingTemplate(ctx context.Context, omadacId s
 
 // ModifyAttackDefenseSettingTemplateWithBody Modify attack and defense template setting
 //
-// Modify attack and defense template setting.
+// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14293,7 +14103,7 @@ func (c *Client) ModifyAttackDefenseSettingTemplateWithBody(ctx context.Context,
 
 // ModifyAttackDefenseSettingTemplate Modify attack and defense template setting
 //
-// Modify attack and defense template setting.
+// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14312,7 +14122,7 @@ func (c *Client) ModifyAttackDefenseSettingTemplate(ctx context.Context, omadacI
 
 // ResetAttackDefenseSettingTemplate Reset attack and defense template setting
 //
-// Reset attack and defense template setting.
+// Reset attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/attack-defense/reset (the `ResetAttackDefenseSettingTemplate` operationId).
 func (c *Client) ResetAttackDefenseSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14329,7 +14139,7 @@ func (c *Client) ResetAttackDefenseSettingTemplate(ctx context.Context, omadacId
 
 // GetBandwidthCtrlTemplate Get bandwidth control template
 //
-// Get bandwidth control template.
+// Get bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/bandwidth-control (the `GetBandwidthCtrlTemplate` operationId).
 func (c *Client) GetBandwidthCtrlTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14346,7 +14156,7 @@ func (c *Client) GetBandwidthCtrlTemplate(ctx context.Context, omadacId string, 
 
 // ModifyBandwidthCtrlTemplateWithBody Modify bandwidth control template
 //
-// Modify bandwidth control template.
+// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14365,7 +14175,7 @@ func (c *Client) ModifyBandwidthCtrlTemplateWithBody(ctx context.Context, omadac
 
 // ModifyBandwidthCtrlTemplate Modify bandwidth control template
 //
-// Modify bandwidth control template.
+// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14384,7 +14194,7 @@ func (c *Client) ModifyBandwidthCtrlTemplate(ctx context.Context, omadacId strin
 
 // GetGridBandwidthCtrlRuleTemplate Get bandwidth control template rule list
 //
-// Get bandwidth control template rule list.
+// Get bandwidth control template rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/bandwidth-control/rules (the `GetGridBandwidthCtrlRuleTemplate` operationId).
 func (c *Client) GetGridBandwidthCtrlRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridBandwidthCtrlRuleTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14401,7 +14211,7 @@ func (c *Client) GetGridBandwidthCtrlRuleTemplate(ctx context.Context, omadacId 
 
 // ModifyBandwidthCtrlRuleIndexTemplateWithBody Modify bandwidth control template rule index
 //
-// Modify bandwidth control template rule index.
+// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14420,7 +14230,7 @@ func (c *Client) ModifyBandwidthCtrlRuleIndexTemplateWithBody(ctx context.Contex
 
 // ModifyBandwidthCtrlRuleIndexTemplate Modify bandwidth control template rule index
 //
-// Modify bandwidth control template rule index.
+// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14439,7 +14249,7 @@ func (c *Client) ModifyBandwidthCtrlRuleIndexTemplate(ctx context.Context, omada
 
 // CreateBandwidthCtrlRuleTemplateWithBody Create bandwidth control template rule
 //
-// Create bandwidth control template rule.
+// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14458,7 +14268,7 @@ func (c *Client) CreateBandwidthCtrlRuleTemplateWithBody(ctx context.Context, om
 
 // CreateBandwidthCtrlRuleTemplate Create bandwidth control template rule
 //
-// Create bandwidth control template rule.
+// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14477,7 +14287,7 @@ func (c *Client) CreateBandwidthCtrlRuleTemplate(ctx context.Context, omadacId s
 
 // DeleteBandwidthCtrlRuleTemplate Delete bandwidth control template rule
 //
-// Delete bandwidth control template rule.
+// Delete bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/bandwidth-control/rules/{ruleId} (the `DeleteBandwidthCtrlRuleTemplate` operationId).
 func (c *Client) DeleteBandwidthCtrlRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14494,7 +14304,7 @@ func (c *Client) DeleteBandwidthCtrlRuleTemplate(ctx context.Context, omadacId s
 
 // ModifyBandwidthCtrlRuleTemplateWithBody Modify bandwidth control template rule
 //
-// Modify bandwidth control template rule.
+// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14513,7 +14323,7 @@ func (c *Client) ModifyBandwidthCtrlRuleTemplateWithBody(ctx context.Context, om
 
 // ModifyBandwidthCtrlRuleTemplate Modify bandwidth control template rule
 //
-// Modify bandwidth control template rule.
+// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14532,7 +14342,7 @@ func (c *Client) ModifyBandwidthCtrlRuleTemplate(ctx context.Context, omadacId s
 
 // GetFirewallSettingTemplate Get firewall template setting
 //
-// Get firewall template setting.
+// Get firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/firewall (the `GetFirewallSettingTemplate` operationId).
 func (c *Client) GetFirewallSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14549,7 +14359,7 @@ func (c *Client) GetFirewallSettingTemplate(ctx context.Context, omadacId string
 
 // ModifyFirewallSettingTemplateWithBody Modify firewall template setting
 //
-// Modify firewall template setting.
+// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14568,7 +14378,7 @@ func (c *Client) ModifyFirewallSettingTemplateWithBody(ctx context.Context, omad
 
 // ModifyFirewallSettingTemplate Modify firewall template setting
 //
-// Modify firewall template setting.
+// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14587,7 +14397,7 @@ func (c *Client) ModifyFirewallSettingTemplate(ctx context.Context, omadacId str
 
 // ResetFirewallSettingTemplate Reset firewall template setting
 //
-// Reset firewall template setting.
+// Reset firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/firewall/reset (the `ResetFirewallSettingTemplate` operationId).
 func (c *Client) ResetFirewallSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14604,7 +14414,7 @@ func (c *Client) ResetFirewallSettingTemplate(ctx context.Context, omadacId stri
 
 // GetTemplateGridAllowList Get site template grid ips allow list
 //
-// Obtain site template grid allow list.
+// Obtain site template grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/grid/allow-list (the `GetTemplateGridAllowList` operationId).
 func (c *Client) GetTemplateGridAllowList(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateGridAllowListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14621,7 +14431,7 @@ func (c *Client) GetTemplateGridAllowList(ctx context.Context, omadacId string, 
 
 // GetIpMacBindingGeneralSettingTemplate Get IP-MAC binding template general setting
 //
-// Get IP-MAC binding template general setting.
+// Get IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ip-mac-bind (the `GetIpMacBindingGeneralSettingTemplate` operationId).
 func (c *Client) GetIpMacBindingGeneralSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14638,7 +14448,7 @@ func (c *Client) GetIpMacBindingGeneralSettingTemplate(ctx context.Context, omad
 
 // ModifyIpMacBindingGeneralSettingTemplateWithBody Modify IP-MAC binding template general setting
 //
-// Modify IP-MAC binding template general setting.
+// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14657,7 +14467,7 @@ func (c *Client) ModifyIpMacBindingGeneralSettingTemplateWithBody(ctx context.Co
 
 // ModifyIpMacBindingGeneralSettingTemplate Modify IP-MAC binding template general setting
 //
-// Modify IP-MAC binding template general setting.
+// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14676,7 +14486,7 @@ func (c *Client) ModifyIpMacBindingGeneralSettingTemplate(ctx context.Context, o
 
 // GetGridIpMacBindingTemplate Get IP-MAC binding template list
 //
-// Get IP-MAC binding template list.
+// Get IP-MAC binding template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ip-mac-binds (the `GetGridIpMacBindingTemplate` operationId).
 func (c *Client) GetGridIpMacBindingTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridIpMacBindingTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14693,7 +14503,7 @@ func (c *Client) GetGridIpMacBindingTemplate(ctx context.Context, omadacId strin
 
 // CreateIpMacBindingTemplateWithBody Create IP-MAC binding template
 //
-// Create IP-MAC binding template.
+// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14712,7 +14522,7 @@ func (c *Client) CreateIpMacBindingTemplateWithBody(ctx context.Context, omadacI
 
 // CreateIpMacBindingTemplate Create IP-MAC binding template
 //
-// Create IP-MAC binding template.
+// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14731,7 +14541,7 @@ func (c *Client) CreateIpMacBindingTemplate(ctx context.Context, omadacId string
 
 // BatchDeleteIpMacBindingsTemplateWithBody Batch delete IP-MAC bindings template
 //
-// Batch delete IP-MAC bindings template.
+// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14750,7 +14560,7 @@ func (c *Client) BatchDeleteIpMacBindingsTemplateWithBody(ctx context.Context, o
 
 // BatchDeleteIpMacBindingsTemplate Batch delete IP-MAC bindings template
 //
-// Batch delete IP-MAC bindings template.
+// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14769,7 +14579,7 @@ func (c *Client) BatchDeleteIpMacBindingsTemplate(ctx context.Context, omadacId 
 
 // DeleteIpMacBindingTemplate Delete IP-MAC binding template
 //
-// Delete IP-MAC binding template.
+// Delete IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/ip-mac-binds/{bindId} (the `DeleteIpMacBindingTemplate` operationId).
 func (c *Client) DeleteIpMacBindingTemplate(ctx context.Context, omadacId string, siteTemplateId string, bindId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14786,7 +14596,7 @@ func (c *Client) DeleteIpMacBindingTemplate(ctx context.Context, omadacId string
 
 // ModifyIpMacBindingTemplateWithBody Modify IP-MAC binding template
 //
-// Modify IP-MAC binding template.
+// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14805,7 +14615,7 @@ func (c *Client) ModifyIpMacBindingTemplateWithBody(ctx context.Context, omadacI
 
 // ModifyIpMacBindingTemplate Modify IP-MAC binding template
 //
-// Modify IP-MAC binding template.
+// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14824,7 +14634,7 @@ func (c *Client) ModifyIpMacBindingTemplate(ctx context.Context, omadacId string
 
 // GetMacFilteringGeneralSettingTemplate Get MAC filtering template general setting
 //
-// Get MAC filtering template general setting.
+// Get MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filter (the `GetMacFilteringGeneralSettingTemplate` operationId).
 func (c *Client) GetMacFilteringGeneralSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14841,7 +14651,7 @@ func (c *Client) GetMacFilteringGeneralSettingTemplate(ctx context.Context, omad
 
 // ModifyMacFilteringGeneralSettingTemplateWithBody Modify MAC filtering template general setting
 //
-// Modify MAC filtering template general setting.
+// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14860,7 +14670,7 @@ func (c *Client) ModifyMacFilteringGeneralSettingTemplateWithBody(ctx context.Co
 
 // ModifyMacFilteringGeneralSettingTemplate Modify MAC filtering template general setting
 //
-// Modify MAC filtering template general setting.
+// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14879,7 +14689,7 @@ func (c *Client) ModifyMacFilteringGeneralSettingTemplate(ctx context.Context, o
 
 // CreateMacFilteringTemplateWithBody Create MAC filtering template
 //
-// Create MAC filtering template.
+// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14898,7 +14708,7 @@ func (c *Client) CreateMacFilteringTemplateWithBody(ctx context.Context, omadacI
 
 // CreateMacFilteringTemplate Create MAC filtering template
 //
-// Create MAC filtering template.
+// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14917,7 +14727,7 @@ func (c *Client) CreateMacFilteringTemplate(ctx context.Context, omadacId string
 
 // GetGridAllowMacFilteringTemplate Get allow MAC filtering template list
 //
-// Get allow MAC filtering template list.
+// Get allow MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filters/allow (the `GetGridAllowMacFilteringTemplate` operationId).
 func (c *Client) GetGridAllowMacFilteringTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridAllowMacFilteringTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14934,7 +14744,7 @@ func (c *Client) GetGridAllowMacFilteringTemplate(ctx context.Context, omadacId 
 
 // GetGridDenyMacFilteringTemplate Get deny MAC filtering template list
 //
-// Get deny MAC filtering template list.
+// Get deny MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filters/deny (the `GetGridDenyMacFilteringTemplate` operationId).
 func (c *Client) GetGridDenyMacFilteringTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridDenyMacFilteringTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14951,7 +14761,7 @@ func (c *Client) GetGridDenyMacFilteringTemplate(ctx context.Context, omadacId s
 
 // DeleteMacFilteringTemplate Delete MAC filtering template
 //
-// Delete MAC filtering template.
+// Delete MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/mac-filters/{filterId} (the `DeleteMacFilteringTemplate` operationId).
 func (c *Client) DeleteMacFilteringTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14968,7 +14778,7 @@ func (c *Client) DeleteMacFilteringTemplate(ctx context.Context, omadacId string
 
 // ModifyMacFilteringTemplateWithBody Modify MAC filtering template
 //
-// Modify MAC filtering template.
+// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -14987,7 +14797,7 @@ func (c *Client) ModifyMacFilteringTemplateWithBody(ctx context.Context, omadacI
 
 // ModifyMacFilteringTemplate Modify MAC filtering template
 //
-// Modify MAC filtering template.
+// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15006,6 +14816,8 @@ func (c *Client) ModifyMacFilteringTemplate(ctx context.Context, omadacId string
 
 // GetIpsTemplateConfig Get site template IDS/IPS config
 //
+// Get site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `GetIpsTemplateConfig` operationId).
 func (c *Client) GetIpsTemplateConfig(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIpsTemplateConfigRequest(c.Server, omadacId, siteTemplateId)
@@ -15020,6 +14832,8 @@ func (c *Client) GetIpsTemplateConfig(ctx context.Context, omadacId string, site
 }
 
 // ModifyIpsTemplateConfigWithBody Modify site template IDS/IPS config
+//
+// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15038,6 +14852,8 @@ func (c *Client) ModifyIpsTemplateConfigWithBody(ctx context.Context, omadacId s
 
 // ModifyIpsTemplateConfig Modify site template IDS/IPS config
 //
+// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `ModifyIpsTemplateConfig` operationId).
@@ -15055,7 +14871,7 @@ func (c *Client) ModifyIpsTemplateConfig(ctx context.Context, omadacId string, s
 
 // EditTemplateAllowListWithBody Edit site template's allow list
 //
-// Modify site template's allow list entry.
+// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15074,7 +14890,7 @@ func (c *Client) EditTemplateAllowListWithBody(ctx context.Context, omadacId str
 
 // EditTemplateAllowList Edit site template's allow list
 //
-// Modify site template's allow list entry.
+// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15093,7 +14909,7 @@ func (c *Client) EditTemplateAllowList(ctx context.Context, omadacId string, sit
 
 // CreateTemplateAllowListWithBody Create site template's allow list
 //
-// Create site template's allow list.
+// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15112,7 +14928,7 @@ func (c *Client) CreateTemplateAllowListWithBody(ctx context.Context, omadacId s
 
 // CreateTemplateAllowList Create site template's allow list
 //
-// Create site template's allow list.
+// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15131,7 +14947,7 @@ func (c *Client) CreateTemplateAllowList(ctx context.Context, omadacId string, s
 
 // DeleteTemplateAllowList Delete template allow list
 //
-// Delete template allow List by entry id.
+// Delete template allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips/allow-list/{entryId} (the `DeleteTemplateAllowList` operationId).
 func (c *Client) DeleteTemplateAllowList(ctx context.Context, omadacId string, siteTemplateId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15148,6 +14964,8 @@ func (c *Client) DeleteTemplateAllowList(ctx context.Context, omadacId string, s
 
 // GetWidsConfigTemplate Get wireless IDS config template
 //
+// Get wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `GetWidsConfigTemplate` operationId).
 func (c *Client) GetWidsConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWidsConfigTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -15162,6 +14980,8 @@ func (c *Client) GetWidsConfigTemplate(ctx context.Context, omadacId string, sit
 }
 
 // ModifyWidsConfigTemplateWithBody Modify wireless IDS config template
+//
+// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15180,6 +15000,8 @@ func (c *Client) ModifyWidsConfigTemplateWithBody(ctx context.Context, omadacId 
 
 // ModifyWidsConfigTemplate Modify wireless IDS config template
 //
+// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `ModifyWidsConfigTemplate` operationId).
@@ -15197,6 +15019,8 @@ func (c *Client) ModifyWidsConfigTemplate(ctx context.Context, omadacId string, 
 
 // GetWipsConfigTemplate Get wireless IPS config template
 //
+// Get wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ips (the `GetWipsConfigTemplate` operationId).
 func (c *Client) GetWipsConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWipsConfigTemplateRequest(c.Server, omadacId, siteTemplateId)
@@ -15211,6 +15035,8 @@ func (c *Client) GetWipsConfigTemplate(ctx context.Context, omadacId string, sit
 }
 
 // ModifyWipsConfigTemplateWithBody Modify wireless IPS config template
+//
+// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15229,6 +15055,8 @@ func (c *Client) ModifyWipsConfigTemplateWithBody(ctx context.Context, omadacId 
 
 // ModifyWipsConfigTemplate Modify wireless IPS config template
 //
+// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ips (the `ModifyWipsConfigTemplate` operationId).
@@ -15246,7 +15074,7 @@ func (c *Client) ModifyWipsConfigTemplate(ctx context.Context, omadacId string, 
 
 // GetTemplateSessionLimit Get site template's session limit
 //
-// Get site template's session limit.
+// Get site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/session-limit (the `GetTemplateSessionLimit` operationId).
 func (c *Client) GetTemplateSessionLimit(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15263,7 +15091,7 @@ func (c *Client) GetTemplateSessionLimit(ctx context.Context, omadacId string, s
 
 // ModifyTemplateSessionLimitWithBody Modify site template's session limit
 //
-// Modify site template's session limit.
+// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15282,7 +15110,7 @@ func (c *Client) ModifyTemplateSessionLimitWithBody(ctx context.Context, omadacI
 
 // ModifyTemplateSessionLimit Modify site template's session limit
 //
-// Modify site template's session limit.
+// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15301,7 +15129,7 @@ func (c *Client) ModifyTemplateSessionLimit(ctx context.Context, omadacId string
 
 // GetTemplateGridSessionLimitRule Get site template's session limit rule list
 //
-// Get site template's session limit rule list.
+// Get site template's session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/session-limit/rules (the `GetTemplateGridSessionLimitRule` operationId).
 func (c *Client) GetTemplateGridSessionLimitRule(ctx context.Context, omadacId string, siteTemplateId string, params *GetTemplateGridSessionLimitRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15318,7 +15146,7 @@ func (c *Client) GetTemplateGridSessionLimitRule(ctx context.Context, omadacId s
 
 // ModifyTemplateSessionLimitRuleIndexWithBody Modify site template's session limit rule index
 //
-// Modify site template's session limit rule index.
+// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15337,7 +15165,7 @@ func (c *Client) ModifyTemplateSessionLimitRuleIndexWithBody(ctx context.Context
 
 // ModifyTemplateSessionLimitRuleIndex Modify site template's session limit rule index
 //
-// Modify site template's session limit rule index.
+// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15356,7 +15184,7 @@ func (c *Client) ModifyTemplateSessionLimitRuleIndex(ctx context.Context, omadac
 
 // CreateTemplateSessionLimitRuleWithBody Create site template's session limit rule
 //
-// Create site template's session limit rule.
+// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15375,7 +15203,7 @@ func (c *Client) CreateTemplateSessionLimitRuleWithBody(ctx context.Context, oma
 
 // CreateTemplateSessionLimitRule Create site template's session limit rule
 //
-// Create site template's session limit rule.
+// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15394,7 +15222,7 @@ func (c *Client) CreateTemplateSessionLimitRule(ctx context.Context, omadacId st
 
 // DeleteTemplateSessionLimitRule Delete site template's session limit rule
 //
-// Delete site template's session limit rule.
+// Delete site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/session-limit/rules/{ruleId} (the `DeleteTemplateSessionLimitRule` operationId).
 func (c *Client) DeleteTemplateSessionLimitRule(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15411,7 +15239,7 @@ func (c *Client) DeleteTemplateSessionLimitRule(ctx context.Context, omadacId st
 
 // ModifyTemplateSessionLimitRuleWithBody Modify site template's session limit rule
 //
-// Modify site template's session limit rule.
+// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15430,7 +15258,7 @@ func (c *Client) ModifyTemplateSessionLimitRuleWithBody(ctx context.Context, oma
 
 // ModifyTemplateSessionLimitRule Modify site template's session limit rule
 //
-// Modify site template's session limit rule.
+// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15449,7 +15277,7 @@ func (c *Client) ModifyTemplateSessionLimitRule(ctx context.Context, omadacId st
 
 // GetAccessControlTemplate Get access control setting template
 //
-// Get access control setting template with the given omadacId and siteTemplateId.
+// Get access control setting template with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/access-control (the `GetAccessControlTemplate` operationId).
 func (c *Client) GetAccessControlTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15466,7 +15294,7 @@ func (c *Client) GetAccessControlTemplate(ctx context.Context, omadacId string, 
 
 // ModifyAccessControlTemplateWithBody Modify access control setting template
 //
-// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15485,7 +15313,7 @@ func (c *Client) ModifyAccessControlTemplateWithBody(ctx context.Context, omadac
 
 // ModifyAccessControlTemplate Modify access control setting template
 //
-// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15502,26 +15330,9 @@ func (c *Client) ModifyAccessControlTemplate(ctx context.Context, omadacId strin
 	return c.Client.Do(req)
 }
 
-// GetAutoFreeAuthPolicyTemplate Get automatically generated free auth policy template items
-//
-// Get automatically generated free auth policy template items with the given omadacId and siteTemplateId.
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicyTemplate` operationId).
-func (c *Client) GetAutoFreeAuthPolicyTemplate(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAutoFreeAuthPolicyTemplateRequest(c.Server, omadacId, siteTemplateId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ModifyUrlFilteringRuleIndexTemplateWithBody Modify URL filtering template rule index
 //
-// Modify URL filtering template rule index.
+// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -15540,7 +15351,7 @@ func (c *Client) ModifyUrlFilteringRuleIndexTemplateWithBody(ctx context.Context
 
 // ModifyUrlFilteringRuleIndexTemplate Modify URL filtering template rule index
 //
-// Modify URL filtering template rule index.
+// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15559,7 +15370,7 @@ func (c *Client) ModifyUrlFilteringRuleIndexTemplate(ctx context.Context, omadac
 
 // CreateUrlFilteringRuleTemplateWithBody Create URL filtering template rule
 //
-// Create URL filtering template rule.
+// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15578,7 +15389,7 @@ func (c *Client) CreateUrlFilteringRuleTemplateWithBody(ctx context.Context, oma
 
 // CreateUrlFilteringRuleTemplate Create URL filtering template rule
 //
-// Create URL filtering template rule.
+// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15597,7 +15408,7 @@ func (c *Client) CreateUrlFilteringRuleTemplate(ctx context.Context, omadacId st
 
 // GetGridEapRuleTemplate Get URL filtering template rule list for eap
 //
-// Get URL filtering template rule list for eap.
+// Get URL filtering template rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/eap (the `GetGridEapRuleTemplate` operationId).
 func (c *Client) GetGridEapRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridEapRuleTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15614,7 +15425,7 @@ func (c *Client) GetGridEapRuleTemplate(ctx context.Context, omadacId string, si
 
 // GetGridGatewayRuleTemplate Get URL filtering template rule list for gateway
 //
-// Get URL filtering template rule list for gateway.
+// Get URL filtering template rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/gateway (the `GetGridGatewayRuleTemplate` operationId).
 func (c *Client) GetGridGatewayRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, params *GetGridGatewayRuleTemplateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15631,7 +15442,7 @@ func (c *Client) GetGridGatewayRuleTemplate(ctx context.Context, omadacId string
 
 // DeleteUrlFilteringRuleTemplate Delete URL filtering template rule
 //
-// Delete URL filtering template rule.
+// Delete URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/{ruleId} (the `DeleteUrlFilteringRuleTemplate` operationId).
 func (c *Client) DeleteUrlFilteringRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15648,7 +15459,7 @@ func (c *Client) DeleteUrlFilteringRuleTemplate(ctx context.Context, omadacId st
 
 // ModifyUrlFilteringRuleTemplateWithBody Modify URL filtering template rule
 //
-// Modify URL filtering template rule.
+// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15667,7 +15478,7 @@ func (c *Client) ModifyUrlFilteringRuleTemplateWithBody(ctx context.Context, oma
 
 // ModifyUrlFilteringRuleTemplate Modify URL filtering template rule
 //
-// Modify URL filtering template rule.
+// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15682,151 +15493,6 @@ func (c *Client) ModifyUrlFilteringRuleTemplate(ctx context.Context, omadacId st
 		return nil, err
 	}
 	return c.Client.Do(req)
-}
-
-// NewGetUpgradeableDevicesStatOnMspRequest constructs an http.Request for the GetUpgradeableDevicesStatOnMsp method
-func NewGetUpgradeableDevicesStatOnMspRequest(server string, mspId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mspId", mspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/devices/upgradeable/stat", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetUpgradeableGridDevicesOnMspRequest constructs an http.Request for the GetUpgradeableGridDevicesOnMsp method
-func NewGetUpgradeableGridDevicesOnMspRequest(server string, mspId string, params *GetUpgradeableGridDevicesOnMspParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mspId", mspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/grid/devices/upgradeable", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.FiltersEcspFirstVersion != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters.ecspFirstVersion", *params.FiltersEcspFirstVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetUpgradeableDevicesStatOnOmadaRequest constructs an http.Request for the GetUpgradeableDevicesStatOnOmada method
-func NewGetUpgradeableDevicesStatOnOmadaRequest(server string, omadacId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/devices/upgradeable/stat", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
 }
 
 // NewExportOsgCustomAclRequest constructs an http.Request for the ExportOsgCustomAcl method
@@ -15901,83 +15567,6 @@ func NewExportOsgCustomAclTemplateRequest(server string, omadacId string, siteTe
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetUpgradeableGridDevicesOnOmadaRequest constructs an http.Request for the GetUpgradeableGridDevicesOnOmada method
-func NewGetUpgradeableGridDevicesOnOmadaRequest(server string, omadacId string, params *GetUpgradeableGridDevicesOnOmadaParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/grid/devices/upgradeable", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.FiltersEcspFirstVersion != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters.ecspFirstVersion", *params.FiltersEcspFirstVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -21146,90 +20735,6 @@ func NewGetDefaultFirewallConfigRequest(server string, omadacId string, siteId s
 	return req, nil
 }
 
-// NewGetUpgradeableGridDevicesOnSiteRequest constructs an http.Request for the GetUpgradeableGridDevicesOnSite method
-func NewGetUpgradeableGridDevicesOnSiteRequest(server string, omadacId string, siteId string, params *GetUpgradeableGridDevicesOnSiteParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/grid/devices/upgradeable", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.FiltersEcspFirstVersion != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters.ecspFirstVersion", *params.FiltersEcspFirstVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetIpMacBindingGeneralSettingRequest constructs an http.Request for the GetIpMacBindingGeneralSetting method
 func NewGetIpMacBindingGeneralSettingRequest(server string, omadacId string, siteId string) (*http.Request, error) {
 	var err error
@@ -23748,47 +23253,6 @@ func NewModifyAccessControlRequestWithBody(server string, omadacId string, siteI
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetAutoFreeAuthPolicyRequest constructs an http.Request for the GetAutoFreeAuthPolicy method
-func NewGetAutoFreeAuthPolicyRequest(server string, omadacId string, siteId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteId", siteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sites/%s/setting/auto-free-auth-policy", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -28556,47 +28020,6 @@ func NewModifyAccessControlTemplateRequestWithBody(server string, omadacId strin
 	return req, nil
 }
 
-// NewGetAutoFreeAuthPolicyTemplateRequest constructs an http.Request for the GetAutoFreeAuthPolicyTemplate method
-func NewGetAutoFreeAuthPolicyTemplateRequest(server string, omadacId string, siteTemplateId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "omadacId", omadacId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "siteTemplateId", siteTemplateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/%s/sitetemplates/%s/setting/auto-free-auth-policy", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewModifyUrlFilteringRuleIndexTemplateRequest calls the generic ModifyUrlFilteringRuleIndexTemplate builder with application/json body
 func NewModifyUrlFilteringRuleIndexTemplateRequest(server string, omadacId string, siteTemplateId string, body ModifyUrlFilteringRuleIndexTemplateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -29002,34 +28425,9 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// GetUpgradeableDevicesStatOnMspWithResponse Get upgradeable device statistics on msp view
-	//
-	// Get upgradeable device statistics on msp view.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnMsp` operationId).
-	GetUpgradeableDevicesStatOnMspWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetUpgradeableDevicesStatOnMspResponse, error)
-
-	// GetUpgradeableGridDevicesOnMspWithResponse Get upgradeable devices on msp view
-	//
-	// Get upgradeable devices on msp view.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnMsp` operationId).
-	GetUpgradeableGridDevicesOnMspWithResponse(ctx context.Context, mspId string, params *GetUpgradeableGridDevicesOnMspParams, reqEditors ...RequestEditorFn) (*GetUpgradeableGridDevicesOnMspResponse, error)
-
-	// GetUpgradeableDevicesStatOnOmadaWithResponse Get upgradeable device statistics on global view
-	//
-	// Get upgradeable device statistics on global view.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnOmada` operationId).
-	GetUpgradeableDevicesStatOnOmadaWithResponse(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*GetUpgradeableDevicesStatOnOmadaResponse, error)
-
 	// ExportOsgCustomAclWithResponse Export gateway custom ACL rules
+	//
+	// Export gateway custom ACL rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29038,23 +28436,16 @@ type ClientWithResponsesInterface interface {
 
 	// ExportOsgCustomAclTemplateWithResponse Export gateway custom ACL template rules
 	//
+	// Export gateway custom ACL template rules<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/files/sitetemplates/{siteTemplateId}/acls/export (the `ExportOsgCustomAclTemplate` operationId).
 	ExportOsgCustomAclTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*ExportOsgCustomAclTemplateResponse, error)
 
-	// GetUpgradeableGridDevicesOnOmadaWithResponse Get upgradeable devices on global view
-	//
-	// Get upgradeable devices on global view.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnOmada` operationId).
-	GetUpgradeableGridDevicesOnOmadaWithResponse(ctx context.Context, omadacId string, params *GetUpgradeableGridDevicesOnOmadaParams, reqEditors ...RequestEditorFn) (*GetUpgradeableGridDevicesOnOmadaResponse, error)
-
 	// DeleteGlobalThreatListWithBodyWithResponse Delete Global Threat List
 	//
-	// Delete archived threats in batches.
+	// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29063,7 +28454,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteGlobalThreatListWithResponse Delete Global Threat List
 	//
-	// Delete archived threats in batches.
+	// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29072,7 +28463,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateGlobalThreatsWithBodyWithResponse Operate Global Threats
 	//
-	// Perform operations on threats in batches.
+	// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29081,7 +28472,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateGlobalThreatsWithResponse Operate Global Threats
 	//
-	// Perform operations on threats in batches.
+	// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29090,12 +28481,16 @@ type ClientWithResponsesInterface interface {
 
 	// DelBlockedCountryWithBodyWithResponse Delete blocked countries.
 	//
+	// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/security/blocked-country (the `DelBlockedCountry` operationId).
 	DelBlockedCountryWithBodyWithResponse(ctx context.Context, omadacId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DelBlockedCountryResponse, error)
 
 	// DelBlockedCountryWithResponse Delete blocked countries.
+	//
+	// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29104,7 +28499,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBlockedCountriesWithBodyWithResponse Get Blocked Countries
 	//
-	// Get the list of blocked countries.
+	// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29113,7 +28508,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBlockedCountriesWithResponse Get Blocked Countries
 	//
-	// Get the list of blocked countries.
+	// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29122,7 +28517,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddBlockedCountryWithBodyWithResponse Add Blocked Country
 	//
-	// Add blocked countries to list.
+	// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29131,7 +28526,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddBlockedCountryWithResponse Add Blocked Country
 	//
-	// Add blocked countries to list.
+	// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29140,7 +28535,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalThreatListWithResponse Get Global Threat List
 	//
-	// Get the global view threat management list.
+	// Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29149,7 +28544,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetThreatCountWithResponse Get Threat Count
 	//
-	// Get the global view of the number of threats by severity level.
+	// Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29158,7 +28553,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalTopThreatListWithResponse Get Global Top Threat List
 	//
-	// Get the number of threats in the global view top5.
+	// Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29167,7 +28562,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalThreatMapWithBodyWithResponse Get Global Threat Map
 	//
-	// Get the data for the initial page of the threat map.
+	// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29176,7 +28571,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalThreatMapWithResponse Get Global Threat Map
 	//
-	// Get the data for the initial page of the threat map.
+	// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29185,7 +28580,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalCategoryWithBodyWithResponse Get Global Category
 	//
-	// The number of threats to attack countries is displayed in categories.
+	// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29194,7 +28589,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGlobalCategoryWithResponse Get Global Category
 	//
-	// The number of threats to attack countries is displayed in categories.
+	// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29203,7 +28598,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCountryThreatsWithBodyWithResponse Get Country Threats
 	//
-	// Get threats from individual countries.
+	// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29212,7 +28607,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCountryThreatsWithResponse Get Country Threats
 	//
-	// Get threats from individual countries.
+	// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29221,7 +28616,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEapAclListWithResponse Get EAP ACL list
 	//
-	// Get EAP ACL list.
+	// Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29230,7 +28625,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateEapAclWithBodyWithResponse Create new EAP ACL
 	//
-	// Create new EAP ACL.
+	// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29239,7 +28634,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateEapAclWithResponse Create new EAP ACL
 	//
-	// Create new EAP ACL.
+	// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29248,7 +28643,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyEapAclWithBodyWithResponse Modify an  EAP ACL
 	//
-	// Modify an EAP ACL.
+	// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29257,7 +28652,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyEapAclWithResponse Modify an  EAP ACL
 	//
-	// Modify an EAP ACL.
+	// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29266,12 +28661,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteOsgCustomAclsWithBodyWithResponse batch Delete Osg Custom Acls
 	//
+	// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-delete (the `BatchDeleteOsgCustomAcls` operationId).
 	BatchDeleteOsgCustomAclsWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchDeleteOsgCustomAclsResponse, error)
 
 	// BatchDeleteOsgCustomAclsWithResponse batch Delete Osg Custom Acls
+	//
+	// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29280,12 +28679,16 @@ type ClientWithResponsesInterface interface {
 
 	// BatchEditOsgCustomAclStatusWithBodyWithResponse batch Edit Osg Custom Acls
 	//
+	// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-edit (the `BatchEditOsgCustomAclStatus` operationId).
 	BatchEditOsgCustomAclStatusWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BatchEditOsgCustomAclStatusResponse, error)
 
 	// BatchEditOsgCustomAclStatusWithResponse batch Edit Osg Custom Acls
+	//
+	// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29294,7 +28697,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAclIndexWithBodyWithResponse Modify ACL Index
 	//
-	// Modify ACL Index.
+	// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29303,7 +28706,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAclIndexWithResponse Modify ACL Index
 	//
-	// Modify ACL Index.
+	// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29312,7 +28715,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOsgAclListWithResponse Get gateway ACL list
 	//
-	// Get gateway ACL list.
+	// Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29321,7 +28724,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOsgAclWithBodyWithResponse Create new gateway ACL
 	//
-	// Create new gateway ACL.
+	// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29330,7 +28733,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOsgAclWithResponse Create new gateway ACL
 	//
-	// Create new gateway ACL.
+	// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29339,6 +28742,8 @@ type ClientWithResponsesInterface interface {
 
 	// ClearOsgAclHitCountsWithResponse Clear gateway ACL hit counts
 	//
+	// Clear gateway ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/hit-counts (the `ClearOsgAclHitCounts` operationId).
@@ -29346,7 +28751,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgAclWithBodyWithResponse Modify a gateway ACL
 	//
-	// Modify a gateway ACL.
+	// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29355,7 +28760,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgAclWithResponse Modify a gateway ACL
 	//
-	// Modify a gateway ACL.
+	// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29364,12 +28769,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAclConfigTypeSettingWithResponse Get gateway ACL config mode
 	//
+	// Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `GetAclConfigTypeSetting` operationId).
 	GetAclConfigTypeSettingWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetAclConfigTypeSettingResponse, error)
 
 	// ModifyAclConfigTypeSettingWithBodyWithResponse Modify gateway ACL config mode
+	//
+	// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29378,6 +28787,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAclConfigTypeSettingWithResponse Modify gateway ACL config mode
 	//
+	// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `ModifyAclConfigTypeSetting` operationId).
@@ -29385,7 +28796,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOsgCustomAclListWithResponse Get osg custom ACL
 	//
-	// Get osg custom ACL.
+	// Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29394,7 +28805,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOsgCustomAclsWithBodyWithResponse Update osg custom ACLs
 	//
-	// Update osg custom ACLs.
+	// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29403,7 +28814,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOsgCustomAclsWithResponse Update osg custom ACLs
 	//
-	// Update osg custom ACLs.
+	// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29412,12 +28823,16 @@ type ClientWithResponsesInterface interface {
 
 	// ClearOsgHitCountsWithResponse Clear gateway custom ACL hit counts
 	//
+	// Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/hit-counts (the `ClearOsgHitCounts` operationId).
 	ClearOsgHitCountsWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*ClearOsgHitCountsResponse, error)
 
 	// ModifyOsgCustomAclIndexWithBodyWithResponse Modify gateway custom ACL index
+	//
+	// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29426,6 +28841,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgCustomAclIndexWithResponse Modify gateway custom ACL index
 	//
+	// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndex` operationId).
@@ -29433,7 +28850,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswAclListWithResponse Get switch ACL list
 	//
-	// Get switch ACL list.
+	// Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29442,7 +28859,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswAclWithBodyWithResponse Create new switch ACL
 	//
-	// Create new switch ACL.
+	// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29451,7 +28868,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOswAclWithResponse Create new switch ACL
 	//
-	// Create new switch ACL.
+	// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29460,7 +28877,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswAclWithBodyWithResponse Modify a switch ACL
 	//
-	// Modify a switch ACL.
+	// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29469,7 +28886,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOswAclWithResponse Modify a switch ACL
 	//
-	// Modify a switch ACL.
+	// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29478,7 +28895,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAclWithResponse Delete ACL
 	//
-	// Delete ACL.
+	// Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29487,7 +28904,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApplicationsWithResponse Get application list
 	//
-	// Get application list.
+	// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29496,7 +28913,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFamiliesWithResponse Get family list
 	//
-	// Get family list.
+	// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29505,7 +28922,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFiltersWithResponse Get filter list
 	//
-	// Get filter list.
+	// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29514,7 +28931,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddFilterWithBodyWithResponse Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29523,7 +28940,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddFilterWithResponse Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29532,7 +28949,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteFiltersWithResponse Delete an existing filter
 	//
-	// Delete an existing filter.
+	// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29541,7 +28958,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditFiltersWithBodyWithResponse Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29550,7 +28967,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditFiltersWithResponse Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29559,7 +28976,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAssignRestrictionsWithResponse Get application control assigned restriction list
 	//
-	// Get application control assigned restriction list with the given omadacId, siteId.
+	// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29568,7 +28985,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddAssignRestrictionWithBodyWithResponse Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29577,7 +28994,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddAssignRestrictionWithResponse Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29586,7 +29003,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAssignRestrictionsWithResponse Delete an existing restriction
 	//
-	// Delete an existing restriction.
+	// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29595,7 +29012,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditAssignRestrictionsWithBodyWithResponse Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29604,7 +29021,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditAssignRestrictionsWithResponse Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29613,7 +29030,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRulesWithResponse Get rule list
 	//
-	// Get rule list.
+	// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29622,7 +29039,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddRuleWithBodyWithResponse Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29631,7 +29048,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddRuleWithResponse Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29640,7 +29057,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteRulesWithResponse Delete an existing rule
 	//
-	// Delete an existing rule.
+	// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29649,7 +29066,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditRuleWithBodyWithResponse Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29658,7 +29075,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditRuleWithResponse Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29667,7 +29084,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApplicationControlStatusWithResponse Get application control general settings
 	//
-	// Get application control general settings with the given omadacId, siteId.
+	// Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29676,7 +29093,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditApplicationControlStatusWithBodyWithResponse Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29685,7 +29102,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditApplicationControlStatusWithResponse Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29701,12 +29118,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridArpDetectsWithResponse Get arp detect list
 	//
+	// Get arp detect list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `GetGridArpDetects` operationId).
 	GetGridArpDetectsWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridArpDetectsParams, reqEditors ...RequestEditorFn) (*GetGridArpDetectsResponse, error)
 
 	// CreateArpDetectsWithBodyWithResponse Create new arp detects
+	//
+	// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29715,12 +29136,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateArpDetectsWithResponse Create new arp detects
 	//
+	// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `CreateArpDetects` operationId).
 	CreateArpDetectsWithResponse(ctx context.Context, omadacId string, siteId string, body CreateArpDetectsJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateArpDetectsResponse, error)
 
 	// ImportArpDetectImpbsFromFileWithBodyWithResponse Import the static impbs from file.
+	//
+	// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29729,12 +29154,16 @@ type ClientWithResponsesInterface interface {
 
 	// ImportArpDetectImpbsFromFileWithResponse Import the static impbs from file.
 	//
+	// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/impbs/import (the `ImportArpDetectImpbsFromFile` operationId).
 	ImportArpDetectImpbsFromFileWithResponse(ctx context.Context, omadacId string, siteId string, body ImportArpDetectImpbsFromFileJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportArpDetectImpbsFromFileResponse, error)
 
 	// GetOswPortLagIdVlansWithBodyWithResponse Get the port or standard port or lag to vlans map of one osw.
+	//
+	// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29743,12 +29172,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetOswPortLagIdVlansWithResponse Get the port or standard port or lag to vlans map of one osw.
 	//
+	// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/portLagVlans (the `GetOswPortLagIdVlans` operationId).
 	GetOswPortLagIdVlansWithResponse(ctx context.Context, omadacId string, siteId string, body GetOswPortLagIdVlansJSONRequestBody, reqEditors ...RequestEditorFn) (*GetOswPortLagIdVlansResponse, error)
 
 	// GetArpDetectStatusWithResponse Get arp detect status
+	//
+	// Get arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29757,12 +29190,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyArpDetectStatusWithBodyWithResponse Modify arp detect status
 	//
+	// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/status (the `ModifyArpDetectStatus` operationId).
 	ModifyArpDetectStatusWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyArpDetectStatusResponse, error)
 
 	// ModifyArpDetectStatusWithResponse Modify arp detect status
+	//
+	// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29771,12 +29208,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteArpDetectWithResponse Delete an existing arp detect
 	//
+	// Delete an existing arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `DeleteArpDetect` operationId).
 	DeleteArpDetectWithResponse(ctx context.Context, omadacId string, siteId string, arpDetectId string, reqEditors ...RequestEditorFn) (*DeleteArpDetectResponse, error)
 
 	// ModifyArpDetectWithBodyWithResponse Modify a arp detect
+	//
+	// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29785,6 +29226,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyArpDetectWithResponse Modify a arp detect
 	//
+	// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `ModifyArpDetect` operationId).
@@ -29792,7 +29235,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAttackDefenseSettingWithResponse Get attack and defense setting
 	//
-	// Get attack and defense setting.
+	// Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29801,7 +29244,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAttackDefenseSettingWithBodyWithResponse Modify attack and defense setting
 	//
-	// Modify attack and defense setting.
+	// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29810,7 +29253,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAttackDefenseSettingWithResponse Modify attack and defense setting
 	//
-	// Modify attack and defense setting.
+	// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29819,7 +29262,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDefaultAttackDefenseWithResponse Get attack and defense default setting
 	//
-	// Get attack and defense default setting.
+	// Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29828,7 +29271,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetAttackDefenseSettingWithResponse Reset attack and defense setting
 	//
-	// Reset attack and defense setting.
+	// Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29837,7 +29280,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBandwidthCtrlWithResponse Get bandwidth control
 	//
-	// Get bandwidth control.
+	// Get bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29846,7 +29289,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlWithBodyWithResponse Modify bandwidth control
 	//
-	// Modify bandwidth control.
+	// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29855,7 +29298,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlWithResponse Modify bandwidth control
 	//
-	// Modify bandwidth control.
+	// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29864,7 +29307,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridBandwidthCtrlRuleWithResponse Get bandwidth control rule list
 	//
-	// Get bandwidth control rule list.
+	// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29873,7 +29316,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleIndexWithBodyWithResponse Modify bandwidth control rule index
 	//
-	// Modify bandwidth control rule index.
+	// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29882,7 +29325,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleIndexWithResponse Modify bandwidth control rule index
 	//
-	// Modify bandwidth control rule index.
+	// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29891,7 +29334,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBandwidthCtrlRuleWithBodyWithResponse Create bandwidth control rule
 	//
-	// Create bandwidth control rule.
+	// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29900,7 +29343,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBandwidthCtrlRuleWithResponse Create bandwidth control rule
 	//
-	// Create bandwidth control rule.
+	// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29909,7 +29352,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteBandwidthCtrlRuleWithResponse Delete bandwidth control rule
 	//
-	// Delete bandwidth control rule.
+	// Delete bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29918,7 +29361,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleWithBodyWithResponse Modify bandwidth control rule
 	//
-	// Modify bandwidth control rule.
+	// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29927,7 +29370,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleWithResponse Modify bandwidth control rule
 	//
-	// Modify bandwidth control rule.
+	// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29936,7 +29379,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllowAppWithResponse Get allow app
 	//
-	// Get allow app.
+	// Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29945,7 +29388,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBlockAppWithResponse Get block app
 	//
-	// Get block app.
+	// Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29954,7 +29397,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCategoryAppInfoWithResponse Get app traffic in specific category
 	//
-	// Get app traffic in specific category.
+	// Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29963,7 +29406,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCategoryInfoWithResponse Get category info
 	//
-	// Get category info.
+	// Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29972,7 +29415,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCategoryUserInfoWithResponse Get client traffic in specific category
 	//
-	// Get client traffic in specific category.
+	// Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29981,7 +29424,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTrafficWithResponse Get clients traffic
 	//
-	// Get clients traffic.
+	// Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29990,7 +29433,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTrafficV2WithBodyWithResponse Get clients traffic V2
 	//
-	// Get clients traffic V2.
+	// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29999,7 +29442,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTrafficV2WithResponse Get clients traffic V2
 	//
-	// Get clients traffic V2.
+	// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30008,7 +29451,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMostActiveApplicationsWithResponse Get most active applications
 	//
-	// Get most active applications.
+	// Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30017,7 +29460,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpecificAppInfoWithResponse Get client traffic in specific app
 	//
-	// Get client traffic in specific app.
+	// Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30026,7 +29469,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpecificClientInfoWithResponse Get app traffic in specific client
 	//
-	// Get app traffic in specific client.
+	// Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30035,12 +29478,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDhcpSnoopsWithResponse Get dhcp snoop list
 	//
+	// Get dhcp snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `GetGridDhcpSnoops` operationId).
 	GetGridDhcpSnoopsWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridDhcpSnoopsParams, reqEditors ...RequestEditorFn) (*GetGridDhcpSnoopsResponse, error)
 
 	// CreateDhcpSnoopsWithBodyWithResponse Create new dhcp snoops
+	//
+	// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30049,12 +29496,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDhcpSnoopsWithResponse Create new dhcp snoops
 	//
+	// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `CreateDhcpSnoops` operationId).
 	CreateDhcpSnoopsWithResponse(ctx context.Context, omadacId string, siteId string, body CreateDhcpSnoopsJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDhcpSnoopsResponse, error)
 
 	// GetDhcpSnoopImpbsWithBodyWithResponse Get the impbs with given omadacid, siteid and mac and stackId.
+	//
+	// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30063,12 +29514,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDhcpSnoopImpbsWithResponse Get the impbs with given omadacid, siteid and mac and stackId.
 	//
+	// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/impbs (the `GetDhcpSnoopImpbs` operationId).
 	GetDhcpSnoopImpbsWithResponse(ctx context.Context, omadacId string, siteId string, body GetDhcpSnoopImpbsJSONRequestBody, reqEditors ...RequestEditorFn) (*GetDhcpSnoopImpbsResponse, error)
 
 	// GetDhcpSnoopStatusWithResponse Get dhcp snoop status
+	//
+	// Get dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30077,7 +29532,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDhcpSnoopStatusWithBodyWithResponse Modify dhcp snoop status
 	//
-	// Modify a dhcp snoop status.
+	// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30086,7 +29541,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDhcpSnoopStatusWithResponse Modify dhcp snoop status
 	//
-	// Modify a dhcp snoop status.
+	// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30095,12 +29550,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteDhcpSnoopWithResponse Delete an existing dhcp snoop
 	//
+	// Delete an existing dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `DeleteDhcpSnoop` operationId).
 	DeleteDhcpSnoopWithResponse(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string, reqEditors ...RequestEditorFn) (*DeleteDhcpSnoopResponse, error)
 
 	// ModifyDhcpSnoopWithBodyWithResponse Modify a dhcp snoop
+	//
+	// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30109,6 +29568,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyDhcpSnoopWithResponse Modify a dhcp snoop
 	//
+	// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `ModifyDhcpSnoop` operationId).
@@ -30116,7 +29577,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFirewallSettingWithResponse Get firewall setting
 	//
-	// Get firewall setting.
+	// Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30125,7 +29586,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyFirewallSettingWithBodyWithResponse Modify firewall setting
 	//
-	// Modify firewall setting.
+	// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30134,7 +29595,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyFirewallSettingWithResponse Modify firewall setting
 	//
-	// Modify firewall setting.
+	// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30143,7 +29604,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetFirewallSettingWithResponse Reset firewall setting
 	//
-	// Reset firewall setting.
+	// Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30152,25 +29613,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetDefaultFirewallConfigWithResponse Get firewall default setting
 	//
-	// Get firewall default setting.
+	// Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/firewall/timeout/default (the `GetDefaultFirewallConfig` operationId).
 	GetDefaultFirewallConfigWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetDefaultFirewallConfigResponse, error)
 
-	// GetUpgradeableGridDevicesOnSiteWithResponse Get upgradeable devices on site view
-	//
-	// Get upgradeable devices on site view.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnSite` operationId).
-	GetUpgradeableGridDevicesOnSiteWithResponse(ctx context.Context, omadacId string, siteId string, params *GetUpgradeableGridDevicesOnSiteParams, reqEditors ...RequestEditorFn) (*GetUpgradeableGridDevicesOnSiteResponse, error)
-
 	// GetIpMacBindingGeneralSettingWithResponse Get IP-MAC binding general setting
 	//
-	// Get IP-MAC binding general setting.
+	// Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30179,7 +29631,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingGeneralSettingWithBodyWithResponse Modify IP-MAC binding general setting
 	//
-	// Modify IP-MAC binding general setting.
+	// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30188,7 +29640,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingGeneralSettingWithResponse Modify IP-MAC binding general setting
 	//
-	// Modify IP-MAC binding general setting.
+	// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30197,7 +29649,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridIpMacBindingWithResponse Get IP-MAC binding list
 	//
-	// Get IP-MAC binding list.
+	// Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30206,7 +29658,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIpMacBindingWithBodyWithResponse Create IP-MAC binding
 	//
-	// Create IP-MAC binding.
+	// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30215,7 +29667,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIpMacBindingWithResponse Create IP-MAC binding
 	//
-	// Create IP-MAC binding.
+	// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30224,7 +29676,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIpMacBindingsWithBodyWithResponse Batch delete IP-MAC bindings
 	//
-	// Batch delete IP-MAC bindings.
+	// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30233,7 +29685,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIpMacBindingsWithResponse Batch delete IP-MAC bindings
 	//
-	// Batch delete IP-MAC bindings.
+	// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30242,7 +29694,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckIpMacBindingExportToDhcpReservationWithBodyWithResponse Check IP-MAC binding export to DHCP reservation
 	//
-	// Check IP-MAC binding export to DHCP reservation.
+	// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30251,7 +29703,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckIpMacBindingExportToDhcpReservationWithResponse Check IP-MAC binding export to DHCP reservation
 	//
-	// Check IP-MAC binding export to DHCP reservation.
+	// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30260,7 +29712,7 @@ type ClientWithResponsesInterface interface {
 
 	// ImportIpMacBindingListFromFileWithBodyWithResponse Import IP-MAC bindings from file
 	//
-	// Import IP-MAC bindings from file.
+	// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30269,7 +29721,7 @@ type ClientWithResponsesInterface interface {
 
 	// ImportIpMacBindingListFromFileWithResponse Import IP-MAC bindings from file
 	//
-	// Import IP-MAC bindings from file.
+	// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30278,7 +29730,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIpMacBindingWithResponse Delete IP-MAC binding
 	//
-	// Delete IP-MAC binding.
+	// Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30287,7 +29739,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingWithBodyWithResponse Modify IP-MAC binding
 	//
-	// Modify IP-MAC binding.
+	// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30296,7 +29748,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingWithResponse Modify IP-MAC binding
 	//
-	// Modify IP-MAC binding.
+	// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30305,7 +29757,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetThreatListWithResponse Get grid threat list
 	//
-	// Get grid threat list.
+	// Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30314,7 +29766,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteThreatListWithBodyWithResponse Delete archived ips threat
 	//
-	// Delete archived ips threat.
+	// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30323,7 +29775,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteThreatListWithResponse Delete archived ips threat
 	//
-	// Delete archived ips threat.
+	// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30332,7 +29784,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateThreatsWithBodyWithResponse Block/Isolate Device/Signature Suppression/Allow ips threat
 	//
-	// Block/Isolate Device/Signature Suppression/Allow ips threat.
+	// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30341,7 +29793,7 @@ type ClientWithResponsesInterface interface {
 
 	// OperateThreatsWithResponse Block/Isolate Device/Signature Suppression/Allow ips threat
 	//
-	// Block/Isolate Device/Signature Suppression/Allow ips threat.
+	// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30350,7 +29802,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetThreatDetailWithResponse Get threat entry detail
 	//
-	// Get threat entry detail.
+	// Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30359,7 +29811,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMacFilteringGeneralSettingWithResponse Get MAC filtering general setting
 	//
-	// Get MAC filtering general setting.
+	// Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30368,7 +29820,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringGeneralSettingWithBodyWithResponse Modify MAC filtering general setting
 	//
-	// Modify MAC filtering general setting.
+	// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30377,7 +29829,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringGeneralSettingWithResponse Modify MAC filtering general setting
 	//
-	// Modify MAC filtering general setting.
+	// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30386,7 +29838,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMacFilteringWithBodyWithResponse Create MAC filtering
 	//
-	// Create MAC filtering.
+	// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30395,7 +29847,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMacFilteringWithResponse Create MAC filtering
 	//
-	// Create MAC filtering.
+	// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30404,7 +29856,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAllowMacFilteringWithResponse Get allow MAC filtering list
 	//
-	// Get allow MAC filtering list.
+	// Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30413,7 +29865,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDenyMacFilteringWithResponse Get deny MAC filtering list
 	//
-	// Get deny MAC filtering list.
+	// Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30422,7 +29874,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMacFilteringWithResponse Delete MAC filtering
 	//
-	// Delete MAC filtering.
+	// Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30431,7 +29883,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringWithBodyWithResponse Modify MAC filtering
 	//
-	// Modify MAC filtering.
+	// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30440,7 +29892,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringWithResponse Modify MAC filtering
 	//
-	// Modify MAC filtering.
+	// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30449,12 +29901,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetIpsConfigWithResponse Get site IDS/IPS config
 	//
+	// Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `GetIpsConfig` operationId).
 	GetIpsConfigWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetIpsConfigResponse, error)
 
 	// ModifyIpsConfigWithBodyWithResponse Modify site IDS/IPS config
+	//
+	// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30463,6 +29919,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpsConfigWithResponse Modify site IDS/IPS config
 	//
+	// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `ModifyIpsConfig` operationId).
@@ -30470,7 +29928,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditAllowListWithBodyWithResponse Edit allow list
 	//
-	// Modify an allow list entry.
+	// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30479,7 +29937,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditAllowListWithResponse Edit allow list
 	//
-	// Modify an allow list entry.
+	// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30488,7 +29946,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateAllowListWithBodyWithResponse Create new allow list
 	//
-	// Create new allow list.
+	// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30497,7 +29955,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateAllowListWithResponse Create new allow list
 	//
-	// Create new allow list.
+	// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30506,7 +29964,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAllowListWithResponse Delete allow list
 	//
-	// Delete allow List by entry id.
+	// Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30515,7 +29973,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteBlockListWithResponse Delete block list
 	//
-	// Delete block list by entry id.
+	// Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30524,7 +29982,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAllowListWithResponse Get grid ips allow list
 	//
-	// Obtain grid allow list.
+	// Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30533,7 +29991,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridBlockListWithResponse Get grid IPS block list
 	//
-	// Obtain the grid IPS block list.
+	// Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30542,12 +30000,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSignatureWithResponse Get signature list
 	//
+	// Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature (the `GetGridSignature` operationId).
 	GetGridSignatureWithResponse(ctx context.Context, omadacId string, siteId string, params *GetGridSignatureParams, reqEditors ...RequestEditorFn) (*GetGridSignatureResponse, error)
 
 	// DeleteSignatureWithResponse Delete signature
+	//
+	// Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30556,12 +30018,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySignatureWithBodyWithResponse Modify signature
 	//
+	// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} (the `ModifySignature` operationId).
 	ModifySignatureWithBodyWithResponse(ctx context.Context, omadacId string, siteId string, signId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifySignatureResponse, error)
 
 	// ModifySignatureWithResponse Modify signature
+	//
+	// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30570,7 +30036,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWidsConfigWithResponse Get wireless IDS config
 	//
-	// Get wireless IDS config.
+	// Get wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30579,7 +30045,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWidsConfigWithBodyWithResponse Modify wireless IDS config
 	//
-	// Modify wireless IDS config.
+	// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30588,7 +30054,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWidsConfigWithResponse Modify wireless IDS config
 	//
-	// Modify wireless IDS config.
+	// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30597,7 +30063,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWipsConfigWithResponse Get wireless IPS config
 	//
-	// Get wireless IPS config.
+	// Get wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30606,7 +30072,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWipsConfigWithBodyWithResponse Modify wireless IPS config
 	//
-	// Modify wireless IPS config.
+	// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30615,7 +30081,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWipsConfigWithResponse Modify wireless IPS config
 	//
-	// Modify wireless IPS config.
+	// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30624,7 +30090,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSessionLimitWithResponse Get session limit
 	//
-	// Get session limit.
+	// Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30633,7 +30099,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySessionLimitWithBodyWithResponse Modify session limit
 	//
-	// Modify session limit.
+	// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30642,7 +30108,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySessionLimitWithResponse Modify session limit
 	//
-	// Modify session limit.
+	// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30651,7 +30117,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridSessionLimitRuleWithResponse Get session limit rule list
 	//
-	// Get session limit rule list.
+	// Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30660,7 +30126,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySessionLimitRuleIndexWithBodyWithResponse Modify session limit rule index
 	//
-	// Modify session limit rule index.
+	// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30669,7 +30135,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySessionLimitRuleIndexWithResponse Modify session limit rule index
 	//
-	// Modify session limit rule index.
+	// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30678,7 +30144,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSessionLimitRuleWithBodyWithResponse Create session limit rule
 	//
-	// Create session limit rule.
+	// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30687,7 +30153,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSessionLimitRuleWithResponse Create session limit rule
 	//
-	// Create session limit rule.
+	// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30696,7 +30162,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSessionLimitRuleWithResponse Delete session limit rule
 	//
-	// Delete session limit rule.
+	// Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30705,7 +30171,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySessionLimitRuleWithBodyWithResponse Modify session limit rule
 	//
-	// Modify session limit rule.
+	// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30714,7 +30180,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifySessionLimitRuleWithResponse Modify session limit rule
 	//
-	// Modify session limit rule.
+	// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30723,7 +30189,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAccessControlWithResponse Get access control setting
 	//
-	// Get access control setting of the site with the given omadacId and siteId.
+	// Get access control setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30732,7 +30198,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAccessControlWithBodyWithResponse Modify access control setting
 	//
-	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30741,25 +30207,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAccessControlWithResponse Modify access control setting
 	//
-	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/setting/access-control (the `ModifyAccessControl` operationId).
 	ModifyAccessControlWithResponse(ctx context.Context, omadacId string, siteId string, body ModifyAccessControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyAccessControlResponse, error)
 
-	// GetAutoFreeAuthPolicyWithResponse Get automatically generated free auth policy items
-	//
-	// Get automatically generated free auth policy items of the site with the given omadacId and siteId.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicy` operationId).
-	GetAutoFreeAuthPolicyWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetAutoFreeAuthPolicyResponse, error)
-
 	// ClearDpiDataWithBodyWithResponse Clear DPI data
 	//
-	// Clear all DPI data.
+	// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30768,7 +30225,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearDpiDataWithResponse Clear DPI data
 	//
-	// Clear all DPI data.
+	// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30777,7 +30234,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTrafficListWithBodyWithResponse Get clients traffic list
 	//
-	// Get clients traffic list.
+	// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30786,7 +30243,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientTrafficListWithResponse Get clients traffic list
 	//
-	// Get clients traffic list.
+	// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30795,7 +30252,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleIndexWithBodyWithResponse Modify URL filtering rule index
 	//
-	// Modify URL filtering rule index.
+	// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30804,7 +30261,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleIndexWithResponse Modify URL filtering rule index
 	//
-	// Modify URL filtering rule index.
+	// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30813,7 +30270,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUrlFilteringRuleWithBodyWithResponse Create URL filtering rule
 	//
-	// Create URL filtering rule.
+	// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30822,7 +30279,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUrlFilteringRuleWithResponse Create URL filtering rule
 	//
-	// Create URL filtering rule.
+	// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30831,7 +30288,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCategoryWithResponse Get Category
 	//
-	// Get Category.
+	// Get Category.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30840,7 +30297,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridEapRuleWithResponse Get URL filtering rule list for eap
 	//
-	// Get URL filtering rule list for eap.
+	// Get URL filtering rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30849,7 +30306,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridGatewayRuleWithResponse Get URL filtering rule list for gateway
 	//
-	// Get URL filtering rule list for gateway.
+	// Get URL filtering rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30858,7 +30315,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUrlFilterGeneralWithResponse Get Content Filter Global
 	//
-	// Get Content Filter Global.
+	// Get Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30867,7 +30324,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilterGeneralWithBodyWithResponse Edit Content Filter Global
 	//
-	// Edit Content Filter Global.
+	// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30876,7 +30333,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilterGeneralWithResponse Edit Content Filter Global
 	//
-	// Edit Content Filter Global.
+	// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30885,7 +30342,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteUrlFilteringRuleWithResponse Delete URL filtering rule
 	//
-	// Delete URL filtering rule.
+	// Delete URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30894,7 +30351,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleWithBodyWithResponse Modify URL filtering rule
 	//
-	// Modify URL filtering rule.
+	// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30903,7 +30360,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleWithResponse Modify URL filtering rule
 	//
-	// Modify URL filtering rule.
+	// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30912,7 +30369,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEapAclListTemplateWithResponse Get eap ACL template list
 	//
-	// Get eap ACL template list.
+	// Get eap ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30921,7 +30378,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateEapAclTemplateWithBodyWithResponse Create new eap template ACL
 	//
-	// Create new eap template ACL.
+	// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30930,7 +30387,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateEapAclTemplateWithResponse Create new eap template ACL
 	//
-	// Create new eap template ACL.
+	// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30939,7 +30396,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyEapAclTemplateWithBodyWithResponse Modify an EAP template ACL
 	//
-	// Modify an EAP template ACL.
+	// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30948,7 +30405,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyEapAclTemplateWithResponse Modify an EAP template ACL
 	//
-	// Modify an EAP template ACL.
+	// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30957,7 +30414,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAclIndexTemplateWithBodyWithResponse Modify ACL template Index
 	//
-	// Modify ACL template Index.
+	// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30966,7 +30423,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAclIndexTemplateWithResponse Modify ACL template Index
 	//
-	// Modify ACL template Index.
+	// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30975,7 +30432,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOsgAclListTemplateWithResponse Get gateway ACL template list
 	//
-	// Get gateway ACL template list.
+	// Get gateway ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30984,7 +30441,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOsgAclTemplateWithBodyWithResponse Create new gateway template ACL
 	//
-	// Create new gateway template ACL.
+	// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -30993,7 +30450,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateOsgAclTemplateWithResponse Create new gateway template ACL
 	//
-	// Create new gateway template ACL.
+	// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31002,7 +30459,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgAclTemplateWithBodyWithResponse Modify a gateway template ACL
 	//
-	// Modify a gateway template ACL.
+	// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31011,7 +30468,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgAclTemplateWithResponse Modify a gateway template ACL
 	//
-	// Modify a gateway template ACL.
+	// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31020,12 +30477,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAclConfigTypeSettingTemplateWithResponse Get gateway ACL config mode template
 	//
+	// Get gateway ACL config mode template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `GetAclConfigTypeSettingTemplate` operationId).
 	GetAclConfigTypeSettingTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetAclConfigTypeSettingTemplateResponse, error)
 
 	// ModifyAclConfigTypeSettingTemplateWithBodyWithResponse Modify gateway ACL config template mode
+	//
+	// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31034,6 +30495,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAclConfigTypeSettingTemplateWithResponse Modify gateway ACL config template mode
 	//
+	// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `ModifyAclConfigTypeSettingTemplate` operationId).
@@ -31041,7 +30504,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOsgCustomAclListTemplateWithResponse Get osg custom ACL template
 	//
-	// Get osg custom ACL template.
+	// Get osg custom ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31050,7 +30513,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOsgCustomAclsTemplateWithBodyWithResponse Update osg custom ACL templates
 	//
-	// Update osg custom ACL templates.
+	// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31059,7 +30522,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOsgCustomAclsTemplateWithResponse Update osg custom ACL templates
 	//
-	// Update osg custom ACL templates.
+	// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31068,12 +30531,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyOsgCustomAclIndexTemplateWithBodyWithResponse Modify gateway custom ACL template index
 	//
+	// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndexTemplate` operationId).
 	ModifyOsgCustomAclIndexTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyOsgCustomAclIndexTemplateResponse, error)
 
 	// ModifyOsgCustomAclIndexTemplateWithResponse Modify gateway custom ACL template index
+	//
+	// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31082,7 +30549,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAclTemplateWithResponse Delete Gateway/AP ACL template
 	//
-	// Delete Gateway/AP ACL template.
+	// Delete Gateway/AP ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31091,7 +30558,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApplicationsTemplateWithResponse Get application list
 	//
-	// Get application list.
+	// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31100,7 +30567,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFamiliesTemplateWithResponse Get family list
 	//
-	// Get family list.
+	// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31109,7 +30576,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFiltersTemplateWithResponse Get filter list
 	//
-	// Get filter list.
+	// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31118,7 +30585,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddFilterTemplateWithBodyWithResponse Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31127,7 +30594,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddFilterTemplateWithResponse Create new filter
 	//
-	// Create new filter.
+	// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31136,7 +30603,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteFiltersTemplateWithResponse Delete an existing filter
 	//
-	// Delete an existing filter.
+	// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31145,7 +30612,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditFiltersTemplateWithBodyWithResponse Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31154,7 +30621,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditFiltersTemplateWithResponse Modify an existing filter
 	//
-	// Modify an existing filter.
+	// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31163,7 +30630,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAssignRestrictionsTemplateWithResponse Get application control assigned restriction list
 	//
-	// Get application control assigned restriction list with the given omadacId, siteId.
+	// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31172,7 +30639,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddAssignRestrictionTemplateWithBodyWithResponse Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31181,7 +30648,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddAssignRestrictionTemplateWithResponse Create new restriction assigned to lan network
 	//
-	// Create new restriction assigned to lan network.
+	// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31190,7 +30657,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAssignRestrictionsTemplateWithResponse Delete an existing restriction
 	//
-	// Delete an existing restriction.
+	// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31199,7 +30666,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditAssignRestrictionsTemplateWithBodyWithResponse Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31208,7 +30675,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditAssignRestrictionsTemplateWithResponse Modify an existing restriction
 	//
-	// Modify an existing restriction.
+	// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31217,7 +30684,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRulesTemplateWithResponse Get rule list
 	//
-	// Get rule list.
+	// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31226,7 +30693,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddRuleTemplateWithBodyWithResponse Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31235,7 +30702,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddRuleTemplateWithResponse Create new rule
 	//
-	// Create new rule.
+	// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31244,7 +30711,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteRulesTemplateWithResponse Delete an existing rule
 	//
-	// Delete an existing rule.
+	// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31253,7 +30720,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditRulesTemplateWithBodyWithResponse Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31262,7 +30729,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditRulesTemplateWithResponse Modify an existing rule
 	//
-	// Modify an existing rule.
+	// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31271,7 +30738,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApplicationControlStatusTemplateWithResponse Get application control general settings
 	//
-	// Get application control general settings with the given omadacId, siteId.
+	// Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31280,7 +30747,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditApplicationControlStatusTemplateWithBodyWithResponse Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31289,7 +30756,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditApplicationControlStatusTemplateWithResponse Modify application control general settings
 	//
-	// Modify application control general settings.
+	// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31298,7 +30765,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAttackDefenseSettingTemplateWithResponse Get attack and defense template setting
 	//
-	// Get attack and defense template setting.
+	// Get attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31307,7 +30774,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAttackDefenseSettingTemplateWithBodyWithResponse Modify attack and defense template setting
 	//
-	// Modify attack and defense template setting.
+	// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31316,7 +30783,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAttackDefenseSettingTemplateWithResponse Modify attack and defense template setting
 	//
-	// Modify attack and defense template setting.
+	// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31325,7 +30792,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetAttackDefenseSettingTemplateWithResponse Reset attack and defense template setting
 	//
-	// Reset attack and defense template setting.
+	// Reset attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31334,7 +30801,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBandwidthCtrlTemplateWithResponse Get bandwidth control template
 	//
-	// Get bandwidth control template.
+	// Get bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31343,7 +30810,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlTemplateWithBodyWithResponse Modify bandwidth control template
 	//
-	// Modify bandwidth control template.
+	// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31352,7 +30819,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlTemplateWithResponse Modify bandwidth control template
 	//
-	// Modify bandwidth control template.
+	// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31361,7 +30828,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridBandwidthCtrlRuleTemplateWithResponse Get bandwidth control template rule list
 	//
-	// Get bandwidth control template rule list.
+	// Get bandwidth control template rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31370,7 +30837,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleIndexTemplateWithBodyWithResponse Modify bandwidth control template rule index
 	//
-	// Modify bandwidth control template rule index.
+	// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31379,7 +30846,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleIndexTemplateWithResponse Modify bandwidth control template rule index
 	//
-	// Modify bandwidth control template rule index.
+	// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31388,7 +30855,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBandwidthCtrlRuleTemplateWithBodyWithResponse Create bandwidth control template rule
 	//
-	// Create bandwidth control template rule.
+	// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31397,7 +30864,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateBandwidthCtrlRuleTemplateWithResponse Create bandwidth control template rule
 	//
-	// Create bandwidth control template rule.
+	// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31406,7 +30873,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteBandwidthCtrlRuleTemplateWithResponse Delete bandwidth control template rule
 	//
-	// Delete bandwidth control template rule.
+	// Delete bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31415,7 +30882,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleTemplateWithBodyWithResponse Modify bandwidth control template rule
 	//
-	// Modify bandwidth control template rule.
+	// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31424,7 +30891,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyBandwidthCtrlRuleTemplateWithResponse Modify bandwidth control template rule
 	//
-	// Modify bandwidth control template rule.
+	// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31433,7 +30900,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetFirewallSettingTemplateWithResponse Get firewall template setting
 	//
-	// Get firewall template setting.
+	// Get firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31442,7 +30909,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyFirewallSettingTemplateWithBodyWithResponse Modify firewall template setting
 	//
-	// Modify firewall template setting.
+	// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31451,7 +30918,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyFirewallSettingTemplateWithResponse Modify firewall template setting
 	//
-	// Modify firewall template setting.
+	// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31460,7 +30927,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetFirewallSettingTemplateWithResponse Reset firewall template setting
 	//
-	// Reset firewall template setting.
+	// Reset firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31469,7 +30936,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateGridAllowListWithResponse Get site template grid ips allow list
 	//
-	// Obtain site template grid allow list.
+	// Obtain site template grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31478,7 +30945,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIpMacBindingGeneralSettingTemplateWithResponse Get IP-MAC binding template general setting
 	//
-	// Get IP-MAC binding template general setting.
+	// Get IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31487,7 +30954,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingGeneralSettingTemplateWithBodyWithResponse Modify IP-MAC binding template general setting
 	//
-	// Modify IP-MAC binding template general setting.
+	// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31496,7 +30963,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingGeneralSettingTemplateWithResponse Modify IP-MAC binding template general setting
 	//
-	// Modify IP-MAC binding template general setting.
+	// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31505,7 +30972,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridIpMacBindingTemplateWithResponse Get IP-MAC binding template list
 	//
-	// Get IP-MAC binding template list.
+	// Get IP-MAC binding template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31514,7 +30981,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIpMacBindingTemplateWithBodyWithResponse Create IP-MAC binding template
 	//
-	// Create IP-MAC binding template.
+	// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31523,7 +30990,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIpMacBindingTemplateWithResponse Create IP-MAC binding template
 	//
-	// Create IP-MAC binding template.
+	// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31532,7 +30999,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIpMacBindingsTemplateWithBodyWithResponse Batch delete IP-MAC bindings template
 	//
-	// Batch delete IP-MAC bindings template.
+	// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31541,7 +31008,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchDeleteIpMacBindingsTemplateWithResponse Batch delete IP-MAC bindings template
 	//
-	// Batch delete IP-MAC bindings template.
+	// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31550,7 +31017,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIpMacBindingTemplateWithResponse Delete IP-MAC binding template
 	//
-	// Delete IP-MAC binding template.
+	// Delete IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31559,7 +31026,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingTemplateWithBodyWithResponse Modify IP-MAC binding template
 	//
-	// Modify IP-MAC binding template.
+	// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31568,7 +31035,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpMacBindingTemplateWithResponse Modify IP-MAC binding template
 	//
-	// Modify IP-MAC binding template.
+	// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31577,7 +31044,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMacFilteringGeneralSettingTemplateWithResponse Get MAC filtering template general setting
 	//
-	// Get MAC filtering template general setting.
+	// Get MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31586,7 +31053,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringGeneralSettingTemplateWithBodyWithResponse Modify MAC filtering template general setting
 	//
-	// Modify MAC filtering template general setting.
+	// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31595,7 +31062,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringGeneralSettingTemplateWithResponse Modify MAC filtering template general setting
 	//
-	// Modify MAC filtering template general setting.
+	// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31604,7 +31071,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMacFilteringTemplateWithBodyWithResponse Create MAC filtering template
 	//
-	// Create MAC filtering template.
+	// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31613,7 +31080,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMacFilteringTemplateWithResponse Create MAC filtering template
 	//
-	// Create MAC filtering template.
+	// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31622,7 +31089,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridAllowMacFilteringTemplateWithResponse Get allow MAC filtering template list
 	//
-	// Get allow MAC filtering template list.
+	// Get allow MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31631,7 +31098,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridDenyMacFilteringTemplateWithResponse Get deny MAC filtering template list
 	//
-	// Get deny MAC filtering template list.
+	// Get deny MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31640,7 +31107,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMacFilteringTemplateWithResponse Delete MAC filtering template
 	//
-	// Delete MAC filtering template.
+	// Delete MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31649,7 +31116,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringTemplateWithBodyWithResponse Modify MAC filtering template
 	//
-	// Modify MAC filtering template.
+	// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31658,7 +31125,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMacFilteringTemplateWithResponse Modify MAC filtering template
 	//
-	// Modify MAC filtering template.
+	// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31667,12 +31134,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetIpsTemplateConfigWithResponse Get site template IDS/IPS config
 	//
+	// Get site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `GetIpsTemplateConfig` operationId).
 	GetIpsTemplateConfigWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetIpsTemplateConfigResponse, error)
 
 	// ModifyIpsTemplateConfigWithBodyWithResponse Modify site template IDS/IPS config
+	//
+	// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31681,6 +31152,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIpsTemplateConfigWithResponse Modify site template IDS/IPS config
 	//
+	// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `ModifyIpsTemplateConfig` operationId).
@@ -31688,7 +31161,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditTemplateAllowListWithBodyWithResponse Edit site template's allow list
 	//
-	// Modify site template's allow list entry.
+	// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31697,7 +31170,7 @@ type ClientWithResponsesInterface interface {
 
 	// EditTemplateAllowListWithResponse Edit site template's allow list
 	//
-	// Modify site template's allow list entry.
+	// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31706,7 +31179,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateAllowListWithBodyWithResponse Create site template's allow list
 	//
-	// Create site template's allow list.
+	// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31715,7 +31188,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateAllowListWithResponse Create site template's allow list
 	//
-	// Create site template's allow list.
+	// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31724,7 +31197,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTemplateAllowListWithResponse Delete template allow list
 	//
-	// Delete template allow List by entry id.
+	// Delete template allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31733,12 +31206,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetWidsConfigTemplateWithResponse Get wireless IDS config template
 	//
+	// Get wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `GetWidsConfigTemplate` operationId).
 	GetWidsConfigTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetWidsConfigTemplateResponse, error)
 
 	// ModifyWidsConfigTemplateWithBodyWithResponse Modify wireless IDS config template
+	//
+	// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31747,12 +31224,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWidsConfigTemplateWithResponse Modify wireless IDS config template
 	//
+	// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `ModifyWidsConfigTemplate` operationId).
 	ModifyWidsConfigTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body ModifyWidsConfigTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyWidsConfigTemplateResponse, error)
 
 	// GetWipsConfigTemplateWithResponse Get wireless IPS config template
+	//
+	// Get wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31761,12 +31242,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWipsConfigTemplateWithBodyWithResponse Modify wireless IPS config template
 	//
+	// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ips (the `ModifyWipsConfigTemplate` operationId).
 	ModifyWipsConfigTemplateWithBodyWithResponse(ctx context.Context, omadacId string, siteTemplateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyWipsConfigTemplateResponse, error)
 
 	// ModifyWipsConfigTemplateWithResponse Modify wireless IPS config template
+	//
+	// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31775,7 +31260,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateSessionLimitWithResponse Get site template's session limit
 	//
-	// Get site template's session limit.
+	// Get site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31784,7 +31269,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateSessionLimitWithBodyWithResponse Modify site template's session limit
 	//
-	// Modify site template's session limit.
+	// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31793,7 +31278,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateSessionLimitWithResponse Modify site template's session limit
 	//
-	// Modify site template's session limit.
+	// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31802,7 +31287,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTemplateGridSessionLimitRuleWithResponse Get site template's session limit rule list
 	//
-	// Get site template's session limit rule list.
+	// Get site template's session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31811,7 +31296,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateSessionLimitRuleIndexWithBodyWithResponse Modify site template's session limit rule index
 	//
-	// Modify site template's session limit rule index.
+	// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31820,7 +31305,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateSessionLimitRuleIndexWithResponse Modify site template's session limit rule index
 	//
-	// Modify site template's session limit rule index.
+	// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31829,7 +31314,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateSessionLimitRuleWithBodyWithResponse Create site template's session limit rule
 	//
-	// Create site template's session limit rule.
+	// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31838,7 +31323,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateSessionLimitRuleWithResponse Create site template's session limit rule
 	//
-	// Create site template's session limit rule.
+	// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31847,7 +31332,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteTemplateSessionLimitRuleWithResponse Delete site template's session limit rule
 	//
-	// Delete site template's session limit rule.
+	// Delete site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31856,7 +31341,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateSessionLimitRuleWithBodyWithResponse Modify site template's session limit rule
 	//
-	// Modify site template's session limit rule.
+	// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31865,7 +31350,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyTemplateSessionLimitRuleWithResponse Modify site template's session limit rule
 	//
-	// Modify site template's session limit rule.
+	// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31874,7 +31359,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAccessControlTemplateWithResponse Get access control setting template
 	//
-	// Get access control setting template with the given omadacId and siteTemplateId.
+	// Get access control setting template with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31883,7 +31368,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAccessControlTemplateWithBodyWithResponse Modify access control setting template
 	//
-	// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31892,25 +31377,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAccessControlTemplateWithResponse Modify access control setting template
 	//
-	// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+	// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/access-control (the `ModifyAccessControlTemplate` operationId).
 	ModifyAccessControlTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, body ModifyAccessControlTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyAccessControlTemplateResponse, error)
 
-	// GetAutoFreeAuthPolicyTemplateWithResponse Get automatically generated free auth policy template items
-	//
-	// Get automatically generated free auth policy template items with the given omadacId and siteTemplateId.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicyTemplate` operationId).
-	GetAutoFreeAuthPolicyTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetAutoFreeAuthPolicyTemplateResponse, error)
-
 	// ModifyUrlFilteringRuleIndexTemplateWithBodyWithResponse Modify URL filtering template rule index
 	//
-	// Modify URL filtering template rule index.
+	// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31919,7 +31395,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleIndexTemplateWithResponse Modify URL filtering template rule index
 	//
-	// Modify URL filtering template rule index.
+	// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31928,7 +31404,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUrlFilteringRuleTemplateWithBodyWithResponse Create URL filtering template rule
 	//
-	// Create URL filtering template rule.
+	// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31937,7 +31413,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateUrlFilteringRuleTemplateWithResponse Create URL filtering template rule
 	//
-	// Create URL filtering template rule.
+	// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31946,7 +31422,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridEapRuleTemplateWithResponse Get URL filtering template rule list for eap
 	//
-	// Get URL filtering template rule list for eap.
+	// Get URL filtering template rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31955,7 +31431,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridGatewayRuleTemplateWithResponse Get URL filtering template rule list for gateway
 	//
-	// Get URL filtering template rule list for gateway.
+	// Get URL filtering template rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31964,7 +31440,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteUrlFilteringRuleTemplateWithResponse Delete URL filtering template rule
 	//
-	// Delete URL filtering template rule.
+	// Delete URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31973,7 +31449,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleTemplateWithBodyWithResponse Modify URL filtering template rule
 	//
-	// Modify URL filtering template rule.
+	// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31982,114 +31458,12 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUrlFilteringRuleTemplateWithResponse Modify URL filtering template rule
 	//
-	// Modify URL filtering template rule.
+	// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/url-filters/{ruleId} (the `ModifyUrlFilteringRuleTemplate` operationId).
 	ModifyUrlFilteringRuleTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, ruleId string, body ModifyUrlFilteringRuleTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyUrlFilteringRuleTemplateResponse, error)
-}
-
-type GetUpgradeableDevicesStatOnMspResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetUpgradeableDevicesStatOnMspResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetUpgradeableDevicesStatOnMspResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetUpgradeableDevicesStatOnMspResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetUpgradeableDevicesStatOnMspResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetUpgradeableGridDevicesOnMspResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetUpgradeableGridDevicesOnMspResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetUpgradeableGridDevicesOnMspResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetUpgradeableGridDevicesOnMspResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetUpgradeableGridDevicesOnMspResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetUpgradeableDevicesStatOnOmadaResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetUpgradeableDevicesStatOnOmadaResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetUpgradeableDevicesStatOnOmadaResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetUpgradeableDevicesStatOnOmadaResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetUpgradeableDevicesStatOnOmadaResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
 }
 
 type ExportOsgCustomAclResponse struct {
@@ -32154,40 +31528,6 @@ func (r ExportOsgCustomAclTemplateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ExportOsgCustomAclTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetUpgradeableGridDevicesOnOmadaResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetUpgradeableGridDevicesOnOmadaResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetUpgradeableGridDevicesOnOmadaResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetUpgradeableGridDevicesOnOmadaResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetUpgradeableGridDevicesOnOmadaResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -35186,40 +34526,6 @@ func (r GetDefaultFirewallConfigResponse) ContentType() string {
 	return ""
 }
 
-type GetUpgradeableGridDevicesOnSiteResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetUpgradeableGridDevicesOnSiteResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetUpgradeableGridDevicesOnSiteResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetUpgradeableGridDevicesOnSiteResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetUpgradeableGridDevicesOnSiteResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetIpMacBindingGeneralSettingResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -36710,40 +36016,6 @@ func (r ModifyAccessControlResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ModifyAccessControlResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAutoFreeAuthPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAutoFreeAuthPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAutoFreeAuthPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAutoFreeAuthPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAutoFreeAuthPolicyResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -39674,40 +38946,6 @@ func (r ModifyAccessControlTemplateResponse) ContentType() string {
 	return ""
 }
 
-type GetAutoFreeAuthPolicyTemplateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAutoFreeAuthPolicyTemplateResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAutoFreeAuthPolicyTemplateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAutoFreeAuthPolicyTemplateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAutoFreeAuthPolicyTemplateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ModifyUrlFilteringRuleIndexTemplateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -39912,52 +39150,9 @@ func (r ModifyUrlFilteringRuleTemplateResponse) ContentType() string {
 	return ""
 }
 
-// GetUpgradeableDevicesStatOnMspWithResponse Get upgradeable device statistics on msp view
-//
-// Get upgradeable device statistics on msp view.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnMsp` operationId).
-func (c *ClientWithResponses) GetUpgradeableDevicesStatOnMspWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetUpgradeableDevicesStatOnMspResponse, error) {
-	rsp, err := c.GetUpgradeableDevicesStatOnMsp(ctx, mspId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetUpgradeableDevicesStatOnMspResponse(rsp)
-}
-
-// GetUpgradeableGridDevicesOnMspWithResponse Get upgradeable devices on msp view
-//
-// Get upgradeable devices on msp view.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnMsp` operationId).
-func (c *ClientWithResponses) GetUpgradeableGridDevicesOnMspWithResponse(ctx context.Context, mspId string, params *GetUpgradeableGridDevicesOnMspParams, reqEditors ...RequestEditorFn) (*GetUpgradeableGridDevicesOnMspResponse, error) {
-	rsp, err := c.GetUpgradeableGridDevicesOnMsp(ctx, mspId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetUpgradeableGridDevicesOnMspResponse(rsp)
-}
-
-// GetUpgradeableDevicesStatOnOmadaWithResponse Get upgradeable device statistics on global view
-//
-// Get upgradeable device statistics on global view.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/devices/upgradeable/stat (the `GetUpgradeableDevicesStatOnOmada` operationId).
-func (c *ClientWithResponses) GetUpgradeableDevicesStatOnOmadaWithResponse(ctx context.Context, omadacId string, reqEditors ...RequestEditorFn) (*GetUpgradeableDevicesStatOnOmadaResponse, error) {
-	rsp, err := c.GetUpgradeableDevicesStatOnOmada(ctx, omadacId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetUpgradeableDevicesStatOnOmadaResponse(rsp)
-}
-
 // ExportOsgCustomAclWithResponse Export gateway custom ACL rules
+//
+// Export gateway custom ACL rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -39972,6 +39167,8 @@ func (c *ClientWithResponses) ExportOsgCustomAclWithResponse(ctx context.Context
 
 // ExportOsgCustomAclTemplateWithResponse Export gateway custom ACL template rules
 //
+// Export gateway custom ACL template rules<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/files/sitetemplates/{siteTemplateId}/acls/export (the `ExportOsgCustomAclTemplate` operationId).
@@ -39983,24 +39180,9 @@ func (c *ClientWithResponses) ExportOsgCustomAclTemplateWithResponse(ctx context
 	return ParseExportOsgCustomAclTemplateResponse(rsp)
 }
 
-// GetUpgradeableGridDevicesOnOmadaWithResponse Get upgradeable devices on global view
-//
-// Get upgradeable devices on global view.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnOmada` operationId).
-func (c *ClientWithResponses) GetUpgradeableGridDevicesOnOmadaWithResponse(ctx context.Context, omadacId string, params *GetUpgradeableGridDevicesOnOmadaParams, reqEditors ...RequestEditorFn) (*GetUpgradeableGridDevicesOnOmadaResponse, error) {
-	rsp, err := c.GetUpgradeableGridDevicesOnOmada(ctx, omadacId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetUpgradeableGridDevicesOnOmadaResponse(rsp)
-}
-
 // DeleteGlobalThreatListWithBodyWithResponse Delete Global Threat List
 //
-// Delete archived threats in batches.
+// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40015,7 +39197,7 @@ func (c *ClientWithResponses) DeleteGlobalThreatListWithBodyWithResponse(ctx con
 
 // DeleteGlobalThreatListWithResponse Delete Global Threat List
 //
-// Delete archived threats in batches.
+// Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40030,7 +39212,7 @@ func (c *ClientWithResponses) DeleteGlobalThreatListWithResponse(ctx context.Con
 
 // OperateGlobalThreatsWithBodyWithResponse Operate Global Threats
 //
-// Perform operations on threats in batches.
+// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40045,7 +39227,7 @@ func (c *ClientWithResponses) OperateGlobalThreatsWithBodyWithResponse(ctx conte
 
 // OperateGlobalThreatsWithResponse Operate Global Threats
 //
-// Perform operations on threats in batches.
+// Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40060,6 +39242,8 @@ func (c *ClientWithResponses) OperateGlobalThreatsWithResponse(ctx context.Conte
 
 // DelBlockedCountryWithBodyWithResponse Delete blocked countries.
 //
+// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/security/blocked-country (the `DelBlockedCountry` operationId).
@@ -40072,6 +39256,8 @@ func (c *ClientWithResponses) DelBlockedCountryWithBodyWithResponse(ctx context.
 }
 
 // DelBlockedCountryWithResponse Delete blocked countries.
+//
+// Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40086,7 +39272,7 @@ func (c *ClientWithResponses) DelBlockedCountryWithResponse(ctx context.Context,
 
 // GetBlockedCountriesWithBodyWithResponse Get Blocked Countries
 //
-// Get the list of blocked countries.
+// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40101,7 +39287,7 @@ func (c *ClientWithResponses) GetBlockedCountriesWithBodyWithResponse(ctx contex
 
 // GetBlockedCountriesWithResponse Get Blocked Countries
 //
-// Get the list of blocked countries.
+// Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40116,7 +39302,7 @@ func (c *ClientWithResponses) GetBlockedCountriesWithResponse(ctx context.Contex
 
 // AddBlockedCountryWithBodyWithResponse Add Blocked Country
 //
-// Add blocked countries to list.
+// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40131,7 +39317,7 @@ func (c *ClientWithResponses) AddBlockedCountryWithBodyWithResponse(ctx context.
 
 // AddBlockedCountryWithResponse Add Blocked Country
 //
-// Add blocked countries to list.
+// Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40146,7 +39332,7 @@ func (c *ClientWithResponses) AddBlockedCountryWithResponse(ctx context.Context,
 
 // GetGlobalThreatListWithResponse Get Global Threat List
 //
-// Get the global view threat management list.
+// Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40161,7 +39347,7 @@ func (c *ClientWithResponses) GetGlobalThreatListWithResponse(ctx context.Contex
 
 // GetThreatCountWithResponse Get Threat Count
 //
-// Get the global view of the number of threats by severity level.
+// Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40176,7 +39362,7 @@ func (c *ClientWithResponses) GetThreatCountWithResponse(ctx context.Context, om
 
 // GetGlobalTopThreatListWithResponse Get Global Top Threat List
 //
-// Get the number of threats in the global view top5.
+// Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40191,7 +39377,7 @@ func (c *ClientWithResponses) GetGlobalTopThreatListWithResponse(ctx context.Con
 
 // GetGlobalThreatMapWithBodyWithResponse Get Global Threat Map
 //
-// Get the data for the initial page of the threat map.
+// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40206,7 +39392,7 @@ func (c *ClientWithResponses) GetGlobalThreatMapWithBodyWithResponse(ctx context
 
 // GetGlobalThreatMapWithResponse Get Global Threat Map
 //
-// Get the data for the initial page of the threat map.
+// Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40221,7 +39407,7 @@ func (c *ClientWithResponses) GetGlobalThreatMapWithResponse(ctx context.Context
 
 // GetGlobalCategoryWithBodyWithResponse Get Global Category
 //
-// The number of threats to attack countries is displayed in categories.
+// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40236,7 +39422,7 @@ func (c *ClientWithResponses) GetGlobalCategoryWithBodyWithResponse(ctx context.
 
 // GetGlobalCategoryWithResponse Get Global Category
 //
-// The number of threats to attack countries is displayed in categories.
+// The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40251,7 +39437,7 @@ func (c *ClientWithResponses) GetGlobalCategoryWithResponse(ctx context.Context,
 
 // GetCountryThreatsWithBodyWithResponse Get Country Threats
 //
-// Get threats from individual countries.
+// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40266,7 +39452,7 @@ func (c *ClientWithResponses) GetCountryThreatsWithBodyWithResponse(ctx context.
 
 // GetCountryThreatsWithResponse Get Country Threats
 //
-// Get threats from individual countries.
+// Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40281,7 +39467,7 @@ func (c *ClientWithResponses) GetCountryThreatsWithResponse(ctx context.Context,
 
 // GetEapAclListWithResponse Get EAP ACL list
 //
-// Get EAP ACL list.
+// Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40296,7 +39482,7 @@ func (c *ClientWithResponses) GetEapAclListWithResponse(ctx context.Context, oma
 
 // CreateEapAclWithBodyWithResponse Create new EAP ACL
 //
-// Create new EAP ACL.
+// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40311,7 +39497,7 @@ func (c *ClientWithResponses) CreateEapAclWithBodyWithResponse(ctx context.Conte
 
 // CreateEapAclWithResponse Create new EAP ACL
 //
-// Create new EAP ACL.
+// Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40326,7 +39512,7 @@ func (c *ClientWithResponses) CreateEapAclWithResponse(ctx context.Context, omad
 
 // ModifyEapAclWithBodyWithResponse Modify an  EAP ACL
 //
-// Modify an EAP ACL.
+// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40341,7 +39527,7 @@ func (c *ClientWithResponses) ModifyEapAclWithBodyWithResponse(ctx context.Conte
 
 // ModifyEapAclWithResponse Modify an  EAP ACL
 //
-// Modify an EAP ACL.
+// Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40356,6 +39542,8 @@ func (c *ClientWithResponses) ModifyEapAclWithResponse(ctx context.Context, omad
 
 // BatchDeleteOsgCustomAclsWithBodyWithResponse batch Delete Osg Custom Acls
 //
+// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-delete (the `BatchDeleteOsgCustomAcls` operationId).
@@ -40368,6 +39556,8 @@ func (c *ClientWithResponses) BatchDeleteOsgCustomAclsWithBodyWithResponse(ctx c
 }
 
 // BatchDeleteOsgCustomAclsWithResponse batch Delete Osg Custom Acls
+//
+// batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40382,6 +39572,8 @@ func (c *ClientWithResponses) BatchDeleteOsgCustomAclsWithResponse(ctx context.C
 
 // BatchEditOsgCustomAclStatusWithBodyWithResponse batch Edit Osg Custom Acls
 //
+// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-edit (the `BatchEditOsgCustomAclStatus` operationId).
@@ -40394,6 +39586,8 @@ func (c *ClientWithResponses) BatchEditOsgCustomAclStatusWithBodyWithResponse(ct
 }
 
 // BatchEditOsgCustomAclStatusWithResponse batch Edit Osg Custom Acls
+//
+// batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40408,7 +39602,7 @@ func (c *ClientWithResponses) BatchEditOsgCustomAclStatusWithResponse(ctx contex
 
 // ModifyAclIndexWithBodyWithResponse Modify ACL Index
 //
-// Modify ACL Index.
+// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40423,7 +39617,7 @@ func (c *ClientWithResponses) ModifyAclIndexWithBodyWithResponse(ctx context.Con
 
 // ModifyAclIndexWithResponse Modify ACL Index
 //
-// Modify ACL Index.
+// Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40438,7 +39632,7 @@ func (c *ClientWithResponses) ModifyAclIndexWithResponse(ctx context.Context, om
 
 // GetOsgAclListWithResponse Get gateway ACL list
 //
-// Get gateway ACL list.
+// Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40453,7 +39647,7 @@ func (c *ClientWithResponses) GetOsgAclListWithResponse(ctx context.Context, oma
 
 // CreateOsgAclWithBodyWithResponse Create new gateway ACL
 //
-// Create new gateway ACL.
+// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40468,7 +39662,7 @@ func (c *ClientWithResponses) CreateOsgAclWithBodyWithResponse(ctx context.Conte
 
 // CreateOsgAclWithResponse Create new gateway ACL
 //
-// Create new gateway ACL.
+// Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40483,6 +39677,8 @@ func (c *ClientWithResponses) CreateOsgAclWithResponse(ctx context.Context, omad
 
 // ClearOsgAclHitCountsWithResponse Clear gateway ACL hit counts
 //
+// Clear gateway ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/hit-counts (the `ClearOsgAclHitCounts` operationId).
@@ -40496,7 +39692,7 @@ func (c *ClientWithResponses) ClearOsgAclHitCountsWithResponse(ctx context.Conte
 
 // ModifyOsgAclWithBodyWithResponse Modify a gateway ACL
 //
-// Modify a gateway ACL.
+// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40511,7 +39707,7 @@ func (c *ClientWithResponses) ModifyOsgAclWithBodyWithResponse(ctx context.Conte
 
 // ModifyOsgAclWithResponse Modify a gateway ACL
 //
-// Modify a gateway ACL.
+// Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40526,6 +39722,8 @@ func (c *ClientWithResponses) ModifyOsgAclWithResponse(ctx context.Context, omad
 
 // GetAclConfigTypeSettingWithResponse Get gateway ACL config mode
 //
+// Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `GetAclConfigTypeSetting` operationId).
@@ -40538,6 +39736,8 @@ func (c *ClientWithResponses) GetAclConfigTypeSettingWithResponse(ctx context.Co
 }
 
 // ModifyAclConfigTypeSettingWithBodyWithResponse Modify gateway ACL config mode
+//
+// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40552,6 +39752,8 @@ func (c *ClientWithResponses) ModifyAclConfigTypeSettingWithBodyWithResponse(ctx
 
 // ModifyAclConfigTypeSettingWithResponse Modify gateway ACL config mode
 //
+// Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode (the `ModifyAclConfigTypeSetting` operationId).
@@ -40565,7 +39767,7 @@ func (c *ClientWithResponses) ModifyAclConfigTypeSettingWithResponse(ctx context
 
 // GetOsgCustomAclListWithResponse Get osg custom ACL
 //
-// Get osg custom ACL.
+// Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40580,7 +39782,7 @@ func (c *ClientWithResponses) GetOsgCustomAclListWithResponse(ctx context.Contex
 
 // UpdateOsgCustomAclsWithBodyWithResponse Update osg custom ACLs
 //
-// Update osg custom ACLs.
+// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40595,7 +39797,7 @@ func (c *ClientWithResponses) UpdateOsgCustomAclsWithBodyWithResponse(ctx contex
 
 // UpdateOsgCustomAclsWithResponse Update osg custom ACLs
 //
-// Update osg custom ACLs.
+// Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40610,6 +39812,8 @@ func (c *ClientWithResponses) UpdateOsgCustomAclsWithResponse(ctx context.Contex
 
 // ClearOsgHitCountsWithResponse Clear gateway custom ACL hit counts
 //
+// Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/hit-counts (the `ClearOsgHitCounts` operationId).
@@ -40622,6 +39826,8 @@ func (c *ClientWithResponses) ClearOsgHitCountsWithResponse(ctx context.Context,
 }
 
 // ModifyOsgCustomAclIndexWithBodyWithResponse Modify gateway custom ACL index
+//
+// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40636,6 +39842,8 @@ func (c *ClientWithResponses) ModifyOsgCustomAclIndexWithBodyWithResponse(ctx co
 
 // ModifyOsgCustomAclIndexWithResponse Modify gateway custom ACL index
 //
+// Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndex` operationId).
@@ -40649,7 +39857,7 @@ func (c *ClientWithResponses) ModifyOsgCustomAclIndexWithResponse(ctx context.Co
 
 // GetOswAclListWithResponse Get switch ACL list
 //
-// Get switch ACL list.
+// Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40664,7 +39872,7 @@ func (c *ClientWithResponses) GetOswAclListWithResponse(ctx context.Context, oma
 
 // CreateOswAclWithBodyWithResponse Create new switch ACL
 //
-// Create new switch ACL.
+// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40679,7 +39887,7 @@ func (c *ClientWithResponses) CreateOswAclWithBodyWithResponse(ctx context.Conte
 
 // CreateOswAclWithResponse Create new switch ACL
 //
-// Create new switch ACL.
+// Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40694,7 +39902,7 @@ func (c *ClientWithResponses) CreateOswAclWithResponse(ctx context.Context, omad
 
 // ModifyOswAclWithBodyWithResponse Modify a switch ACL
 //
-// Modify a switch ACL.
+// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40709,7 +39917,7 @@ func (c *ClientWithResponses) ModifyOswAclWithBodyWithResponse(ctx context.Conte
 
 // ModifyOswAclWithResponse Modify a switch ACL
 //
-// Modify a switch ACL.
+// Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40724,7 +39932,7 @@ func (c *ClientWithResponses) ModifyOswAclWithResponse(ctx context.Context, omad
 
 // DeleteAclWithResponse Delete ACL
 //
-// Delete ACL.
+// Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40739,7 +39947,7 @@ func (c *ClientWithResponses) DeleteAclWithResponse(ctx context.Context, omadacI
 
 // GetApplicationsWithResponse Get application list
 //
-// Get application list.
+// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40754,7 +39962,7 @@ func (c *ClientWithResponses) GetApplicationsWithResponse(ctx context.Context, o
 
 // GetFamiliesWithResponse Get family list
 //
-// Get family list.
+// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40769,7 +39977,7 @@ func (c *ClientWithResponses) GetFamiliesWithResponse(ctx context.Context, omada
 
 // GetFiltersWithResponse Get filter list
 //
-// Get filter list.
+// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40784,7 +39992,7 @@ func (c *ClientWithResponses) GetFiltersWithResponse(ctx context.Context, omadac
 
 // AddFilterWithBodyWithResponse Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40799,7 +40007,7 @@ func (c *ClientWithResponses) AddFilterWithBodyWithResponse(ctx context.Context,
 
 // AddFilterWithResponse Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40814,7 +40022,7 @@ func (c *ClientWithResponses) AddFilterWithResponse(ctx context.Context, omadacI
 
 // DeleteFiltersWithResponse Delete an existing filter
 //
-// Delete an existing filter.
+// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40829,7 +40037,7 @@ func (c *ClientWithResponses) DeleteFiltersWithResponse(ctx context.Context, oma
 
 // EditFiltersWithBodyWithResponse Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40844,7 +40052,7 @@ func (c *ClientWithResponses) EditFiltersWithBodyWithResponse(ctx context.Contex
 
 // EditFiltersWithResponse Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40859,7 +40067,7 @@ func (c *ClientWithResponses) EditFiltersWithResponse(ctx context.Context, omada
 
 // GetAssignRestrictionsWithResponse Get application control assigned restriction list
 //
-// Get application control assigned restriction list with the given omadacId, siteId.
+// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40874,7 +40082,7 @@ func (c *ClientWithResponses) GetAssignRestrictionsWithResponse(ctx context.Cont
 
 // AddAssignRestrictionWithBodyWithResponse Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40889,7 +40097,7 @@ func (c *ClientWithResponses) AddAssignRestrictionWithBodyWithResponse(ctx conte
 
 // AddAssignRestrictionWithResponse Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40904,7 +40112,7 @@ func (c *ClientWithResponses) AddAssignRestrictionWithResponse(ctx context.Conte
 
 // DeleteAssignRestrictionsWithResponse Delete an existing restriction
 //
-// Delete an existing restriction.
+// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40919,7 +40127,7 @@ func (c *ClientWithResponses) DeleteAssignRestrictionsWithResponse(ctx context.C
 
 // EditAssignRestrictionsWithBodyWithResponse Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40934,7 +40142,7 @@ func (c *ClientWithResponses) EditAssignRestrictionsWithBodyWithResponse(ctx con
 
 // EditAssignRestrictionsWithResponse Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40949,7 +40157,7 @@ func (c *ClientWithResponses) EditAssignRestrictionsWithResponse(ctx context.Con
 
 // GetRulesWithResponse Get rule list
 //
-// Get rule list.
+// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40964,7 +40172,7 @@ func (c *ClientWithResponses) GetRulesWithResponse(ctx context.Context, omadacId
 
 // AddRuleWithBodyWithResponse Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40979,7 +40187,7 @@ func (c *ClientWithResponses) AddRuleWithBodyWithResponse(ctx context.Context, o
 
 // AddRuleWithResponse Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -40994,7 +40202,7 @@ func (c *ClientWithResponses) AddRuleWithResponse(ctx context.Context, omadacId 
 
 // DeleteRulesWithResponse Delete an existing rule
 //
-// Delete an existing rule.
+// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41009,7 +40217,7 @@ func (c *ClientWithResponses) DeleteRulesWithResponse(ctx context.Context, omada
 
 // EditRuleWithBodyWithResponse Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41024,7 +40232,7 @@ func (c *ClientWithResponses) EditRuleWithBodyWithResponse(ctx context.Context, 
 
 // EditRuleWithResponse Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41039,7 +40247,7 @@ func (c *ClientWithResponses) EditRuleWithResponse(ctx context.Context, omadacId
 
 // GetApplicationControlStatusWithResponse Get application control general settings
 //
-// Get application control general settings with the given omadacId, siteId.
+// Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41054,7 +40262,7 @@ func (c *ClientWithResponses) GetApplicationControlStatusWithResponse(ctx contex
 
 // EditApplicationControlStatusWithBodyWithResponse Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41069,7 +40277,7 @@ func (c *ClientWithResponses) EditApplicationControlStatusWithBodyWithResponse(c
 
 // EditApplicationControlStatusWithResponse Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41097,6 +40305,8 @@ func (c *ClientWithResponses) GetApplicationControlTrafficsWithResponse(ctx cont
 
 // GetGridArpDetectsWithResponse Get arp detect list
 //
+// Get arp detect list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `GetGridArpDetects` operationId).
@@ -41109,6 +40319,8 @@ func (c *ClientWithResponses) GetGridArpDetectsWithResponse(ctx context.Context,
 }
 
 // CreateArpDetectsWithBodyWithResponse Create new arp detects
+//
+// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41123,6 +40335,8 @@ func (c *ClientWithResponses) CreateArpDetectsWithBodyWithResponse(ctx context.C
 
 // CreateArpDetectsWithResponse Create new arp detects
 //
+// Create new arp detects<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects (the `CreateArpDetects` operationId).
@@ -41135,6 +40349,8 @@ func (c *ClientWithResponses) CreateArpDetectsWithResponse(ctx context.Context, 
 }
 
 // ImportArpDetectImpbsFromFileWithBodyWithResponse Import the static impbs from file.
+//
+// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41149,6 +40365,8 @@ func (c *ClientWithResponses) ImportArpDetectImpbsFromFileWithBodyWithResponse(c
 
 // ImportArpDetectImpbsFromFileWithResponse Import the static impbs from file.
 //
+// Import the static impbs from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/impbs/import (the `ImportArpDetectImpbsFromFile` operationId).
@@ -41161,6 +40379,8 @@ func (c *ClientWithResponses) ImportArpDetectImpbsFromFileWithResponse(ctx conte
 }
 
 // GetOswPortLagIdVlansWithBodyWithResponse Get the port or standard port or lag to vlans map of one osw.
+//
+// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41175,6 +40395,8 @@ func (c *ClientWithResponses) GetOswPortLagIdVlansWithBodyWithResponse(ctx conte
 
 // GetOswPortLagIdVlansWithResponse Get the port or standard port or lag to vlans map of one osw.
 //
+// Get the port or standard port or lag to vlans map of one osw.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/portLagVlans (the `GetOswPortLagIdVlans` operationId).
@@ -41187,6 +40409,8 @@ func (c *ClientWithResponses) GetOswPortLagIdVlansWithResponse(ctx context.Conte
 }
 
 // GetArpDetectStatusWithResponse Get arp detect status
+//
+// Get arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41201,6 +40425,8 @@ func (c *ClientWithResponses) GetArpDetectStatusWithResponse(ctx context.Context
 
 // ModifyArpDetectStatusWithBodyWithResponse Modify arp detect status
 //
+// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/status (the `ModifyArpDetectStatus` operationId).
@@ -41213,6 +40439,8 @@ func (c *ClientWithResponses) ModifyArpDetectStatusWithBodyWithResponse(ctx cont
 }
 
 // ModifyArpDetectStatusWithResponse Modify arp detect status
+//
+// Modify arp detect status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41227,6 +40455,8 @@ func (c *ClientWithResponses) ModifyArpDetectStatusWithResponse(ctx context.Cont
 
 // DeleteArpDetectWithResponse Delete an existing arp detect
 //
+// Delete an existing arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `DeleteArpDetect` operationId).
@@ -41239,6 +40469,8 @@ func (c *ClientWithResponses) DeleteArpDetectWithResponse(ctx context.Context, o
 }
 
 // ModifyArpDetectWithBodyWithResponse Modify a arp detect
+//
+// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41253,6 +40485,8 @@ func (c *ClientWithResponses) ModifyArpDetectWithBodyWithResponse(ctx context.Co
 
 // ModifyArpDetectWithResponse Modify a arp detect
 //
+// Modify a arp detect<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39821  -  The ARP detection entry does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/arpDetects/{arpDetectId} (the `ModifyArpDetect` operationId).
@@ -41266,7 +40500,7 @@ func (c *ClientWithResponses) ModifyArpDetectWithResponse(ctx context.Context, o
 
 // GetAttackDefenseSettingWithResponse Get attack and defense setting
 //
-// Get attack and defense setting.
+// Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41281,7 +40515,7 @@ func (c *ClientWithResponses) GetAttackDefenseSettingWithResponse(ctx context.Co
 
 // ModifyAttackDefenseSettingWithBodyWithResponse Modify attack and defense setting
 //
-// Modify attack and defense setting.
+// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41296,7 +40530,7 @@ func (c *ClientWithResponses) ModifyAttackDefenseSettingWithBodyWithResponse(ctx
 
 // ModifyAttackDefenseSettingWithResponse Modify attack and defense setting
 //
-// Modify attack and defense setting.
+// Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41311,7 +40545,7 @@ func (c *ClientWithResponses) ModifyAttackDefenseSettingWithResponse(ctx context
 
 // GetDefaultAttackDefenseWithResponse Get attack and defense default setting
 //
-// Get attack and defense default setting.
+// Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41326,7 +40560,7 @@ func (c *ClientWithResponses) GetDefaultAttackDefenseWithResponse(ctx context.Co
 
 // ResetAttackDefenseSettingWithResponse Reset attack and defense setting
 //
-// Reset attack and defense setting.
+// Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41341,7 +40575,7 @@ func (c *ClientWithResponses) ResetAttackDefenseSettingWithResponse(ctx context.
 
 // GetBandwidthCtrlWithResponse Get bandwidth control
 //
-// Get bandwidth control.
+// Get bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41356,7 +40590,7 @@ func (c *ClientWithResponses) GetBandwidthCtrlWithResponse(ctx context.Context, 
 
 // ModifyBandwidthCtrlWithBodyWithResponse Modify bandwidth control
 //
-// Modify bandwidth control.
+// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41371,7 +40605,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlWithBodyWithResponse(ctx contex
 
 // ModifyBandwidthCtrlWithResponse Modify bandwidth control
 //
-// Modify bandwidth control.
+// Modify bandwidth control.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41386,7 +40620,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlWithResponse(ctx context.Contex
 
 // GetGridBandwidthCtrlRuleWithResponse Get bandwidth control rule list
 //
-// Get bandwidth control rule list.
+// Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41401,7 +40635,7 @@ func (c *ClientWithResponses) GetGridBandwidthCtrlRuleWithResponse(ctx context.C
 
 // ModifyBandwidthCtrlRuleIndexWithBodyWithResponse Modify bandwidth control rule index
 //
-// Modify bandwidth control rule index.
+// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41416,7 +40650,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleIndexWithBodyWithResponse(c
 
 // ModifyBandwidthCtrlRuleIndexWithResponse Modify bandwidth control rule index
 //
-// Modify bandwidth control rule index.
+// Modify bandwidth control rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41431,7 +40665,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleIndexWithResponse(ctx conte
 
 // CreateBandwidthCtrlRuleWithBodyWithResponse Create bandwidth control rule
 //
-// Create bandwidth control rule.
+// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41446,7 +40680,7 @@ func (c *ClientWithResponses) CreateBandwidthCtrlRuleWithBodyWithResponse(ctx co
 
 // CreateBandwidthCtrlRuleWithResponse Create bandwidth control rule
 //
-// Create bandwidth control rule.
+// Create bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41461,7 +40695,7 @@ func (c *ClientWithResponses) CreateBandwidthCtrlRuleWithResponse(ctx context.Co
 
 // DeleteBandwidthCtrlRuleWithResponse Delete bandwidth control rule
 //
-// Delete bandwidth control rule.
+// Delete bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41476,7 +40710,7 @@ func (c *ClientWithResponses) DeleteBandwidthCtrlRuleWithResponse(ctx context.Co
 
 // ModifyBandwidthCtrlRuleWithBodyWithResponse Modify bandwidth control rule
 //
-// Modify bandwidth control rule.
+// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41491,7 +40725,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleWithBodyWithResponse(ctx co
 
 // ModifyBandwidthCtrlRuleWithResponse Modify bandwidth control rule
 //
-// Modify bandwidth control rule.
+// Modify bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41506,7 +40740,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleWithResponse(ctx context.Co
 
 // GetAllowAppWithResponse Get allow app
 //
-// Get allow app.
+// Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41521,7 +40755,7 @@ func (c *ClientWithResponses) GetAllowAppWithResponse(ctx context.Context, omada
 
 // GetBlockAppWithResponse Get block app
 //
-// Get block app.
+// Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41536,7 +40770,7 @@ func (c *ClientWithResponses) GetBlockAppWithResponse(ctx context.Context, omada
 
 // GetCategoryAppInfoWithResponse Get app traffic in specific category
 //
-// Get app traffic in specific category.
+// Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41551,7 +40785,7 @@ func (c *ClientWithResponses) GetCategoryAppInfoWithResponse(ctx context.Context
 
 // GetCategoryInfoWithResponse Get category info
 //
-// Get category info.
+// Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41566,7 +40800,7 @@ func (c *ClientWithResponses) GetCategoryInfoWithResponse(ctx context.Context, o
 
 // GetCategoryUserInfoWithResponse Get client traffic in specific category
 //
-// Get client traffic in specific category.
+// Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41581,7 +40815,7 @@ func (c *ClientWithResponses) GetCategoryUserInfoWithResponse(ctx context.Contex
 
 // GetClientTrafficWithResponse Get clients traffic
 //
-// Get clients traffic.
+// Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41596,7 +40830,7 @@ func (c *ClientWithResponses) GetClientTrafficWithResponse(ctx context.Context, 
 
 // GetClientTrafficV2WithBodyWithResponse Get clients traffic V2
 //
-// Get clients traffic V2.
+// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41611,7 +40845,7 @@ func (c *ClientWithResponses) GetClientTrafficV2WithBodyWithResponse(ctx context
 
 // GetClientTrafficV2WithResponse Get clients traffic V2
 //
-// Get clients traffic V2.
+// Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41626,7 +40860,7 @@ func (c *ClientWithResponses) GetClientTrafficV2WithResponse(ctx context.Context
 
 // GetMostActiveApplicationsWithResponse Get most active applications
 //
-// Get most active applications.
+// Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41641,7 +40875,7 @@ func (c *ClientWithResponses) GetMostActiveApplicationsWithResponse(ctx context.
 
 // GetSpecificAppInfoWithResponse Get client traffic in specific app
 //
-// Get client traffic in specific app.
+// Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41656,7 +40890,7 @@ func (c *ClientWithResponses) GetSpecificAppInfoWithResponse(ctx context.Context
 
 // GetSpecificClientInfoWithResponse Get app traffic in specific client
 //
-// Get app traffic in specific client.
+// Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41671,6 +40905,8 @@ func (c *ClientWithResponses) GetSpecificClientInfoWithResponse(ctx context.Cont
 
 // GetGridDhcpSnoopsWithResponse Get dhcp snoop list
 //
+// Get dhcp snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `GetGridDhcpSnoops` operationId).
@@ -41683,6 +40919,8 @@ func (c *ClientWithResponses) GetGridDhcpSnoopsWithResponse(ctx context.Context,
 }
 
 // CreateDhcpSnoopsWithBodyWithResponse Create new dhcp snoops
+//
+// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41697,6 +40935,8 @@ func (c *ClientWithResponses) CreateDhcpSnoopsWithBodyWithResponse(ctx context.C
 
 // CreateDhcpSnoopsWithResponse Create new dhcp snoops
 //
+// Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops (the `CreateDhcpSnoops` operationId).
@@ -41709,6 +40949,8 @@ func (c *ClientWithResponses) CreateDhcpSnoopsWithResponse(ctx context.Context, 
 }
 
 // GetDhcpSnoopImpbsWithBodyWithResponse Get the impbs with given omadacid, siteid and mac and stackId.
+//
+// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41723,6 +40965,8 @@ func (c *ClientWithResponses) GetDhcpSnoopImpbsWithBodyWithResponse(ctx context.
 
 // GetDhcpSnoopImpbsWithResponse Get the impbs with given omadacid, siteid and mac and stackId.
 //
+// Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/impbs (the `GetDhcpSnoopImpbs` operationId).
@@ -41735,6 +40979,8 @@ func (c *ClientWithResponses) GetDhcpSnoopImpbsWithResponse(ctx context.Context,
 }
 
 // GetDhcpSnoopStatusWithResponse Get dhcp snoop status
+//
+// Get dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41749,7 +40995,7 @@ func (c *ClientWithResponses) GetDhcpSnoopStatusWithResponse(ctx context.Context
 
 // ModifyDhcpSnoopStatusWithBodyWithResponse Modify dhcp snoop status
 //
-// Modify a dhcp snoop status.
+// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41764,7 +41010,7 @@ func (c *ClientWithResponses) ModifyDhcpSnoopStatusWithBodyWithResponse(ctx cont
 
 // ModifyDhcpSnoopStatusWithResponse Modify dhcp snoop status
 //
-// Modify a dhcp snoop status.
+// Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41779,6 +41025,8 @@ func (c *ClientWithResponses) ModifyDhcpSnoopStatusWithResponse(ctx context.Cont
 
 // DeleteDhcpSnoopWithResponse Delete an existing dhcp snoop
 //
+// Delete an existing dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `DeleteDhcpSnoop` operationId).
@@ -41791,6 +41039,8 @@ func (c *ClientWithResponses) DeleteDhcpSnoopWithResponse(ctx context.Context, o
 }
 
 // ModifyDhcpSnoopWithBodyWithResponse Modify a dhcp snoop
+//
+// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41805,6 +41055,8 @@ func (c *ClientWithResponses) ModifyDhcpSnoopWithBodyWithResponse(ctx context.Co
 
 // ModifyDhcpSnoopWithResponse Modify a dhcp snoop
 //
+// Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId} (the `ModifyDhcpSnoop` operationId).
@@ -41818,7 +41070,7 @@ func (c *ClientWithResponses) ModifyDhcpSnoopWithResponse(ctx context.Context, o
 
 // GetFirewallSettingWithResponse Get firewall setting
 //
-// Get firewall setting.
+// Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41833,7 +41085,7 @@ func (c *ClientWithResponses) GetFirewallSettingWithResponse(ctx context.Context
 
 // ModifyFirewallSettingWithBodyWithResponse Modify firewall setting
 //
-// Modify firewall setting.
+// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41848,7 +41100,7 @@ func (c *ClientWithResponses) ModifyFirewallSettingWithBodyWithResponse(ctx cont
 
 // ModifyFirewallSettingWithResponse Modify firewall setting
 //
-// Modify firewall setting.
+// Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41863,7 +41115,7 @@ func (c *ClientWithResponses) ModifyFirewallSettingWithResponse(ctx context.Cont
 
 // ResetFirewallSettingWithResponse Reset firewall setting
 //
-// Reset firewall setting.
+// Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41878,7 +41130,7 @@ func (c *ClientWithResponses) ResetFirewallSettingWithResponse(ctx context.Conte
 
 // GetDefaultFirewallConfigWithResponse Get firewall default setting
 //
-// Get firewall default setting.
+// Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41891,24 +41143,9 @@ func (c *ClientWithResponses) GetDefaultFirewallConfigWithResponse(ctx context.C
 	return ParseGetDefaultFirewallConfigResponse(rsp)
 }
 
-// GetUpgradeableGridDevicesOnSiteWithResponse Get upgradeable devices on site view
-//
-// Get upgradeable devices on site view.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/grid/devices/upgradeable (the `GetUpgradeableGridDevicesOnSite` operationId).
-func (c *ClientWithResponses) GetUpgradeableGridDevicesOnSiteWithResponse(ctx context.Context, omadacId string, siteId string, params *GetUpgradeableGridDevicesOnSiteParams, reqEditors ...RequestEditorFn) (*GetUpgradeableGridDevicesOnSiteResponse, error) {
-	rsp, err := c.GetUpgradeableGridDevicesOnSite(ctx, omadacId, siteId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetUpgradeableGridDevicesOnSiteResponse(rsp)
-}
-
 // GetIpMacBindingGeneralSettingWithResponse Get IP-MAC binding general setting
 //
-// Get IP-MAC binding general setting.
+// Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41923,7 +41160,7 @@ func (c *ClientWithResponses) GetIpMacBindingGeneralSettingWithResponse(ctx cont
 
 // ModifyIpMacBindingGeneralSettingWithBodyWithResponse Modify IP-MAC binding general setting
 //
-// Modify IP-MAC binding general setting.
+// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41938,7 +41175,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingGeneralSettingWithBodyWithRespon
 
 // ModifyIpMacBindingGeneralSettingWithResponse Modify IP-MAC binding general setting
 //
-// Modify IP-MAC binding general setting.
+// Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41953,7 +41190,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingGeneralSettingWithResponse(ctx c
 
 // GetGridIpMacBindingWithResponse Get IP-MAC binding list
 //
-// Get IP-MAC binding list.
+// Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41968,7 +41205,7 @@ func (c *ClientWithResponses) GetGridIpMacBindingWithResponse(ctx context.Contex
 
 // CreateIpMacBindingWithBodyWithResponse Create IP-MAC binding
 //
-// Create IP-MAC binding.
+// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41983,7 +41220,7 @@ func (c *ClientWithResponses) CreateIpMacBindingWithBodyWithResponse(ctx context
 
 // CreateIpMacBindingWithResponse Create IP-MAC binding
 //
-// Create IP-MAC binding.
+// Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -41998,7 +41235,7 @@ func (c *ClientWithResponses) CreateIpMacBindingWithResponse(ctx context.Context
 
 // BatchDeleteIpMacBindingsWithBodyWithResponse Batch delete IP-MAC bindings
 //
-// Batch delete IP-MAC bindings.
+// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42013,7 +41250,7 @@ func (c *ClientWithResponses) BatchDeleteIpMacBindingsWithBodyWithResponse(ctx c
 
 // BatchDeleteIpMacBindingsWithResponse Batch delete IP-MAC bindings
 //
-// Batch delete IP-MAC bindings.
+// Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42028,7 +41265,7 @@ func (c *ClientWithResponses) BatchDeleteIpMacBindingsWithResponse(ctx context.C
 
 // CheckIpMacBindingExportToDhcpReservationWithBodyWithResponse Check IP-MAC binding export to DHCP reservation
 //
-// Check IP-MAC binding export to DHCP reservation.
+// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42043,7 +41280,7 @@ func (c *ClientWithResponses) CheckIpMacBindingExportToDhcpReservationWithBodyWi
 
 // CheckIpMacBindingExportToDhcpReservationWithResponse Check IP-MAC binding export to DHCP reservation
 //
-// Check IP-MAC binding export to DHCP reservation.
+// Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42058,7 +41295,7 @@ func (c *ClientWithResponses) CheckIpMacBindingExportToDhcpReservationWithRespon
 
 // ImportIpMacBindingListFromFileWithBodyWithResponse Import IP-MAC bindings from file
 //
-// Import IP-MAC bindings from file.
+// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42073,7 +41310,7 @@ func (c *ClientWithResponses) ImportIpMacBindingListFromFileWithBodyWithResponse
 
 // ImportIpMacBindingListFromFileWithResponse Import IP-MAC bindings from file
 //
-// Import IP-MAC bindings from file.
+// Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42088,7 +41325,7 @@ func (c *ClientWithResponses) ImportIpMacBindingListFromFileWithResponse(ctx con
 
 // DeleteIpMacBindingWithResponse Delete IP-MAC binding
 //
-// Delete IP-MAC binding.
+// Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42103,7 +41340,7 @@ func (c *ClientWithResponses) DeleteIpMacBindingWithResponse(ctx context.Context
 
 // ModifyIpMacBindingWithBodyWithResponse Modify IP-MAC binding
 //
-// Modify IP-MAC binding.
+// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42118,7 +41355,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingWithBodyWithResponse(ctx context
 
 // ModifyIpMacBindingWithResponse Modify IP-MAC binding
 //
-// Modify IP-MAC binding.
+// Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42133,7 +41370,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingWithResponse(ctx context.Context
 
 // GetThreatListWithResponse Get grid threat list
 //
-// Get grid threat list.
+// Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42148,7 +41385,7 @@ func (c *ClientWithResponses) GetThreatListWithResponse(ctx context.Context, oma
 
 // DeleteThreatListWithBodyWithResponse Delete archived ips threat
 //
-// Delete archived ips threat.
+// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42163,7 +41400,7 @@ func (c *ClientWithResponses) DeleteThreatListWithBodyWithResponse(ctx context.C
 
 // DeleteThreatListWithResponse Delete archived ips threat
 //
-// Delete archived ips threat.
+// Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42178,7 +41415,7 @@ func (c *ClientWithResponses) DeleteThreatListWithResponse(ctx context.Context, 
 
 // OperateThreatsWithBodyWithResponse Block/Isolate Device/Signature Suppression/Allow ips threat
 //
-// Block/Isolate Device/Signature Suppression/Allow ips threat.
+// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42193,7 +41430,7 @@ func (c *ClientWithResponses) OperateThreatsWithBodyWithResponse(ctx context.Con
 
 // OperateThreatsWithResponse Block/Isolate Device/Signature Suppression/Allow ips threat
 //
-// Block/Isolate Device/Signature Suppression/Allow ips threat.
+// Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42208,7 +41445,7 @@ func (c *ClientWithResponses) OperateThreatsWithResponse(ctx context.Context, om
 
 // GetThreatDetailWithResponse Get threat entry detail
 //
-// Get threat entry detail.
+// Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42223,7 +41460,7 @@ func (c *ClientWithResponses) GetThreatDetailWithResponse(ctx context.Context, o
 
 // GetMacFilteringGeneralSettingWithResponse Get MAC filtering general setting
 //
-// Get MAC filtering general setting.
+// Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42238,7 +41475,7 @@ func (c *ClientWithResponses) GetMacFilteringGeneralSettingWithResponse(ctx cont
 
 // ModifyMacFilteringGeneralSettingWithBodyWithResponse Modify MAC filtering general setting
 //
-// Modify MAC filtering general setting.
+// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42253,7 +41490,7 @@ func (c *ClientWithResponses) ModifyMacFilteringGeneralSettingWithBodyWithRespon
 
 // ModifyMacFilteringGeneralSettingWithResponse Modify MAC filtering general setting
 //
-// Modify MAC filtering general setting.
+// Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42268,7 +41505,7 @@ func (c *ClientWithResponses) ModifyMacFilteringGeneralSettingWithResponse(ctx c
 
 // CreateMacFilteringWithBodyWithResponse Create MAC filtering
 //
-// Create MAC filtering.
+// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42283,7 +41520,7 @@ func (c *ClientWithResponses) CreateMacFilteringWithBodyWithResponse(ctx context
 
 // CreateMacFilteringWithResponse Create MAC filtering
 //
-// Create MAC filtering.
+// Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42298,7 +41535,7 @@ func (c *ClientWithResponses) CreateMacFilteringWithResponse(ctx context.Context
 
 // GetGridAllowMacFilteringWithResponse Get allow MAC filtering list
 //
-// Get allow MAC filtering list.
+// Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42313,7 +41550,7 @@ func (c *ClientWithResponses) GetGridAllowMacFilteringWithResponse(ctx context.C
 
 // GetGridDenyMacFilteringWithResponse Get deny MAC filtering list
 //
-// Get deny MAC filtering list.
+// Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42328,7 +41565,7 @@ func (c *ClientWithResponses) GetGridDenyMacFilteringWithResponse(ctx context.Co
 
 // DeleteMacFilteringWithResponse Delete MAC filtering
 //
-// Delete MAC filtering.
+// Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42343,7 +41580,7 @@ func (c *ClientWithResponses) DeleteMacFilteringWithResponse(ctx context.Context
 
 // ModifyMacFilteringWithBodyWithResponse Modify MAC filtering
 //
-// Modify MAC filtering.
+// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42358,7 +41595,7 @@ func (c *ClientWithResponses) ModifyMacFilteringWithBodyWithResponse(ctx context
 
 // ModifyMacFilteringWithResponse Modify MAC filtering
 //
-// Modify MAC filtering.
+// Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42373,6 +41610,8 @@ func (c *ClientWithResponses) ModifyMacFilteringWithResponse(ctx context.Context
 
 // GetIpsConfigWithResponse Get site IDS/IPS config
 //
+// Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `GetIpsConfig` operationId).
@@ -42385,6 +41624,8 @@ func (c *ClientWithResponses) GetIpsConfigWithResponse(ctx context.Context, omad
 }
 
 // ModifyIpsConfigWithBodyWithResponse Modify site IDS/IPS config
+//
+// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42399,6 +41640,8 @@ func (c *ClientWithResponses) ModifyIpsConfigWithBodyWithResponse(ctx context.Co
 
 // ModifyIpsConfigWithResponse Modify site IDS/IPS config
 //
+// Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips (the `ModifyIpsConfig` operationId).
@@ -42412,7 +41655,7 @@ func (c *ClientWithResponses) ModifyIpsConfigWithResponse(ctx context.Context, o
 
 // EditAllowListWithBodyWithResponse Edit allow list
 //
-// Modify an allow list entry.
+// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42427,7 +41670,7 @@ func (c *ClientWithResponses) EditAllowListWithBodyWithResponse(ctx context.Cont
 
 // EditAllowListWithResponse Edit allow list
 //
-// Modify an allow list entry.
+// Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42442,7 +41685,7 @@ func (c *ClientWithResponses) EditAllowListWithResponse(ctx context.Context, oma
 
 // CreateAllowListWithBodyWithResponse Create new allow list
 //
-// Create new allow list.
+// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42457,7 +41700,7 @@ func (c *ClientWithResponses) CreateAllowListWithBodyWithResponse(ctx context.Co
 
 // CreateAllowListWithResponse Create new allow list
 //
-// Create new allow list.
+// Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42472,7 +41715,7 @@ func (c *ClientWithResponses) CreateAllowListWithResponse(ctx context.Context, o
 
 // DeleteAllowListWithResponse Delete allow list
 //
-// Delete allow List by entry id.
+// Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42487,7 +41730,7 @@ func (c *ClientWithResponses) DeleteAllowListWithResponse(ctx context.Context, o
 
 // DeleteBlockListWithResponse Delete block list
 //
-// Delete block list by entry id.
+// Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42502,7 +41745,7 @@ func (c *ClientWithResponses) DeleteBlockListWithResponse(ctx context.Context, o
 
 // GetGridAllowListWithResponse Get grid ips allow list
 //
-// Obtain grid allow list.
+// Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42517,7 +41760,7 @@ func (c *ClientWithResponses) GetGridAllowListWithResponse(ctx context.Context, 
 
 // GetGridBlockListWithResponse Get grid IPS block list
 //
-// Obtain the grid IPS block list.
+// Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42532,6 +41775,8 @@ func (c *ClientWithResponses) GetGridBlockListWithResponse(ctx context.Context, 
 
 // GetGridSignatureWithResponse Get signature list
 //
+// Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature (the `GetGridSignature` operationId).
@@ -42544,6 +41789,8 @@ func (c *ClientWithResponses) GetGridSignatureWithResponse(ctx context.Context, 
 }
 
 // DeleteSignatureWithResponse Delete signature
+//
+// Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42558,6 +41805,8 @@ func (c *ClientWithResponses) DeleteSignatureWithResponse(ctx context.Context, o
 
 // ModifySignatureWithBodyWithResponse Modify signature
 //
+// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} (the `ModifySignature` operationId).
@@ -42570,6 +41819,8 @@ func (c *ClientWithResponses) ModifySignatureWithBodyWithResponse(ctx context.Co
 }
 
 // ModifySignatureWithResponse Modify signature
+//
+// Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42584,7 +41835,7 @@ func (c *ClientWithResponses) ModifySignatureWithResponse(ctx context.Context, o
 
 // GetWidsConfigWithResponse Get wireless IDS config
 //
-// Get wireless IDS config.
+// Get wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42599,7 +41850,7 @@ func (c *ClientWithResponses) GetWidsConfigWithResponse(ctx context.Context, oma
 
 // ModifyWidsConfigWithBodyWithResponse Modify wireless IDS config
 //
-// Modify wireless IDS config.
+// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42614,7 +41865,7 @@ func (c *ClientWithResponses) ModifyWidsConfigWithBodyWithResponse(ctx context.C
 
 // ModifyWidsConfigWithResponse Modify wireless IDS config
 //
-// Modify wireless IDS config.
+// Modify wireless IDS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42629,7 +41880,7 @@ func (c *ClientWithResponses) ModifyWidsConfigWithResponse(ctx context.Context, 
 
 // GetWipsConfigWithResponse Get wireless IPS config
 //
-// Get wireless IPS config.
+// Get wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42644,7 +41895,7 @@ func (c *ClientWithResponses) GetWipsConfigWithResponse(ctx context.Context, oma
 
 // ModifyWipsConfigWithBodyWithResponse Modify wireless IPS config
 //
-// Modify wireless IPS config.
+// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42659,7 +41910,7 @@ func (c *ClientWithResponses) ModifyWipsConfigWithBodyWithResponse(ctx context.C
 
 // ModifyWipsConfigWithResponse Modify wireless IPS config
 //
-// Modify wireless IPS config.
+// Modify wireless IPS config. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42674,7 +41925,7 @@ func (c *ClientWithResponses) ModifyWipsConfigWithResponse(ctx context.Context, 
 
 // GetSessionLimitWithResponse Get session limit
 //
-// Get session limit.
+// Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42689,7 +41940,7 @@ func (c *ClientWithResponses) GetSessionLimitWithResponse(ctx context.Context, o
 
 // ModifySessionLimitWithBodyWithResponse Modify session limit
 //
-// Modify session limit.
+// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42704,7 +41955,7 @@ func (c *ClientWithResponses) ModifySessionLimitWithBodyWithResponse(ctx context
 
 // ModifySessionLimitWithResponse Modify session limit
 //
-// Modify session limit.
+// Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42719,7 +41970,7 @@ func (c *ClientWithResponses) ModifySessionLimitWithResponse(ctx context.Context
 
 // GetGridSessionLimitRuleWithResponse Get session limit rule list
 //
-// Get session limit rule list.
+// Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42734,7 +41985,7 @@ func (c *ClientWithResponses) GetGridSessionLimitRuleWithResponse(ctx context.Co
 
 // ModifySessionLimitRuleIndexWithBodyWithResponse Modify session limit rule index
 //
-// Modify session limit rule index.
+// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42749,7 +42000,7 @@ func (c *ClientWithResponses) ModifySessionLimitRuleIndexWithBodyWithResponse(ct
 
 // ModifySessionLimitRuleIndexWithResponse Modify session limit rule index
 //
-// Modify session limit rule index.
+// Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42764,7 +42015,7 @@ func (c *ClientWithResponses) ModifySessionLimitRuleIndexWithResponse(ctx contex
 
 // CreateSessionLimitRuleWithBodyWithResponse Create session limit rule
 //
-// Create session limit rule.
+// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42779,7 +42030,7 @@ func (c *ClientWithResponses) CreateSessionLimitRuleWithBodyWithResponse(ctx con
 
 // CreateSessionLimitRuleWithResponse Create session limit rule
 //
-// Create session limit rule.
+// Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42794,7 +42045,7 @@ func (c *ClientWithResponses) CreateSessionLimitRuleWithResponse(ctx context.Con
 
 // DeleteSessionLimitRuleWithResponse Delete session limit rule
 //
-// Delete session limit rule.
+// Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42809,7 +42060,7 @@ func (c *ClientWithResponses) DeleteSessionLimitRuleWithResponse(ctx context.Con
 
 // ModifySessionLimitRuleWithBodyWithResponse Modify session limit rule
 //
-// Modify session limit rule.
+// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42824,7 +42075,7 @@ func (c *ClientWithResponses) ModifySessionLimitRuleWithBodyWithResponse(ctx con
 
 // ModifySessionLimitRuleWithResponse Modify session limit rule
 //
-// Modify session limit rule.
+// Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42839,7 +42090,7 @@ func (c *ClientWithResponses) ModifySessionLimitRuleWithResponse(ctx context.Con
 
 // GetAccessControlWithResponse Get access control setting
 //
-// Get access control setting of the site with the given omadacId and siteId.
+// Get access control setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42854,7 +42105,7 @@ func (c *ClientWithResponses) GetAccessControlWithResponse(ctx context.Context, 
 
 // ModifyAccessControlWithBodyWithResponse Modify access control setting
 //
-// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42869,7 +42120,7 @@ func (c *ClientWithResponses) ModifyAccessControlWithBodyWithResponse(ctx contex
 
 // ModifyAccessControlWithResponse Modify access control setting
 //
-// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in
+// Modify access control setting of the site. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42882,24 +42133,9 @@ func (c *ClientWithResponses) ModifyAccessControlWithResponse(ctx context.Contex
 	return ParseModifyAccessControlResponse(rsp)
 }
 
-// GetAutoFreeAuthPolicyWithResponse Get automatically generated free auth policy items
-//
-// Get automatically generated free auth policy items of the site with the given omadacId and siteId.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sites/{siteId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicy` operationId).
-func (c *ClientWithResponses) GetAutoFreeAuthPolicyWithResponse(ctx context.Context, omadacId string, siteId string, reqEditors ...RequestEditorFn) (*GetAutoFreeAuthPolicyResponse, error) {
-	rsp, err := c.GetAutoFreeAuthPolicy(ctx, omadacId, siteId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAutoFreeAuthPolicyResponse(rsp)
-}
-
 // ClearDpiDataWithBodyWithResponse Clear DPI data
 //
-// Clear all DPI data.
+// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42914,7 +42150,7 @@ func (c *ClientWithResponses) ClearDpiDataWithBodyWithResponse(ctx context.Conte
 
 // ClearDpiDataWithResponse Clear DPI data
 //
-// Clear all DPI data.
+// Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42929,7 +42165,7 @@ func (c *ClientWithResponses) ClearDpiDataWithResponse(ctx context.Context, omad
 
 // GetClientTrafficListWithBodyWithResponse Get clients traffic list
 //
-// Get clients traffic list.
+// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42944,7 +42180,7 @@ func (c *ClientWithResponses) GetClientTrafficListWithBodyWithResponse(ctx conte
 
 // GetClientTrafficListWithResponse Get clients traffic list
 //
-// Get clients traffic list.
+// Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42959,7 +42195,7 @@ func (c *ClientWithResponses) GetClientTrafficListWithResponse(ctx context.Conte
 
 // ModifyUrlFilteringRuleIndexWithBodyWithResponse Modify URL filtering rule index
 //
-// Modify URL filtering rule index.
+// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42974,7 +42210,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleIndexWithBodyWithResponse(ct
 
 // ModifyUrlFilteringRuleIndexWithResponse Modify URL filtering rule index
 //
-// Modify URL filtering rule index.
+// Modify URL filtering rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42989,7 +42225,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleIndexWithResponse(ctx contex
 
 // CreateUrlFilteringRuleWithBodyWithResponse Create URL filtering rule
 //
-// Create URL filtering rule.
+// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43004,7 +42240,7 @@ func (c *ClientWithResponses) CreateUrlFilteringRuleWithBodyWithResponse(ctx con
 
 // CreateUrlFilteringRuleWithResponse Create URL filtering rule
 //
-// Create URL filtering rule.
+// Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43019,7 +42255,7 @@ func (c *ClientWithResponses) CreateUrlFilteringRuleWithResponse(ctx context.Con
 
 // GetCategoryWithResponse Get Category
 //
-// Get Category.
+// Get Category.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43034,7 +42270,7 @@ func (c *ClientWithResponses) GetCategoryWithResponse(ctx context.Context, omada
 
 // GetGridEapRuleWithResponse Get URL filtering rule list for eap
 //
-// Get URL filtering rule list for eap.
+// Get URL filtering rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43049,7 +42285,7 @@ func (c *ClientWithResponses) GetGridEapRuleWithResponse(ctx context.Context, om
 
 // GetGridGatewayRuleWithResponse Get URL filtering rule list for gateway
 //
-// Get URL filtering rule list for gateway.
+// Get URL filtering rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43064,7 +42300,7 @@ func (c *ClientWithResponses) GetGridGatewayRuleWithResponse(ctx context.Context
 
 // GetUrlFilterGeneralWithResponse Get Content Filter Global
 //
-// Get Content Filter Global.
+// Get Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43079,7 +42315,7 @@ func (c *ClientWithResponses) GetUrlFilterGeneralWithResponse(ctx context.Contex
 
 // ModifyUrlFilterGeneralWithBodyWithResponse Edit Content Filter Global
 //
-// Edit Content Filter Global.
+// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43094,7 +42330,7 @@ func (c *ClientWithResponses) ModifyUrlFilterGeneralWithBodyWithResponse(ctx con
 
 // ModifyUrlFilterGeneralWithResponse Edit Content Filter Global
 //
-// Edit Content Filter Global.
+// Edit Content Filter Global.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43109,7 +42345,7 @@ func (c *ClientWithResponses) ModifyUrlFilterGeneralWithResponse(ctx context.Con
 
 // DeleteUrlFilteringRuleWithResponse Delete URL filtering rule
 //
-// Delete URL filtering rule.
+// Delete URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43124,7 +42360,7 @@ func (c *ClientWithResponses) DeleteUrlFilteringRuleWithResponse(ctx context.Con
 
 // ModifyUrlFilteringRuleWithBodyWithResponse Modify URL filtering rule
 //
-// Modify URL filtering rule.
+// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43139,7 +42375,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleWithBodyWithResponse(ctx con
 
 // ModifyUrlFilteringRuleWithResponse Modify URL filtering rule
 //
-// Modify URL filtering rule.
+// Modify URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43154,7 +42390,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleWithResponse(ctx context.Con
 
 // GetEapAclListTemplateWithResponse Get eap ACL template list
 //
-// Get eap ACL template list.
+// Get eap ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43169,7 +42405,7 @@ func (c *ClientWithResponses) GetEapAclListTemplateWithResponse(ctx context.Cont
 
 // CreateEapAclTemplateWithBodyWithResponse Create new eap template ACL
 //
-// Create new eap template ACL.
+// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43184,7 +42420,7 @@ func (c *ClientWithResponses) CreateEapAclTemplateWithBodyWithResponse(ctx conte
 
 // CreateEapAclTemplateWithResponse Create new eap template ACL
 //
-// Create new eap template ACL.
+// Create new eap template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43199,7 +42435,7 @@ func (c *ClientWithResponses) CreateEapAclTemplateWithResponse(ctx context.Conte
 
 // ModifyEapAclTemplateWithBodyWithResponse Modify an EAP template ACL
 //
-// Modify an EAP template ACL.
+// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43214,7 +42450,7 @@ func (c *ClientWithResponses) ModifyEapAclTemplateWithBodyWithResponse(ctx conte
 
 // ModifyEapAclTemplateWithResponse Modify an EAP template ACL
 //
-// Modify an EAP template ACL.
+// Modify an EAP template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43229,7 +42465,7 @@ func (c *ClientWithResponses) ModifyEapAclTemplateWithResponse(ctx context.Conte
 
 // ModifyAclIndexTemplateWithBodyWithResponse Modify ACL template Index
 //
-// Modify ACL template Index.
+// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43244,7 +42480,7 @@ func (c *ClientWithResponses) ModifyAclIndexTemplateWithBodyWithResponse(ctx con
 
 // ModifyAclIndexTemplateWithResponse Modify ACL template Index
 //
-// Modify ACL template Index.
+// Modify ACL template Index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43259,7 +42495,7 @@ func (c *ClientWithResponses) ModifyAclIndexTemplateWithResponse(ctx context.Con
 
 // GetOsgAclListTemplateWithResponse Get gateway ACL template list
 //
-// Get gateway ACL template list.
+// Get gateway ACL template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43274,7 +42510,7 @@ func (c *ClientWithResponses) GetOsgAclListTemplateWithResponse(ctx context.Cont
 
 // CreateOsgAclTemplateWithBodyWithResponse Create new gateway template ACL
 //
-// Create new gateway template ACL.
+// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43289,7 +42525,7 @@ func (c *ClientWithResponses) CreateOsgAclTemplateWithBodyWithResponse(ctx conte
 
 // CreateOsgAclTemplateWithResponse Create new gateway template ACL
 //
-// Create new gateway template ACL.
+// Create new gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43304,7 +42540,7 @@ func (c *ClientWithResponses) CreateOsgAclTemplateWithResponse(ctx context.Conte
 
 // ModifyOsgAclTemplateWithBodyWithResponse Modify a gateway template ACL
 //
-// Modify a gateway template ACL.
+// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43319,7 +42555,7 @@ func (c *ClientWithResponses) ModifyOsgAclTemplateWithBodyWithResponse(ctx conte
 
 // ModifyOsgAclTemplateWithResponse Modify a gateway template ACL
 //
-// Modify a gateway template ACL.
+// Modify a gateway template ACL.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43334,6 +42570,8 @@ func (c *ClientWithResponses) ModifyOsgAclTemplateWithResponse(ctx context.Conte
 
 // GetAclConfigTypeSettingTemplateWithResponse Get gateway ACL config mode template
 //
+// Get gateway ACL config mode template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `GetAclConfigTypeSettingTemplate` operationId).
@@ -43346,6 +42584,8 @@ func (c *ClientWithResponses) GetAclConfigTypeSettingTemplateWithResponse(ctx co
 }
 
 // ModifyAclConfigTypeSettingTemplateWithBodyWithResponse Modify gateway ACL config template mode
+//
+// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43360,6 +42600,8 @@ func (c *ClientWithResponses) ModifyAclConfigTypeSettingTemplateWithBodyWithResp
 
 // ModifyAclConfigTypeSettingTemplateWithResponse Modify gateway ACL config template mode
 //
+// Modify gateway ACL config template mode<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-config-mode (the `ModifyAclConfigTypeSettingTemplate` operationId).
@@ -43373,7 +42615,7 @@ func (c *ClientWithResponses) ModifyAclConfigTypeSettingTemplateWithResponse(ctx
 
 // GetOsgCustomAclListTemplateWithResponse Get osg custom ACL template
 //
-// Get osg custom ACL template.
+// Get osg custom ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43388,7 +42630,7 @@ func (c *ClientWithResponses) GetOsgCustomAclListTemplateWithResponse(ctx contex
 
 // UpdateOsgCustomAclsTemplateWithBodyWithResponse Update osg custom ACL templates
 //
-// Update osg custom ACL templates.
+// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43403,7 +42645,7 @@ func (c *ClientWithResponses) UpdateOsgCustomAclsTemplateWithBodyWithResponse(ct
 
 // UpdateOsgCustomAclsTemplateWithResponse Update osg custom ACL templates
 //
-// Update osg custom ACL templates.
+// Update osg custom ACL templates.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43418,6 +42660,8 @@ func (c *ClientWithResponses) UpdateOsgCustomAclsTemplateWithResponse(ctx contex
 
 // ModifyOsgCustomAclIndexTemplateWithBodyWithResponse Modify gateway custom ACL template index
 //
+// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/acls/osg-custom-acls/modifyIndex (the `ModifyOsgCustomAclIndexTemplate` operationId).
@@ -43430,6 +42674,8 @@ func (c *ClientWithResponses) ModifyOsgCustomAclIndexTemplateWithBodyWithRespons
 }
 
 // ModifyOsgCustomAclIndexTemplateWithResponse Modify gateway custom ACL template index
+//
+// Modify gateway custom ACL template index<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43444,7 +42690,7 @@ func (c *ClientWithResponses) ModifyOsgCustomAclIndexTemplateWithResponse(ctx co
 
 // DeleteAclTemplateWithResponse Delete Gateway/AP ACL template
 //
-// Delete Gateway/AP ACL template.
+// Delete Gateway/AP ACL template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43459,7 +42705,7 @@ func (c *ClientWithResponses) DeleteAclTemplateWithResponse(ctx context.Context,
 
 // GetApplicationsTemplateWithResponse Get application list
 //
-// Get application list.
+// Get application list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43474,7 +42720,7 @@ func (c *ClientWithResponses) GetApplicationsTemplateWithResponse(ctx context.Co
 
 // GetFamiliesTemplateWithResponse Get family list
 //
-// Get family list.
+// Get family list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43489,7 +42735,7 @@ func (c *ClientWithResponses) GetFamiliesTemplateWithResponse(ctx context.Contex
 
 // GetFiltersTemplateWithResponse Get filter list
 //
-// Get filter list.
+// Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43504,7 +42750,7 @@ func (c *ClientWithResponses) GetFiltersTemplateWithResponse(ctx context.Context
 
 // AddFilterTemplateWithBodyWithResponse Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43519,7 +42765,7 @@ func (c *ClientWithResponses) AddFilterTemplateWithBodyWithResponse(ctx context.
 
 // AddFilterTemplateWithResponse Create new filter
 //
-// Create new filter.
+// Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43534,7 +42780,7 @@ func (c *ClientWithResponses) AddFilterTemplateWithResponse(ctx context.Context,
 
 // DeleteFiltersTemplateWithResponse Delete an existing filter
 //
-// Delete an existing filter.
+// Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43549,7 +42795,7 @@ func (c *ClientWithResponses) DeleteFiltersTemplateWithResponse(ctx context.Cont
 
 // EditFiltersTemplateWithBodyWithResponse Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43564,7 +42810,7 @@ func (c *ClientWithResponses) EditFiltersTemplateWithBodyWithResponse(ctx contex
 
 // EditFiltersTemplateWithResponse Modify an existing filter
 //
-// Modify an existing filter.
+// Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43579,7 +42825,7 @@ func (c *ClientWithResponses) EditFiltersTemplateWithResponse(ctx context.Contex
 
 // GetAssignRestrictionsTemplateWithResponse Get application control assigned restriction list
 //
-// Get application control assigned restriction list with the given omadacId, siteId.
+// Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43594,7 +42840,7 @@ func (c *ClientWithResponses) GetAssignRestrictionsTemplateWithResponse(ctx cont
 
 // AddAssignRestrictionTemplateWithBodyWithResponse Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43609,7 +42855,7 @@ func (c *ClientWithResponses) AddAssignRestrictionTemplateWithBodyWithResponse(c
 
 // AddAssignRestrictionTemplateWithResponse Create new restriction assigned to lan network
 //
-// Create new restriction assigned to lan network.
+// Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43624,7 +42870,7 @@ func (c *ClientWithResponses) AddAssignRestrictionTemplateWithResponse(ctx conte
 
 // DeleteAssignRestrictionsTemplateWithResponse Delete an existing restriction
 //
-// Delete an existing restriction.
+// Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43639,7 +42885,7 @@ func (c *ClientWithResponses) DeleteAssignRestrictionsTemplateWithResponse(ctx c
 
 // EditAssignRestrictionsTemplateWithBodyWithResponse Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43654,7 +42900,7 @@ func (c *ClientWithResponses) EditAssignRestrictionsTemplateWithBodyWithResponse
 
 // EditAssignRestrictionsTemplateWithResponse Modify an existing restriction
 //
-// Modify an existing restriction.
+// Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43669,7 +42915,7 @@ func (c *ClientWithResponses) EditAssignRestrictionsTemplateWithResponse(ctx con
 
 // GetRulesTemplateWithResponse Get rule list
 //
-// Get rule list.
+// Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43684,7 +42930,7 @@ func (c *ClientWithResponses) GetRulesTemplateWithResponse(ctx context.Context, 
 
 // AddRuleTemplateWithBodyWithResponse Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43699,7 +42945,7 @@ func (c *ClientWithResponses) AddRuleTemplateWithBodyWithResponse(ctx context.Co
 
 // AddRuleTemplateWithResponse Create new rule
 //
-// Create new rule.
+// Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43714,7 +42960,7 @@ func (c *ClientWithResponses) AddRuleTemplateWithResponse(ctx context.Context, o
 
 // DeleteRulesTemplateWithResponse Delete an existing rule
 //
-// Delete an existing rule.
+// Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43729,7 +42975,7 @@ func (c *ClientWithResponses) DeleteRulesTemplateWithResponse(ctx context.Contex
 
 // EditRulesTemplateWithBodyWithResponse Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43744,7 +42990,7 @@ func (c *ClientWithResponses) EditRulesTemplateWithBodyWithResponse(ctx context.
 
 // EditRulesTemplateWithResponse Modify an existing rule
 //
-// Modify an existing rule.
+// Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43759,7 +43005,7 @@ func (c *ClientWithResponses) EditRulesTemplateWithResponse(ctx context.Context,
 
 // GetApplicationControlStatusTemplateWithResponse Get application control general settings
 //
-// Get application control general settings with the given omadacId, siteId.
+// Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43774,7 +43020,7 @@ func (c *ClientWithResponses) GetApplicationControlStatusTemplateWithResponse(ct
 
 // EditApplicationControlStatusTemplateWithBodyWithResponse Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43789,7 +43035,7 @@ func (c *ClientWithResponses) EditApplicationControlStatusTemplateWithBodyWithRe
 
 // EditApplicationControlStatusTemplateWithResponse Modify application control general settings
 //
-// Modify application control general settings.
+// Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43804,7 +43050,7 @@ func (c *ClientWithResponses) EditApplicationControlStatusTemplateWithResponse(c
 
 // GetAttackDefenseSettingTemplateWithResponse Get attack and defense template setting
 //
-// Get attack and defense template setting.
+// Get attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43819,7 +43065,7 @@ func (c *ClientWithResponses) GetAttackDefenseSettingTemplateWithResponse(ctx co
 
 // ModifyAttackDefenseSettingTemplateWithBodyWithResponse Modify attack and defense template setting
 //
-// Modify attack and defense template setting.
+// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43834,7 +43080,7 @@ func (c *ClientWithResponses) ModifyAttackDefenseSettingTemplateWithBodyWithResp
 
 // ModifyAttackDefenseSettingTemplateWithResponse Modify attack and defense template setting
 //
-// Modify attack and defense template setting.
+// Modify attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43849,7 +43095,7 @@ func (c *ClientWithResponses) ModifyAttackDefenseSettingTemplateWithResponse(ctx
 
 // ResetAttackDefenseSettingTemplateWithResponse Reset attack and defense template setting
 //
-// Reset attack and defense template setting.
+// Reset attack and defense template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43864,7 +43110,7 @@ func (c *ClientWithResponses) ResetAttackDefenseSettingTemplateWithResponse(ctx 
 
 // GetBandwidthCtrlTemplateWithResponse Get bandwidth control template
 //
-// Get bandwidth control template.
+// Get bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43879,7 +43125,7 @@ func (c *ClientWithResponses) GetBandwidthCtrlTemplateWithResponse(ctx context.C
 
 // ModifyBandwidthCtrlTemplateWithBodyWithResponse Modify bandwidth control template
 //
-// Modify bandwidth control template.
+// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43894,7 +43140,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlTemplateWithBodyWithResponse(ct
 
 // ModifyBandwidthCtrlTemplateWithResponse Modify bandwidth control template
 //
-// Modify bandwidth control template.
+// Modify bandwidth control template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43909,7 +43155,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlTemplateWithResponse(ctx contex
 
 // GetGridBandwidthCtrlRuleTemplateWithResponse Get bandwidth control template rule list
 //
-// Get bandwidth control template rule list.
+// Get bandwidth control template rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43924,7 +43170,7 @@ func (c *ClientWithResponses) GetGridBandwidthCtrlRuleTemplateWithResponse(ctx c
 
 // ModifyBandwidthCtrlRuleIndexTemplateWithBodyWithResponse Modify bandwidth control template rule index
 //
-// Modify bandwidth control template rule index.
+// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43939,7 +43185,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleIndexTemplateWithBodyWithRe
 
 // ModifyBandwidthCtrlRuleIndexTemplateWithResponse Modify bandwidth control template rule index
 //
-// Modify bandwidth control template rule index.
+// Modify bandwidth control template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43954,7 +43200,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleIndexTemplateWithResponse(c
 
 // CreateBandwidthCtrlRuleTemplateWithBodyWithResponse Create bandwidth control template rule
 //
-// Create bandwidth control template rule.
+// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43969,7 +43215,7 @@ func (c *ClientWithResponses) CreateBandwidthCtrlRuleTemplateWithBodyWithRespons
 
 // CreateBandwidthCtrlRuleTemplateWithResponse Create bandwidth control template rule
 //
-// Create bandwidth control template rule.
+// Create bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43984,7 +43230,7 @@ func (c *ClientWithResponses) CreateBandwidthCtrlRuleTemplateWithResponse(ctx co
 
 // DeleteBandwidthCtrlRuleTemplateWithResponse Delete bandwidth control template rule
 //
-// Delete bandwidth control template rule.
+// Delete bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43999,7 +43245,7 @@ func (c *ClientWithResponses) DeleteBandwidthCtrlRuleTemplateWithResponse(ctx co
 
 // ModifyBandwidthCtrlRuleTemplateWithBodyWithResponse Modify bandwidth control template rule
 //
-// Modify bandwidth control template rule.
+// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44014,7 +43260,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleTemplateWithBodyWithRespons
 
 // ModifyBandwidthCtrlRuleTemplateWithResponse Modify bandwidth control template rule
 //
-// Modify bandwidth control template rule.
+// Modify bandwidth control template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44029,7 +43275,7 @@ func (c *ClientWithResponses) ModifyBandwidthCtrlRuleTemplateWithResponse(ctx co
 
 // GetFirewallSettingTemplateWithResponse Get firewall template setting
 //
-// Get firewall template setting.
+// Get firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44044,7 +43290,7 @@ func (c *ClientWithResponses) GetFirewallSettingTemplateWithResponse(ctx context
 
 // ModifyFirewallSettingTemplateWithBodyWithResponse Modify firewall template setting
 //
-// Modify firewall template setting.
+// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44059,7 +43305,7 @@ func (c *ClientWithResponses) ModifyFirewallSettingTemplateWithBodyWithResponse(
 
 // ModifyFirewallSettingTemplateWithResponse Modify firewall template setting
 //
-// Modify firewall template setting.
+// Modify firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44074,7 +43320,7 @@ func (c *ClientWithResponses) ModifyFirewallSettingTemplateWithResponse(ctx cont
 
 // ResetFirewallSettingTemplateWithResponse Reset firewall template setting
 //
-// Reset firewall template setting.
+// Reset firewall template setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44089,7 +43335,7 @@ func (c *ClientWithResponses) ResetFirewallSettingTemplateWithResponse(ctx conte
 
 // GetTemplateGridAllowListWithResponse Get site template grid ips allow list
 //
-// Obtain site template grid allow list.
+// Obtain site template grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44104,7 +43350,7 @@ func (c *ClientWithResponses) GetTemplateGridAllowListWithResponse(ctx context.C
 
 // GetIpMacBindingGeneralSettingTemplateWithResponse Get IP-MAC binding template general setting
 //
-// Get IP-MAC binding template general setting.
+// Get IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44119,7 +43365,7 @@ func (c *ClientWithResponses) GetIpMacBindingGeneralSettingTemplateWithResponse(
 
 // ModifyIpMacBindingGeneralSettingTemplateWithBodyWithResponse Modify IP-MAC binding template general setting
 //
-// Modify IP-MAC binding template general setting.
+// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44134,7 +43380,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingGeneralSettingTemplateWithBodyWi
 
 // ModifyIpMacBindingGeneralSettingTemplateWithResponse Modify IP-MAC binding template general setting
 //
-// Modify IP-MAC binding template general setting.
+// Modify IP-MAC binding template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44149,7 +43395,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingGeneralSettingTemplateWithRespon
 
 // GetGridIpMacBindingTemplateWithResponse Get IP-MAC binding template list
 //
-// Get IP-MAC binding template list.
+// Get IP-MAC binding template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44164,7 +43410,7 @@ func (c *ClientWithResponses) GetGridIpMacBindingTemplateWithResponse(ctx contex
 
 // CreateIpMacBindingTemplateWithBodyWithResponse Create IP-MAC binding template
 //
-// Create IP-MAC binding template.
+// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44179,7 +43425,7 @@ func (c *ClientWithResponses) CreateIpMacBindingTemplateWithBodyWithResponse(ctx
 
 // CreateIpMacBindingTemplateWithResponse Create IP-MAC binding template
 //
-// Create IP-MAC binding template.
+// Create IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44194,7 +43440,7 @@ func (c *ClientWithResponses) CreateIpMacBindingTemplateWithResponse(ctx context
 
 // BatchDeleteIpMacBindingsTemplateWithBodyWithResponse Batch delete IP-MAC bindings template
 //
-// Batch delete IP-MAC bindings template.
+// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44209,7 +43455,7 @@ func (c *ClientWithResponses) BatchDeleteIpMacBindingsTemplateWithBodyWithRespon
 
 // BatchDeleteIpMacBindingsTemplateWithResponse Batch delete IP-MAC bindings template
 //
-// Batch delete IP-MAC bindings template.
+// Batch delete IP-MAC bindings template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44224,7 +43470,7 @@ func (c *ClientWithResponses) BatchDeleteIpMacBindingsTemplateWithResponse(ctx c
 
 // DeleteIpMacBindingTemplateWithResponse Delete IP-MAC binding template
 //
-// Delete IP-MAC binding template.
+// Delete IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44239,7 +43485,7 @@ func (c *ClientWithResponses) DeleteIpMacBindingTemplateWithResponse(ctx context
 
 // ModifyIpMacBindingTemplateWithBodyWithResponse Modify IP-MAC binding template
 //
-// Modify IP-MAC binding template.
+// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44254,7 +43500,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingTemplateWithBodyWithResponse(ctx
 
 // ModifyIpMacBindingTemplateWithResponse Modify IP-MAC binding template
 //
-// Modify IP-MAC binding template.
+// Modify IP-MAC binding template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44269,7 +43515,7 @@ func (c *ClientWithResponses) ModifyIpMacBindingTemplateWithResponse(ctx context
 
 // GetMacFilteringGeneralSettingTemplateWithResponse Get MAC filtering template general setting
 //
-// Get MAC filtering template general setting.
+// Get MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44284,7 +43530,7 @@ func (c *ClientWithResponses) GetMacFilteringGeneralSettingTemplateWithResponse(
 
 // ModifyMacFilteringGeneralSettingTemplateWithBodyWithResponse Modify MAC filtering template general setting
 //
-// Modify MAC filtering template general setting.
+// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44299,7 +43545,7 @@ func (c *ClientWithResponses) ModifyMacFilteringGeneralSettingTemplateWithBodyWi
 
 // ModifyMacFilteringGeneralSettingTemplateWithResponse Modify MAC filtering template general setting
 //
-// Modify MAC filtering template general setting.
+// Modify MAC filtering template general setting.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44314,7 +43560,7 @@ func (c *ClientWithResponses) ModifyMacFilteringGeneralSettingTemplateWithRespon
 
 // CreateMacFilteringTemplateWithBodyWithResponse Create MAC filtering template
 //
-// Create MAC filtering template.
+// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44329,7 +43575,7 @@ func (c *ClientWithResponses) CreateMacFilteringTemplateWithBodyWithResponse(ctx
 
 // CreateMacFilteringTemplateWithResponse Create MAC filtering template
 //
-// Create MAC filtering template.
+// Create MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44344,7 +43590,7 @@ func (c *ClientWithResponses) CreateMacFilteringTemplateWithResponse(ctx context
 
 // GetGridAllowMacFilteringTemplateWithResponse Get allow MAC filtering template list
 //
-// Get allow MAC filtering template list.
+// Get allow MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44359,7 +43605,7 @@ func (c *ClientWithResponses) GetGridAllowMacFilteringTemplateWithResponse(ctx c
 
 // GetGridDenyMacFilteringTemplateWithResponse Get deny MAC filtering template list
 //
-// Get deny MAC filtering template list.
+// Get deny MAC filtering template list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44374,7 +43620,7 @@ func (c *ClientWithResponses) GetGridDenyMacFilteringTemplateWithResponse(ctx co
 
 // DeleteMacFilteringTemplateWithResponse Delete MAC filtering template
 //
-// Delete MAC filtering template.
+// Delete MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44389,7 +43635,7 @@ func (c *ClientWithResponses) DeleteMacFilteringTemplateWithResponse(ctx context
 
 // ModifyMacFilteringTemplateWithBodyWithResponse Modify MAC filtering template
 //
-// Modify MAC filtering template.
+// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44404,7 +43650,7 @@ func (c *ClientWithResponses) ModifyMacFilteringTemplateWithBodyWithResponse(ctx
 
 // ModifyMacFilteringTemplateWithResponse Modify MAC filtering template
 //
-// Modify MAC filtering template.
+// Modify MAC filtering template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44419,6 +43665,8 @@ func (c *ClientWithResponses) ModifyMacFilteringTemplateWithResponse(ctx context
 
 // GetIpsTemplateConfigWithResponse Get site template IDS/IPS config
 //
+// Get site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `GetIpsTemplateConfig` operationId).
@@ -44431,6 +43679,8 @@ func (c *ClientWithResponses) GetIpsTemplateConfigWithResponse(ctx context.Conte
 }
 
 // ModifyIpsTemplateConfigWithBodyWithResponse Modify site template IDS/IPS config
+//
+// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44445,6 +43695,8 @@ func (c *ClientWithResponses) ModifyIpsTemplateConfigWithBodyWithResponse(ctx co
 
 // ModifyIpsTemplateConfigWithResponse Modify site template IDS/IPS config
 //
+// Modify site template IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/ips (the `ModifyIpsTemplateConfig` operationId).
@@ -44458,7 +43710,7 @@ func (c *ClientWithResponses) ModifyIpsTemplateConfigWithResponse(ctx context.Co
 
 // EditTemplateAllowListWithBodyWithResponse Edit site template's allow list
 //
-// Modify site template's allow list entry.
+// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44473,7 +43725,7 @@ func (c *ClientWithResponses) EditTemplateAllowListWithBodyWithResponse(ctx cont
 
 // EditTemplateAllowListWithResponse Edit site template's allow list
 //
-// Modify site template's allow list entry.
+// Modify site template's allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44488,7 +43740,7 @@ func (c *ClientWithResponses) EditTemplateAllowListWithResponse(ctx context.Cont
 
 // CreateTemplateAllowListWithBodyWithResponse Create site template's allow list
 //
-// Create site template's allow list.
+// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44503,7 +43755,7 @@ func (c *ClientWithResponses) CreateTemplateAllowListWithBodyWithResponse(ctx co
 
 // CreateTemplateAllowListWithResponse Create site template's allow list
 //
-// Create site template's allow list.
+// Create site template's allow list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44518,7 +43770,7 @@ func (c *ClientWithResponses) CreateTemplateAllowListWithResponse(ctx context.Co
 
 // DeleteTemplateAllowListWithResponse Delete template allow list
 //
-// Delete template allow List by entry id.
+// Delete template allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44533,6 +43785,8 @@ func (c *ClientWithResponses) DeleteTemplateAllowListWithResponse(ctx context.Co
 
 // GetWidsConfigTemplateWithResponse Get wireless IDS config template
 //
+// Get wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `GetWidsConfigTemplate` operationId).
@@ -44545,6 +43799,8 @@ func (c *ClientWithResponses) GetWidsConfigTemplateWithResponse(ctx context.Cont
 }
 
 // ModifyWidsConfigTemplateWithBodyWithResponse Modify wireless IDS config template
+//
+// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44559,6 +43815,8 @@ func (c *ClientWithResponses) ModifyWidsConfigTemplateWithBodyWithResponse(ctx c
 
 // ModifyWidsConfigTemplateWithResponse Modify wireless IDS config template
 //
+// Modify wireless IDS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ids (the `ModifyWidsConfigTemplate` operationId).
@@ -44571,6 +43829,8 @@ func (c *ClientWithResponses) ModifyWidsConfigTemplateWithResponse(ctx context.C
 }
 
 // GetWipsConfigTemplateWithResponse Get wireless IPS config template
+//
+// Get wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44585,6 +43845,8 @@ func (c *ClientWithResponses) GetWipsConfigTemplateWithResponse(ctx context.Cont
 
 // ModifyWipsConfigTemplateWithBodyWithResponse Modify wireless IPS config template
 //
+// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/network-security/wireless-ips (the `ModifyWipsConfigTemplate` operationId).
@@ -44597,6 +43859,8 @@ func (c *ClientWithResponses) ModifyWipsConfigTemplateWithBodyWithResponse(ctx c
 }
 
 // ModifyWipsConfigTemplateWithResponse Modify wireless IPS config template
+//
+// Modify wireless IPS config template<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44611,7 +43875,7 @@ func (c *ClientWithResponses) ModifyWipsConfigTemplateWithResponse(ctx context.C
 
 // GetTemplateSessionLimitWithResponse Get site template's session limit
 //
-// Get site template's session limit.
+// Get site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44626,7 +43890,7 @@ func (c *ClientWithResponses) GetTemplateSessionLimitWithResponse(ctx context.Co
 
 // ModifyTemplateSessionLimitWithBodyWithResponse Modify site template's session limit
 //
-// Modify site template's session limit.
+// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44641,7 +43905,7 @@ func (c *ClientWithResponses) ModifyTemplateSessionLimitWithBodyWithResponse(ctx
 
 // ModifyTemplateSessionLimitWithResponse Modify site template's session limit
 //
-// Modify site template's session limit.
+// Modify site template's session limit.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44656,7 +43920,7 @@ func (c *ClientWithResponses) ModifyTemplateSessionLimitWithResponse(ctx context
 
 // GetTemplateGridSessionLimitRuleWithResponse Get site template's session limit rule list
 //
-// Get site template's session limit rule list.
+// Get site template's session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44671,7 +43935,7 @@ func (c *ClientWithResponses) GetTemplateGridSessionLimitRuleWithResponse(ctx co
 
 // ModifyTemplateSessionLimitRuleIndexWithBodyWithResponse Modify site template's session limit rule index
 //
-// Modify site template's session limit rule index.
+// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44686,7 +43950,7 @@ func (c *ClientWithResponses) ModifyTemplateSessionLimitRuleIndexWithBodyWithRes
 
 // ModifyTemplateSessionLimitRuleIndexWithResponse Modify site template's session limit rule index
 //
-// Modify site template's session limit rule index.
+// Modify site template's session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44701,7 +43965,7 @@ func (c *ClientWithResponses) ModifyTemplateSessionLimitRuleIndexWithResponse(ct
 
 // CreateTemplateSessionLimitRuleWithBodyWithResponse Create site template's session limit rule
 //
-// Create site template's session limit rule.
+// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44716,7 +43980,7 @@ func (c *ClientWithResponses) CreateTemplateSessionLimitRuleWithBodyWithResponse
 
 // CreateTemplateSessionLimitRuleWithResponse Create site template's session limit rule
 //
-// Create site template's session limit rule.
+// Create site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44731,7 +43995,7 @@ func (c *ClientWithResponses) CreateTemplateSessionLimitRuleWithResponse(ctx con
 
 // DeleteTemplateSessionLimitRuleWithResponse Delete site template's session limit rule
 //
-// Delete site template's session limit rule.
+// Delete site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44746,7 +44010,7 @@ func (c *ClientWithResponses) DeleteTemplateSessionLimitRuleWithResponse(ctx con
 
 // ModifyTemplateSessionLimitRuleWithBodyWithResponse Modify site template's session limit rule
 //
-// Modify site template's session limit rule.
+// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44761,7 +44025,7 @@ func (c *ClientWithResponses) ModifyTemplateSessionLimitRuleWithBodyWithResponse
 
 // ModifyTemplateSessionLimitRuleWithResponse Modify site template's session limit rule
 //
-// Modify site template's session limit rule.
+// Modify site template's session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44776,7 +44040,7 @@ func (c *ClientWithResponses) ModifyTemplateSessionLimitRuleWithResponse(ctx con
 
 // GetAccessControlTemplateWithResponse Get access control setting template
 //
-// Get access control setting template with the given omadacId and siteTemplateId.
+// Get access control setting template with the given omadacId and siteTemplateId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44791,7 +44055,7 @@ func (c *ClientWithResponses) GetAccessControlTemplateWithResponse(ctx context.C
 
 // ModifyAccessControlTemplateWithBodyWithResponse Modify access control setting template
 //
-// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44806,7 +44070,7 @@ func (c *ClientWithResponses) ModifyAccessControlTemplateWithBodyWithResponse(ct
 
 // ModifyAccessControlTemplateWithResponse Modify access control setting template
 //
-// Modify access control setting template. When modifying, the full configuration parameters should be passed in
+// Modify access control setting template. When modifying, the full configuration parameters should be passed in<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33011  -  Operation failed because other operations are being performed on this site template. Please wait and try again later.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44819,24 +44083,9 @@ func (c *ClientWithResponses) ModifyAccessControlTemplateWithResponse(ctx contex
 	return ParseModifyAccessControlTemplateResponse(rsp)
 }
 
-// GetAutoFreeAuthPolicyTemplateWithResponse Get automatically generated free auth policy template items
-//
-// Get automatically generated free auth policy template items with the given omadacId and siteTemplateId.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/auto-free-auth-policy (the `GetAutoFreeAuthPolicyTemplate` operationId).
-func (c *ClientWithResponses) GetAutoFreeAuthPolicyTemplateWithResponse(ctx context.Context, omadacId string, siteTemplateId string, reqEditors ...RequestEditorFn) (*GetAutoFreeAuthPolicyTemplateResponse, error) {
-	rsp, err := c.GetAutoFreeAuthPolicyTemplate(ctx, omadacId, siteTemplateId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAutoFreeAuthPolicyTemplateResponse(rsp)
-}
-
 // ModifyUrlFilteringRuleIndexTemplateWithBodyWithResponse Modify URL filtering template rule index
 //
-// Modify URL filtering template rule index.
+// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44851,7 +44100,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleIndexTemplateWithBodyWithRes
 
 // ModifyUrlFilteringRuleIndexTemplateWithResponse Modify URL filtering template rule index
 //
-// Modify URL filtering template rule index.
+// Modify URL filtering template rule index.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44866,7 +44115,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleIndexTemplateWithResponse(ct
 
 // CreateUrlFilteringRuleTemplateWithBodyWithResponse Create URL filtering template rule
 //
-// Create URL filtering template rule.
+// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44881,7 +44130,7 @@ func (c *ClientWithResponses) CreateUrlFilteringRuleTemplateWithBodyWithResponse
 
 // CreateUrlFilteringRuleTemplateWithResponse Create URL filtering template rule
 //
-// Create URL filtering template rule.
+// Create URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44896,7 +44145,7 @@ func (c *ClientWithResponses) CreateUrlFilteringRuleTemplateWithResponse(ctx con
 
 // GetGridEapRuleTemplateWithResponse Get URL filtering template rule list for eap
 //
-// Get URL filtering template rule list for eap.
+// Get URL filtering template rule list for eap.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44911,7 +44160,7 @@ func (c *ClientWithResponses) GetGridEapRuleTemplateWithResponse(ctx context.Con
 
 // GetGridGatewayRuleTemplateWithResponse Get URL filtering template rule list for gateway
 //
-// Get URL filtering template rule list for gateway.
+// Get URL filtering template rule list for gateway.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44926,7 +44175,7 @@ func (c *ClientWithResponses) GetGridGatewayRuleTemplateWithResponse(ctx context
 
 // DeleteUrlFilteringRuleTemplateWithResponse Delete URL filtering template rule
 //
-// Delete URL filtering template rule.
+// Delete URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44941,7 +44190,7 @@ func (c *ClientWithResponses) DeleteUrlFilteringRuleTemplateWithResponse(ctx con
 
 // ModifyUrlFilteringRuleTemplateWithBodyWithResponse Modify URL filtering template rule
 //
-// Modify URL filtering template rule.
+// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44956,7 +44205,7 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleTemplateWithBodyWithResponse
 
 // ModifyUrlFilteringRuleTemplateWithResponse Modify URL filtering template rule
 //
-// Modify URL filtering template rule.
+// Modify URL filtering template rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in URL Filter.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44967,54 +44216,6 @@ func (c *ClientWithResponses) ModifyUrlFilteringRuleTemplateWithResponse(ctx con
 		return nil, err
 	}
 	return ParseModifyUrlFilteringRuleTemplateResponse(rsp)
-}
-
-// ParseGetUpgradeableDevicesStatOnMspResponse parses an HTTP response from a GetUpgradeableDevicesStatOnMspWithResponse call
-func ParseGetUpgradeableDevicesStatOnMspResponse(rsp *http.Response) (*GetUpgradeableDevicesStatOnMspResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetUpgradeableDevicesStatOnMspResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetUpgradeableGridDevicesOnMspResponse parses an HTTP response from a GetUpgradeableGridDevicesOnMspWithResponse call
-func ParseGetUpgradeableGridDevicesOnMspResponse(rsp *http.Response) (*GetUpgradeableGridDevicesOnMspResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetUpgradeableGridDevicesOnMspResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetUpgradeableDevicesStatOnOmadaResponse parses an HTTP response from a GetUpgradeableDevicesStatOnOmadaWithResponse call
-func ParseGetUpgradeableDevicesStatOnOmadaResponse(rsp *http.Response) (*GetUpgradeableDevicesStatOnOmadaResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetUpgradeableDevicesStatOnOmadaResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
 }
 
 // ParseExportOsgCustomAclResponse parses an HTTP response from a ExportOsgCustomAclWithResponse call
@@ -45042,22 +44243,6 @@ func ParseExportOsgCustomAclTemplateResponse(rsp *http.Response) (*ExportOsgCust
 	}
 
 	response := &ExportOsgCustomAclTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetUpgradeableGridDevicesOnOmadaResponse parses an HTTP response from a GetUpgradeableGridDevicesOnOmadaWithResponse call
-func ParseGetUpgradeableGridDevicesOnOmadaResponse(rsp *http.Response) (*GetUpgradeableGridDevicesOnOmadaResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetUpgradeableGridDevicesOnOmadaResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -46473,22 +45658,6 @@ func ParseGetDefaultFirewallConfigResponse(rsp *http.Response) (*GetDefaultFirew
 	return response, nil
 }
 
-// ParseGetUpgradeableGridDevicesOnSiteResponse parses an HTTP response from a GetUpgradeableGridDevicesOnSiteWithResponse call
-func ParseGetUpgradeableGridDevicesOnSiteResponse(rsp *http.Response) (*GetUpgradeableGridDevicesOnSiteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetUpgradeableGridDevicesOnSiteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseGetIpMacBindingGeneralSettingResponse parses an HTTP response from a GetIpMacBindingGeneralSettingWithResponse call
 func ParseGetIpMacBindingGeneralSettingResponse(rsp *http.Response) (*GetIpMacBindingGeneralSettingResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -47186,22 +46355,6 @@ func ParseModifyAccessControlResponse(rsp *http.Response) (*ModifyAccessControlR
 	}
 
 	response := &ModifyAccessControlResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetAutoFreeAuthPolicyResponse parses an HTTP response from a GetAutoFreeAuthPolicyWithResponse call
-func ParseGetAutoFreeAuthPolicyResponse(rsp *http.Response) (*GetAutoFreeAuthPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAutoFreeAuthPolicyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -48578,22 +47731,6 @@ func ParseModifyAccessControlTemplateResponse(rsp *http.Response) (*ModifyAccess
 	}
 
 	response := &ModifyAccessControlTemplateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetAutoFreeAuthPolicyTemplateResponse parses an HTTP response from a GetAutoFreeAuthPolicyTemplateWithResponse call
-func ParseGetAutoFreeAuthPolicyTemplateResponse(rsp *http.Response) (*GetAutoFreeAuthPolicyTemplateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAutoFreeAuthPolicyTemplateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

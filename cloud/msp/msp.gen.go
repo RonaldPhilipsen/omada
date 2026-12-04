@@ -416,72 +416,6 @@ type BatchModifyUserOpenApiVO struct {
 	UserIds *[]string `json:"userIds,omitempty"`
 }
 
-// BuiltInRADIUSServerConfigRequestBody defines model for Built In RADIUS Server Config RequestBody.
-type BuiltInRADIUSServerConfigRequestBody struct {
-	// AuthServerPort Server port.
-	AuthServerPort int32 `json:"authServerPort"`
-
-	// CustomAddress Customize server address, required when parameter [serverAddressType] is 1.
-	CustomAddress *string `json:"customAddress,omitempty"`
-
-	// Enable Whether the Built-In RADIUS server is enabled.
-	Enable bool `json:"enable"`
-
-	// LimitProxyState Proxy-State parameter limit status
-	LimitProxyState *bool `json:"limitProxyState,omitempty"`
-
-	// RadiusServerCertificate RADIUS server certificate
-	RadiusServerCertificate *RADIUSServerCertificateSetting `json:"radiusServerCertificate,omitempty"`
-
-	// RequireMessageAuthenticator Message-Authenticator parameter verification enable status
-	RequireMessageAuthenticator *bool `json:"requireMessageAuthenticator,omitempty"`
-
-	// Secret Server secrect.
-	Secret string `json:"secret"`
-
-	// ServerAddressType Built In RADIUS server address type, 0: Auto generated, 1: Custom
-	ServerAddressType int32 `json:"serverAddressType"`
-
-	// TunnelReplyEnable Whether the Tunneled Reply is enabled.
-	TunnelReplyEnable bool `json:"tunnelReplyEnable"`
-}
-
-// BuiltInRADIUSServerSettingResult defines model for Built In RADIUS Server Setting Result.
-type BuiltInRADIUSServerSettingResult struct {
-	// AuthServerPort Server port.
-	AuthServerPort int32 `json:"authServerPort"`
-
-	// CustomAddress Customize server address, required when parameter [serverAddressType] is 1.
-	CustomAddress *string `json:"customAddress,omitempty"`
-
-	// Enable Whether the Built-In RADIUS server is enabled.
-	Enable bool `json:"enable"`
-
-	// FailReason Startup failed reason, required when parameter [status] is false.
-	FailReason *string `json:"failReason,omitempty"`
-
-	// LimitProxyState Proxy-State parameter limit status
-	LimitProxyState *bool `json:"limitProxyState,omitempty"`
-
-	// RadiusServerCertificate RADIUS server certificate
-	RadiusServerCertificate *RADIUSServerCertificateSetting `json:"radiusServerCertificate,omitempty"`
-
-	// RequireMessageAuthenticator Message-Authenticator parameter verification enable status
-	RequireMessageAuthenticator *bool `json:"requireMessageAuthenticator,omitempty"`
-
-	// Secret Server secrect.
-	Secret string `json:"secret"`
-
-	// ServerAddressType Built In RADIUS server address type, 0: Auto generated, 1: Custom
-	ServerAddressType int32 `json:"serverAddressType"`
-
-	// Status Built-In RADIUS server real running status.
-	Status *bool `json:"status,omitempty"`
-
-	// TunnelReplyEnable Whether the Tunneled Reply is enabled.
-	TunnelReplyEnable bool `json:"tunnelReplyEnable"`
-}
-
 // ClientAggHealthDTO Client Health
 type ClientAggHealthDTO struct {
 	// Fair The Quantity of Fair Clients
@@ -888,7 +822,7 @@ type DeviceObjectDTO struct {
 	Type *string `json:"type,omitempty"`
 }
 
-// DstDTO defines model for DstDTO.
+// DstDTO Daylight Saving Time config of the site
 type DstDTO struct {
 	// Enable DST config status; If false, other parameters are not required.
 	Enable *bool `json:"enable,omitempty"`
@@ -1961,6 +1895,7 @@ type MspExternalUserGroupOpenApiVO struct {
 
 // MspGeneralSettingOpenApiVO defines model for MspGeneralSettingOpenApiVO.
 type MspGeneralSettingOpenApiVO struct {
+	// Dst Daylight Saving Time config of the site
 	Dst *DstDTO `json:"dst,omitempty"`
 
 	// Name Parameter [name] should be within the range of 1–32 visible ASCII characters.
@@ -2551,13 +2486,6 @@ type OperationResponseBatchModifyCountVO struct {
 	Result    *BatchModifyCountVO `json:"result,omitempty"`
 }
 
-// OperationResponseBuiltInRADIUSServerSettingResult defines model for OperationResponseBuilt In RADIUS Server Setting Result.
-type OperationResponseBuiltInRADIUSServerSettingResult struct {
-	ErrorCode *int32                            `json:"errorCode,omitempty"`
-	Msg       *string                           `json:"msg,omitempty"`
-	Result    *BuiltInRADIUSServerSettingResult `json:"result,omitempty"`
-}
-
 // OperationResponseCreateRoleResultVO defines model for OperationResponseCreateRoleResultVO.
 type OperationResponseCreateRoleResultVO struct {
 	ErrorCode *int32              `json:"errorCode,omitempty"`
@@ -2782,13 +2710,6 @@ type OperationResponsePrivacyPolicy struct {
 	ErrorCode *int32         `json:"errorCode,omitempty"`
 	Msg       *string        `json:"msg,omitempty"`
 	Result    *PrivacyPolicy `json:"result,omitempty"`
-}
-
-// OperationResponseRadiusProxyServerSettingResult defines model for OperationResponseRadius Proxy Server Setting Result.
-type OperationResponseRadiusProxyServerSettingResult struct {
-	ErrorCode *int32                          `json:"errorCode,omitempty"`
-	Msg       *string                         `json:"msg,omitempty"`
-	Result    *RadiusProxyServerSettingResult `json:"result,omitempty"`
 }
 
 // OperationResponseResponseIdVO defines model for OperationResponseResponseIdVO.
@@ -3672,7 +3593,7 @@ type OswPortStatusVO struct {
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 
-// OswPortVO The infos of ports.
+// OswPortVO Port List
 type OswPortVO struct {
 	// AggregatingPorts Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts *[]int32 `json:"aggregatingPorts,omitempty"`
@@ -4005,45 +3926,6 @@ type OswStackDataVOOswDataVO struct {
 	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
 }
 
-// OswStackDataVOSwitchDataVO stackOswData
-type OswStackDataVOSwitchDataVO struct {
-	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-
-	// CustomLagIds The lag ids that has some vlan not included in port vlan.
-	CustomLagIds *[]int32 `json:"customLagIds,omitempty"`
-
-	// CustomStandardPorts The standard ports that has some vlan not included in port vlan.
-	CustomStandardPorts *[]string `json:"customStandardPorts,omitempty"`
-
-	// DevCap Capability of device
-	DevCap    *OswDevCapVO      `json:"devCap,omitempty"`
-	Lags      *[]OswLagStatusVO `json:"lags,omitempty"`
-	MasterMac *string           `json:"masterMac,omitempty"`
-	Member    *[]SwitchDataVO   `json:"member,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel               *string `json:"showModel,omitempty"`
-	StackId                 *string `json:"stackId,omitempty"`
-	StackName               *string `json:"stackName,omitempty"`
-	StackStatus             *int32  `json:"stackStatus,omitempty"`
-	SupportAutoAddVlan      *bool   `json:"supportAutoAddVlan,omitempty"`
-	SupportCustomDhcpOption *bool   `json:"supportCustomDhcpOption,omitempty"`
-	SupportDhcpRange        *bool   `json:"supportDhcpRange,omitempty"`
-
-	// SupportLayout Whether the device supports reporting port layout information.
-	SupportLayout *bool `json:"supportLayout,omitempty"`
-	SupportVrf    *bool `json:"supportVrf,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-}
-
 // OswStandPortVO Stack port aggregation group member port
 type OswStandPortVO struct {
 	// Port Port
@@ -4244,27 +4126,6 @@ type PrivacyPolicy struct {
 	Status int32 `json:"status"`
 }
 
-// RADIUSServerCertificateSetting RADIUS server certificate
-type RADIUSServerCertificateSetting struct {
-	// CerId Certificate ID
-	CerId *string `json:"cerId,omitempty"`
-
-	// CerName Certificate name
-	CerName *string `json:"cerName,omitempty"`
-
-	// CerType Certificate type: JKS/PFX/PEM
-	CerType *string `json:"cerType,omitempty"`
-
-	// KeyId Secrect key ID
-	KeyId *string `json:"keyId,omitempty"`
-
-	// KeyName Secrect key name
-	KeyName *string `json:"keyName,omitempty"`
-
-	// KeyPassword Keystore password
-	KeyPassword *string `json:"keyPassword,omitempty"`
-}
-
 // RadiusProxyServerSettingRequestBody defines model for Radius Proxy Server Setting RequestBody.
 type RadiusProxyServerSettingRequestBody struct {
 	// Enable Whether the RADIUS proxy server is enabled.
@@ -4278,27 +4139,6 @@ type RadiusProxyServerSettingRequestBody struct {
 
 	// RequireMessageAuthenticator Message-Authenticator parameter verification enable status
 	RequireMessageAuthenticator *bool `json:"requireMessageAuthenticator,omitempty"`
-}
-
-// RadiusProxyServerSettingResult defines model for Radius Proxy Server Setting Result.
-type RadiusProxyServerSettingResult struct {
-	// Enable Whether the RADIUS proxy server is enabled.
-	Enable bool `json:"enable"`
-
-	// FailReason Startup failed reason, required when parameter [status] is false.
-	FailReason *string `json:"failReason,omitempty"`
-
-	// LimitProxyState Proxy-State parameter limit status
-	LimitProxyState *bool `json:"limitProxyState,omitempty"`
-
-	// Port Server port.
-	Port int32 `json:"port"`
-
-	// RequireMessageAuthenticator Message-Authenticator parameter verification enable status
-	RequireMessageAuthenticator *bool `json:"requireMessageAuthenticator,omitempty"`
-
-	// Status RADIUS proxy server real running status.
-	Status *bool `json:"status,omitempty"`
 }
 
 // ResolveMspLogListOpenApiVO defines model for ResolveMspLogListOpenApiVO.
@@ -4635,69 +4475,6 @@ type SpanningTreeSettingVO struct {
 
 	// TcGuard Indicates whether tcGuard is enabled
 	TcGuard *bool `json:"tcGuard,omitempty"`
-}
-
-// SwitchDataVO defines model for SwitchDataVO.
-type SwitchDataVO struct {
-	// FirmwareVersion The firmware version of the device.
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-
-	// Lags Lag List
-	Lags *[]OswLagVO `json:"lags,omitempty"`
-
-	// Mac Device mac
-	Mac *string `json:"mac,omitempty"`
-
-	// Model Model of device,for example:EAP225
-	Model *string `json:"model,omitempty"`
-
-	// ModelVersion Model version of device,for example:3.0
-	ModelVersion *string `json:"modelVersion,omitempty"`
-
-	// Name Device name,default value is the mac address of device
-	Name *string `json:"name,omitempty"`
-
-	// NetworkNotAssociatedLags The lags not associated with network.
-	NetworkNotAssociatedLags *[]int32 `json:"networkNotAssociatedLags,omitempty"`
-
-	// NetworkNotAssociatedStandardPorts The ports not associated with network.
-	NetworkNotAssociatedStandardPorts *[]OswStandPortVO `json:"networkNotAssociatedStandardPorts,omitempty"`
-
-	// PortNum The number of ports of one device.
-	PortNum *int32 `json:"portNum,omitempty"`
-
-	// Ports Port List
-	Ports *[]OswPortVO `json:"ports,omitempty"`
-
-	// ShowModel Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
-	ShowModel *string `json:"showModel,omitempty"`
-
-	// StackId Stack Id
-	StackId *string `json:"stackId,omitempty"`
-
-	// StackName Stack name
-	StackName *string `json:"stackName,omitempty"`
-
-	// StackOswData stackOswData
-	StackOswData *OswStackDataVOSwitchDataVO `json:"stackOswData,omitempty"`
-
-	// Status Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
-	Status *int32 `json:"status,omitempty"`
-
-	// SupportAutoAddVlan Whether the switch support auto add vlan.
-	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
-
-	// Type Device type:ap、gateway、switch、olt
-	Type *string `json:"type,omitempty"`
-
-	// UnSelectedablePorts The unSelectedable ports of the device.
-	UnSelectedablePorts *[]PortVO `json:"unSelectedablePorts,omitempty"`
-
-	// Unit Unit
-	Unit *int32 `json:"unit,omitempty"`
-
-	// Uplink Uplink Omada device
-	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
 // TagRespOpenApiVO defines model for TagRespOpenApiVO.
@@ -5477,25 +5254,25 @@ type GetIdpMetadataList1Params struct {
 	SortsIdpName *string `form:"sorts.idpName,omitempty" json:"sorts.idpName,omitempty"`
 }
 
-// UploadCertificateJSONBody defines parameters for UploadCertificate.
-type UploadCertificateJSONBody struct {
+// UploadCertificate1JSONBody defines parameters for UploadCertificate1.
+type UploadCertificate1JSONBody struct {
 	// File Upload certificate file
 	File openapi_types.File `json:"file"`
 }
 
-// UploadCertificateParams defines parameters for UploadCertificate.
-type UploadCertificateParams struct {
+// UploadCertificate1Params defines parameters for UploadCertificate1.
+type UploadCertificate1Params struct {
 	// CerName Upload certificate file name
 	CerName string `form:"cerName" json:"cerName"`
 }
 
-// UploadSSLKeyJSONBody defines parameters for UploadSSLKey.
-type UploadSSLKeyJSONBody struct {
+// UploadSSLKey1JSONBody defines parameters for UploadSSLKey1.
+type UploadSSLKey1JSONBody struct {
 	File openapi_types.File `json:"file"`
 }
 
-// UploadSSLKeyParams defines parameters for UploadSSLKey.
-type UploadSSLKeyParams struct {
+// UploadSSLKey1Params defines parameters for UploadSSLKey1.
+type UploadSSLKey1Params struct {
 	// KeyName SSL Key Name
 	KeyName string `form:"keyName" json:"keyName"`
 }
@@ -5616,9 +5393,6 @@ type ModifyMspMailServerJSONRequestBody = ModifyMailServerOpenApiVO
 // ModifyRadiusProxy1JSONRequestBody defines body for ModifyRadiusProxy1 for application/json ContentType.
 type ModifyRadiusProxy1JSONRequestBody = RadiusProxyServerSettingRequestBody
 
-// ModifyMspRadiusServerJSONRequestBody defines body for ModifyMspRadiusServer for application/json ContentType.
-type ModifyMspRadiusServerJSONRequestBody = BuiltInRADIUSServerConfigRequestBody
-
 // SendTestMailForMspV2JSONRequestBody defines body for SendTestMailForMspV2 for application/json ContentType.
 type SendTestMailForMspV2JSONRequestBody = SendMailServerOpenApiVO
 
@@ -5637,11 +5411,11 @@ type CreateIdpMetadata1JSONRequestBody = IdpMetadataOpenApiVO
 // ModifyIdpMetadata1JSONRequestBody defines body for ModifyIdpMetadata1 for application/json ContentType.
 type ModifyIdpMetadata1JSONRequestBody = IdpMetadataOpenApiVO
 
-// UploadCertificateJSONRequestBody defines body for UploadCertificate for application/json ContentType.
-type UploadCertificateJSONRequestBody UploadCertificateJSONBody
+// UploadCertificate1JSONRequestBody defines body for UploadCertificate1 for application/json ContentType.
+type UploadCertificate1JSONRequestBody UploadCertificate1JSONBody
 
-// UploadSSLKeyJSONRequestBody defines body for UploadSSLKey for application/json ContentType.
-type UploadSSLKeyJSONRequestBody UploadSSLKeyJSONBody
+// UploadSSLKey1JSONRequestBody defines body for UploadSSLKey1 for application/json ContentType.
+type UploadSSLKey1JSONRequestBody UploadSSLKey1JSONBody
 
 // ModifyUiInterface1JSONRequestBody defines body for ModifyUiInterface1 for application/json ContentType.
 //
@@ -5748,12 +5522,16 @@ type ClientInterface interface {
 
 	// CreateCustomerRoleWithBody Create new customer role
 	//
+	// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/account/customer-roles (the `CreateCustomerRole` operationId).
 	CreateCustomerRoleWithBody(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCustomerRole Create new customer role
+	//
+	// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5762,12 +5540,14 @@ type ClientInterface interface {
 
 	// DeleteCustomerRole Delete an existing customer role
 	//
+	// Delete an existing customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/account/customer-roles/{roleId} (the `DeleteCustomerRole` operationId).
 	DeleteCustomerRole(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyCustomerRoleWithBody Modify an existing customer role
 	//
-	// Modify an existing customer role.
+	// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5776,7 +5556,7 @@ type ClientInterface interface {
 
 	// ModifyCustomerRole Modify an existing customer role
 	//
-	// Modify an existing customer role.
+	// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5785,33 +5565,35 @@ type ClientInterface interface {
 
 	// GetMspMailServerStatusGlobal Get MSP mailServer status
 	//
+	// Get MSP mailServer status<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/>MSP Users Manager View Only<br/>MSP Export Data Access
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/account/mail-status (the `GetMspMailServerStatusGlobal` operationId).
 	GetMspMailServerStatusGlobal(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspAppGridUsers Get msp user list for app
 	//
-	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/all-users (the `GetMspAppGridUsers` operationId).
 	GetMspAppGridUsers(ctx context.Context, mspId string, params *GetMspAppGridUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuditLogsForMsp Get MSP audit log list
 	//
-	// Get audit logs in msp audit page.
+	// Get audit logs in msp audit page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/audit-logs (the `GetAuditLogsForMsp` operationId).
 	GetAuditLogsForMsp(ctx context.Context, mspId string, params *GetAuditLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAuditLogSettingForMsp2 Get MSP audit log notification
 	//
-	// Get msp audit log notification.
+	// Get msp audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/audit-notification (the `GetAuditLogSettingForMsp2` operationId).
 	GetAuditLogSettingForMsp2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAuditLogSettingMspWithBody Modify MSP audit log notification
 	//
-	// Modify MSP audit log notification.
+	// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5820,7 +5602,7 @@ type ClientInterface interface {
 
 	// ModifyAuditLogSettingMsp Modify MSP audit log notification
 	//
-	// Modify MSP audit log notification.
+	// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5829,12 +5611,14 @@ type ClientInterface interface {
 
 	// GetAllCustomerRoles Get customer role list in msp
 	//
+	// Get customer role list in msp<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customer-roles (the `GetAllCustomerRoles` operationId).
 	GetAllCustomerRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BatchAdoptForMspWithBody batch adopt device in msp view
 	//
-	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5843,7 +5627,7 @@ type ClientInterface interface {
 
 	// BatchAdoptForMsp batch adopt device in msp view
 	//
-	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5852,7 +5636,7 @@ type ClientInterface interface {
 
 	// AdoptOneForMspWithBody Start adopt device For Msp
 	//
-	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5861,7 +5645,7 @@ type ClientInterface interface {
 
 	// AdoptOneForMsp Start adopt device For Msp
 	//
-	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5870,14 +5654,14 @@ type ClientInterface interface {
 
 	// GetMspObjectHealthIncident MSP - Get device/client health incidents
 	//
-	// MSP view: Get incident list for device/client health detail page. customerId is omadacId.
+	// MSP view: Get incident list for device/client health detail page. customerId is omadacId.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/>MSP Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/health/incident/{mac} (the `GetMspObjectHealthIncident` operationId).
 	GetMspObjectHealthIncident(ctx context.Context, mspId string, customerId string, siteId string, mac string, params *GetMspObjectHealthIncidentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspDeviceIncidentCountsWithBody Get MSP device incident counts
 	//
-	// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+	// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5886,7 +5670,7 @@ type ClientInterface interface {
 
 	// GetMspDeviceIncidentCounts Get MSP device incident counts
 	//
-	// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+	// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5895,17 +5679,21 @@ type ClientInterface interface {
 
 	// GetMspKnownDeviceList Get MSP known device list
 	//
+	// Get MSP known device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/known-devices (the `GetMspKnownDeviceList` operationId).
 	GetMspKnownDeviceList(ctx context.Context, mspId string, params *GetMspKnownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTags3 Get tag list
 	//
-	// Get tag list.
+	// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Site Map Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/tag (the `GetTags3` operationId).
 	GetTags3(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspUnknownDeviceList Get MSP unknown device list
+	//
+	// Get MSP unknown device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/unknown-devices (the `GetMspUnknownDeviceList` operationId).
 	GetMspUnknownDeviceList(ctx context.Context, mspId string, params *GetMspUnknownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5917,10 +5705,14 @@ type ClientInterface interface {
 
 	// GetGeneralSetting Get msp general setting
 	//
+	// Get msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/general-setting (the `GetGeneralSetting` operationId).
 	GetGeneralSetting(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyGeneralSettingWithBody Modify msp general setting
+	//
+	// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5929,6 +5721,8 @@ type ClientInterface interface {
 
 	// ModifyGeneralSetting Modify msp general setting
 	//
+	// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/general-setting (the `ModifyGeneralSetting` operationId).
@@ -5936,14 +5730,14 @@ type ClientInterface interface {
 
 	// AssignAvailableLicenseForMsp Get available assign license info
 	//
-	// Get available assign license info.
+	// Get available assign license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/license/assign (the `AssignAvailableLicenseForMsp` operationId).
 	AssignAvailableLicenseForMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssignmentLicenseForMspWithBody Assign license to a customer
 	//
-	// Assign license to a customer.
+	// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5952,7 +5746,7 @@ type ClientInterface interface {
 
 	// AssignmentLicenseForMsp Assign license to a customer
 	//
-	// Assign license to a customer.
+	// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5961,14 +5755,14 @@ type ClientInterface interface {
 
 	// GetAutoActive2 Get license auto active
 	//
-	// Get license auto active.
+	// Get license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/license/auto-active (the `GetAutoActive2` operationId).
 	GetAutoActive2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyAutoActive1WithBody Modify license auto active
 	//
-	// Modify license auto active.
+	// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5977,7 +5771,7 @@ type ClientInterface interface {
 
 	// ModifyAutoActive1 Modify license auto active
 	//
-	// Modify license auto active.
+	// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5986,14 +5780,14 @@ type ClientInterface interface {
 
 	// GetAutoActive1 Get available recycle license info
 	//
-	// Get available recycle license info.
+	// Get available recycle license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/license/recycle (the `GetAutoActive1` operationId).
 	GetAutoActive1(ctx context.Context, mspId string, params *GetAutoActive1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RecycleLicenseForMspWithBody Recycle license from a customer
 	//
-	// Recycle license from a customer.
+	// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6002,7 +5796,7 @@ type ClientInterface interface {
 
 	// RecycleLicenseForMsp Recycle license from a customer
 	//
-	// Recycle license from a customer.
+	// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6011,14 +5805,14 @@ type ClientInterface interface {
 
 	// GetUsedLicenseForMsp Get used license info list for assign or recycle license
 	//
-	// Get used license info list for assign or recycle license.
+	// Get used license info list for assign or recycle license.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/license/used (the `GetUsedLicenseForMsp` operationId).
 	GetUsedLicenseForMsp(ctx context.Context, mspId string, params *GetUsedLicenseForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLogSettingForMsp Get MSP log notification
 	//
-	// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.
+	// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/log-notification (the `GetLogSettingForMsp` operationId).
 	//
@@ -6027,7 +5821,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingMspWithBody Modify MSP log notification
 	//
-	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6038,7 +5832,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingMsp Modify MSP log notification
 	//
-	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6049,14 +5843,14 @@ type ClientInterface interface {
 
 	// GetLogSettingForMspV2 Get MSP log notification v2
 	//
-	// Get msp log notification.
+	// Get msp log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/log-notification-setting (the `GetLogSettingForMspV2` operationId).
 	GetLogSettingForMspV2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyLogSettingMspV2WithBody Modify MSP log notification v2
 	//
-	// Modify MSP log notification.
+	// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6065,7 +5859,7 @@ type ClientInterface interface {
 
 	// ModifyLogSettingMspV2 Modify MSP log notification v2
 	//
-	// Modify MSP log notification.
+	// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6074,14 +5868,14 @@ type ClientInterface interface {
 
 	// GetAlertLogsForMsp Get MSP alert log list
 	//
-	// Get logs in MSP alert log page.
+	// Get logs in MSP alert log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/logs/alerts (the `GetAlertLogsForMsp` operationId).
 	GetAlertLogsForMsp(ctx context.Context, mspId string, params *GetAlertLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAlertLogsForMspWithBody Delete MSP alert log
 	//
-	// Delete MSP alert log.
+	// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6090,7 +5884,7 @@ type ClientInterface interface {
 
 	// DeleteAlertLogsForMsp Delete MSP alert log
 	//
-	// Delete MSP alert log.
+	// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6099,7 +5893,7 @@ type ClientInterface interface {
 
 	// ResolveAlertForMspWithBody Resolve MSP alert log
 	//
-	// Resolve MSP alert log.
+	// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6108,7 +5902,7 @@ type ClientInterface interface {
 
 	// ResolveAlertForMsp Resolve MSP alert log
 	//
-	// Resolve MSP alert log.
+	// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6117,7 +5911,7 @@ type ClientInterface interface {
 
 	// ExportAuditLogListForGlobal1WithBody Export audit log list in MSP view
 	//
-	// Export audit log list in MSP view.
+	// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6126,7 +5920,7 @@ type ClientInterface interface {
 
 	// ExportAuditLogListForGlobal1 Export audit log list in MSP view
 	//
-	// Export audit log list in MSP view.
+	// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6135,14 +5929,14 @@ type ClientInterface interface {
 
 	// GetEventLogsForMsp Get MSP event log list
 	//
-	// Get logs in MSP event log page.
+	// Get logs in MSP event log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/logs/events (the `GetEventLogsForMsp` operationId).
 	GetEventLogsForMsp(ctx context.Context, mspId string, params *GetEventLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteEventLogsForMspWithBody Delete MSP event log
 	//
-	// Delete MSP event log.
+	// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6151,7 +5945,7 @@ type ClientInterface interface {
 
 	// DeleteEventLogsForMsp Delete MSP event log
 	//
-	// Delete MSP event log.
+	// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6160,7 +5954,7 @@ type ClientInterface interface {
 
 	// ExportLogListForMspWithBody Export log list in MSP view
 	//
-	// Export log list in MSP view.
+	// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6169,7 +5963,7 @@ type ClientInterface interface {
 
 	// ExportLogListForMsp Export log list in MSP view
 	//
-	// Export log list in MSP view.
+	// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6178,14 +5972,14 @@ type ClientInterface interface {
 
 	// GetMFAStatus Get the status of the MSP system's Two-Factor Authentication.
 	//
-	// Get the status of the system's Two-Factor Authentication.
+	// Get the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/mfa/status (the `GetMFAStatus` operationId).
 	GetMFAStatus(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMspMFAStatusWithBody Modify the status of the MSP system's Two-Factor Authentication.
 	//
-	// Modify the status of the system's Two-Factor Authentication.
+	// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6194,7 +5988,7 @@ type ClientInterface interface {
 
 	// ModifyMspMFAStatus Modify the status of the MSP system's Two-Factor Authentication.
 	//
-	// Modify the status of the system's Two-Factor Authentication.
+	// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6203,22 +5997,28 @@ type ClientInterface interface {
 
 	// DisableMspControllerUpgradeNotification Turn off the software update push switch in MSP mode
 	//
-	// Turn off the software update push switch in MSP mode.
+	// Turn off the software update push switch in MSP mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/notification/disable (the `DisableMspControllerUpgradeNotification` operationId).
 	DisableMspControllerUpgradeNotification(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPrivacyPolicyMsp Get msp privacy policy
 	//
+	// Get msp privacy policy<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/privacy-policy (the `GetPrivacyPolicyMsp` operationId).
 	GetPrivacyPolicyMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRemoteLoggingSetting1 Get msp remote logging setting
 	//
+	// Get msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/remote-logging (the `GetRemoteLoggingSetting1` operationId).
 	GetRemoteLoggingSetting1(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyRemoteLoggingSettingWithBody Modify msp remote logging setting
+	//
+	// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6227,6 +6027,8 @@ type ClientInterface interface {
 
 	// ModifyRemoteLoggingSetting Modify msp remote logging setting
 	//
+	// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/remote-logging (the `ModifyRemoteLoggingSetting` operationId).
@@ -6234,21 +6036,21 @@ type ClientInterface interface {
 
 	// ResetLogSettingMsp Reset MSP log notification
 	//
-	// Reset MSP log notification.
+	// Reset MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/reset/log-notification (the `ResetLogSettingMsp` operationId).
 	ResetLogSettingMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspDataRetention Get MSP history data retention configuration
 	//
-	// Get MSP history data retention configuration.
+	// Get MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/retention (the `GetMspDataRetention` operationId).
 	GetMspDataRetention(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMspRetentionWithBody Modify MSP history data retention configuration
 	//
-	// Modify MSP history data retention configuration.
+	// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6257,7 +6059,7 @@ type ClientInterface interface {
 
 	// ModifyMspRetention Modify MSP history data retention configuration
 	//
-	// Modify MSP history data retention configuration.
+	// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6266,10 +6068,14 @@ type ClientInterface interface {
 
 	// GetAllMspRoles Get msp role list
 	//
+	// Get msp role list<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/roles (the `GetAllMspRoles` operationId).
 	GetAllMspRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateNewMspRoleWithBody Create new msp role
+	//
+	// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6278,6 +6084,8 @@ type ClientInterface interface {
 
 	// CreateNewMspRole Create new msp role
 	//
+	// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/roles (the `CreateNewMspRole` operationId).
@@ -6285,31 +6093,35 @@ type ClientInterface interface {
 
 	// GetAvailableMspRoles Get available MSP roles for creating new user
 	//
-	// Get available MSP roles for creating new user.
+	// Get available MSP roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/roles/available (the `GetAvailableMspRoles` operationId).
 	GetAvailableMspRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAvailableCustomerRoles Get available customer roles for creating new user
 	//
-	// Get available customer roles for creating new user.
+	// Get available customer roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/roles/customer/roles/available (the `GetAvailableCustomerRoles` operationId).
 	GetAvailableCustomerRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMspRole Delete an existing msp role
 	//
+	// Delete an existing msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/roles/{roleId} (the `DeleteMspRole` operationId).
 	DeleteMspRole(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMspRole Get msp role info
+	//
+	// Get msp role info<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/roles/{roleId} (the `GetMspRole` operationId).
 	GetMspRole(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMspRoleWithBody Modify an existing msp role
 	//
-	// Modify an existing msp role.
+	// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6318,7 +6130,7 @@ type ClientInterface interface {
 
 	// ModifyMspRole Modify an existing msp role
 	//
-	// Modify an existing msp role.
+	// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6332,7 +6144,7 @@ type ClientInterface interface {
 
 	// ModifyMspMailServerWithBody Modify MSP mail server
 	//
-	// Modify MSP mail server.
+	// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6341,19 +6153,16 @@ type ClientInterface interface {
 
 	// ModifyMspMailServer Modify MSP mail server
 	//
-	// Modify MSP mail server.
+	// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/mail-server (the `ModifyMspMailServer` operationId).
 	ModifyMspMailServer(ctx context.Context, mspId string, body ModifyMspMailServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMspRadiusProxy Get Msp RADIUS proxy server setting
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `GetMspRadiusProxy` operationId).
-	GetMspRadiusProxy(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ModifyRadiusProxy1WithBody Modify Msp RADIUS proxy server setting
+	//
+	// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6362,31 +6171,16 @@ type ClientInterface interface {
 
 	// ModifyRadiusProxy1 Modify Msp RADIUS proxy server setting
 	//
+	// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `ModifyRadiusProxy1` operationId).
 	ModifyRadiusProxy1(ctx context.Context, mspId string, body ModifyRadiusProxy1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMspRadiusServer Get Msp Built-In RADIUS server setting
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-server (the `GetMspRadiusServer` operationId).
-	GetMspRadiusServer(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ModifyMspRadiusServerWithBody Modify Msp Built-In RADIUS server setting
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-	ModifyMspRadiusServerWithBody(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ModifyMspRadiusServer Modify Msp Built-In RADIUS server setting
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-	ModifyMspRadiusServer(ctx context.Context, mspId string, body ModifyMspRadiusServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// SendTestMailForMspV2WithBody Send test mail for MSP
+	//
+	// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6395,6 +6189,8 @@ type ClientInterface interface {
 
 	// SendTestMailForMspV2 Send test mail for MSP
 	//
+	// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/settings/test-mail (the `SendTestMailForMspV2` operationId).
@@ -6402,10 +6198,14 @@ type ClientInterface interface {
 
 	// GetMspUserInterface Get msp user interface
 	//
+	// Get msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/settings/user-interface (the `GetMspUserInterface` operationId).
 	GetMspUserInterface(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMspUserInterfaceWithBody Modify msp user interface
+	//
+	// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6414,6 +6214,8 @@ type ClientInterface interface {
 
 	// ModifyMspUserInterface Modify msp user interface
 	//
+	// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/user-interface (the `ModifyMspUserInterface` operationId).
@@ -6421,14 +6223,14 @@ type ClientInterface interface {
 
 	// GetExternalUserGroupList1 Get msp external user group list
 	//
-	// Get msp external user group list.
+	// Get msp external user group list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/sso/external-user-groups (the `GetExternalUserGroupList1` operationId).
 	GetExternalUserGroupList1(ctx context.Context, mspId string, params *GetExternalUserGroupList1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateExternalUserGroup1WithBody Create new msp external user group
 	//
-	// Create new msp external user group.
+	// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6437,7 +6239,7 @@ type ClientInterface interface {
 
 	// CreateExternalUserGroup1 Create new msp external user group
 	//
-	// Create new msp external user group.
+	// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6446,14 +6248,14 @@ type ClientInterface interface {
 
 	// DeleteExternalUserGroup1 Delete an existing msp external user group
 	//
-	// Delete an existing msp external user group.
+	// Delete an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/sso/external-user-groups/{externalUserGroupId} (the `DeleteExternalUserGroup1` operationId).
 	DeleteExternalUserGroup1(ctx context.Context, mspId string, externalUserGroupId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyExternalUserGroup1WithBody Modify an existing msp external user group
 	//
-	// Modify an existing msp external user group.
+	// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6462,7 +6264,7 @@ type ClientInterface interface {
 
 	// ModifyExternalUserGroup1 Modify an existing msp external user group
 	//
-	// Modify an existing msp external user group.
+	// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6471,21 +6273,21 @@ type ClientInterface interface {
 
 	// GetExternalUserList1 Get msp external user list
 	//
-	// Get msp external user list.
+	// Get msp external user list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Users Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/sso/external-users (the `GetExternalUserList1` operationId).
 	GetExternalUserList1(ctx context.Context, mspId string, params *GetExternalUserList1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIdpMetadataList1 Get msp idp list
 	//
-	// Get msp idp list.
+	// Get msp idp list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/sso/saml-idps (the `GetIdpMetadataList1` operationId).
 	GetIdpMetadataList1(ctx context.Context, mspId string, params *GetIdpMetadataList1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateIdpMetadata1WithBody Create new msp idp
 	//
-	// Create new msp idp.
+	// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6494,7 +6296,7 @@ type ClientInterface interface {
 
 	// CreateIdpMetadata1 Create new msp idp
 	//
-	// Create new msp idp.
+	// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6503,14 +6305,14 @@ type ClientInterface interface {
 
 	// DeleteIdpMetadata1 Delete an existing msp idp
 	//
-	// Delete an existing msp idp.
+	// Delete an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify
 	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/sso/saml-idps/{idpId} (the `DeleteIdpMetadata1` operationId).
 	DeleteIdpMetadata1(ctx context.Context, mspId string, idpId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyIdpMetadata1WithBody Modify an existing msp idp
 	//
-	// Modify an existing msp idp.
+	// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6519,66 +6321,66 @@ type ClientInterface interface {
 
 	// ModifyIdpMetadata1 Modify an existing msp idp
 	//
-	// Modify an existing msp idp.
+	// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /openapi/v1/msp/{mspId}/sso/saml-idps/{idpId} (the `ModifyIdpMetadata1` operationId).
 	ModifyIdpMetadata1(ctx context.Context, mspId string, idpId string, body ModifyIdpMetadata1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UploadCertificateWithBody Upload msp certificate
+	// UploadCertificate1WithBody Upload msp certificate
 	//
-	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-	UploadCertificateWithBody(ctx context.Context, mspId string, params *UploadCertificateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+	UploadCertificate1WithBody(ctx context.Context, mspId string, params *UploadCertificate1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UploadCertificate Upload msp certificate
+	// UploadCertificate1 Upload msp certificate
 	//
-	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-	UploadCertificate(ctx context.Context, mspId string, params *UploadCertificateParams, body UploadCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+	UploadCertificate1(ctx context.Context, mspId string, params *UploadCertificate1Params, body UploadCertificate1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteCertificate Delete an existing msp certificate
+	// DeleteCertificate1 Delete an existing msp certificate
 	//
 	// Delete an existing msp certificate.
 	//
-	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate` operationId).
-	DeleteCertificate(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate1` operationId).
+	DeleteCertificate1(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UploadSSLKeyWithBody Upload msp SSL key
+	// UploadSSLKey1WithBody Upload msp SSL key
 	//
-	// Upload msp SSL key. Only support .pem files.
+	// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-	UploadSSLKeyWithBody(ctx context.Context, mspId string, params *UploadSSLKeyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+	UploadSSLKey1WithBody(ctx context.Context, mspId string, params *UploadSSLKey1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UploadSSLKey Upload msp SSL key
+	// UploadSSLKey1 Upload msp SSL key
 	//
-	// Upload msp SSL key. Only support .pem files.
+	// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-	UploadSSLKey(ctx context.Context, mspId string, params *UploadSSLKeyParams, body UploadSSLKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+	UploadSSLKey1(ctx context.Context, mspId string, params *UploadSSLKey1Params, body UploadSSLKey1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteSSLKey Delete an existing msp SSL key
+	// DeleteSSLKey1 Delete an existing msp SSL key
 	//
-	// Delete an existing msp SSL key.
+	// Delete an existing msp SSL key.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
-	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey` operationId).
-	DeleteSSLKey(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey1` operationId).
+	DeleteSSLKey1(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUiInterface1 Get msp ui interface
 	//
-	// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.
+	// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/ui-interface (the `GetUiInterface1` operationId).
 	//
@@ -6587,7 +6389,7 @@ type ClientInterface interface {
 
 	// ModifyUiInterface1WithBody Modify msp ui interface
 	//
-	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6598,7 +6400,7 @@ type ClientInterface interface {
 
 	// ModifyUiInterface1 Modify msp ui interface
 	//
-	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6609,14 +6411,14 @@ type ClientInterface interface {
 
 	// GetGridUsers1 Get msp user list
 	//
-	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/users (the `GetGridUsers1` operationId).
 	GetGridUsers1(ctx context.Context, mspId string, params *GetGridUsers1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateNewMspUserWithBody Create new msp user
 	//
-	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6625,7 +6427,7 @@ type ClientInterface interface {
 
 	// CreateNewMspUser Create new msp user
 	//
-	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6634,6 +6436,8 @@ type ClientInterface interface {
 
 	// ModifyMspUserBatchWithBody Batch modify MSP users.
 	//
+	// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
@@ -6641,12 +6445,16 @@ type ClientInterface interface {
 
 	// ModifyMspUserBatch Batch modify MSP users.
 	//
+	// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
 	ModifyMspUserBatch(ctx context.Context, mspId string, body ModifyMspUserBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllMspCloudUsersExcludeRoot Get all MSP cloud users exclude owner
+	//
+	// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/users/cloud (the `GetAllMspCloudUsersExcludeRoot` operationId).
 	GetAllMspCloudUsersExcludeRoot(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6667,12 +6475,14 @@ type ClientInterface interface {
 
 	// GetAllMspLocalUsersExcludeRoot Get all MSP local users exclude owner
 	//
+	// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/users/local (the `GetAllMspLocalUsersExcludeRoot` operationId).
 	GetAllMspLocalUsersExcludeRoot(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMspUserWithBody Delete an existing msp user
 	//
-	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6681,7 +6491,7 @@ type ClientInterface interface {
 
 	// DeleteMspUser Delete an existing msp user
 	//
-	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6690,14 +6500,14 @@ type ClientInterface interface {
 
 	// GetUser1 Get msp user info
 	//
-	// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/users/{userID} (the `GetUser1` operationId).
 	GetUser1(ctx context.Context, mspId string, userID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyMspUserWithBody Modify an existing msp user
 	//
-	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6706,7 +6516,7 @@ type ClientInterface interface {
 
 	// ModifyMspUser Modify an existing msp user
 	//
-	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6715,14 +6525,14 @@ type ClientInterface interface {
 
 	// GetWebhookForMsp Get MSP webhook setting list
 	//
-	// Get all MSP webhook setting.
+	// Get all MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/webhook/settings (the `GetWebhookForMsp` operationId).
 	GetWebhookForMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateWebhookForMspWithBody Create MSP webhook setting
 	//
-	// Create MSP webhook setting.
+	// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6731,7 +6541,7 @@ type ClientInterface interface {
 
 	// CreateWebhookForMsp Create MSP webhook setting
 	//
-	// Create MSP webhook setting.
+	// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6740,21 +6550,21 @@ type ClientInterface interface {
 
 	// GetWebhookLogsForMsp Get MSP webhook dispatch log list
 	//
-	// Get MSP webhook dispatch log list.
+	// Get MSP webhook dispatch log list.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/webhook/settings/dispatch-logs (the `GetWebhookLogsForMsp` operationId).
 	GetWebhookLogsForMsp(ctx context.Context, mspId string, params *GetWebhookLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteWebhookForMsp Delete MSP webhook setting
 	//
-	// Delete MSP webhook setting.
+	// Delete MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/webhook/settings/{webhookId} (the `DeleteWebhookForMsp` operationId).
 	DeleteWebhookForMsp(ctx context.Context, mspId string, webhookId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ModifyWebhookForMspWithBody Modify MSP webhook setting
 	//
-	// Modify MSP webhook setting.
+	// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6763,7 +6573,7 @@ type ClientInterface interface {
 
 	// ModifyWebhookForMsp Modify MSP webhook setting
 	//
-	// Modify MSP webhook setting.
+	// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6772,7 +6582,7 @@ type ClientInterface interface {
 
 	// TestWebhookFormspWithBody Test MSP webhook setting
 	//
-	// Test MSP webhook setting.
+	// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6781,7 +6591,7 @@ type ClientInterface interface {
 
 	// TestWebhookFormsp Test MSP webhook setting
 	//
-	// Test MSP webhook setting.
+	// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6790,6 +6600,8 @@ type ClientInterface interface {
 }
 
 // CreateCustomerRoleWithBody Create new customer role
+//
+// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -6808,6 +6620,8 @@ func (c *Client) CreateCustomerRoleWithBody(ctx context.Context, mspId string, c
 
 // CreateCustomerRole Create new customer role
 //
+// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/account/customer-roles (the `CreateCustomerRole` operationId).
@@ -6825,6 +6639,8 @@ func (c *Client) CreateCustomerRole(ctx context.Context, mspId string, body Crea
 
 // DeleteCustomerRole Delete an existing customer role
 //
+// Delete an existing customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+//
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/account/customer-roles/{roleId} (the `DeleteCustomerRole` operationId).
 func (c *Client) DeleteCustomerRole(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteCustomerRoleRequest(c.Server, mspId, roleId)
@@ -6840,7 +6656,7 @@ func (c *Client) DeleteCustomerRole(ctx context.Context, mspId string, roleId st
 
 // ModifyCustomerRoleWithBody Modify an existing customer role
 //
-// Modify an existing customer role.
+// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes any type of body and a specified content type.
 //
@@ -6859,7 +6675,7 @@ func (c *Client) ModifyCustomerRoleWithBody(ctx context.Context, mspId string, r
 
 // ModifyCustomerRole Modify an existing customer role
 //
-// Modify an existing customer role.
+// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6878,6 +6694,8 @@ func (c *Client) ModifyCustomerRole(ctx context.Context, mspId string, roleId st
 
 // GetMspMailServerStatusGlobal Get MSP mailServer status
 //
+// Get MSP mailServer status<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/>MSP Users Manager View Only<br/>MSP Export Data Access
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/account/mail-status (the `GetMspMailServerStatusGlobal` operationId).
 func (c *Client) GetMspMailServerStatusGlobal(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspMailServerStatusGlobalRequest(c.Server, mspId)
@@ -6893,7 +6711,7 @@ func (c *Client) GetMspMailServerStatusGlobal(ctx context.Context, mspId string,
 
 // GetMspAppGridUsers Get msp user list for app
 //
-// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/all-users (the `GetMspAppGridUsers` operationId).
 func (c *Client) GetMspAppGridUsers(ctx context.Context, mspId string, params *GetMspAppGridUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6910,7 +6728,7 @@ func (c *Client) GetMspAppGridUsers(ctx context.Context, mspId string, params *G
 
 // GetAuditLogsForMsp Get MSP audit log list
 //
-// Get audit logs in msp audit page.
+// Get audit logs in msp audit page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/audit-logs (the `GetAuditLogsForMsp` operationId).
 func (c *Client) GetAuditLogsForMsp(ctx context.Context, mspId string, params *GetAuditLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6927,7 +6745,7 @@ func (c *Client) GetAuditLogsForMsp(ctx context.Context, mspId string, params *G
 
 // GetAuditLogSettingForMsp2 Get MSP audit log notification
 //
-// Get msp audit log notification.
+// Get msp audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/audit-notification (the `GetAuditLogSettingForMsp2` operationId).
 func (c *Client) GetAuditLogSettingForMsp2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -6944,7 +6762,7 @@ func (c *Client) GetAuditLogSettingForMsp2(ctx context.Context, mspId string, re
 
 // ModifyAuditLogSettingMspWithBody Modify MSP audit log notification
 //
-// Modify MSP audit log notification.
+// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -6963,7 +6781,7 @@ func (c *Client) ModifyAuditLogSettingMspWithBody(ctx context.Context, mspId str
 
 // ModifyAuditLogSettingMsp Modify MSP audit log notification
 //
-// Modify MSP audit log notification.
+// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6982,6 +6800,8 @@ func (c *Client) ModifyAuditLogSettingMsp(ctx context.Context, mspId string, bod
 
 // GetAllCustomerRoles Get customer role list in msp
 //
+// Get customer role list in msp<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/customer-roles (the `GetAllCustomerRoles` operationId).
 func (c *Client) GetAllCustomerRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllCustomerRolesRequest(c.Server, mspId)
@@ -6997,7 +6817,7 @@ func (c *Client) GetAllCustomerRoles(ctx context.Context, mspId string, reqEdito
 
 // BatchAdoptForMspWithBody batch adopt device in msp view
 //
-// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -7016,7 +6836,7 @@ func (c *Client) BatchAdoptForMspWithBody(ctx context.Context, mspId string, cus
 
 // BatchAdoptForMsp batch adopt device in msp view
 //
-// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7035,7 +6855,7 @@ func (c *Client) BatchAdoptForMsp(ctx context.Context, mspId string, customerId 
 
 // AdoptOneForMspWithBody Start adopt device For Msp
 //
-// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -7054,7 +6874,7 @@ func (c *Client) AdoptOneForMspWithBody(ctx context.Context, mspId string, custo
 
 // AdoptOneForMsp Start adopt device For Msp
 //
-// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7073,7 +6893,7 @@ func (c *Client) AdoptOneForMsp(ctx context.Context, mspId string, customerId st
 
 // GetMspObjectHealthIncident MSP - Get device/client health incidents
 //
-// MSP view: Get incident list for device/client health detail page. customerId is omadacId.
+// MSP view: Get incident list for device/client health detail page. customerId is omadacId.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/>MSP Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/health/incident/{mac} (the `GetMspObjectHealthIncident` operationId).
 func (c *Client) GetMspObjectHealthIncident(ctx context.Context, mspId string, customerId string, siteId string, mac string, params *GetMspObjectHealthIncidentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7090,7 +6910,7 @@ func (c *Client) GetMspObjectHealthIncident(ctx context.Context, mspId string, c
 
 // GetMspDeviceIncidentCountsWithBody Get MSP device incident counts
 //
-// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type.
 //
@@ -7109,7 +6929,7 @@ func (c *Client) GetMspDeviceIncidentCountsWithBody(ctx context.Context, mspId s
 
 // GetMspDeviceIncidentCounts Get MSP device incident counts
 //
-// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7128,6 +6948,8 @@ func (c *Client) GetMspDeviceIncidentCounts(ctx context.Context, mspId string, b
 
 // GetMspKnownDeviceList Get MSP known device list
 //
+// Get MSP known device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/devices/known-devices (the `GetMspKnownDeviceList` operationId).
 func (c *Client) GetMspKnownDeviceList(ctx context.Context, mspId string, params *GetMspKnownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspKnownDeviceListRequest(c.Server, mspId, params)
@@ -7143,7 +6965,7 @@ func (c *Client) GetMspKnownDeviceList(ctx context.Context, mspId string, params
 
 // GetTags3 Get tag list
 //
-// Get tag list.
+// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Site Map Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/devices/tag (the `GetTags3` operationId).
 func (c *Client) GetTags3(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7159,6 +6981,8 @@ func (c *Client) GetTags3(ctx context.Context, mspId string, reqEditors ...Reque
 }
 
 // GetMspUnknownDeviceList Get MSP unknown device list
+//
+// Get MSP unknown device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/devices/unknown-devices (the `GetMspUnknownDeviceList` operationId).
 func (c *Client) GetMspUnknownDeviceList(ctx context.Context, mspId string, params *GetMspUnknownDeviceListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7190,6 +7014,8 @@ func (c *Client) GetMspDstInfo(ctx context.Context, mspId string, reqEditors ...
 
 // GetGeneralSetting Get msp general setting
 //
+// Get msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/general-setting (the `GetGeneralSetting` operationId).
 func (c *Client) GetGeneralSetting(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetGeneralSettingRequest(c.Server, mspId)
@@ -7204,6 +7030,8 @@ func (c *Client) GetGeneralSetting(ctx context.Context, mspId string, reqEditors
 }
 
 // ModifyGeneralSettingWithBody Modify msp general setting
+//
+// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7222,6 +7050,8 @@ func (c *Client) ModifyGeneralSettingWithBody(ctx context.Context, mspId string,
 
 // ModifyGeneralSetting Modify msp general setting
 //
+// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/general-setting (the `ModifyGeneralSetting` operationId).
@@ -7239,7 +7069,7 @@ func (c *Client) ModifyGeneralSetting(ctx context.Context, mspId string, body Mo
 
 // AssignAvailableLicenseForMsp Get available assign license info
 //
-// Get available assign license info.
+// Get available assign license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/license/assign (the `AssignAvailableLicenseForMsp` operationId).
 func (c *Client) AssignAvailableLicenseForMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7256,7 +7086,7 @@ func (c *Client) AssignAvailableLicenseForMsp(ctx context.Context, mspId string,
 
 // AssignmentLicenseForMspWithBody Assign license to a customer
 //
-// Assign license to a customer.
+// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7275,7 +7105,7 @@ func (c *Client) AssignmentLicenseForMspWithBody(ctx context.Context, mspId stri
 
 // AssignmentLicenseForMsp Assign license to a customer
 //
-// Assign license to a customer.
+// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7294,7 +7124,7 @@ func (c *Client) AssignmentLicenseForMsp(ctx context.Context, mspId string, body
 
 // GetAutoActive2 Get license auto active
 //
-// Get license auto active.
+// Get license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/license/auto-active (the `GetAutoActive2` operationId).
 func (c *Client) GetAutoActive2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7311,7 +7141,7 @@ func (c *Client) GetAutoActive2(ctx context.Context, mspId string, reqEditors ..
 
 // ModifyAutoActive1WithBody Modify license auto active
 //
-// Modify license auto active.
+// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7330,7 +7160,7 @@ func (c *Client) ModifyAutoActive1WithBody(ctx context.Context, mspId string, co
 
 // ModifyAutoActive1 Modify license auto active
 //
-// Modify license auto active.
+// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7349,7 +7179,7 @@ func (c *Client) ModifyAutoActive1(ctx context.Context, mspId string, body Modif
 
 // GetAutoActive1 Get available recycle license info
 //
-// Get available recycle license info.
+// Get available recycle license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/license/recycle (the `GetAutoActive1` operationId).
 func (c *Client) GetAutoActive1(ctx context.Context, mspId string, params *GetAutoActive1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7366,7 +7196,7 @@ func (c *Client) GetAutoActive1(ctx context.Context, mspId string, params *GetAu
 
 // RecycleLicenseForMspWithBody Recycle license from a customer
 //
-// Recycle license from a customer.
+// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7385,7 +7215,7 @@ func (c *Client) RecycleLicenseForMspWithBody(ctx context.Context, mspId string,
 
 // RecycleLicenseForMsp Recycle license from a customer
 //
-// Recycle license from a customer.
+// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7404,7 +7234,7 @@ func (c *Client) RecycleLicenseForMsp(ctx context.Context, mspId string, body Re
 
 // GetUsedLicenseForMsp Get used license info list for assign or recycle license
 //
-// Get used license info list for assign or recycle license.
+// Get used license info list for assign or recycle license.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/license/used (the `GetUsedLicenseForMsp` operationId).
 func (c *Client) GetUsedLicenseForMsp(ctx context.Context, mspId string, params *GetUsedLicenseForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7421,7 +7251,7 @@ func (c *Client) GetUsedLicenseForMsp(ctx context.Context, mspId string, params 
 
 // GetLogSettingForMsp Get MSP log notification
 //
-// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.
+// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/log-notification (the `GetLogSettingForMsp` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7439,7 +7269,7 @@ func (c *Client) GetLogSettingForMsp(ctx context.Context, mspId string, reqEdito
 
 // ModifyLogSettingMspWithBody Modify MSP log notification
 //
-// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7459,7 +7289,7 @@ func (c *Client) ModifyLogSettingMspWithBody(ctx context.Context, mspId string, 
 
 // ModifyLogSettingMsp Modify MSP log notification
 //
-// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7479,7 +7309,7 @@ func (c *Client) ModifyLogSettingMsp(ctx context.Context, mspId string, body Mod
 
 // GetLogSettingForMspV2 Get MSP log notification v2
 //
-// Get msp log notification.
+// Get msp log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/log-notification-setting (the `GetLogSettingForMspV2` operationId).
 func (c *Client) GetLogSettingForMspV2(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7496,7 +7326,7 @@ func (c *Client) GetLogSettingForMspV2(ctx context.Context, mspId string, reqEdi
 
 // ModifyLogSettingMspV2WithBody Modify MSP log notification v2
 //
-// Modify MSP log notification.
+// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7515,7 +7345,7 @@ func (c *Client) ModifyLogSettingMspV2WithBody(ctx context.Context, mspId string
 
 // ModifyLogSettingMspV2 Modify MSP log notification v2
 //
-// Modify MSP log notification.
+// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7534,7 +7364,7 @@ func (c *Client) ModifyLogSettingMspV2(ctx context.Context, mspId string, body M
 
 // GetAlertLogsForMsp Get MSP alert log list
 //
-// Get logs in MSP alert log page.
+// Get logs in MSP alert log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/logs/alerts (the `GetAlertLogsForMsp` operationId).
 func (c *Client) GetAlertLogsForMsp(ctx context.Context, mspId string, params *GetAlertLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7551,7 +7381,7 @@ func (c *Client) GetAlertLogsForMsp(ctx context.Context, mspId string, params *G
 
 // DeleteAlertLogsForMspWithBody Delete MSP alert log
 //
-// Delete MSP alert log.
+// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7570,7 +7400,7 @@ func (c *Client) DeleteAlertLogsForMspWithBody(ctx context.Context, mspId string
 
 // DeleteAlertLogsForMsp Delete MSP alert log
 //
-// Delete MSP alert log.
+// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7589,7 +7419,7 @@ func (c *Client) DeleteAlertLogsForMsp(ctx context.Context, mspId string, body D
 
 // ResolveAlertForMspWithBody Resolve MSP alert log
 //
-// Resolve MSP alert log.
+// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7608,7 +7438,7 @@ func (c *Client) ResolveAlertForMspWithBody(ctx context.Context, mspId string, c
 
 // ResolveAlertForMsp Resolve MSP alert log
 //
-// Resolve MSP alert log.
+// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7627,7 +7457,7 @@ func (c *Client) ResolveAlertForMsp(ctx context.Context, mspId string, body Reso
 
 // ExportAuditLogListForGlobal1WithBody Export audit log list in MSP view
 //
-// Export audit log list in MSP view.
+// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -7646,7 +7476,7 @@ func (c *Client) ExportAuditLogListForGlobal1WithBody(ctx context.Context, mspId
 
 // ExportAuditLogListForGlobal1 Export audit log list in MSP view
 //
-// Export audit log list in MSP view.
+// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7665,7 +7495,7 @@ func (c *Client) ExportAuditLogListForGlobal1(ctx context.Context, mspId string,
 
 // GetEventLogsForMsp Get MSP event log list
 //
-// Get logs in MSP event log page.
+// Get logs in MSP event log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/logs/events (the `GetEventLogsForMsp` operationId).
 func (c *Client) GetEventLogsForMsp(ctx context.Context, mspId string, params *GetEventLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7682,7 +7512,7 @@ func (c *Client) GetEventLogsForMsp(ctx context.Context, mspId string, params *G
 
 // DeleteEventLogsForMspWithBody Delete MSP event log
 //
-// Delete MSP event log.
+// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7701,7 +7531,7 @@ func (c *Client) DeleteEventLogsForMspWithBody(ctx context.Context, mspId string
 
 // DeleteEventLogsForMsp Delete MSP event log
 //
-// Delete MSP event log.
+// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7720,7 +7550,7 @@ func (c *Client) DeleteEventLogsForMsp(ctx context.Context, mspId string, body D
 
 // ExportLogListForMspWithBody Export log list in MSP view
 //
-// Export log list in MSP view.
+// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes any type of body and a specified content type.
 //
@@ -7739,7 +7569,7 @@ func (c *Client) ExportLogListForMspWithBody(ctx context.Context, mspId string, 
 
 // ExportLogListForMsp Export log list in MSP view
 //
-// Export log list in MSP view.
+// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7758,7 +7588,7 @@ func (c *Client) ExportLogListForMsp(ctx context.Context, mspId string, body Exp
 
 // GetMFAStatus Get the status of the MSP system's Two-Factor Authentication.
 //
-// Get the status of the system's Two-Factor Authentication.
+// Get the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/mfa/status (the `GetMFAStatus` operationId).
 func (c *Client) GetMFAStatus(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7775,7 +7605,7 @@ func (c *Client) GetMFAStatus(ctx context.Context, mspId string, reqEditors ...R
 
 // ModifyMspMFAStatusWithBody Modify the status of the MSP system's Two-Factor Authentication.
 //
-// Modify the status of the system's Two-Factor Authentication.
+// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7794,7 +7624,7 @@ func (c *Client) ModifyMspMFAStatusWithBody(ctx context.Context, mspId string, c
 
 // ModifyMspMFAStatus Modify the status of the MSP system's Two-Factor Authentication.
 //
-// Modify the status of the system's Two-Factor Authentication.
+// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7813,7 +7643,7 @@ func (c *Client) ModifyMspMFAStatus(ctx context.Context, mspId string, body Modi
 
 // DisableMspControllerUpgradeNotification Turn off the software update push switch in MSP mode
 //
-// Turn off the software update push switch in MSP mode.
+// Turn off the software update push switch in MSP mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/notification/disable (the `DisableMspControllerUpgradeNotification` operationId).
 func (c *Client) DisableMspControllerUpgradeNotification(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7830,6 +7660,8 @@ func (c *Client) DisableMspControllerUpgradeNotification(ctx context.Context, ms
 
 // GetPrivacyPolicyMsp Get msp privacy policy
 //
+// Get msp privacy policy<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/privacy-policy (the `GetPrivacyPolicyMsp` operationId).
 func (c *Client) GetPrivacyPolicyMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPrivacyPolicyMspRequest(c.Server, mspId)
@@ -7845,6 +7677,8 @@ func (c *Client) GetPrivacyPolicyMsp(ctx context.Context, mspId string, reqEdito
 
 // GetRemoteLoggingSetting1 Get msp remote logging setting
 //
+// Get msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/remote-logging (the `GetRemoteLoggingSetting1` operationId).
 func (c *Client) GetRemoteLoggingSetting1(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRemoteLoggingSetting1Request(c.Server, mspId)
@@ -7859,6 +7693,8 @@ func (c *Client) GetRemoteLoggingSetting1(ctx context.Context, mspId string, req
 }
 
 // ModifyRemoteLoggingSettingWithBody Modify msp remote logging setting
+//
+// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -7877,6 +7713,8 @@ func (c *Client) ModifyRemoteLoggingSettingWithBody(ctx context.Context, mspId s
 
 // ModifyRemoteLoggingSetting Modify msp remote logging setting
 //
+// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/remote-logging (the `ModifyRemoteLoggingSetting` operationId).
@@ -7894,7 +7732,7 @@ func (c *Client) ModifyRemoteLoggingSetting(ctx context.Context, mspId string, b
 
 // ResetLogSettingMsp Reset MSP log notification
 //
-// Reset MSP log notification.
+// Reset MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/reset/log-notification (the `ResetLogSettingMsp` operationId).
 func (c *Client) ResetLogSettingMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7911,7 +7749,7 @@ func (c *Client) ResetLogSettingMsp(ctx context.Context, mspId string, reqEditor
 
 // GetMspDataRetention Get MSP history data retention configuration
 //
-// Get MSP history data retention configuration.
+// Get MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/retention (the `GetMspDataRetention` operationId).
 func (c *Client) GetMspDataRetention(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7928,7 +7766,7 @@ func (c *Client) GetMspDataRetention(ctx context.Context, mspId string, reqEdito
 
 // ModifyMspRetentionWithBody Modify MSP history data retention configuration
 //
-// Modify MSP history data retention configuration.
+// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7947,7 +7785,7 @@ func (c *Client) ModifyMspRetentionWithBody(ctx context.Context, mspId string, c
 
 // ModifyMspRetention Modify MSP history data retention configuration
 //
-// Modify MSP history data retention configuration.
+// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7966,6 +7804,8 @@ func (c *Client) ModifyMspRetention(ctx context.Context, mspId string, body Modi
 
 // GetAllMspRoles Get msp role list
 //
+// Get msp role list<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/roles (the `GetAllMspRoles` operationId).
 func (c *Client) GetAllMspRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllMspRolesRequest(c.Server, mspId)
@@ -7980,6 +7820,8 @@ func (c *Client) GetAllMspRoles(ctx context.Context, mspId string, reqEditors ..
 }
 
 // CreateNewMspRoleWithBody Create new msp role
+//
+// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7998,6 +7840,8 @@ func (c *Client) CreateNewMspRoleWithBody(ctx context.Context, mspId string, con
 
 // CreateNewMspRole Create new msp role
 //
+// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/roles (the `CreateNewMspRole` operationId).
@@ -8015,7 +7859,7 @@ func (c *Client) CreateNewMspRole(ctx context.Context, mspId string, body Create
 
 // GetAvailableMspRoles Get available MSP roles for creating new user
 //
-// Get available MSP roles for creating new user.
+// Get available MSP roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/roles/available (the `GetAvailableMspRoles` operationId).
 func (c *Client) GetAvailableMspRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8032,7 +7876,7 @@ func (c *Client) GetAvailableMspRoles(ctx context.Context, mspId string, reqEdit
 
 // GetAvailableCustomerRoles Get available customer roles for creating new user
 //
-// Get available customer roles for creating new user.
+// Get available customer roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/roles/customer/roles/available (the `GetAvailableCustomerRoles` operationId).
 func (c *Client) GetAvailableCustomerRoles(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8049,6 +7893,8 @@ func (c *Client) GetAvailableCustomerRoles(ctx context.Context, mspId string, re
 
 // DeleteMspRole Delete an existing msp role
 //
+// Delete an existing msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+//
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/roles/{roleId} (the `DeleteMspRole` operationId).
 func (c *Client) DeleteMspRole(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteMspRoleRequest(c.Server, mspId, roleId)
@@ -8063,6 +7909,8 @@ func (c *Client) DeleteMspRole(ctx context.Context, mspId string, roleId string,
 }
 
 // GetMspRole Get msp role info
+//
+// Get msp role info<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/roles/{roleId} (the `GetMspRole` operationId).
 func (c *Client) GetMspRole(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8079,7 +7927,7 @@ func (c *Client) GetMspRole(ctx context.Context, mspId string, roleId string, re
 
 // ModifyMspRoleWithBody Modify an existing msp role
 //
-// Modify an existing msp role.
+// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8098,7 +7946,7 @@ func (c *Client) ModifyMspRoleWithBody(ctx context.Context, mspId string, roleId
 
 // ModifyMspRole Modify an existing msp role
 //
-// Modify an existing msp role.
+// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8132,7 +7980,7 @@ func (c *Client) GetMspMailServer(ctx context.Context, mspId string, reqEditors 
 
 // ModifyMspMailServerWithBody Modify MSP mail server
 //
-// Modify MSP mail server.
+// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8151,7 +7999,7 @@ func (c *Client) ModifyMspMailServerWithBody(ctx context.Context, mspId string, 
 
 // ModifyMspMailServer Modify MSP mail server
 //
-// Modify MSP mail server.
+// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8168,22 +8016,9 @@ func (c *Client) ModifyMspMailServer(ctx context.Context, mspId string, body Mod
 	return c.Client.Do(req)
 }
 
-// GetMspRadiusProxy Get Msp RADIUS proxy server setting
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `GetMspRadiusProxy` operationId).
-func (c *Client) GetMspRadiusProxy(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMspRadiusProxyRequest(c.Server, mspId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ModifyRadiusProxy1WithBody Modify Msp RADIUS proxy server setting
+//
+// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8202,6 +8037,8 @@ func (c *Client) ModifyRadiusProxy1WithBody(ctx context.Context, mspId string, c
 
 // ModifyRadiusProxy1 Modify Msp RADIUS proxy server setting
 //
+// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `ModifyRadiusProxy1` operationId).
@@ -8217,56 +8054,9 @@ func (c *Client) ModifyRadiusProxy1(ctx context.Context, mspId string, body Modi
 	return c.Client.Do(req)
 }
 
-// GetMspRadiusServer Get Msp Built-In RADIUS server setting
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-server (the `GetMspRadiusServer` operationId).
-func (c *Client) GetMspRadiusServer(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMspRadiusServerRequest(c.Server, mspId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ModifyMspRadiusServerWithBody Modify Msp Built-In RADIUS server setting
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-func (c *Client) ModifyMspRadiusServerWithBody(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewModifyMspRadiusServerRequestWithBody(c.Server, mspId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ModifyMspRadiusServer Modify Msp Built-In RADIUS server setting
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-func (c *Client) ModifyMspRadiusServer(ctx context.Context, mspId string, body ModifyMspRadiusServerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewModifyMspRadiusServerRequest(c.Server, mspId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // SendTestMailForMspV2WithBody Send test mail for MSP
+//
+// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
@@ -8285,6 +8075,8 @@ func (c *Client) SendTestMailForMspV2WithBody(ctx context.Context, mspId string,
 
 // SendTestMailForMspV2 Send test mail for MSP
 //
+// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/settings/test-mail (the `SendTestMailForMspV2` operationId).
@@ -8302,6 +8094,8 @@ func (c *Client) SendTestMailForMspV2(ctx context.Context, mspId string, body Se
 
 // GetMspUserInterface Get msp user interface
 //
+// Get msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/settings/user-interface (the `GetMspUserInterface` operationId).
 func (c *Client) GetMspUserInterface(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMspUserInterfaceRequest(c.Server, mspId)
@@ -8316,6 +8110,8 @@ func (c *Client) GetMspUserInterface(ctx context.Context, mspId string, reqEdito
 }
 
 // ModifyMspUserInterfaceWithBody Modify msp user interface
+//
+// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8334,6 +8130,8 @@ func (c *Client) ModifyMspUserInterfaceWithBody(ctx context.Context, mspId strin
 
 // ModifyMspUserInterface Modify msp user interface
 //
+// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/user-interface (the `ModifyMspUserInterface` operationId).
@@ -8351,7 +8149,7 @@ func (c *Client) ModifyMspUserInterface(ctx context.Context, mspId string, body 
 
 // GetExternalUserGroupList1 Get msp external user group list
 //
-// Get msp external user group list.
+// Get msp external user group list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/sso/external-user-groups (the `GetExternalUserGroupList1` operationId).
 func (c *Client) GetExternalUserGroupList1(ctx context.Context, mspId string, params *GetExternalUserGroupList1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8368,7 +8166,7 @@ func (c *Client) GetExternalUserGroupList1(ctx context.Context, mspId string, pa
 
 // CreateExternalUserGroup1WithBody Create new msp external user group
 //
-// Create new msp external user group.
+// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8387,7 +8185,7 @@ func (c *Client) CreateExternalUserGroup1WithBody(ctx context.Context, mspId str
 
 // CreateExternalUserGroup1 Create new msp external user group
 //
-// Create new msp external user group.
+// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8406,7 +8204,7 @@ func (c *Client) CreateExternalUserGroup1(ctx context.Context, mspId string, bod
 
 // DeleteExternalUserGroup1 Delete an existing msp external user group
 //
-// Delete an existing msp external user group.
+// Delete an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/sso/external-user-groups/{externalUserGroupId} (the `DeleteExternalUserGroup1` operationId).
 func (c *Client) DeleteExternalUserGroup1(ctx context.Context, mspId string, externalUserGroupId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8423,7 +8221,7 @@ func (c *Client) DeleteExternalUserGroup1(ctx context.Context, mspId string, ext
 
 // ModifyExternalUserGroup1WithBody Modify an existing msp external user group
 //
-// Modify an existing msp external user group.
+// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8442,7 +8240,7 @@ func (c *Client) ModifyExternalUserGroup1WithBody(ctx context.Context, mspId str
 
 // ModifyExternalUserGroup1 Modify an existing msp external user group
 //
-// Modify an existing msp external user group.
+// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8461,7 +8259,7 @@ func (c *Client) ModifyExternalUserGroup1(ctx context.Context, mspId string, ext
 
 // GetExternalUserList1 Get msp external user list
 //
-// Get msp external user list.
+// Get msp external user list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Users Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/sso/external-users (the `GetExternalUserList1` operationId).
 func (c *Client) GetExternalUserList1(ctx context.Context, mspId string, params *GetExternalUserList1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8478,7 +8276,7 @@ func (c *Client) GetExternalUserList1(ctx context.Context, mspId string, params 
 
 // GetIdpMetadataList1 Get msp idp list
 //
-// Get msp idp list.
+// Get msp idp list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/sso/saml-idps (the `GetIdpMetadataList1` operationId).
 func (c *Client) GetIdpMetadataList1(ctx context.Context, mspId string, params *GetIdpMetadataList1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8495,7 +8293,7 @@ func (c *Client) GetIdpMetadataList1(ctx context.Context, mspId string, params *
 
 // CreateIdpMetadata1WithBody Create new msp idp
 //
-// Create new msp idp.
+// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8514,7 +8312,7 @@ func (c *Client) CreateIdpMetadata1WithBody(ctx context.Context, mspId string, c
 
 // CreateIdpMetadata1 Create new msp idp
 //
-// Create new msp idp.
+// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8533,7 +8331,7 @@ func (c *Client) CreateIdpMetadata1(ctx context.Context, mspId string, body Crea
 
 // DeleteIdpMetadata1 Delete an existing msp idp
 //
-// Delete an existing msp idp.
+// Delete an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify
 //
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/sso/saml-idps/{idpId} (the `DeleteIdpMetadata1` operationId).
 func (c *Client) DeleteIdpMetadata1(ctx context.Context, mspId string, idpId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8550,7 +8348,7 @@ func (c *Client) DeleteIdpMetadata1(ctx context.Context, mspId string, idpId str
 
 // ModifyIdpMetadata1WithBody Modify an existing msp idp
 //
-// Modify an existing msp idp.
+// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8569,7 +8367,7 @@ func (c *Client) ModifyIdpMetadata1WithBody(ctx context.Context, mspId string, i
 
 // ModifyIdpMetadata1 Modify an existing msp idp
 //
-// Modify an existing msp idp.
+// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8586,15 +8384,15 @@ func (c *Client) ModifyIdpMetadata1(ctx context.Context, mspId string, idpId str
 	return c.Client.Do(req)
 }
 
-// UploadCertificateWithBody Upload msp certificate
+// UploadCertificate1WithBody Upload msp certificate
 //
-// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-func (c *Client) UploadCertificateWithBody(ctx context.Context, mspId string, params *UploadCertificateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadCertificateRequestWithBody(c.Server, mspId, params, contentType, body)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+func (c *Client) UploadCertificate1WithBody(ctx context.Context, mspId string, params *UploadCertificate1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUploadCertificate1RequestWithBody(c.Server, mspId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8605,15 +8403,15 @@ func (c *Client) UploadCertificateWithBody(ctx context.Context, mspId string, pa
 	return c.Client.Do(req)
 }
 
-// UploadCertificate Upload msp certificate
+// UploadCertificate1 Upload msp certificate
 //
-// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-func (c *Client) UploadCertificate(ctx context.Context, mspId string, params *UploadCertificateParams, body UploadCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadCertificateRequest(c.Server, mspId, params, body)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+func (c *Client) UploadCertificate1(ctx context.Context, mspId string, params *UploadCertificate1Params, body UploadCertificate1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUploadCertificate1Request(c.Server, mspId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8624,13 +8422,13 @@ func (c *Client) UploadCertificate(ctx context.Context, mspId string, params *Up
 	return c.Client.Do(req)
 }
 
-// DeleteCertificate Delete an existing msp certificate
+// DeleteCertificate1 Delete an existing msp certificate
 //
 // Delete an existing msp certificate.
 //
-// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate` operationId).
-func (c *Client) DeleteCertificate(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteCertificateRequest(c.Server, mspId, cerId)
+// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate1` operationId).
+func (c *Client) DeleteCertificate1(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCertificate1Request(c.Server, mspId, cerId)
 	if err != nil {
 		return nil, err
 	}
@@ -8641,15 +8439,15 @@ func (c *Client) DeleteCertificate(ctx context.Context, mspId string, cerId stri
 	return c.Client.Do(req)
 }
 
-// UploadSSLKeyWithBody Upload msp SSL key
+// UploadSSLKey1WithBody Upload msp SSL key
 //
-// Upload msp SSL key. Only support .pem files.
+// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-func (c *Client) UploadSSLKeyWithBody(ctx context.Context, mspId string, params *UploadSSLKeyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadSSLKeyRequestWithBody(c.Server, mspId, params, contentType, body)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+func (c *Client) UploadSSLKey1WithBody(ctx context.Context, mspId string, params *UploadSSLKey1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUploadSSLKey1RequestWithBody(c.Server, mspId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8660,15 +8458,15 @@ func (c *Client) UploadSSLKeyWithBody(ctx context.Context, mspId string, params 
 	return c.Client.Do(req)
 }
 
-// UploadSSLKey Upload msp SSL key
+// UploadSSLKey1 Upload msp SSL key
 //
-// Upload msp SSL key. Only support .pem files.
+// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-func (c *Client) UploadSSLKey(ctx context.Context, mspId string, params *UploadSSLKeyParams, body UploadSSLKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadSSLKeyRequest(c.Server, mspId, params, body)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+func (c *Client) UploadSSLKey1(ctx context.Context, mspId string, params *UploadSSLKey1Params, body UploadSSLKey1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUploadSSLKey1Request(c.Server, mspId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8679,13 +8477,13 @@ func (c *Client) UploadSSLKey(ctx context.Context, mspId string, params *UploadS
 	return c.Client.Do(req)
 }
 
-// DeleteSSLKey Delete an existing msp SSL key
+// DeleteSSLKey1 Delete an existing msp SSL key
 //
-// Delete an existing msp SSL key.
+// Delete an existing msp SSL key.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
-// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey` operationId).
-func (c *Client) DeleteSSLKey(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSSLKeyRequest(c.Server, mspId, keyId)
+// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey1` operationId).
+func (c *Client) DeleteSSLKey1(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSSLKey1Request(c.Server, mspId, keyId)
 	if err != nil {
 		return nil, err
 	}
@@ -8698,7 +8496,7 @@ func (c *Client) DeleteSSLKey(ctx context.Context, mspId string, keyId string, r
 
 // GetUiInterface1 Get msp ui interface
 //
-// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.
+// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/ui-interface (the `GetUiInterface1` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -8716,7 +8514,7 @@ func (c *Client) GetUiInterface1(ctx context.Context, mspId string, reqEditors .
 
 // ModifyUiInterface1WithBody Modify msp ui interface
 //
-// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8736,7 +8534,7 @@ func (c *Client) ModifyUiInterface1WithBody(ctx context.Context, mspId string, c
 
 // ModifyUiInterface1 Modify msp ui interface
 //
-// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8756,7 +8554,7 @@ func (c *Client) ModifyUiInterface1(ctx context.Context, mspId string, body Modi
 
 // GetGridUsers1 Get msp user list
 //
-// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/users (the `GetGridUsers1` operationId).
 func (c *Client) GetGridUsers1(ctx context.Context, mspId string, params *GetGridUsers1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8773,7 +8571,7 @@ func (c *Client) GetGridUsers1(ctx context.Context, mspId string, params *GetGri
 
 // CreateNewMspUserWithBody Create new msp user
 //
-// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8792,7 +8590,7 @@ func (c *Client) CreateNewMspUserWithBody(ctx context.Context, mspId string, con
 
 // CreateNewMspUser Create new msp user
 //
-// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8811,6 +8609,8 @@ func (c *Client) CreateNewMspUser(ctx context.Context, mspId string, body Create
 
 // ModifyMspUserBatchWithBody Batch modify MSP users.
 //
+// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
@@ -8828,6 +8628,8 @@ func (c *Client) ModifyMspUserBatchWithBody(ctx context.Context, mspId string, c
 
 // ModifyMspUserBatch Batch modify MSP users.
 //
+// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
@@ -8844,6 +8646,8 @@ func (c *Client) ModifyMspUserBatch(ctx context.Context, mspId string, body Modi
 }
 
 // GetAllMspCloudUsersExcludeRoot Get all MSP cloud users exclude owner
+//
+// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/users/cloud (the `GetAllMspCloudUsersExcludeRoot` operationId).
 func (c *Client) GetAllMspCloudUsersExcludeRoot(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8894,6 +8698,8 @@ func (c *Client) EvaluateMspFeedback(ctx context.Context, mspId string, body Eva
 
 // GetAllMspLocalUsersExcludeRoot Get all MSP local users exclude owner
 //
+// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+//
 // Corresponds with GET /openapi/v1/msp/{mspId}/users/local (the `GetAllMspLocalUsersExcludeRoot` operationId).
 func (c *Client) GetAllMspLocalUsersExcludeRoot(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAllMspLocalUsersExcludeRootRequest(c.Server, mspId)
@@ -8909,7 +8715,7 @@ func (c *Client) GetAllMspLocalUsersExcludeRoot(ctx context.Context, mspId strin
 
 // DeleteMspUserWithBody Delete an existing msp user
 //
-// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8928,7 +8734,7 @@ func (c *Client) DeleteMspUserWithBody(ctx context.Context, mspId string, userID
 
 // DeleteMspUser Delete an existing msp user
 //
-// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8947,7 +8753,7 @@ func (c *Client) DeleteMspUser(ctx context.Context, mspId string, userID string,
 
 // GetUser1 Get msp user info
 //
-// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/users/{userID} (the `GetUser1` operationId).
 func (c *Client) GetUser1(ctx context.Context, mspId string, userID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8964,7 +8770,7 @@ func (c *Client) GetUser1(ctx context.Context, mspId string, userID string, reqE
 
 // ModifyMspUserWithBody Modify an existing msp user
 //
-// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8983,7 +8789,7 @@ func (c *Client) ModifyMspUserWithBody(ctx context.Context, mspId string, userID
 
 // ModifyMspUser Modify an existing msp user
 //
-// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9002,7 +8808,7 @@ func (c *Client) ModifyMspUser(ctx context.Context, mspId string, userID string,
 
 // GetWebhookForMsp Get MSP webhook setting list
 //
-// Get all MSP webhook setting.
+// Get all MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/webhook/settings (the `GetWebhookForMsp` operationId).
 func (c *Client) GetWebhookForMsp(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9019,7 +8825,7 @@ func (c *Client) GetWebhookForMsp(ctx context.Context, mspId string, reqEditors 
 
 // CreateWebhookForMspWithBody Create MSP webhook setting
 //
-// Create MSP webhook setting.
+// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9038,7 +8844,7 @@ func (c *Client) CreateWebhookForMspWithBody(ctx context.Context, mspId string, 
 
 // CreateWebhookForMsp Create MSP webhook setting
 //
-// Create MSP webhook setting.
+// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9057,7 +8863,7 @@ func (c *Client) CreateWebhookForMsp(ctx context.Context, mspId string, body Cre
 
 // GetWebhookLogsForMsp Get MSP webhook dispatch log list
 //
-// Get MSP webhook dispatch log list.
+// Get MSP webhook dispatch log list.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/webhook/settings/dispatch-logs (the `GetWebhookLogsForMsp` operationId).
 func (c *Client) GetWebhookLogsForMsp(ctx context.Context, mspId string, params *GetWebhookLogsForMspParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9074,7 +8880,7 @@ func (c *Client) GetWebhookLogsForMsp(ctx context.Context, mspId string, params 
 
 // DeleteWebhookForMsp Delete MSP webhook setting
 //
-// Delete MSP webhook setting.
+// Delete MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 //
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/webhook/settings/{webhookId} (the `DeleteWebhookForMsp` operationId).
 func (c *Client) DeleteWebhookForMsp(ctx context.Context, mspId string, webhookId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9091,7 +8897,7 @@ func (c *Client) DeleteWebhookForMsp(ctx context.Context, mspId string, webhookI
 
 // ModifyWebhookForMspWithBody Modify MSP webhook setting
 //
-// Modify MSP webhook setting.
+// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9110,7 +8916,7 @@ func (c *Client) ModifyWebhookForMspWithBody(ctx context.Context, mspId string, 
 
 // ModifyWebhookForMsp Modify MSP webhook setting
 //
-// Modify MSP webhook setting.
+// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9129,7 +8935,7 @@ func (c *Client) ModifyWebhookForMsp(ctx context.Context, mspId string, webhookI
 
 // TestWebhookFormspWithBody Test MSP webhook setting
 //
-// Test MSP webhook setting.
+// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9148,7 +8954,7 @@ func (c *Client) TestWebhookFormspWithBody(ctx context.Context, mspId string, we
 
 // TestWebhookFormsp Test MSP webhook setting
 //
-// Test MSP webhook setting.
+// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12040,40 +11846,6 @@ func NewModifyMspMailServerRequestWithBody(server string, mspId string, contentT
 	return req, nil
 }
 
-// NewGetMspRadiusProxyRequest constructs an http.Request for the GetMspRadiusProxy method
-func NewGetMspRadiusProxyRequest(server string, mspId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mspId", mspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/settings/network/radius-proxy", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewModifyRadiusProxy1Request calls the generic ModifyRadiusProxy1 builder with application/json body
 func NewModifyRadiusProxy1Request(server string, mspId string, body ModifyRadiusProxy1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -12102,87 +11874,6 @@ func NewModifyRadiusProxy1RequestWithBody(server string, mspId string, contentTy
 	}
 
 	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/settings/network/radius-proxy", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetMspRadiusServerRequest constructs an http.Request for the GetMspRadiusServer method
-func NewGetMspRadiusServerRequest(server string, mspId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mspId", mspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/settings/network/radius-server", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewModifyMspRadiusServerRequest calls the generic ModifyMspRadiusServer builder with application/json body
-func NewModifyMspRadiusServerRequest(server string, mspId string, body ModifyMspRadiusServerJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewModifyMspRadiusServerRequestWithBody(server, mspId, "application/json", bodyReader)
-}
-
-// NewModifyMspRadiusServerRequestWithBody constructs an http.Request for the ModifyMspRadiusServer method, with any body, and a specified content type
-func NewModifyMspRadiusServerRequestWithBody(server string, mspId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mspId", mspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/openapi/v1/msp/%s/settings/network/radius-server", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12869,19 +12560,19 @@ func NewModifyIdpMetadata1RequestWithBody(server string, mspId string, idpId str
 	return req, nil
 }
 
-// NewUploadCertificateRequest calls the generic UploadCertificate builder with application/json body
-func NewUploadCertificateRequest(server string, mspId string, params *UploadCertificateParams, body UploadCertificateJSONRequestBody) (*http.Request, error) {
+// NewUploadCertificate1Request calls the generic UploadCertificate1 builder with application/json body
+func NewUploadCertificate1Request(server string, mspId string, params *UploadCertificate1Params, body UploadCertificate1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUploadCertificateRequestWithBody(server, mspId, params, "application/json", bodyReader)
+	return NewUploadCertificate1RequestWithBody(server, mspId, params, "application/json", bodyReader)
 }
 
-// NewUploadCertificateRequestWithBody constructs an http.Request for the UploadCertificate method, with any body, and a specified content type
-func NewUploadCertificateRequestWithBody(server string, mspId string, params *UploadCertificateParams, contentType string, body io.Reader) (*http.Request, error) {
+// NewUploadCertificate1RequestWithBody constructs an http.Request for the UploadCertificate1 method, with any body, and a specified content type
+func NewUploadCertificate1RequestWithBody(server string, mspId string, params *UploadCertificate1Params, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -12939,8 +12630,8 @@ func NewUploadCertificateRequestWithBody(server string, mspId string, params *Up
 	return req, nil
 }
 
-// NewDeleteCertificateRequest constructs an http.Request for the DeleteCertificate method
-func NewDeleteCertificateRequest(server string, mspId string, cerId string) (*http.Request, error) {
+// NewDeleteCertificate1Request constructs an http.Request for the DeleteCertificate1 method
+func NewDeleteCertificate1Request(server string, mspId string, cerId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -12980,19 +12671,19 @@ func NewDeleteCertificateRequest(server string, mspId string, cerId string) (*ht
 	return req, nil
 }
 
-// NewUploadSSLKeyRequest calls the generic UploadSSLKey builder with application/json body
-func NewUploadSSLKeyRequest(server string, mspId string, params *UploadSSLKeyParams, body UploadSSLKeyJSONRequestBody) (*http.Request, error) {
+// NewUploadSSLKey1Request calls the generic UploadSSLKey1 builder with application/json body
+func NewUploadSSLKey1Request(server string, mspId string, params *UploadSSLKey1Params, body UploadSSLKey1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUploadSSLKeyRequestWithBody(server, mspId, params, "application/json", bodyReader)
+	return NewUploadSSLKey1RequestWithBody(server, mspId, params, "application/json", bodyReader)
 }
 
-// NewUploadSSLKeyRequestWithBody constructs an http.Request for the UploadSSLKey method, with any body, and a specified content type
-func NewUploadSSLKeyRequestWithBody(server string, mspId string, params *UploadSSLKeyParams, contentType string, body io.Reader) (*http.Request, error) {
+// NewUploadSSLKey1RequestWithBody constructs an http.Request for the UploadSSLKey1 method, with any body, and a specified content type
+func NewUploadSSLKey1RequestWithBody(server string, mspId string, params *UploadSSLKey1Params, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -13050,8 +12741,8 @@ func NewUploadSSLKeyRequestWithBody(server string, mspId string, params *UploadS
 	return req, nil
 }
 
-// NewDeleteSSLKeyRequest constructs an http.Request for the DeleteSSLKey method
-func NewDeleteSSLKeyRequest(server string, mspId string, keyId string) (*http.Request, error) {
+// NewDeleteSSLKey1Request constructs an http.Request for the DeleteSSLKey1 method
+func NewDeleteSSLKey1Request(server string, mspId string, keyId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14020,12 +13711,16 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCustomerRoleWithBodyWithResponse Create new customer role
 	//
+	// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/account/customer-roles (the `CreateCustomerRole` operationId).
 	CreateCustomerRoleWithBodyWithResponse(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerRoleResponse, error)
 
 	// CreateCustomerRoleWithResponse Create new customer role
+	//
+	// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14034,6 +13729,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteCustomerRoleWithResponse Delete an existing customer role
 	//
+	// Delete an existing customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/account/customer-roles/{roleId} (the `DeleteCustomerRole` operationId).
@@ -14041,7 +13738,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCustomerRoleWithBodyWithResponse Modify an existing customer role
 	//
-	// Modify an existing customer role.
+	// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14050,7 +13747,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyCustomerRoleWithResponse Modify an existing customer role
 	//
-	// Modify an existing customer role.
+	// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14059,6 +13756,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspMailServerStatusGlobalWithResponse Get MSP mailServer status
 	//
+	// Get MSP mailServer status<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/>MSP Users Manager View Only<br/>MSP Export Data Access
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/account/mail-status (the `GetMspMailServerStatusGlobal` operationId).
@@ -14066,7 +13765,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspAppGridUsersWithResponse Get msp user list for app
 	//
-	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14075,7 +13774,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogsForMspWithResponse Get MSP audit log list
 	//
-	// Get audit logs in msp audit page.
+	// Get audit logs in msp audit page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14084,7 +13783,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAuditLogSettingForMsp2WithResponse Get MSP audit log notification
 	//
-	// Get msp audit log notification.
+	// Get msp audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14093,7 +13792,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingMspWithBodyWithResponse Modify MSP audit log notification
 	//
-	// Modify MSP audit log notification.
+	// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14102,7 +13801,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAuditLogSettingMspWithResponse Modify MSP audit log notification
 	//
-	// Modify MSP audit log notification.
+	// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14111,6 +13810,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllCustomerRolesWithResponse Get customer role list in msp
 	//
+	// Get customer role list in msp<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/customer-roles (the `GetAllCustomerRoles` operationId).
@@ -14118,7 +13819,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchAdoptForMspWithBodyWithResponse batch adopt device in msp view
 	//
-	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14127,7 +13828,7 @@ type ClientWithResponsesInterface interface {
 
 	// BatchAdoptForMspWithResponse batch adopt device in msp view
 	//
-	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+	// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14136,7 +13837,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdoptOneForMspWithBodyWithResponse Start adopt device For Msp
 	//
-	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14145,7 +13846,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdoptOneForMspWithResponse Start adopt device For Msp
 	//
-	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+	// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14154,7 +13855,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspObjectHealthIncidentWithResponse MSP - Get device/client health incidents
 	//
-	// MSP view: Get incident list for device/client health detail page. customerId is omadacId.
+	// MSP view: Get incident list for device/client health detail page. customerId is omadacId.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/>MSP Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14163,7 +13864,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspDeviceIncidentCountsWithBodyWithResponse Get MSP device incident counts
 	//
-	// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+	// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14172,7 +13873,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspDeviceIncidentCountsWithResponse Get MSP device incident counts
 	//
-	// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+	// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14181,6 +13882,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspKnownDeviceListWithResponse Get MSP known device list
 	//
+	// Get MSP known device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/devices/known-devices (the `GetMspKnownDeviceList` operationId).
@@ -14188,7 +13891,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTags3WithResponse Get tag list
 	//
-	// Get tag list.
+	// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Site Map Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14196,6 +13899,8 @@ type ClientWithResponsesInterface interface {
 	GetTags3WithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetTags3Response, error)
 
 	// GetMspUnknownDeviceListWithResponse Get MSP unknown device list
+	//
+	// Get MSP unknown device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14211,12 +13916,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetGeneralSettingWithResponse Get msp general setting
 	//
+	// Get msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/general-setting (the `GetGeneralSetting` operationId).
 	GetGeneralSettingWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetGeneralSettingResponse, error)
 
 	// ModifyGeneralSettingWithBodyWithResponse Modify msp general setting
+	//
+	// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14225,6 +13934,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyGeneralSettingWithResponse Modify msp general setting
 	//
+	// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/general-setting (the `ModifyGeneralSetting` operationId).
@@ -14232,7 +13943,7 @@ type ClientWithResponsesInterface interface {
 
 	// AssignAvailableLicenseForMspWithResponse Get available assign license info
 	//
-	// Get available assign license info.
+	// Get available assign license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14241,7 +13952,7 @@ type ClientWithResponsesInterface interface {
 
 	// AssignmentLicenseForMspWithBodyWithResponse Assign license to a customer
 	//
-	// Assign license to a customer.
+	// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14250,7 +13961,7 @@ type ClientWithResponsesInterface interface {
 
 	// AssignmentLicenseForMspWithResponse Assign license to a customer
 	//
-	// Assign license to a customer.
+	// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14259,7 +13970,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAutoActive2WithResponse Get license auto active
 	//
-	// Get license auto active.
+	// Get license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14268,7 +13979,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAutoActive1WithBodyWithResponse Modify license auto active
 	//
-	// Modify license auto active.
+	// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14277,7 +13988,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyAutoActive1WithResponse Modify license auto active
 	//
-	// Modify license auto active.
+	// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14286,7 +13997,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAutoActive1WithResponse Get available recycle license info
 	//
-	// Get available recycle license info.
+	// Get available recycle license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14295,7 +14006,7 @@ type ClientWithResponsesInterface interface {
 
 	// RecycleLicenseForMspWithBodyWithResponse Recycle license from a customer
 	//
-	// Recycle license from a customer.
+	// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14304,7 +14015,7 @@ type ClientWithResponsesInterface interface {
 
 	// RecycleLicenseForMspWithResponse Recycle license from a customer
 	//
-	// Recycle license from a customer.
+	// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14313,7 +14024,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUsedLicenseForMspWithResponse Get used license info list for assign or recycle license
 	//
-	// Get used license info list for assign or recycle license.
+	// Get used license info list for assign or recycle license.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14322,7 +14033,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForMspWithResponse Get MSP log notification
 	//
-	// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.
+	// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14333,7 +14044,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingMspWithBodyWithResponse Modify MSP log notification
 	//
-	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14344,7 +14055,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingMspWithResponse Modify MSP log notification
 	//
-	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+	// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14355,7 +14066,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLogSettingForMspV2WithResponse Get MSP log notification v2
 	//
-	// Get msp log notification.
+	// Get msp log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14364,7 +14075,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingMspV2WithBodyWithResponse Modify MSP log notification v2
 	//
-	// Modify MSP log notification.
+	// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14373,7 +14084,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyLogSettingMspV2WithResponse Modify MSP log notification v2
 	//
-	// Modify MSP log notification.
+	// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14382,7 +14093,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAlertLogsForMspWithResponse Get MSP alert log list
 	//
-	// Get logs in MSP alert log page.
+	// Get logs in MSP alert log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14391,7 +14102,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAlertLogsForMspWithBodyWithResponse Delete MSP alert log
 	//
-	// Delete MSP alert log.
+	// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14400,7 +14111,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAlertLogsForMspWithResponse Delete MSP alert log
 	//
-	// Delete MSP alert log.
+	// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14409,7 +14120,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResolveAlertForMspWithBodyWithResponse Resolve MSP alert log
 	//
-	// Resolve MSP alert log.
+	// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14418,7 +14129,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResolveAlertForMspWithResponse Resolve MSP alert log
 	//
-	// Resolve MSP alert log.
+	// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14427,7 +14138,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAuditLogListForGlobal1WithBodyWithResponse Export audit log list in MSP view
 	//
-	// Export audit log list in MSP view.
+	// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14436,7 +14147,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportAuditLogListForGlobal1WithResponse Export audit log list in MSP view
 	//
-	// Export audit log list in MSP view.
+	// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14445,7 +14156,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEventLogsForMspWithResponse Get MSP event log list
 	//
-	// Get logs in MSP event log page.
+	// Get logs in MSP event log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14454,7 +14165,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEventLogsForMspWithBodyWithResponse Delete MSP event log
 	//
-	// Delete MSP event log.
+	// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14463,7 +14174,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEventLogsForMspWithResponse Delete MSP event log
 	//
-	// Delete MSP event log.
+	// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14472,7 +14183,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportLogListForMspWithBodyWithResponse Export log list in MSP view
 	//
-	// Export log list in MSP view.
+	// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14481,7 +14192,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportLogListForMspWithResponse Export log list in MSP view
 	//
-	// Export log list in MSP view.
+	// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14490,7 +14201,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMFAStatusWithResponse Get the status of the MSP system's Two-Factor Authentication.
 	//
-	// Get the status of the system's Two-Factor Authentication.
+	// Get the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14499,7 +14210,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspMFAStatusWithBodyWithResponse Modify the status of the MSP system's Two-Factor Authentication.
 	//
-	// Modify the status of the system's Two-Factor Authentication.
+	// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14508,7 +14219,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspMFAStatusWithResponse Modify the status of the MSP system's Two-Factor Authentication.
 	//
-	// Modify the status of the system's Two-Factor Authentication.
+	// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14517,7 +14228,7 @@ type ClientWithResponsesInterface interface {
 
 	// DisableMspControllerUpgradeNotificationWithResponse Turn off the software update push switch in MSP mode
 	//
-	// Turn off the software update push switch in MSP mode.
+	// Turn off the software update push switch in MSP mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14526,12 +14237,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetPrivacyPolicyMspWithResponse Get msp privacy policy
 	//
+	// Get msp privacy policy<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/privacy-policy (the `GetPrivacyPolicyMsp` operationId).
 	GetPrivacyPolicyMspWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetPrivacyPolicyMspResponse, error)
 
 	// GetRemoteLoggingSetting1WithResponse Get msp remote logging setting
+	//
+	// Get msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14540,12 +14255,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRemoteLoggingSettingWithBodyWithResponse Modify msp remote logging setting
 	//
+	// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/remote-logging (the `ModifyRemoteLoggingSetting` operationId).
 	ModifyRemoteLoggingSettingWithBodyWithResponse(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyRemoteLoggingSettingResponse, error)
 
 	// ModifyRemoteLoggingSettingWithResponse Modify msp remote logging setting
+	//
+	// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14554,7 +14273,7 @@ type ClientWithResponsesInterface interface {
 
 	// ResetLogSettingMspWithResponse Reset MSP log notification
 	//
-	// Reset MSP log notification.
+	// Reset MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14563,7 +14282,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMspDataRetentionWithResponse Get MSP history data retention configuration
 	//
-	// Get MSP history data retention configuration.
+	// Get MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14572,7 +14291,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspRetentionWithBodyWithResponse Modify MSP history data retention configuration
 	//
-	// Modify MSP history data retention configuration.
+	// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14581,7 +14300,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspRetentionWithResponse Modify MSP history data retention configuration
 	//
-	// Modify MSP history data retention configuration.
+	// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14590,12 +14309,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllMspRolesWithResponse Get msp role list
 	//
+	// Get msp role list<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/roles (the `GetAllMspRoles` operationId).
 	GetAllMspRolesWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetAllMspRolesResponse, error)
 
 	// CreateNewMspRoleWithBodyWithResponse Create new msp role
+	//
+	// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14604,6 +14327,8 @@ type ClientWithResponsesInterface interface {
 
 	// CreateNewMspRoleWithResponse Create new msp role
 	//
+	// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/roles (the `CreateNewMspRole` operationId).
@@ -14611,7 +14336,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAvailableMspRolesWithResponse Get available MSP roles for creating new user
 	//
-	// Get available MSP roles for creating new user.
+	// Get available MSP roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14620,7 +14345,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAvailableCustomerRolesWithResponse Get available customer roles for creating new user
 	//
-	// Get available customer roles for creating new user.
+	// Get available customer roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14629,12 +14354,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMspRoleWithResponse Delete an existing msp role
 	//
+	// Delete an existing msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /openapi/v1/msp/{mspId}/roles/{roleId} (the `DeleteMspRole` operationId).
 	DeleteMspRoleWithResponse(ctx context.Context, mspId string, roleId string, reqEditors ...RequestEditorFn) (*DeleteMspRoleResponse, error)
 
 	// GetMspRoleWithResponse Get msp role info
+	//
+	// Get msp role info<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14643,7 +14372,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspRoleWithBodyWithResponse Modify an existing msp role
 	//
-	// Modify an existing msp role.
+	// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14652,7 +14381,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspRoleWithResponse Modify an existing msp role
 	//
-	// Modify an existing msp role.
+	// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14668,7 +14397,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspMailServerWithBodyWithResponse Modify MSP mail server
 	//
-	// Modify MSP mail server.
+	// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14677,21 +14406,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspMailServerWithResponse Modify MSP mail server
 	//
-	// Modify MSP mail server.
+	// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/mail-server (the `ModifyMspMailServer` operationId).
 	ModifyMspMailServerWithResponse(ctx context.Context, mspId string, body ModifyMspMailServerJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyMspMailServerResponse, error)
 
-	// GetMspRadiusProxyWithResponse Get Msp RADIUS proxy server setting
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `GetMspRadiusProxy` operationId).
-	GetMspRadiusProxyWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetMspRadiusProxyResponse, error)
-
 	// ModifyRadiusProxy1WithBodyWithResponse Modify Msp RADIUS proxy server setting
+	//
+	// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14700,33 +14424,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyRadiusProxy1WithResponse Modify Msp RADIUS proxy server setting
 	//
+	// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `ModifyRadiusProxy1` operationId).
 	ModifyRadiusProxy1WithResponse(ctx context.Context, mspId string, body ModifyRadiusProxy1JSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyRadiusProxy1Response, error)
 
-	// GetMspRadiusServerWithResponse Get Msp Built-In RADIUS server setting
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-server (the `GetMspRadiusServer` operationId).
-	GetMspRadiusServerWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetMspRadiusServerResponse, error)
-
-	// ModifyMspRadiusServerWithBodyWithResponse Modify Msp Built-In RADIUS server setting
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-	ModifyMspRadiusServerWithBodyWithResponse(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyMspRadiusServerResponse, error)
-
-	// ModifyMspRadiusServerWithResponse Modify Msp Built-In RADIUS server setting
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-	ModifyMspRadiusServerWithResponse(ctx context.Context, mspId string, body ModifyMspRadiusServerJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyMspRadiusServerResponse, error)
-
 	// SendTestMailForMspV2WithBodyWithResponse Send test mail for MSP
+	//
+	// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14735,12 +14442,16 @@ type ClientWithResponsesInterface interface {
 
 	// SendTestMailForMspV2WithResponse Send test mail for MSP
 	//
+	// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /openapi/v1/msp/{mspId}/settings/test-mail (the `SendTestMailForMspV2` operationId).
 	SendTestMailForMspV2WithResponse(ctx context.Context, mspId string, body SendTestMailForMspV2JSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestMailForMspV2Response, error)
 
 	// GetMspUserInterfaceWithResponse Get msp user interface
+	//
+	// Get msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14749,12 +14460,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspUserInterfaceWithBodyWithResponse Modify msp user interface
 	//
+	// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/user-interface (the `ModifyMspUserInterface` operationId).
 	ModifyMspUserInterfaceWithBodyWithResponse(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyMspUserInterfaceResponse, error)
 
 	// ModifyMspUserInterfaceWithResponse Modify msp user interface
+	//
+	// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14763,7 +14478,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetExternalUserGroupList1WithResponse Get msp external user group list
 	//
-	// Get msp external user group list.
+	// Get msp external user group list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14772,7 +14487,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateExternalUserGroup1WithBodyWithResponse Create new msp external user group
 	//
-	// Create new msp external user group.
+	// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14781,7 +14496,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateExternalUserGroup1WithResponse Create new msp external user group
 	//
-	// Create new msp external user group.
+	// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14790,7 +14505,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteExternalUserGroup1WithResponse Delete an existing msp external user group
 	//
-	// Delete an existing msp external user group.
+	// Delete an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14799,7 +14514,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyExternalUserGroup1WithBodyWithResponse Modify an existing msp external user group
 	//
-	// Modify an existing msp external user group.
+	// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14808,7 +14523,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyExternalUserGroup1WithResponse Modify an existing msp external user group
 	//
-	// Modify an existing msp external user group.
+	// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14817,7 +14532,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetExternalUserList1WithResponse Get msp external user list
 	//
-	// Get msp external user list.
+	// Get msp external user list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Users Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14826,7 +14541,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetIdpMetadataList1WithResponse Get msp idp list
 	//
-	// Get msp idp list.
+	// Get msp idp list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14835,7 +14550,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIdpMetadata1WithBodyWithResponse Create new msp idp
 	//
-	// Create new msp idp.
+	// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14844,7 +14559,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateIdpMetadata1WithResponse Create new msp idp
 	//
-	// Create new msp idp.
+	// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14853,7 +14568,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteIdpMetadata1WithResponse Delete an existing msp idp
 	//
-	// Delete an existing msp idp.
+	// Delete an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14862,7 +14577,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIdpMetadata1WithBodyWithResponse Modify an existing msp idp
 	//
-	// Modify an existing msp idp.
+	// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14871,70 +14586,70 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyIdpMetadata1WithResponse Modify an existing msp idp
 	//
-	// Modify an existing msp idp.
+	// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /openapi/v1/msp/{mspId}/sso/saml-idps/{idpId} (the `ModifyIdpMetadata1` operationId).
 	ModifyIdpMetadata1WithResponse(ctx context.Context, mspId string, idpId string, body ModifyIdpMetadata1JSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyIdpMetadata1Response, error)
 
-	// UploadCertificateWithBodyWithResponse Upload msp certificate
+	// UploadCertificate1WithBodyWithResponse Upload msp certificate
 	//
-	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-	UploadCertificateWithBodyWithResponse(ctx context.Context, mspId string, params *UploadCertificateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadCertificateResponse, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+	UploadCertificate1WithBodyWithResponse(ctx context.Context, mspId string, params *UploadCertificate1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadCertificate1Response, error)
 
-	// UploadCertificateWithResponse Upload msp certificate
+	// UploadCertificate1WithResponse Upload msp certificate
 	//
-	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+	// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-	UploadCertificateWithResponse(ctx context.Context, mspId string, params *UploadCertificateParams, body UploadCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*UploadCertificateResponse, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+	UploadCertificate1WithResponse(ctx context.Context, mspId string, params *UploadCertificate1Params, body UploadCertificate1JSONRequestBody, reqEditors ...RequestEditorFn) (*UploadCertificate1Response, error)
 
-	// DeleteCertificateWithResponse Delete an existing msp certificate
+	// DeleteCertificate1WithResponse Delete an existing msp certificate
 	//
 	// Delete an existing msp certificate.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate` operationId).
-	DeleteCertificateWithResponse(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*DeleteCertificateResponse, error)
+	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate1` operationId).
+	DeleteCertificate1WithResponse(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*DeleteCertificate1Response, error)
 
-	// UploadSSLKeyWithBodyWithResponse Upload msp SSL key
+	// UploadSSLKey1WithBodyWithResponse Upload msp SSL key
 	//
-	// Upload msp SSL key. Only support .pem files.
+	// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-	UploadSSLKeyWithBodyWithResponse(ctx context.Context, mspId string, params *UploadSSLKeyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadSSLKeyResponse, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+	UploadSSLKey1WithBodyWithResponse(ctx context.Context, mspId string, params *UploadSSLKey1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadSSLKey1Response, error)
 
-	// UploadSSLKeyWithResponse Upload msp SSL key
+	// UploadSSLKey1WithResponse Upload msp SSL key
 	//
-	// Upload msp SSL key. Only support .pem files.
+	// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-	UploadSSLKeyWithResponse(ctx context.Context, mspId string, params *UploadSSLKeyParams, body UploadSSLKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*UploadSSLKeyResponse, error)
+	// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+	UploadSSLKey1WithResponse(ctx context.Context, mspId string, params *UploadSSLKey1Params, body UploadSSLKey1JSONRequestBody, reqEditors ...RequestEditorFn) (*UploadSSLKey1Response, error)
 
-	// DeleteSSLKeyWithResponse Delete an existing msp SSL key
+	// DeleteSSLKey1WithResponse Delete an existing msp SSL key
 	//
-	// Delete an existing msp SSL key.
+	// Delete an existing msp SSL key.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey` operationId).
-	DeleteSSLKeyWithResponse(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*DeleteSSLKeyResponse, error)
+	// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey1` operationId).
+	DeleteSSLKey1WithResponse(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*DeleteSSLKey1Response, error)
 
 	// GetUiInterface1WithResponse Get msp ui interface
 	//
-	// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.
+	// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14945,7 +14660,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUiInterface1WithBodyWithResponse Modify msp ui interface
 	//
-	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14956,7 +14671,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyUiInterface1WithResponse Modify msp ui interface
 	//
-	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+	// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14967,7 +14682,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetGridUsers1WithResponse Get msp user list
 	//
-	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14976,7 +14691,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateNewMspUserWithBodyWithResponse Create new msp user
 	//
-	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14985,7 +14700,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateNewMspUserWithResponse Create new msp user
 	//
-	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14994,6 +14709,8 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspUserBatchWithBodyWithResponse Batch modify MSP users.
 	//
+	// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
@@ -15001,12 +14718,16 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspUserBatchWithResponse Batch modify MSP users.
 	//
+	// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
 	ModifyMspUserBatchWithResponse(ctx context.Context, mspId string, body ModifyMspUserBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyMspUserBatchResponse, error)
 
 	// GetAllMspCloudUsersExcludeRootWithResponse Get all MSP cloud users exclude owner
+	//
+	// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15029,6 +14750,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetAllMspLocalUsersExcludeRootWithResponse Get all MSP local users exclude owner
 	//
+	// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /openapi/v1/msp/{mspId}/users/local (the `GetAllMspLocalUsersExcludeRoot` operationId).
@@ -15036,7 +14759,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMspUserWithBodyWithResponse Delete an existing msp user
 	//
-	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15045,7 +14768,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMspUserWithResponse Delete an existing msp user
 	//
-	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15054,7 +14777,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUser1WithResponse Get msp user info
 	//
-	// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15063,7 +14786,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspUserWithBodyWithResponse Modify an existing msp user
 	//
-	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15072,7 +14795,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyMspUserWithResponse Modify an existing msp user
 	//
-	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15081,7 +14804,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWebhookForMspWithResponse Get MSP webhook setting list
 	//
-	// Get all MSP webhook setting.
+	// Get all MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15090,7 +14813,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWebhookForMspWithBodyWithResponse Create MSP webhook setting
 	//
-	// Create MSP webhook setting.
+	// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15099,7 +14822,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWebhookForMspWithResponse Create MSP webhook setting
 	//
-	// Create MSP webhook setting.
+	// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15108,7 +14831,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWebhookLogsForMspWithResponse Get MSP webhook dispatch log list
 	//
-	// Get MSP webhook dispatch log list.
+	// Get MSP webhook dispatch log list.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15117,7 +14840,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteWebhookForMspWithResponse Delete MSP webhook setting
 	//
-	// Delete MSP webhook setting.
+	// Delete MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15126,7 +14849,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWebhookForMspWithBodyWithResponse Modify MSP webhook setting
 	//
-	// Modify MSP webhook setting.
+	// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15135,7 +14858,7 @@ type ClientWithResponsesInterface interface {
 
 	// ModifyWebhookForMspWithResponse Modify MSP webhook setting
 	//
-	// Modify MSP webhook setting.
+	// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15144,7 +14867,7 @@ type ClientWithResponsesInterface interface {
 
 	// TestWebhookFormspWithBodyWithResponse Test MSP webhook setting
 	//
-	// Test MSP webhook setting.
+	// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15153,7 +14876,7 @@ type ClientWithResponsesInterface interface {
 
 	// TestWebhookFormspWithResponse Test MSP webhook setting
 	//
-	// Test MSP webhook setting.
+	// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17031,40 +16754,6 @@ func (r ModifyMspMailServerResponse) ContentType() string {
 	return ""
 }
 
-type GetMspRadiusProxyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMspRadiusProxyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMspRadiusProxyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMspRadiusProxyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMspRadiusProxyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ModifyRadiusProxy1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -17093,74 +16782,6 @@ func (r ModifyRadiusProxy1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ModifyRadiusProxy1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetMspRadiusServerResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMspRadiusServerResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMspRadiusServerResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMspRadiusServerResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMspRadiusServerResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ModifyMspRadiusServerResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r ModifyMspRadiusServerResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ModifyMspRadiusServerResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ModifyMspRadiusServerResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ModifyMspRadiusServerResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -17575,18 +17196,18 @@ func (r ModifyIdpMetadata1Response) ContentType() string {
 	return ""
 }
 
-type UploadCertificateResponse struct {
+type UploadCertificate1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // GetBody returns the raw response body bytes
-func (r UploadCertificateResponse) GetBody() []byte {
+func (r UploadCertificate1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r UploadCertificateResponse) Status() string {
+func (r UploadCertificate1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -17594,7 +17215,7 @@ func (r UploadCertificateResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r UploadCertificateResponse) StatusCode() int {
+func (r UploadCertificate1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -17602,25 +17223,25 @@ func (r UploadCertificateResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UploadCertificateResponse) ContentType() string {
+func (r UploadCertificate1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type DeleteCertificateResponse struct {
+type DeleteCertificate1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // GetBody returns the raw response body bytes
-func (r DeleteCertificateResponse) GetBody() []byte {
+func (r DeleteCertificate1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r DeleteCertificateResponse) Status() string {
+func (r DeleteCertificate1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -17628,7 +17249,7 @@ func (r DeleteCertificateResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DeleteCertificateResponse) StatusCode() int {
+func (r DeleteCertificate1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -17636,25 +17257,25 @@ func (r DeleteCertificateResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteCertificateResponse) ContentType() string {
+func (r DeleteCertificate1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type UploadSSLKeyResponse struct {
+type UploadSSLKey1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // GetBody returns the raw response body bytes
-func (r UploadSSLKeyResponse) GetBody() []byte {
+func (r UploadSSLKey1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r UploadSSLKeyResponse) Status() string {
+func (r UploadSSLKey1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -17662,7 +17283,7 @@ func (r UploadSSLKeyResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r UploadSSLKeyResponse) StatusCode() int {
+func (r UploadSSLKey1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -17670,25 +17291,25 @@ func (r UploadSSLKeyResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UploadSSLKeyResponse) ContentType() string {
+func (r UploadSSLKey1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type DeleteSSLKeyResponse struct {
+type DeleteSSLKey1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // GetBody returns the raw response body bytes
-func (r DeleteSSLKeyResponse) GetBody() []byte {
+func (r DeleteSSLKey1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r DeleteSSLKeyResponse) Status() string {
+func (r DeleteSSLKey1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -17696,7 +17317,7 @@ func (r DeleteSSLKeyResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DeleteSSLKeyResponse) StatusCode() int {
+func (r DeleteSSLKey1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -17704,7 +17325,7 @@ func (r DeleteSSLKeyResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteSSLKeyResponse) ContentType() string {
+func (r DeleteSSLKey1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -18291,6 +17912,8 @@ func (r TestWebhookFormspResponse) ContentType() string {
 
 // CreateCustomerRoleWithBodyWithResponse Create new customer role
 //
+// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/account/customer-roles (the `CreateCustomerRole` operationId).
@@ -18303,6 +17926,8 @@ func (c *ClientWithResponses) CreateCustomerRoleWithBodyWithResponse(ctx context
 }
 
 // CreateCustomerRoleWithResponse Create new customer role
+//
+// Create new customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18317,6 +17942,8 @@ func (c *ClientWithResponses) CreateCustomerRoleWithResponse(ctx context.Context
 
 // DeleteCustomerRoleWithResponse Delete an existing customer role
 //
+// Delete an existing customer role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/account/customer-roles/{roleId} (the `DeleteCustomerRole` operationId).
@@ -18330,7 +17957,7 @@ func (c *ClientWithResponses) DeleteCustomerRoleWithResponse(ctx context.Context
 
 // ModifyCustomerRoleWithBodyWithResponse Modify an existing customer role
 //
-// Modify an existing customer role.
+// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18345,7 +17972,7 @@ func (c *ClientWithResponses) ModifyCustomerRoleWithBodyWithResponse(ctx context
 
 // ModifyCustomerRoleWithResponse Modify an existing customer role
 //
-// Modify an existing customer role.
+// Modify an existing customer role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18360,6 +17987,8 @@ func (c *ClientWithResponses) ModifyCustomerRoleWithResponse(ctx context.Context
 
 // GetMspMailServerStatusGlobalWithResponse Get MSP mailServer status
 //
+// Get MSP mailServer status<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/>MSP Users Manager View Only<br/>MSP Export Data Access
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/account/mail-status (the `GetMspMailServerStatusGlobal` operationId).
@@ -18373,7 +18002,7 @@ func (c *ClientWithResponses) GetMspMailServerStatusGlobalWithResponse(ctx conte
 
 // GetMspAppGridUsersWithResponse Get msp user list for app
 //
-// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18388,7 +18017,7 @@ func (c *ClientWithResponses) GetMspAppGridUsersWithResponse(ctx context.Context
 
 // GetAuditLogsForMspWithResponse Get MSP audit log list
 //
-// Get audit logs in msp audit page.
+// Get audit logs in msp audit page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18403,7 +18032,7 @@ func (c *ClientWithResponses) GetAuditLogsForMspWithResponse(ctx context.Context
 
 // GetAuditLogSettingForMsp2WithResponse Get MSP audit log notification
 //
-// Get msp audit log notification.
+// Get msp audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18418,7 +18047,7 @@ func (c *ClientWithResponses) GetAuditLogSettingForMsp2WithResponse(ctx context.
 
 // ModifyAuditLogSettingMspWithBodyWithResponse Modify MSP audit log notification
 //
-// Modify MSP audit log notification.
+// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18433,7 +18062,7 @@ func (c *ClientWithResponses) ModifyAuditLogSettingMspWithBodyWithResponse(ctx c
 
 // ModifyAuditLogSettingMspWithResponse Modify MSP audit log notification
 //
-// Modify MSP audit log notification.
+// Modify MSP audit log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18448,6 +18077,8 @@ func (c *ClientWithResponses) ModifyAuditLogSettingMspWithResponse(ctx context.C
 
 // GetAllCustomerRolesWithResponse Get customer role list in msp
 //
+// Get customer role list in msp<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/customer-roles (the `GetAllCustomerRoles` operationId).
@@ -18461,7 +18092,7 @@ func (c *ClientWithResponses) GetAllCustomerRolesWithResponse(ctx context.Contex
 
 // BatchAdoptForMspWithBodyWithResponse batch adopt device in msp view
 //
-// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18476,7 +18107,7 @@ func (c *ClientWithResponses) BatchAdoptForMspWithBodyWithResponse(ctx context.C
 
 // BatchAdoptForMspWithResponse batch adopt device in msp view
 //
-// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result
+// batch adopt device in msp view.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18491,7 +18122,7 @@ func (c *ClientWithResponses) BatchAdoptForMspWithResponse(ctx context.Context, 
 
 // AdoptOneForMspWithBodyWithResponse Start adopt device For Msp
 //
-// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18506,7 +18137,7 @@ func (c *ClientWithResponses) AdoptOneForMspWithBodyWithResponse(ctx context.Con
 
 // AdoptOneForMspWithResponse Start adopt device For Msp
 //
-// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result
+// Start adopt device in msp view.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18521,7 +18152,7 @@ func (c *ClientWithResponses) AdoptOneForMspWithResponse(ctx context.Context, ms
 
 // GetMspObjectHealthIncidentWithResponse MSP - Get device/client health incidents
 //
-// MSP view: Get incident list for device/client health detail page. customerId is omadacId.
+// MSP view: Get incident list for device/client health detail page. customerId is omadacId.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/>MSP Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18536,7 +18167,7 @@ func (c *ClientWithResponses) GetMspObjectHealthIncidentWithResponse(ctx context
 
 // GetMspDeviceIncidentCountsWithBodyWithResponse Get MSP device incident counts
 //
-// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18551,7 +18182,7 @@ func (c *ClientWithResponses) GetMspDeviceIncidentCountsWithBodyWithResponse(ctx
 
 // GetMspDeviceIncidentCountsWithResponse Get MSP device incident counts
 //
-// Get incident counts for customerId and device MAC pairs accessible in MSP view.
+// Get incident counts for customerId and device MAC pairs accessible in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/>Incidents Page View Only
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18566,6 +18197,8 @@ func (c *ClientWithResponses) GetMspDeviceIncidentCountsWithResponse(ctx context
 
 // GetMspKnownDeviceListWithResponse Get MSP known device list
 //
+// Get MSP known device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/devices/known-devices (the `GetMspKnownDeviceList` operationId).
@@ -18579,7 +18212,7 @@ func (c *ClientWithResponses) GetMspKnownDeviceListWithResponse(ctx context.Cont
 
 // GetTags3WithResponse Get tag list
 //
-// Get tag list.
+// Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Site Map Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18593,6 +18226,8 @@ func (c *ClientWithResponses) GetTags3WithResponse(ctx context.Context, mspId st
 }
 
 // GetMspUnknownDeviceListWithResponse Get MSP unknown device list
+//
+// Get MSP unknown device list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18620,6 +18255,8 @@ func (c *ClientWithResponses) GetMspDstInfoWithResponse(ctx context.Context, msp
 
 // GetGeneralSettingWithResponse Get msp general setting
 //
+// Get msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/general-setting (the `GetGeneralSetting` operationId).
@@ -18632,6 +18269,8 @@ func (c *ClientWithResponses) GetGeneralSettingWithResponse(ctx context.Context,
 }
 
 // ModifyGeneralSettingWithBodyWithResponse Modify msp general setting
+//
+// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18646,6 +18285,8 @@ func (c *ClientWithResponses) ModifyGeneralSettingWithBodyWithResponse(ctx conte
 
 // ModifyGeneralSettingWithResponse Modify msp general setting
 //
+// Modify msp general setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/general-setting (the `ModifyGeneralSetting` operationId).
@@ -18659,7 +18300,7 @@ func (c *ClientWithResponses) ModifyGeneralSettingWithResponse(ctx context.Conte
 
 // AssignAvailableLicenseForMspWithResponse Get available assign license info
 //
-// Get available assign license info.
+// Get available assign license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18674,7 +18315,7 @@ func (c *ClientWithResponses) AssignAvailableLicenseForMspWithResponse(ctx conte
 
 // AssignmentLicenseForMspWithBodyWithResponse Assign license to a customer
 //
-// Assign license to a customer.
+// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18689,7 +18330,7 @@ func (c *ClientWithResponses) AssignmentLicenseForMspWithBodyWithResponse(ctx co
 
 // AssignmentLicenseForMspWithResponse Assign license to a customer
 //
-// Assign license to a customer.
+// Assign license to a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18704,7 +18345,7 @@ func (c *ClientWithResponses) AssignmentLicenseForMspWithResponse(ctx context.Co
 
 // GetAutoActive2WithResponse Get license auto active
 //
-// Get license auto active.
+// Get license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18719,7 +18360,7 @@ func (c *ClientWithResponses) GetAutoActive2WithResponse(ctx context.Context, ms
 
 // ModifyAutoActive1WithBodyWithResponse Modify license auto active
 //
-// Modify license auto active.
+// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18734,7 +18375,7 @@ func (c *ClientWithResponses) ModifyAutoActive1WithBodyWithResponse(ctx context.
 
 // ModifyAutoActive1WithResponse Modify license auto active
 //
-// Modify license auto active.
+// Modify license auto active.<br/><br/>The interface requires one of the permissions: <br/>MSP Bind/Unbind License Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18749,7 +18390,7 @@ func (c *ClientWithResponses) ModifyAutoActive1WithResponse(ctx context.Context,
 
 // GetAutoActive1WithResponse Get available recycle license info
 //
-// Get available recycle license info.
+// Get available recycle license info.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18764,7 +18405,7 @@ func (c *ClientWithResponses) GetAutoActive1WithResponse(ctx context.Context, ms
 
 // RecycleLicenseForMspWithBodyWithResponse Recycle license from a customer
 //
-// Recycle license from a customer.
+// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18779,7 +18420,7 @@ func (c *ClientWithResponses) RecycleLicenseForMspWithBodyWithResponse(ctx conte
 
 // RecycleLicenseForMspWithResponse Recycle license from a customer
 //
-// Recycle license from a customer.
+// Recycle license from a customer.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18794,7 +18435,7 @@ func (c *ClientWithResponses) RecycleLicenseForMspWithResponse(ctx context.Conte
 
 // GetUsedLicenseForMspWithResponse Get used license info list for assign or recycle license
 //
-// Get used license info list for assign or recycle license.
+// Get used license info list for assign or recycle license.<br/><br/>The interface requires one of the permissions: <br/>MSP License Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18809,7 +18450,7 @@ func (c *ClientWithResponses) GetUsedLicenseForMspWithResponse(ctx context.Conte
 
 // GetLogSettingForMspWithResponse Get MSP log notification
 //
-// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.
+// Get msp log notification.This interface has been deprecated.Please use the following interface instead: Get MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18826,7 +18467,7 @@ func (c *ClientWithResponses) GetLogSettingForMspWithResponse(ctx context.Contex
 
 // ModifyLogSettingMspWithBodyWithResponse Modify MSP log notification
 //
-// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18843,7 +18484,7 @@ func (c *ClientWithResponses) ModifyLogSettingMspWithBodyWithResponse(ctx contex
 
 // ModifyLogSettingMspWithResponse Modify MSP log notification
 //
-// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.
+// Modify MSP log notification.This interface has been deprecated.Please use the following interface instead: Modify MSP log notification v2.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18859,7 +18500,7 @@ func (c *ClientWithResponses) ModifyLogSettingMspWithResponse(ctx context.Contex
 
 // GetLogSettingForMspV2WithResponse Get MSP log notification v2
 //
-// Get msp log notification.
+// Get msp log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18874,7 +18515,7 @@ func (c *ClientWithResponses) GetLogSettingForMspV2WithResponse(ctx context.Cont
 
 // ModifyLogSettingMspV2WithBodyWithResponse Modify MSP log notification v2
 //
-// Modify MSP log notification.
+// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18889,7 +18530,7 @@ func (c *ClientWithResponses) ModifyLogSettingMspV2WithBodyWithResponse(ctx cont
 
 // ModifyLogSettingMspV2WithResponse Modify MSP log notification v2
 //
-// Modify MSP log notification.
+// Modify MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18904,7 +18545,7 @@ func (c *ClientWithResponses) ModifyLogSettingMspV2WithResponse(ctx context.Cont
 
 // GetAlertLogsForMspWithResponse Get MSP alert log list
 //
-// Get logs in MSP alert log page.
+// Get logs in MSP alert log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18919,7 +18560,7 @@ func (c *ClientWithResponses) GetAlertLogsForMspWithResponse(ctx context.Context
 
 // DeleteAlertLogsForMspWithBodyWithResponse Delete MSP alert log
 //
-// Delete MSP alert log.
+// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18934,7 +18575,7 @@ func (c *ClientWithResponses) DeleteAlertLogsForMspWithBodyWithResponse(ctx cont
 
 // DeleteAlertLogsForMspWithResponse Delete MSP alert log
 //
-// Delete MSP alert log.
+// Delete MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18949,7 +18590,7 @@ func (c *ClientWithResponses) DeleteAlertLogsForMspWithResponse(ctx context.Cont
 
 // ResolveAlertForMspWithBodyWithResponse Resolve MSP alert log
 //
-// Resolve MSP alert log.
+// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18964,7 +18605,7 @@ func (c *ClientWithResponses) ResolveAlertForMspWithBodyWithResponse(ctx context
 
 // ResolveAlertForMspWithResponse Resolve MSP alert log
 //
-// Resolve MSP alert log.
+// Resolve MSP alert log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18979,7 +18620,7 @@ func (c *ClientWithResponses) ResolveAlertForMspWithResponse(ctx context.Context
 
 // ExportAuditLogListForGlobal1WithBodyWithResponse Export audit log list in MSP view
 //
-// Export audit log list in MSP view.
+// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18994,7 +18635,7 @@ func (c *ClientWithResponses) ExportAuditLogListForGlobal1WithBodyWithResponse(c
 
 // ExportAuditLogListForGlobal1WithResponse Export audit log list in MSP view
 //
-// Export audit log list in MSP view.
+// Export audit log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19009,7 +18650,7 @@ func (c *ClientWithResponses) ExportAuditLogListForGlobal1WithResponse(ctx conte
 
 // GetEventLogsForMspWithResponse Get MSP event log list
 //
-// Get logs in MSP event log page.
+// Get logs in MSP event log page.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19024,7 +18665,7 @@ func (c *ClientWithResponses) GetEventLogsForMspWithResponse(ctx context.Context
 
 // DeleteEventLogsForMspWithBodyWithResponse Delete MSP event log
 //
-// Delete MSP event log.
+// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19039,7 +18680,7 @@ func (c *ClientWithResponses) DeleteEventLogsForMspWithBodyWithResponse(ctx cont
 
 // DeleteEventLogsForMspWithResponse Delete MSP event log
 //
-// Delete MSP event log.
+// Delete MSP event log.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19054,7 +18695,7 @@ func (c *ClientWithResponses) DeleteEventLogsForMspWithResponse(ctx context.Cont
 
 // ExportLogListForMspWithBodyWithResponse Export log list in MSP view
 //
-// Export log list in MSP view.
+// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19069,7 +18710,7 @@ func (c *ClientWithResponses) ExportLogListForMspWithBodyWithResponse(ctx contex
 
 // ExportLogListForMspWithResponse Export log list in MSP view
 //
-// Export log list in MSP view.
+// Export log list in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Export Data Access
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19084,7 +18725,7 @@ func (c *ClientWithResponses) ExportLogListForMspWithResponse(ctx context.Contex
 
 // GetMFAStatusWithResponse Get the status of the MSP system's Two-Factor Authentication.
 //
-// Get the status of the system's Two-Factor Authentication.
+// Get the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19099,7 +18740,7 @@ func (c *ClientWithResponses) GetMFAStatusWithResponse(ctx context.Context, mspI
 
 // ModifyMspMFAStatusWithBodyWithResponse Modify the status of the MSP system's Two-Factor Authentication.
 //
-// Modify the status of the system's Two-Factor Authentication.
+// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19114,7 +18755,7 @@ func (c *ClientWithResponses) ModifyMspMFAStatusWithBodyWithResponse(ctx context
 
 // ModifyMspMFAStatusWithResponse Modify the status of the MSP system's Two-Factor Authentication.
 //
-// Modify the status of the system's Two-Factor Authentication.
+// Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19129,7 +18770,7 @@ func (c *ClientWithResponses) ModifyMspMFAStatusWithResponse(ctx context.Context
 
 // DisableMspControllerUpgradeNotificationWithResponse Turn off the software update push switch in MSP mode
 //
-// Turn off the software update push switch in MSP mode.
+// Turn off the software update push switch in MSP mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19144,6 +18785,8 @@ func (c *ClientWithResponses) DisableMspControllerUpgradeNotificationWithRespons
 
 // GetPrivacyPolicyMspWithResponse Get msp privacy policy
 //
+// Get msp privacy policy<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/privacy-policy (the `GetPrivacyPolicyMsp` operationId).
@@ -19156,6 +18799,8 @@ func (c *ClientWithResponses) GetPrivacyPolicyMspWithResponse(ctx context.Contex
 }
 
 // GetRemoteLoggingSetting1WithResponse Get msp remote logging setting
+//
+// Get msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19170,6 +18815,8 @@ func (c *ClientWithResponses) GetRemoteLoggingSetting1WithResponse(ctx context.C
 
 // ModifyRemoteLoggingSettingWithBodyWithResponse Modify msp remote logging setting
 //
+// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/remote-logging (the `ModifyRemoteLoggingSetting` operationId).
@@ -19182,6 +18829,8 @@ func (c *ClientWithResponses) ModifyRemoteLoggingSettingWithBodyWithResponse(ctx
 }
 
 // ModifyRemoteLoggingSettingWithResponse Modify msp remote logging setting
+//
+// Modify msp remote logging setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19196,7 +18845,7 @@ func (c *ClientWithResponses) ModifyRemoteLoggingSettingWithResponse(ctx context
 
 // ResetLogSettingMspWithResponse Reset MSP log notification
 //
-// Reset MSP log notification.
+// Reset MSP log notification.<br/><br/>The interface requires one of the permissions: <br/>MSP Log Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19211,7 +18860,7 @@ func (c *ClientWithResponses) ResetLogSettingMspWithResponse(ctx context.Context
 
 // GetMspDataRetentionWithResponse Get MSP history data retention configuration
 //
-// Get MSP history data retention configuration.
+// Get MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19226,7 +18875,7 @@ func (c *ClientWithResponses) GetMspDataRetentionWithResponse(ctx context.Contex
 
 // ModifyMspRetentionWithBodyWithResponse Modify MSP history data retention configuration
 //
-// Modify MSP history data retention configuration.
+// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19241,7 +18890,7 @@ func (c *ClientWithResponses) ModifyMspRetentionWithBodyWithResponse(ctx context
 
 // ModifyMspRetentionWithResponse Modify MSP history data retention configuration
 //
-// Modify MSP history data retention configuration.
+// Modify MSP history data retention configuration.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30001  -  Controller is not configured.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19256,6 +18905,8 @@ func (c *ClientWithResponses) ModifyMspRetentionWithResponse(ctx context.Context
 
 // GetAllMspRolesWithResponse Get msp role list
 //
+// Get msp role list<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/roles (the `GetAllMspRoles` operationId).
@@ -19268,6 +18919,8 @@ func (c *ClientWithResponses) GetAllMspRolesWithResponse(ctx context.Context, ms
 }
 
 // CreateNewMspRoleWithBodyWithResponse Create new msp role
+//
+// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19282,6 +18935,8 @@ func (c *ClientWithResponses) CreateNewMspRoleWithBodyWithResponse(ctx context.C
 
 // CreateNewMspRoleWithResponse Create new msp role
 //
+// Create new msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/roles (the `CreateNewMspRole` operationId).
@@ -19295,7 +18950,7 @@ func (c *ClientWithResponses) CreateNewMspRoleWithResponse(ctx context.Context, 
 
 // GetAvailableMspRolesWithResponse Get available MSP roles for creating new user
 //
-// Get available MSP roles for creating new user.
+// Get available MSP roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19310,7 +18965,7 @@ func (c *ClientWithResponses) GetAvailableMspRolesWithResponse(ctx context.Conte
 
 // GetAvailableCustomerRolesWithResponse Get available customer roles for creating new user
 //
-// Get available customer roles for creating new user.
+// Get available customer roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19325,6 +18980,8 @@ func (c *ClientWithResponses) GetAvailableCustomerRolesWithResponse(ctx context.
 
 // DeleteMspRoleWithResponse Delete an existing msp role
 //
+// Delete an existing msp role<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /openapi/v1/msp/{mspId}/roles/{roleId} (the `DeleteMspRole` operationId).
@@ -19337,6 +18994,8 @@ func (c *ClientWithResponses) DeleteMspRoleWithResponse(ctx context.Context, msp
 }
 
 // GetMspRoleWithResponse Get msp role info
+//
+// Get msp role info<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19351,7 +19010,7 @@ func (c *ClientWithResponses) GetMspRoleWithResponse(ctx context.Context, mspId 
 
 // ModifyMspRoleWithBodyWithResponse Modify an existing msp role
 //
-// Modify an existing msp role.
+// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19366,7 +19025,7 @@ func (c *ClientWithResponses) ModifyMspRoleWithBodyWithResponse(ctx context.Cont
 
 // ModifyMspRoleWithResponse Modify an existing msp role
 //
-// Modify an existing msp role.
+// Modify an existing msp role.<br/><br/>The interface requires one of the permissions: <br/>MSP Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19394,7 +19053,7 @@ func (c *ClientWithResponses) GetMspMailServerWithResponse(ctx context.Context, 
 
 // ModifyMspMailServerWithBodyWithResponse Modify MSP mail server
 //
-// Modify MSP mail server.
+// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19409,7 +19068,7 @@ func (c *ClientWithResponses) ModifyMspMailServerWithBodyWithResponse(ctx contex
 
 // ModifyMspMailServerWithResponse Modify MSP mail server
 //
-// Modify MSP mail server.
+// Modify MSP mail server.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19422,20 +19081,9 @@ func (c *ClientWithResponses) ModifyMspMailServerWithResponse(ctx context.Contex
 	return ParseModifyMspMailServerResponse(rsp)
 }
 
-// GetMspRadiusProxyWithResponse Get Msp RADIUS proxy server setting
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `GetMspRadiusProxy` operationId).
-func (c *ClientWithResponses) GetMspRadiusProxyWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetMspRadiusProxyResponse, error) {
-	rsp, err := c.GetMspRadiusProxy(ctx, mspId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMspRadiusProxyResponse(rsp)
-}
-
 // ModifyRadiusProxy1WithBodyWithResponse Modify Msp RADIUS proxy server setting
+//
+// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19450,6 +19098,8 @@ func (c *ClientWithResponses) ModifyRadiusProxy1WithBodyWithResponse(ctx context
 
 // ModifyRadiusProxy1WithResponse Modify Msp RADIUS proxy server setting
 //
+// Modify Msp RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-proxy (the `ModifyRadiusProxy1` operationId).
@@ -19461,46 +19111,9 @@ func (c *ClientWithResponses) ModifyRadiusProxy1WithResponse(ctx context.Context
 	return ParseModifyRadiusProxy1Response(rsp)
 }
 
-// GetMspRadiusServerWithResponse Get Msp Built-In RADIUS server setting
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /openapi/v1/msp/{mspId}/settings/network/radius-server (the `GetMspRadiusServer` operationId).
-func (c *ClientWithResponses) GetMspRadiusServerWithResponse(ctx context.Context, mspId string, reqEditors ...RequestEditorFn) (*GetMspRadiusServerResponse, error) {
-	rsp, err := c.GetMspRadiusServer(ctx, mspId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMspRadiusServerResponse(rsp)
-}
-
-// ModifyMspRadiusServerWithBodyWithResponse Modify Msp Built-In RADIUS server setting
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-func (c *ClientWithResponses) ModifyMspRadiusServerWithBodyWithResponse(ctx context.Context, mspId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyMspRadiusServerResponse, error) {
-	rsp, err := c.ModifyMspRadiusServerWithBody(ctx, mspId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseModifyMspRadiusServerResponse(rsp)
-}
-
-// ModifyMspRadiusServerWithResponse Modify Msp Built-In RADIUS server setting
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/network/radius-server (the `ModifyMspRadiusServer` operationId).
-func (c *ClientWithResponses) ModifyMspRadiusServerWithResponse(ctx context.Context, mspId string, body ModifyMspRadiusServerJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyMspRadiusServerResponse, error) {
-	rsp, err := c.ModifyMspRadiusServer(ctx, mspId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseModifyMspRadiusServerResponse(rsp)
-}
-
 // SendTestMailForMspV2WithBodyWithResponse Send test mail for MSP
+//
+// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19515,6 +19128,8 @@ func (c *ClientWithResponses) SendTestMailForMspV2WithBodyWithResponse(ctx conte
 
 // SendTestMailForMspV2WithResponse Send test mail for MSP
 //
+// Send test mail for MSP<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /openapi/v1/msp/{mspId}/settings/test-mail (the `SendTestMailForMspV2` operationId).
@@ -19527,6 +19142,8 @@ func (c *ClientWithResponses) SendTestMailForMspV2WithResponse(ctx context.Conte
 }
 
 // GetMspUserInterfaceWithResponse Get msp user interface
+//
+// Get msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19541,6 +19158,8 @@ func (c *ClientWithResponses) GetMspUserInterfaceWithResponse(ctx context.Contex
 
 // ModifyMspUserInterfaceWithBodyWithResponse Modify msp user interface
 //
+// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/settings/user-interface (the `ModifyMspUserInterface` operationId).
@@ -19553,6 +19172,8 @@ func (c *ClientWithResponses) ModifyMspUserInterfaceWithBodyWithResponse(ctx con
 }
 
 // ModifyMspUserInterfaceWithResponse Modify msp user interface
+//
+// Modify msp user interface<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19567,7 +19188,7 @@ func (c *ClientWithResponses) ModifyMspUserInterfaceWithResponse(ctx context.Con
 
 // GetExternalUserGroupList1WithResponse Get msp external user group list
 //
-// Get msp external user group list.
+// Get msp external user group list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19582,7 +19203,7 @@ func (c *ClientWithResponses) GetExternalUserGroupList1WithResponse(ctx context.
 
 // CreateExternalUserGroup1WithBodyWithResponse Create new msp external user group
 //
-// Create new msp external user group.
+// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19597,7 +19218,7 @@ func (c *ClientWithResponses) CreateExternalUserGroup1WithBodyWithResponse(ctx c
 
 // CreateExternalUserGroup1WithResponse Create new msp external user group
 //
-// Create new msp external user group.
+// Create new msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19612,7 +19233,7 @@ func (c *ClientWithResponses) CreateExternalUserGroup1WithResponse(ctx context.C
 
 // DeleteExternalUserGroup1WithResponse Delete an existing msp external user group
 //
-// Delete an existing msp external user group.
+// Delete an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19627,7 +19248,7 @@ func (c *ClientWithResponses) DeleteExternalUserGroup1WithResponse(ctx context.C
 
 // ModifyExternalUserGroup1WithBodyWithResponse Modify an existing msp external user group
 //
-// Modify an existing msp external user group.
+// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19642,7 +19263,7 @@ func (c *ClientWithResponses) ModifyExternalUserGroup1WithBodyWithResponse(ctx c
 
 // ModifyExternalUserGroup1WithResponse Modify an existing msp external user group
 //
-// Modify an existing msp external user group.
+// Modify an existing msp external user group.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19657,7 +19278,7 @@ func (c *ClientWithResponses) ModifyExternalUserGroup1WithResponse(ctx context.C
 
 // GetExternalUserList1WithResponse Get msp external user list
 //
-// Get msp external user list.
+// Get msp external user list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml Users Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19672,7 +19293,7 @@ func (c *ClientWithResponses) GetExternalUserList1WithResponse(ctx context.Conte
 
 // GetIdpMetadataList1WithResponse Get msp idp list
 //
-// Get msp idp list.
+// Get msp idp list.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19687,7 +19308,7 @@ func (c *ClientWithResponses) GetIdpMetadataList1WithResponse(ctx context.Contex
 
 // CreateIdpMetadata1WithBodyWithResponse Create new msp idp
 //
-// Create new msp idp.
+// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19702,7 +19323,7 @@ func (c *ClientWithResponses) CreateIdpMetadata1WithBodyWithResponse(ctx context
 
 // CreateIdpMetadata1WithResponse Create new msp idp
 //
-// Create new msp idp.
+// Create new msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19717,7 +19338,7 @@ func (c *ClientWithResponses) CreateIdpMetadata1WithResponse(ctx context.Context
 
 // DeleteIdpMetadata1WithResponse Delete an existing msp idp
 //
-// Delete an existing msp idp.
+// Delete an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19732,7 +19353,7 @@ func (c *ClientWithResponses) DeleteIdpMetadata1WithResponse(ctx context.Context
 
 // ModifyIdpMetadata1WithBodyWithResponse Modify an existing msp idp
 //
-// Modify an existing msp idp.
+// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19747,7 +19368,7 @@ func (c *ClientWithResponses) ModifyIdpMetadata1WithBodyWithResponse(ctx context
 
 // ModifyIdpMetadata1WithResponse Modify an existing msp idp
 //
-// Modify an existing msp idp.
+// Modify an existing msp idp.<br/><br/>The interface requires one of the permissions: <br/>MSP Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19760,99 +19381,99 @@ func (c *ClientWithResponses) ModifyIdpMetadata1WithResponse(ctx context.Context
 	return ParseModifyIdpMetadata1Response(rsp)
 }
 
-// UploadCertificateWithBodyWithResponse Upload msp certificate
+// UploadCertificate1WithBodyWithResponse Upload msp certificate
 //
-// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-func (c *ClientWithResponses) UploadCertificateWithBodyWithResponse(ctx context.Context, mspId string, params *UploadCertificateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadCertificateResponse, error) {
-	rsp, err := c.UploadCertificateWithBody(ctx, mspId, params, contentType, body, reqEditors...)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+func (c *ClientWithResponses) UploadCertificate1WithBodyWithResponse(ctx context.Context, mspId string, params *UploadCertificate1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadCertificate1Response, error) {
+	rsp, err := c.UploadCertificate1WithBody(ctx, mspId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUploadCertificateResponse(rsp)
+	return ParseUploadCertificate1Response(rsp)
 }
 
-// UploadCertificateWithResponse Upload msp certificate
+// UploadCertificate1WithResponse Upload msp certificate
 //
-// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.
+// Upload msp certificate. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate` operationId).
-func (c *ClientWithResponses) UploadCertificateWithResponse(ctx context.Context, mspId string, params *UploadCertificateParams, body UploadCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*UploadCertificateResponse, error) {
-	rsp, err := c.UploadCertificate(ctx, mspId, params, body, reqEditors...)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/certificate (the `UploadCertificate1` operationId).
+func (c *ClientWithResponses) UploadCertificate1WithResponse(ctx context.Context, mspId string, params *UploadCertificate1Params, body UploadCertificate1JSONRequestBody, reqEditors ...RequestEditorFn) (*UploadCertificate1Response, error) {
+	rsp, err := c.UploadCertificate1(ctx, mspId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUploadCertificateResponse(rsp)
+	return ParseUploadCertificate1Response(rsp)
 }
 
-// DeleteCertificateWithResponse Delete an existing msp certificate
+// DeleteCertificate1WithResponse Delete an existing msp certificate
 //
 // Delete an existing msp certificate.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate` operationId).
-func (c *ClientWithResponses) DeleteCertificateWithResponse(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*DeleteCertificateResponse, error) {
-	rsp, err := c.DeleteCertificate(ctx, mspId, cerId, reqEditors...)
+// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/certificate/{cerId} (the `DeleteCertificate1` operationId).
+func (c *ClientWithResponses) DeleteCertificate1WithResponse(ctx context.Context, mspId string, cerId string, reqEditors ...RequestEditorFn) (*DeleteCertificate1Response, error) {
+	rsp, err := c.DeleteCertificate1(ctx, mspId, cerId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDeleteCertificateResponse(rsp)
+	return ParseDeleteCertificate1Response(rsp)
 }
 
-// UploadSSLKeyWithBodyWithResponse Upload msp SSL key
+// UploadSSLKey1WithBodyWithResponse Upload msp SSL key
 //
-// Upload msp SSL key. Only support .pem files.
+// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-func (c *ClientWithResponses) UploadSSLKeyWithBodyWithResponse(ctx context.Context, mspId string, params *UploadSSLKeyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadSSLKeyResponse, error) {
-	rsp, err := c.UploadSSLKeyWithBody(ctx, mspId, params, contentType, body, reqEditors...)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+func (c *ClientWithResponses) UploadSSLKey1WithBodyWithResponse(ctx context.Context, mspId string, params *UploadSSLKey1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadSSLKey1Response, error) {
+	rsp, err := c.UploadSSLKey1WithBody(ctx, mspId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUploadSSLKeyResponse(rsp)
+	return ParseUploadSSLKey1Response(rsp)
 }
 
-// UploadSSLKeyWithResponse Upload msp SSL key
+// UploadSSLKey1WithResponse Upload msp SSL key
 //
-// Upload msp SSL key. Only support .pem files.
+// Upload msp SSL key. Only support .pem files.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey` operationId).
-func (c *ClientWithResponses) UploadSSLKeyWithResponse(ctx context.Context, mspId string, params *UploadSSLKeyParams, body UploadSSLKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*UploadSSLKeyResponse, error) {
-	rsp, err := c.UploadSSLKey(ctx, mspId, params, body, reqEditors...)
+// Corresponds with POST /openapi/v1/msp/{mspId}/system/setting/ssl-key (the `UploadSSLKey1` operationId).
+func (c *ClientWithResponses) UploadSSLKey1WithResponse(ctx context.Context, mspId string, params *UploadSSLKey1Params, body UploadSSLKey1JSONRequestBody, reqEditors ...RequestEditorFn) (*UploadSSLKey1Response, error) {
+	rsp, err := c.UploadSSLKey1(ctx, mspId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUploadSSLKeyResponse(rsp)
+	return ParseUploadSSLKey1Response(rsp)
 }
 
-// DeleteSSLKeyWithResponse Delete an existing msp SSL key
+// DeleteSSLKey1WithResponse Delete an existing msp SSL key
 //
-// Delete an existing msp SSL key.
+// Delete an existing msp SSL key.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey` operationId).
-func (c *ClientWithResponses) DeleteSSLKeyWithResponse(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*DeleteSSLKeyResponse, error) {
-	rsp, err := c.DeleteSSLKey(ctx, mspId, keyId, reqEditors...)
+// Corresponds with DELETE /openapi/v1/msp/{mspId}/system/setting/ssl-key/{keyId} (the `DeleteSSLKey1` operationId).
+func (c *ClientWithResponses) DeleteSSLKey1WithResponse(ctx context.Context, mspId string, keyId string, reqEditors ...RequestEditorFn) (*DeleteSSLKey1Response, error) {
+	rsp, err := c.DeleteSSLKey1(ctx, mspId, keyId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDeleteSSLKeyResponse(rsp)
+	return ParseDeleteSSLKey1Response(rsp)
 }
 
 // GetUiInterface1WithResponse Get msp ui interface
 //
-// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.
+// Get msp ui interface. This interface has been deprecated. Please use the following interface instead: Get msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19869,7 +19490,7 @@ func (c *ClientWithResponses) GetUiInterface1WithResponse(ctx context.Context, m
 
 // ModifyUiInterface1WithBodyWithResponse Modify msp ui interface
 //
-// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19886,7 +19507,7 @@ func (c *ClientWithResponses) ModifyUiInterface1WithBodyWithResponse(ctx context
 
 // ModifyUiInterface1WithResponse Modify msp ui interface
 //
-// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.
+// Modify msp ui interface. This interface has been deprecated. Please use the following interface instead: Modify msp user interface.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19902,7 +19523,7 @@ func (c *ClientWithResponses) ModifyUiInterface1WithResponse(ctx context.Context
 
 // GetGridUsers1WithResponse Get msp user list
 //
-// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Get msp user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19917,7 +19538,7 @@ func (c *ClientWithResponses) GetGridUsers1WithResponse(ctx context.Context, msp
 
 // CreateNewMspUserWithBodyWithResponse Create new msp user
 //
-// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19932,7 +19553,7 @@ func (c *ClientWithResponses) CreateNewMspUserWithBodyWithResponse(ctx context.C
 
 // CreateNewMspUserWithResponse Create new msp user
 //
-// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Create new msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -19947,6 +19568,8 @@ func (c *ClientWithResponses) CreateNewMspUserWithResponse(ctx context.Context, 
 
 // ModifyMspUserBatchWithBodyWithResponse Batch modify MSP users.
 //
+// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
@@ -19960,6 +19583,8 @@ func (c *ClientWithResponses) ModifyMspUserBatchWithBodyWithResponse(ctx context
 
 // ModifyMspUserBatchWithResponse Batch modify MSP users.
 //
+// Batch modify MSP users.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /openapi/v1/msp/{mspId}/users/batch-temporary-users (the `ModifyMspUserBatch` operationId).
@@ -19972,6 +19597,8 @@ func (c *ClientWithResponses) ModifyMspUserBatchWithResponse(ctx context.Context
 }
 
 // GetAllMspCloudUsersExcludeRootWithResponse Get all MSP cloud users exclude owner
+//
+// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20012,6 +19639,8 @@ func (c *ClientWithResponses) EvaluateMspFeedbackWithResponse(ctx context.Contex
 
 // GetAllMspLocalUsersExcludeRootWithResponse Get all MSP local users exclude owner
 //
+// <br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /openapi/v1/msp/{mspId}/users/local (the `GetAllMspLocalUsersExcludeRoot` operationId).
@@ -20025,7 +19654,7 @@ func (c *ClientWithResponses) GetAllMspLocalUsersExcludeRootWithResponse(ctx con
 
 // DeleteMspUserWithBodyWithResponse Delete an existing msp user
 //
-// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20040,7 +19669,7 @@ func (c *ClientWithResponses) DeleteMspUserWithBodyWithResponse(ctx context.Cont
 
 // DeleteMspUserWithResponse Delete an existing msp user
 //
-// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Delete an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20055,7 +19684,7 @@ func (c *ClientWithResponses) DeleteMspUserWithResponse(ctx context.Context, msp
 
 // GetUser1WithResponse Get msp user info
 //
-// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Get msp user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20070,7 +19699,7 @@ func (c *ClientWithResponses) GetUser1WithResponse(ctx context.Context, mspId st
 
 // ModifyMspUserWithBodyWithResponse Modify an existing msp user
 //
-// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20085,7 +19714,7 @@ func (c *ClientWithResponses) ModifyMspUserWithBodyWithResponse(ctx context.Cont
 
 // ModifyMspUserWithResponse Modify an existing msp user
 //
-// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+// Modify an existing msp user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>MSP Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20100,7 +19729,7 @@ func (c *ClientWithResponses) ModifyMspUserWithResponse(ctx context.Context, msp
 
 // GetWebhookForMspWithResponse Get MSP webhook setting list
 //
-// Get all MSP webhook setting.
+// Get all MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20115,7 +19744,7 @@ func (c *ClientWithResponses) GetWebhookForMspWithResponse(ctx context.Context, 
 
 // CreateWebhookForMspWithBodyWithResponse Create MSP webhook setting
 //
-// Create MSP webhook setting.
+// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20130,7 +19759,7 @@ func (c *ClientWithResponses) CreateWebhookForMspWithBodyWithResponse(ctx contex
 
 // CreateWebhookForMspWithResponse Create MSP webhook setting
 //
-// Create MSP webhook setting.
+// Create MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20145,7 +19774,7 @@ func (c *ClientWithResponses) CreateWebhookForMspWithResponse(ctx context.Contex
 
 // GetWebhookLogsForMspWithResponse Get MSP webhook dispatch log list
 //
-// Get MSP webhook dispatch log list.
+// Get MSP webhook dispatch log list.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager View Only
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20160,7 +19789,7 @@ func (c *ClientWithResponses) GetWebhookLogsForMspWithResponse(ctx context.Conte
 
 // DeleteWebhookForMspWithResponse Delete MSP webhook setting
 //
-// Delete MSP webhook setting.
+// Delete MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20175,7 +19804,7 @@ func (c *ClientWithResponses) DeleteWebhookForMspWithResponse(ctx context.Contex
 
 // ModifyWebhookForMspWithBodyWithResponse Modify MSP webhook setting
 //
-// Modify MSP webhook setting.
+// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20190,7 +19819,7 @@ func (c *ClientWithResponses) ModifyWebhookForMspWithBodyWithResponse(ctx contex
 
 // ModifyWebhookForMspWithResponse Modify MSP webhook setting
 //
-// Modify MSP webhook setting.
+// Modify MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20205,7 +19834,7 @@ func (c *ClientWithResponses) ModifyWebhookForMspWithResponse(ctx context.Contex
 
 // TestWebhookFormspWithBodyWithResponse Test MSP webhook setting
 //
-// Test MSP webhook setting.
+// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20220,7 +19849,7 @@ func (c *ClientWithResponses) TestWebhookFormspWithBodyWithResponse(ctx context.
 
 // TestWebhookFormspWithResponse Test MSP webhook setting
 //
-// Test MSP webhook setting.
+// Test MSP webhook setting.<br/><br/>The interface requires one of the permissions: <br/>MSP Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21113,22 +20742,6 @@ func ParseModifyMspMailServerResponse(rsp *http.Response) (*ModifyMspMailServerR
 	return response, nil
 }
 
-// ParseGetMspRadiusProxyResponse parses an HTTP response from a GetMspRadiusProxyWithResponse call
-func ParseGetMspRadiusProxyResponse(rsp *http.Response) (*GetMspRadiusProxyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMspRadiusProxyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseModifyRadiusProxy1Response parses an HTTP response from a ModifyRadiusProxy1WithResponse call
 func ParseModifyRadiusProxy1Response(rsp *http.Response) (*ModifyRadiusProxy1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -21138,38 +20751,6 @@ func ParseModifyRadiusProxy1Response(rsp *http.Response) (*ModifyRadiusProxy1Res
 	}
 
 	response := &ModifyRadiusProxy1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetMspRadiusServerResponse parses an HTTP response from a GetMspRadiusServerWithResponse call
-func ParseGetMspRadiusServerResponse(rsp *http.Response) (*GetMspRadiusServerResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMspRadiusServerResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseModifyMspRadiusServerResponse parses an HTTP response from a ModifyMspRadiusServerWithResponse call
-func ParseModifyMspRadiusServerResponse(rsp *http.Response) (*ModifyMspRadiusServerResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ModifyMspRadiusServerResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -21369,15 +20950,15 @@ func ParseModifyIdpMetadata1Response(rsp *http.Response) (*ModifyIdpMetadata1Res
 	return response, nil
 }
 
-// ParseUploadCertificateResponse parses an HTTP response from a UploadCertificateWithResponse call
-func ParseUploadCertificateResponse(rsp *http.Response) (*UploadCertificateResponse, error) {
+// ParseUploadCertificate1Response parses an HTTP response from a UploadCertificate1WithResponse call
+func ParseUploadCertificate1Response(rsp *http.Response) (*UploadCertificate1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &UploadCertificateResponse{
+	response := &UploadCertificate1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -21385,15 +20966,15 @@ func ParseUploadCertificateResponse(rsp *http.Response) (*UploadCertificateRespo
 	return response, nil
 }
 
-// ParseDeleteCertificateResponse parses an HTTP response from a DeleteCertificateWithResponse call
-func ParseDeleteCertificateResponse(rsp *http.Response) (*DeleteCertificateResponse, error) {
+// ParseDeleteCertificate1Response parses an HTTP response from a DeleteCertificate1WithResponse call
+func ParseDeleteCertificate1Response(rsp *http.Response) (*DeleteCertificate1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteCertificateResponse{
+	response := &DeleteCertificate1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -21401,15 +20982,15 @@ func ParseDeleteCertificateResponse(rsp *http.Response) (*DeleteCertificateRespo
 	return response, nil
 }
 
-// ParseUploadSSLKeyResponse parses an HTTP response from a UploadSSLKeyWithResponse call
-func ParseUploadSSLKeyResponse(rsp *http.Response) (*UploadSSLKeyResponse, error) {
+// ParseUploadSSLKey1Response parses an HTTP response from a UploadSSLKey1WithResponse call
+func ParseUploadSSLKey1Response(rsp *http.Response) (*UploadSSLKey1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &UploadSSLKeyResponse{
+	response := &UploadSSLKey1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -21417,15 +20998,15 @@ func ParseUploadSSLKeyResponse(rsp *http.Response) (*UploadSSLKeyResponse, error
 	return response, nil
 }
 
-// ParseDeleteSSLKeyResponse parses an HTTP response from a DeleteSSLKeyWithResponse call
-func ParseDeleteSSLKeyResponse(rsp *http.Response) (*DeleteSSLKeyResponse, error) {
+// ParseDeleteSSLKey1Response parses an HTTP response from a DeleteSSLKey1WithResponse call
+func ParseDeleteSSLKey1Response(rsp *http.Response) (*DeleteSSLKey1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteSSLKeyResponse{
+	response := &DeleteSSLKey1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
