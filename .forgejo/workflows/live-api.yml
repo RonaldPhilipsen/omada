@@ -1,3 +1,5 @@
+# Forgejo runs this workflow. The push mirror of the repository copies the
+# branches and the tags to GitHub, where GitHub Actions is off.
 name: live-api
 
 # Live read-only API test against the real Omada controller.
@@ -8,10 +10,10 @@ name: live-api
 # controller sequentially through both access paths:
 #   1. on-premises: the Interface Access Address (LAN)
 #   2. cloud:       the public internet-facing address
-# The second run only starts if the first passes. Environment secrets are
+# The second run only starts if the first passes. Secrets are
 # not available to fork pull requests, so the test skips fast there.
 #
-# The Test environment must define:
+# The repository secrets must define:
 #   OMADA_TEST_BASE_URL      on-premises controller address (LAN)
 #   OMADA_TEST_CLOUD_URL     public controller address
 #   OMADA_TEST_OMADAC_ID     organization id
@@ -29,10 +31,7 @@ on:
   pull_request:
     paths:
       - "cloud/livetest/**"
-      - ".github/workflows/live-api.yml"
-
-permissions:
-  contents: read
+      - ".forgejo/workflows/live-api.yml"
 
 concurrency:
   group: live-api
@@ -40,7 +39,6 @@ concurrency:
 
 jobs:
   read-only:
-    environment: Test
     runs-on: omada-runner
     timeout-minutes: 30
     env:

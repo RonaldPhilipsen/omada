@@ -1,13 +1,11 @@
+# Forgejo runs this workflow. The push mirror of the repository copies the
+# branches and the tags to GitHub, where GitHub Actions is off.
 name: spec-regen
 
 on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
-
-permissions:
-  contents: write
-  pull-requests: write
 
 concurrency:
   group: spec-regen
@@ -107,17 +105,19 @@ jobs:
       - name: Create or update pull request
         if: steps.drift.outputs.drift == 'yes'
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           branch="bot/omada-spec-regen"
-          if gh pr list --repo "$GH_REPO" --head "$branch" --state open --json number -q 'length > 0' | grep -q true; then
+          pulls="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/pulls"
+          open="$(curl -fsS -H "Authorization: token $TOKEN" "$pulls?state=open&limit=50" |
+            jq --arg b "$branch" '[.[] | select(.head.ref == $b)] | length')"
+          if [ "$open" != 0 ]; then
             echo "Open PR already exists for ${branch}; the push above updated it."
-          else
-            gh pr create \
-              --repo "$GH_REPO" \
-              --head "$branch" \
-              --title "chore(gen): regenerate cloud client from upstream spec drift" \
-              --body "The upstream Omada northbound spec changed. Regenerated the cloud client packages with the pinned oapi-codegen v2.8.1 pipeline and updated the committed fingerprint gen/spec.sha256. Opened automatically by the spec-regen workflow."
+            exit 0
           fi
+          jq -n --arg head "$branch" '{head: $head, base: "main",
+            title: "chore(gen): regenerate cloud client from upstream spec drift",
+            body: "The upstream Omada northbound spec changed. The spec-regen workflow regenerated the cloud client packages with the pinned oapi-codegen v2.8.1 and updated gen/spec.sha256."}' |
+            curl -fsS -H "Authorization: token $TOKEN" -H 'Content-Type: application/json' --data @- "$pulls" |
+            jq -r .html_url

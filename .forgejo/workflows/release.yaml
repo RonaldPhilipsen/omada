@@ -1,3 +1,5 @@
+# Forgejo runs this workflow. The push mirror of the repository copies the
+# branches and the tags to GitHub, where GitHub Actions is off.
 name: Release
 
 on:
@@ -9,12 +11,8 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-permissions: {}
-
 jobs:
   version:
-    permissions:
-      contents: read
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.semVersie.outputs.tag }}
@@ -37,8 +35,6 @@ jobs:
       - version
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: write # to be able to push tags and create releases
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -62,17 +58,11 @@ jobs:
       - name: Test
         run: go test ./... -race -count=1
 
-      - name: Tag and create Release
+      - name: Create the release
         env:
-          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
+          GH_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
           TAG: ${{ needs.version.outputs.tag }}
-          RELEASE_NOTES: ${{ needs.version.outputs.release_notes }}
+          NOTES: ${{ needs.version.outputs.release_notes }}
           PRERELEASE: ${{ needs.version.outputs.prerelease }}
-        run: |
-          # gh release create also creates the tag (at the default branch HEAD)
-          # when it does not exist yet, so tag and release land in one step.
-          if [ "$PRERELEASE" = 'true' ]; then
-            gh release create "$TAG" --title "$TAG" --notes "$RELEASE_NOTES" --prerelease
-          else
-            gh release create "$TAG" --title "$TAG" --notes "$RELEASE_NOTES"
-          fi
+        run: .forgejo/release.sh
